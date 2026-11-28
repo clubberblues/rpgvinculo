@@ -360,9 +360,11 @@
     p.querySelectorAll('.attr-row').forEach(row => {
       const name = clean(row.querySelector('.attr-name'));
       if (!name) return;
-      const first = row.querySelector('.attr-col input');
+      const cols = row.querySelectorAll('.attr-col');
+      const first = cols[0] && cols[0].querySelector('input');
+      const temporary = Number(cols[2] && cols[2].querySelector('input') && cols[2].querySelector('input').value || 0);
       const displayedValue = Number(first && first.value);
-      const value = displayedValue - Number((raceData && raceData.ajustes_atributos || {})[name] || 0);
+      const value = displayedValue - Number((raceData && raceData.ajustes_atributos || {})[name] || 0) - temporary;
       if (!Number.isInteger(value) || value < 8 || value > 18) throw new Error('O valor-base de ' + name + ' deve ficar entre 8 e 18.');
       result[name] = value;
     });
@@ -817,8 +819,16 @@
   }
   function applyCalculatedFields(base, race, selectedSpells) {
     const adjustments = race.ajustes_atributos || {};
+    const temporary = {};
+    const attrPanel = panel('Atributos');
+    if (attrPanel) attrPanel.querySelectorAll('.attr-row').forEach(row => {
+      const stat = clean(row.querySelector('.attr-name'));
+      const cols = row.querySelectorAll('.attr-col');
+      const input = cols[2] && cols[2].querySelector('input');
+      if (stat) temporary[stat] = Number(input && input.value || 0);
+    });
     const final = {};
-    Object.keys(base).forEach(key => { final[key] = Number(base[key]) + Number(adjustments[key] || 0); });
+    Object.keys(base).forEach(key => { final[key] = Number(base[key]) + Number(adjustments[key] || 0) + Number(temporary[key] || 0); });
     const modifiers = {};
     Object.keys(final).forEach(key => { modifiers[key] = Math.floor((final[key] - 10) / 2); });
     const attrPanel = panel('Atributos');
