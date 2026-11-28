@@ -2020,187 +2020,85 @@
 
   function initOwlGuide() {
     if (document.getElementById('dnd35-owl-guide')) return;
-    const style = document.createElement('style');
-    style.id = 'dnd35-owl-guide-style';
-    style.textContent = `
-      #dnd35-owl-guide{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10050;display:block;width:min(360px,calc(100vw - 16px));height:min(300px,calc(100vh - 16px));font-family:Georgia,'Times New Roman',serif;pointer-events:none}
-      #dnd35-owl-guide *{box-sizing:border-box}
-      #dnd35-owl-guide .lampiao-stage{pointer-events:auto;position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 70%;isolation:isolate;}
-      #dnd35-owl-guide .lampiao-art{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;object-position:center;transform-origin:50% 70%;}
-      #dnd35-owl-guide .lampiao-stage:before{display:none}
-      #dnd35-owl-guide .lampiao-stage:after{display:none}
-      #dnd35-owl-guide .lampiao-stage.reacting{}
-      #dnd35-owl-guide .lampiao-stage.reacting .lampiao-art{}
-      #dnd35-owl-guide .lampiao-stage.speaking .lampiao-art{}
-      #dnd35-owl-guide .lampiao-stage.speaking:before{}
-      #dnd35-owl-guide .lampiao-chat{pointer-events:auto;position:absolute;left:20%;right:20%;top:55%;height:16%;z-index:5;width:auto;min-width:0;padding:5px 7px;background:transparent;color:#2b2118;border:0;border-radius:0;box-shadow:none;display:block;overflow:hidden;text-align:left}
-      #dnd35-owl-guide .lampiao-message{font:600 13px/1.4 Arial,Helvetica,sans-serif;margin:0;white-space:pre-line;text-wrap:pretty;color:#2b2118;text-shadow:0 1px rgba(255,250,235,.65)}
-      #dnd35-owl-guide .lampiao-detail{display:none;margin-top:6px;padding-top:5px;border-top:1px solid rgba(139,103,52,.35);font:600 11px/1.3 Arial,Helvetica,sans-serif;color:#382719}
-      #dnd35-owl-guide.show-detail .lampiao-detail{display:block}
-      #dnd35-owl-guide .lampiao-actions{position:absolute;z-index:6;pointer-events:auto;left:16%;width:68%;top:72%;height:12%;display:flex;gap:4px;flex-wrap:nowrap;margin:0;padding:0;border:0;justify-content:center;align-items:center;}
-      #dnd35-owl-guide .lampiao-actions button{border:1px solid #9b733c;border-radius:4px;background:linear-gradient(#f8e8c4,#dfc18c);color:#3b2917;padding:4px 6px;font:700 8px/1.1 Arial,Helvetica,sans-serif;cursor:pointer;white-space:nowrap;}
-      #dnd35-owl-guide .lampiao-actions button:hover:not(:disabled){box-shadow:0 3px 9px #79501e55}
-      #dnd35-owl-guide .lampiao-actions button:disabled{opacity:.38;cursor:not-allowed}
-      #dnd35-owl-guide .lampiao-actions .lampiao-close{margin-left:0;background:linear-gradient(#6a3024,#421d17);border-color:#8e5a43;color:#f8e7c7}
-      #dnd35-owl-guide .lampiao-minimized{display:none;pointer-events:auto;align-items:center;gap:7px;padding:5px 11px 5px 7px;border-radius:22px;border:1px solid #d69b48;background:linear-gradient(120deg,#342014,#1b120d);box-shadow:0 0 12px #e77b2744,0 3px 10px #0008;cursor:pointer;color:#ffe3a5;font:700 11px Cinzel,Georgia,serif;letter-spacing:1px}#dnd35-owl-guide .lampiao-minimized:before{content:'✦';display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle,#ffcc68 0%,#a64a18 55%,#21130d 80%);font-size:17px}
-      #dnd35-owl-guide.closed .lampiao-stage,#dnd35-owl-guide.closed .lampiao-chat,#dnd35-owl-guide.closed .lampiao-actions{display:none}
-      #dnd35-owl-guide.closed .lampiao-minimized{display:flex;place-items:center}
-      
-      
-      #dnd35-owl-guide.closed{left:12px;top:12px;right:auto;bottom:auto;max-height:none}
-      45%{}75%{}}
-      28%{}66%{}}
-      50%{opacity:1;}}
-      76%{opacity:.45}92%{opacity:.1;}}
-      32%{}65%{}100%{}}
-      30%{}68%{}}
-      25%{}55%{}}
-      @media(max-width:680px){#dnd35-owl-guide{width:min(360px,calc(100vw - 12px));height:min(300px,calc(100vh - 12px))}#dnd35-owl-guide .lampiao-chat{left:20%;right:20%;top:55%;height:16%;z-index:5;padding:3px 4px}#dnd35-owl-guide .lampiao-message{font-size:11px;line-height:1.3}#dnd35-owl-guide .lampiao-detail{font-size:10px;line-height:1.25}#dnd35-owl-guide .lampiao-actions{left:16%;width:68%;top:72%;height:12%;z-index:6;gap:2px;margin:0}#dnd35-owl-guide .lampiao-actions button{padding:3px 4px;font-size:7px}}
-      @media(prefers-reduced-motion:reduce){#dnd35-owl-guide .lampiao-stage,#dnd35-owl-guide .lampiao-art,#dnd35-owl-guide .lampiao-stage:before,#dnd35-owl-guide .lampiao-stage:after{display:none}}
-
-      30%{opacity:1}100%{opacity:0}}
-      70%{opacity:1}100%{opacity:1}}
-      
-      @media(prefers-reduced-motion:reduce){#dnd35-owl-guide .lampiao-art{}}
+    const topics = {
+      'base':'Aqui ficam os dados principais do personagem, como nome, raça, classe e nível.',
+      'cabecalho':'Aqui ficam os dados principais do personagem, como nome, raça, classe e nível.',
+      'atributos':'Seus atributos representam suas capacidades físicas e mentais e influenciam várias outras estatísticas.',
+      'resistencias':'Aqui estão seus bônus de Fortitude, Reflexos e Vontade, usados para resistir a diferentes perigos.',
+      'base e agarrar':'O bônus base de ataque ajuda a determinar seus ataques; o bônus de agarrar é usado em manobras de agarrão.',
+      'iniciativa':'Sua iniciativa determina a ordem em que você age quando o combate começa.',
+      'deslocamento':'Este valor indica a distância que você pode percorrer durante seu movimento.',
+      'pontos de vida':'Seus pontos de vida representam quanto dano você pode suportar antes de cair.',
+      'armadura ca':'Sua Classe de Armadura indica o quão difícil é acertar você em combate.',
+      'ataques':'Aqui ficam seus ataques, com os bônus e os danos usados para resolver cada golpe.',
+      'pericias':'Suas perícias representam conhecimentos e habilidades que você pode usar em diferentes situações.',
+      'talentos':'Aqui ficam os talentos escolhidos pelo personagem e seus benefícios.',
+      'familiar':'Se seu personagem possui um familiar, esta seção reúne as informações dele.',
+      'magia':'Aqui ficam as informações das magias do personagem.',
+      'resumo magico':'Consulte aqui um resumo dos dados importantes para usar suas magias.',
+      'experiencia':'A experiência acumulada indica seu progresso em direção ao próximo nível.',
+      'tracos raciais':'Aqui estão as características especiais concedidas pela sua raça.',
+      'observacoes':'Use este espaço para registrar informações importantes sobre o personagem.',
+      'equipamentos':'Aqui ficam os itens que você carrega e utiliza durante a aventura.',
+      'varinhas e cajados':'Registre aqui suas varinhas e cajados, incluindo as informações necessárias para consultá-los.',
+      'capacidade de carga':'Esta seção mostra quanto peso você pode carregar e como isso afeta seu deslocamento.',
+      'idiomas':'Aqui ficam os idiomas que seu personagem sabe falar, ler ou escrever.',
+      'recipientes':'Registre bolsas, mochilas e outros recipientes, junto dos itens guardados neles.',
+      'dinheiro':'Aqui você acompanha as moedas e os valores que seu personagem possui.'
+    };
+    const style=document.createElement('style');
+    style.id='dnd35-owl-guide-style';
+    style.textContent=`
+      .mage-guide-help{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-left:7px;border:1px solid #9b8057;border-radius:50%;background:#f6ead1;color:#4b321b;font:700 12px/1 Arial,sans-serif;cursor:pointer;vertical-align:middle;flex:0 0 auto}
+      .mage-guide-help:hover,.mage-guide-help:focus-visible{background:#e8c98e;outline:2px solid #9b8057;outline-offset:2px}
+      #dnd35-owl-guide{position:fixed;z-index:10080;display:none;width:min(310px,calc(100vw - 24px));padding:13px 15px;border:1px solid #a98550;border-radius:12px;background:#fff6e4;color:#342416;box-shadow:0 8px 28px #0004;font:14px/1.45 Georgia,serif}
+      #dnd35-owl-guide:after{content:'';position:absolute;left:var(--tail-x,50%);bottom:-10px;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-top:10px solid #a98550}
+      #dnd35-owl-guide p{margin:0;padding-right:20px}
+      #dnd35-owl-guide button{position:absolute;right:7px;top:5px;border:0;background:transparent;color:#6a4b2c;font-size:18px;cursor:pointer}
+      @media(max-width:480px){#dnd35-owl-guide{font-size:13px}}
     `;
     document.head.appendChild(style);
-    const root=document.createElement('aside');
-    root.id='dnd35-owl-guide';
-    root.setAttribute('aria-label','Guia do Lampião Errante');
-    root.innerHTML='<div class="lampiao-stage"><img class="lampiao-art" src="./owl_on_dnd_guide_chat_bubble_wooden_mug.png" alt="Lampião Errante" onerror="this.style.display=\'none\'"></div>'
-    const chat=document.createElement('div');
-    chat.className='lampiao-chat';
-    chat.innerHTML='<p class="lampiao-message" aria-live="polite"></p><div class="lampiao-detail"></div>';
-    const actions=document.createElement('div');
-    actions.className='lampiao-actions';
-    actions.innerHTML='<button type="button" data-action="next">Seguir</button><button type="button" data-action="prev">Voltar</button><button type="button" data-action="about">Sobre esta etapa</button><button type="button" class="lampiao-close" data-action="close">Fechar guia</button>';
-    const stage=root.querySelector('.lampiao-stage');
-    const minimized=document.createElement('button');
-    minimized.type='button'; minimized.className='lampiao-minimized'; minimized.textContent='GUIA'; minimized.setAttribute('aria-label','Reabrir o Guia do Lampião Errante');
-    root.append(chat,actions,minimized);
-    document.body.appendChild(root);
-    const centerGuide=()=>{root.style.left='50%';root.style.top='50%';root.style.right='auto';root.style.bottom='auto';root.style.transform='translate(-50%,-50%)';root.dataset.userMoved='false';};
-    const guideIsOutOfView=()=>{const r=root.getBoundingClientRect();return r.bottom<0||r.top>window.innerHeight||r.right<0||r.left>window.innerWidth;};
-    let guideDrag=null;
-    const beginGuideDrag=e=>{if(e.button!==0||root.classList.contains('closed'))return;if(e.target.closest('button'))return;const r=root.getBoundingClientRect();guideDrag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};root.style.transform='none';root.style.left=r.left+'px';root.style.top=r.top+'px';root.style.right='auto';root.style.bottom='auto';root.dataset.userMoved='true';e.preventDefault();};
-    const moveGuideDrag=e=>{if(!guideDrag)return;const x=Math.max(0,Math.min(window.innerWidth-root.offsetWidth,guideDrag.left+e.clientX-guideDrag.x));const y=Math.max(0,Math.min(window.innerHeight-root.offsetHeight,guideDrag.top+e.clientY-guideDrag.y));root.style.left=x+'px';root.style.top=y+'px';};
-    const endGuideDrag=()=>{guideDrag=null;};
-    stage.addEventListener('pointerdown',beginGuideDrag);window.addEventListener('pointermove',moveGuideDrag);window.addEventListener('pointerup',endGuideDrag);
-    window.addEventListener('scroll',()=>{if(!root.classList.contains('closed')&&guideIsOutOfView())centerGuide();},{passive:true});
-    window.addEventListener('resize',()=>{if(!root.classList.contains('closed')&&guideIsOutOfView())centerGuide();});
-    const message=chat.querySelector('.lampiao-message');
-    const detail=chat.querySelector('.lampiao-detail');
-    const prev=actions.querySelector('[data-action="prev"]');
-    const next=actions.querySelector('[data-action="next"]');
-    const about=actions.querySelector('[data-action="about"]');
-    const stageLines={
-      'base':'Antes de distribuir qualquer coisa, confira o nome e os dados básicos. É aqui que a ficha ganha identidade. Não precisa correr: até heróis lendários começam preenchendo o próprio nome.',
-      'atributos':'Força, Destreza, Constituição, Inteligência, Sabedoria e Carisma definem as capacidades do personagem. Para um Mago, Inteligência merece atenção especial: ela influencia suas magias e várias escolhas da ficha.',
-      'pericias':'Aqui você distribui treinamento. Leia o uso de cada perícia e escolha aquelas que combinam com a história do personagem. Não confunda pontos de perícia com bônus de atributo; são partes diferentes do cálculo.',
-      'talentos':'Este catálogo reúne talentos que concedem capacidades específicas. Confira os pré-requisitos antes de escolher: uma opção pode parecer excelente, mas não adianta cobiçar aquilo que seu personagem ainda não pode aprender.',
-      'familiar':'Um familiar é um companheiro mágico, não um enfeite na margem da ficha. Abra o catálogo, compare as opções e escolha o vínculo que combina com seu Mago. Os detalhes da criatura ficam registrados na ficha.',
-      'magia':'Primeiro vem a escola: ela define a tradição arcana do Mago e, se houver especialização, também as escolas proibidas. Depois você registra no Grimório as magias que as regras permitem. Na aba Preparação, escolhe quais das que já possui ficam preparadas.',
-      'grimorio':'O Grimório é a coleção de magias que seu personagem aprendeu e mantém em seu livro. O catálogo mostra as opções; as escolhas válidas são registradas na ficha. Não confunda possuir uma magia com deixá-la preparada.',
-      'resumo magico':'Este painel resume os dados mágicos calculados da ficha. Ele não substitui o Grimório: para adicionar ou preparar magias, volte à etapa Magia e abra o catálogo.',
-      'equipamentos':'Confira o que o personagem carrega e veste. Armas, armaduras, escudos e carga podem influenciar valores da ficha. Se algo depender da decisão da campanha, combine com o Mestre.',
-      'experiencia':'Aqui ficam os dados de experiência e progressão. Eles devem refletir o avanço definido na campanha, não uma escolha aleatória durante a criação.',
-      'observacoes':'Use este espaço para registrar detalhes que ajudam a interpretar o personagem: hábitos, aparência, objetivos, promessas e informações importantes para a campanha.',
-
-      'resistencias':'Fortitude, Reflexos e Vontade são suas três defesas. Constituição fortalece a Fortitude, Destreza ajuda nos Reflexos e Sabedoria sustenta a Vontade. Não são pontos de vida extras: são testes para resistir a perigos diferentes.',
-      'base e agarrar':'O Bônus Base de Ataque acompanha a progressão da classe. Agarrar combina esse bônus com Força e ajustes aplicáveis. É a matemática por trás de acertar golpes e disputar força corpo a corpo.',
-      'iniciativa':'Quando o combate começa, a Iniciativa ajuda a decidir quem age primeiro. O modificador de Destreza é a base; efeitos e talentos podem alterar o resultado.',
-      'deslocamento':'Este valor indica quanto você consegue percorrer. Raça, classe, armadura, carga e habilidades podem mudar a distância. Confira o equipamento antes de culpar as próprias pernas.',
-      'pontos de vida':'Pontos de Vida representam quanto dano o personagem suporta. O dado de vida vem da classe e Constituição acrescenta seu modificador. No primeiro nível, o dado de vida começa no valor máximo.',
-      'armadura ca':'A Classe de Armadura reúne proteção da armadura, escudo, Destreza permitida, tamanho e outros bônus válidos. CA de toque e desprevenido ignoram partes diferentes dessa proteção.',
-      'ataques':'Aqui ficam as formas de atacar e os bônus usados para acertar. Confira arma, proficiência, atributo e Bônus Base de Ataque. Uma arma que você não sabe usar costuma cobrar esse descuido.',
-      'tracos raciais':'Estas características vêm da raça escolhida: sentidos, resistências, deslocamento e outras particularidades. Leia o que é aplicado automaticamente e o que serve como informação para a interpretação.',
-      'varinhas e cajados':'Varinhas e cajados são itens mágicos com regras próprias de uso. Registre o que o personagem possui e consulte as descrições antes de tentar ativar um deles. Magia não é desculpa para apertar qualquer botão.',
-      'capacidade de carga':'A carga depende do peso transportado e da Força. Ela pode afetar deslocamento e outras situações. Se a mochila parece carregar uma carroça, talvez seja hora de rever o inventário.',
-      'idiomas':'Aqui você registra os idiomas que o personagem conhece. Raça, classe, Inteligência e escolhas permitidas podem influenciar essa lista. Conhecer um idioma não significa saber ler e escrever automaticamente.',
-      'recipientes':'Mochilas, bolsas e outros recipientes ajudam a organizar o que o personagem carrega. Guarde cada item no lugar certo para manter o inventário compreensível.',
-      'dinheiro':'Registre moedas e valores disponíveis para a campanha. Compras e recompensas alteram esse total; mantenha-o atualizado para não tentar pagar uma poção com promessas.',
-      'experiencia':'A experiência acompanha o avanço do personagem. O Mestre define os ganhos da campanha; use este campo para manter o total e o nível coerentes.',
-      'observacoes':'Anote aparência, objetivos, vínculos, hábitos e fatos importantes. É o espaço para aquilo que não cabe em números, mas que faz o personagem parecer alguém de verdade.',
-      'resumo magico':'Este painel reúne os valores mágicos calculados e as escolhas de escola. Ele é um resumo, não o livro: para registrar ou preparar magias, abra o Grimório.',
-      'equipamentos':'Confira armas, armaduras, escudos e itens carregados. Proficiência, peso e tipo de armadura podem afetar outros campos da ficha. Melhor descobrir isso aqui do que no meio de uma emboscada.'
+    const bubble=document.createElement('aside');
+    bubble.id='dnd35-owl-guide';
+    bubble.setAttribute('role','status');
+    bubble.innerHTML='<button type="button" aria-label="Fechar explicação">×</button><p></p>';
+    document.body.appendChild(bubble);
+    const message=bubble.querySelector('p');
+    const close=()=>{bubble.style.display='none';bubble.removeAttribute('data-anchor');};
+    bubble.querySelector('button').addEventListener('click',close);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+    const normalizeTitle=value=>normalize((value||'').replace(/[?]/g,''));
+    const showFor=(icon,title)=>{
+      const key=normalizeTitle(title);
+      message.textContent=topics[key]||'Confira as informações desta parte da ficha e preencha os campos correspondentes.';
+      bubble.style.display='block';
+      bubble.dataset.anchor=key;
+      const rect=icon.getBoundingClientRect();
+      const width=bubble.offsetWidth, height=bubble.offsetHeight;
+      const left=Math.max(12,Math.min(window.innerWidth-width-12,rect.left+rect.width/2-width/2));
+      const top=Math.max(12,rect.top-height-16);
+      bubble.style.left=left+'px';bubble.style.top=top+'px';
+      bubble.style.setProperty('--tail-x',Math.max(14,Math.min(width-14,rect.left+rect.width/2-left))+'px');
     };
-    const stageKey=item=>normalize((item&&item.sectionKey)|| (item&&item.label)||'');
-    const stageText=item=>{
-      const key=stageKey(item);
-      const topicLines={
-        'base':'Aqui ficam os dados principais do personagem, como nome, raça, classe e nível.',
-        'atributos':'Seus atributos representam suas capacidades físicas e mentais e influenciam várias outras estatísticas.',
-        'resistencias':'Aqui estão seus bônus de Fortitude, Reflexos e Vontade, usados para resistir a diferentes perigos.',
-        'base e agarrar':'O bônus base de ataque ajuda a determinar seus ataques; o bônus de agarrar é usado em manobras de agarrão.',
-        'iniciativa':'Sua iniciativa determina a ordem em que você age quando o combate começa.',
-        'deslocamento':'Este valor indica a distância que você pode percorrer durante seu movimento.',
-        'pontos de vida':'Seus pontos de vida representam quanto dano você pode suportar antes de cair.',
-        'armadura ca':'Sua Classe de Armadura indica o quão difícil é acertar você em combate.',
-        'ataques':'Aqui ficam seus ataques, com os bônus e os danos usados para resolver cada golpe.',
-        'pericias':'Suas perícias representam conhecimentos e habilidades que você pode usar em diferentes situações.',
-        'talentos':'Aqui ficam os talentos escolhidos pelo personagem e seus benefícios.',
-        'familiar':'Se seu personagem possui um familiar, esta seção reúne as informações dele.',
-        'magia':'Aqui ficam as informações das magias do personagem.',
-        'resumo magico':'Consulte aqui um resumo dos dados importantes para usar suas magias.',
-        'experiencia':'A experiência acumulada indica seu progresso em direção ao próximo nível.',
-        'tracos raciais':'Aqui estão as características especiais concedidas pela sua raça.',
-        'observacoes':'Use este espaço para registrar informações importantes sobre o personagem.',
-        'equipamentos':'Aqui ficam os itens que você carrega e utiliza durante a aventura.',
-        'varinhas e cajados':'Registre aqui suas varinhas e cajados, incluindo as informações necessárias para consultá-los.',
-        'capacidade de carga':'Esta seção mostra quanto peso você pode carregar e como isso afeta seu deslocamento.',
-        'idiomas':'Aqui ficam os idiomas que seu personagem sabe falar, ler ou escrever.',
-        'recipientes':'Registre bolsas, mochilas e outros recipientes, junto dos itens guardados neles.',
-        'dinheiro':'Aqui você acompanha as moedas e os valores que seu personagem possui.'
-      };
-      return topicLines[key]||'Confira as informações desta parte da ficha e preencha os campos correspondentes.';
+    const addIcons=()=>{
+      document.querySelectorAll('.ficha .panel-title').forEach(titleNode=>{
+        if(titleNode.querySelector('.mage-guide-help'))return;
+        const title=(titleNode.textContent||'').trim();
+        if(!title)return;
+        const icon=document.createElement('button');
+        icon.type='button';icon.className='mage-guide-help';icon.textContent='?';
+        icon.setAttribute('aria-label','Ajuda: '+title);
+        icon.title='Ver explicação desta seção';
+        icon.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(bubble.style.display==='block'&&bubble.dataset.anchor===normalizeTitle(title)){close();return;}showFor(icon,title);});
+        titleNode.appendChild(icon);
+      });
     };
-    const detailText=item=>{
-      const box=document.createElement('div');
-      box.innerHTML=(item&&item.help)||'';
-      const txt=(box.textContent||'').replace(/\s+/g,' ').trim();
-      return txt||'Confira esta etapa e preencha o campo indicado.';
-    };
-    const currentItem=()=>{const list=guideCandidates();return list[Math.max(0,Math.min(step,list.length-1))]||null;};
-    const render=()=>{
-      const list=guideCandidates();
-      const item=currentItem();
-      if(!item){message.textContent='A ficha está preenchida. Revise os dados e salve quando estiver tudo certo.';detail.textContent='';prev.disabled=true;next.disabled=true;return;}
-      const copy=stageText(item);
-      message.textContent=copy;
-      detail.textContent=detailText(item);
-      
-      prev.disabled=step<=0;
-      next.disabled=step>=list.length-1;
-      about.textContent=root.classList.contains('show-detail')?'Ocultar detalhes':'Sobre esta etapa';
-    };
-    const move=(delta)=>{
-      const list=guideCandidates();
-      const target=Math.max(0,Math.min(list.length-1,step+delta));
-      if(target===step){render();return;}
-      showStep(target);
-      
-      root.classList.remove('show-detail');
-      render();
-    };
-    next.addEventListener('click',()=>move(1));
-    prev.addEventListener('click',()=>move(-1));
-    about.addEventListener('click',()=>{root.classList.toggle('show-detail');render();});
-    const closeGuide=()=>{
-      if(root.classList.contains('closed'))return;
-      root.classList.add('closed');
-    };
-    const reopen=()=>{
-      root.classList.remove('closed');centerGuide();
-      render();
-    };
-    actions.querySelector('[data-action="close"]').addEventListener('click',closeGuide);
-    minimized.addEventListener('click',reopen);
-    const stepNote=document.getElementById('mage-step-note');
-    if(stepNote){const stepObserver=new MutationObserver(()=>render());stepObserver.observe(stepNote,{subtree:true,childList:true,characterData:true,attributes:true});}
-    render();
-    
+    addIcons();
+    const observer=new MutationObserver(addIcons);
+    observer.observe(document.querySelector('.ficha')||document.body,{childList:true,subtree:true});
+    window.addEventListener('resize',close);
+    window.addEventListener('scroll',close,{passive:true});
   }
-
 
   function bootMageSheet() {
     init().then(() => initOwlGuide()).catch(reportBootstrapError);
