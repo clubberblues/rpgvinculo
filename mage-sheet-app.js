@@ -1887,6 +1887,7 @@
       updateEquipmentWeight(equipment);
       applyCalculatedFields(baseAttributes,raceData,selectedSpells);
       const identity = {
+        raceName: raceData.nome,
         tendencia: groupValue('Tendência'),
         tamanho: groupValue('Tamanho'),
         idade: groupValue('Idade'),
@@ -2002,6 +2003,7 @@
       if (result.error) throw result.error;
       if (!result.data) throw new Error('Ficha não encontrada ou sem permissão de leitura.');
       const identity = result.data.identidade && typeof result.data.identidade === 'object' ? result.data.identidade : {};
+      if (identity.raceName) core.applyIdentity({ raceName: identity.raceName });
       await loadCatalogs();
       selectedFamiliar = identity.wizard_familiar_id ? (monsterCatalog.find(item=>item.id===identity.wizard_familiar_id) || null) : null;
       setupWizardChoiceFields(identity);
