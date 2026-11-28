@@ -742,7 +742,13 @@
     const p=panel('Atributos');if(!p||p.dataset.adjustControls==='true')return;p.dataset.adjustControls='true';
     p.querySelectorAll('.attr-row').forEach(row=>{
       const stat=clean(row.querySelector('.attr-name')),column=row.querySelectorAll('.attr-col')[0],input=column&&column.querySelector('input');
-      if(!stat||!input)return;input.step='1';input.dataset.lastValid=String(input.value||'');input.setAttribute('aria-label','Valor final de '+stat+' com ajuste racial');
+      if(!stat||!input)return;
+      const temporaryInput=row.querySelectorAll('.attr-col')[2]?.querySelector('input');
+      if(temporaryInput&&!temporaryInput.dataset.tempRecalcBound){
+        temporaryInput.dataset.tempRecalcBound='true';
+        temporaryInput.addEventListener('change',()=>{try{recalculateCreationFromAttributes();status('Atributos temporários aplicados.');}catch(error){status(error.message||String(error),true);}});
+      }
+      input.step='1';input.dataset.lastValid=String(input.value||'');input.setAttribute('aria-label','Valor final de '+stat+' com ajuste racial');
       const wrap=createNode('div','mage-ability-adjust'),minus=createNode('button','','−'),plus=createNode('button','','+');
       minus.type='button';minus.title='Diminuir '+stat;minus.setAttribute('aria-label','Diminuir '+stat);minus.addEventListener('click',()=>changeBaseAttribute(stat,-1));
       plus.type='button';plus.title='Aumentar '+stat;plus.setAttribute('aria-label','Aumentar '+stat);plus.addEventListener('click',()=>changeBaseAttribute(stat,1));
