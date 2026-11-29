@@ -99,7 +99,7 @@
     if (!identity) return;
     const classField = findHeaderField('Classe');
     const raceField = findHeaderField('Raça');
-    if (classField) classField.value = 'Mago';
+    if (classField) classField.value = identity.className || 'Mago';
     if (raceField && identity.raceName) raceField.value = identity.raceName;
     const playerField = findHeaderField('Jogador');
     if (playerField && identity.playerName) playerField.value = identity.playerName;
