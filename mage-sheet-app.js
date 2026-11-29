@@ -713,14 +713,13 @@
       const skill=map.get(normalize(aliases[normalize(label)]||label));
       const ability=skill&&skill.atributo||clean(cells[1]),mod=Number(modifiers[ability]||0);
       const ranksInput=cells[4]&&cells[4].querySelector('input');
-      if(isCreate&&ranksInput&&!String(ranksInput.value).trim())ranksInput.value='0';
       const ranks=Number(ranksInput&&ranksInput.value||0),racial=racialSkillBonus(race,label),other=Number(cells[6]&&cells[6].querySelector('input')&&cells[6].querySelector('input').value||0);
       const classSkill=isClassSkill(label),total=cells[2]&&cells[2].querySelector('input'),abilityInput=cells[3]&&cells[3].querySelector('input'),misc=cells[5]&&cells[5].querySelector('input');
       row.classList.toggle('mage-class-skill-row',classSkill);
       const nameCell=cells[0];if(nameCell){nameCell.classList.toggle('mage-class-skill-name',classSkill);nameCell.title=classSkill?'Perícia de classe do Mago: cada graduação custa 1 ponto.':'';}
       if(total){total.value=String(mod+ranks+racial+other);total.readOnly=true;}
       if(abilityInput){abilityInput.value=String(mod);abilityInput.readOnly=true;}
-      if(misc){misc.value=String(racial);misc.readOnly=true;const notes=[];if(racial)notes.push('bônus racial +'+racial);const conditional=conditionalRacialSkillNote(race,label);if(conditional)notes.push(conditional);misc.title=notes.join('; ');}
+      if(misc){misc.value=racial?String(racial):'';misc.readOnly=true;const notes=[];if(racial)notes.push('bônus racial +'+racial);const conditional=conditionalRacialSkillNote(race,label);if(conditional)notes.push(conditional);misc.title=notes.join('; ');}
     });
     refreshSkillAllocationUI();
   }
