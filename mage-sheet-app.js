@@ -886,6 +886,7 @@
           inputs[4].readOnly = true;
           inputs[4].title = racialSave ? 'Bônus racial geral do halfling: +1 em todos os testes de resistência.' :
             (race.id === 'anao' ? '+2 racial contra venenos, magias e efeitos similares a magia; aplique quando pertinente.' :
+             race.id === 'gnomo' ? '+2 racial contra ilusões; aplique quando pertinente.' :
              ['elfo','meio-elfo'].includes(race.id) ? '+2 racial contra encantamentos; aplique quando pertinente.' : '');
         }
       });
