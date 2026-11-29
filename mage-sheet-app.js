@@ -892,6 +892,14 @@
       if (inputs[1]) inputs[1].value = '1d4';
       if (inputs[2]) inputs[2].value = '0';
     }
+    const readBonus = input => {
+      if (!input) return 0;
+      const raw = String(input.value || '').trim();
+      if (!raw || raw === '—' || raw.includes('*')) return 0;
+      const value = Number(raw.replace(',', '.'));
+      return Number.isFinite(value) ? value : 0;
+    };
+    const writeNumber = (input, value) => { if (input) input.value = String(value); };
     const saves = panel('Resistências');
     if (saves) {
       saves.querySelectorAll('.resist-row').forEach(row => {
@@ -901,17 +909,17 @@
         const baseSave = label === 'vontade' ? 2 : 0;
         const racialSave = race.id === 'halfling' ? 1 : 0;
         const inputs = row.querySelectorAll('input');
-        if (inputs[0]) inputs[0].value = String(baseSave + mod + racialSave);
-        if (inputs[1]) inputs[1].value = String(baseSave);
-        if (inputs[2]) inputs[2].value = String(mod);
+        if (inputs[4] && /^\\+?2\\s+(contra|racial)/i.test(String(inputs[4].value || '').trim())) inputs[4].value = '';
+        const magicBonus = readBonus(inputs[3]), otherBonus = readBonus(inputs[4]);
+        writeNumber(inputs[0], baseSave + mod + racialSave + magicBonus + otherBonus);
+        writeNumber(inputs[1], baseSave);
+        writeNumber(inputs[2], mod);
         if (inputs[4]) {
           const conditionalSave = race.id === 'anao' ? '+2 contra venenos e +2 contra magias/efeitos similares a magia' :
             race.id === 'gnomo' ? '+2 contra ilusões' :
             ['elfo','meio-elfo'].includes(race.id) ? '+2 contra encantamentos' : '';
-          inputs[4].value = racialSave ? String(racialSave) : (conditionalSave ? '' : '0');
-          inputs[4].readOnly = true;
-          inputs[4].title = racialSave ? 'Bônus racial geral do halfling: +1 em todos os testes de resistência.' :
-            (conditionalSave ? 'Bônus racial condicional (não somado ao total automaticamente): '+conditionalSave+'.' : 'Sem bônus racial fixo nesta coluna.');
+          inputs[4].title = racialSave ? 'O +1 racial do halfling já está incluído no total. Campo disponível para outros bônus.' :
+            (conditionalSave ? 'Bônus racial condicional (não somado automaticamente): '+conditionalSave+'. Campo disponível para outros bônus.' : 'Bônus diversos; somados ao total automaticamente.');
         }
       });
     }
@@ -921,7 +929,7 @@
       const bonus = block.querySelectorAll('.atk-header input')[1];
       if (!bonus) return;
       const notes = [];
-      if (['pequeno','miudo'].includes(normalize(race.tamanho))) notes.push('+1 de tamanho em ataques; já considere no bônus quando preencher a arma.');
+      if (['pequeno','miudo'].includes(normalize(race.tamanho))) notes.push('+1 de tamanho em ataques; aplique no bônus quando preencher a arma.');
       if (['halfling','gnomo'].includes(race.id)) notes.push('Halfling: +1 em ataques com armas de arremesso e fundas. Gnomo: +1 contra kobolds e goblinoides. Aplique somente quando pertinente.');
       if (race.id === 'anao') notes.push('+1 racial em ataques contra orcs e goblinoides; aplique somente quando pertinente.');
       if (race.id === 'elfo') notes.push('Proficiência racial com espada longa, rapieira, arco longo e arco curto; confirme a arma antes de aplicar.');
@@ -933,41 +941,41 @@
     const basePanel = panel('Base e Agarrar');
     if (basePanel) {
       const inputs = basePanel.querySelectorAll('input');
-      if (inputs[0]) inputs[0].value = '0';
-      if (inputs[2]) inputs[2].value = String(modifiers.FOR + grappleMod);
-      if (inputs[3]) inputs[3].value = '0';
-      if (inputs[4]) inputs[4].value = String(modifiers.FOR);
-      if (inputs[5]) inputs[5].value = String(grappleMod);
-      if (inputs[6]) inputs[6].value = '0';
+      const baseAttack = readBonus(inputs[0]), grappleOther = readBonus(inputs[6]);
+      writeNumber(inputs[2], baseAttack + modifiers.FOR + grappleMod + grappleOther);
+      writeNumber(inputs[3], baseAttack);
+      writeNumber(inputs[4], modifiers.FOR);
+      writeNumber(inputs[5], grappleMod);
+      if (inputs[6]) inputs[6].title = 'Outros bônus de agarrar; incluídos no total.';
     }
     const initPanel = panel('Iniciativa');
     if (initPanel) {
       const inputs = initPanel.querySelectorAll('input');
-      if (inputs[0]) inputs[0].value = String(dexMod);
-      if (inputs[1]) inputs[1].value = String(dexMod);
-      if (inputs[2]) { inputs[2].value = '0'; inputs[2].title = 'Sem bônus racial ou de classe fixo de iniciativa para esta ficha.'; }
-      if (inputs[3]) inputs[3].value = '0';
+      const miscBonus = readBonus(inputs[2]), otherBonus = readBonus(inputs[3]);
+      writeNumber(inputs[0], dexMod + miscBonus + otherBonus);
+      writeNumber(inputs[1], dexMod);
+      if (inputs[2]) inputs[2].title = 'Bônus diversos de iniciativa; incluídos no total.';
+      if (inputs[3]) inputs[3].title = 'Outros bônus de iniciativa; incluídos no total.';
     }
     const caPanel = panel('Armadura (CA)');
     if (caPanel) {
       const inputs = caPanel.querySelectorAll('input');
-      const baseCa = 10 + dexMod + sizeMod;
-      if (inputs[0]) inputs[0].value = String(baseCa);
-      if (inputs[1]) inputs[1].value = '10';
-      if (inputs[2]) inputs[2].value = '0';
-      if (inputs[3]) inputs[3].value = '0';
-      if (inputs[4]) inputs[4].value = String(dexMod);
-      if (inputs[5]) inputs[5].value = String(sizeMod);
-      if (inputs[6]) inputs[6].value = '0';
-      if (inputs[7]) inputs[7].value = '0';
-      if (inputs[8]) {
-        const conditionalDefense = race.id === 'anao' ? '+4 de esquiva contra criaturas do tipo gigante' :
-          race.id === 'gnomo' ? '+4 de esquiva contra criaturas do tipo gigante' : '';
-        inputs[8].value = conditionalDefense ? '+4*' : '0';
-        inputs[8].title = conditionalDefense ? 'Bônus condicional, não somado ao total automaticamente: '+conditionalDefense+'.' : 'Sem bônus racial fixo nesta coluna.';
-      }
-      if (inputs[9]) inputs[9].value = String(baseCa);
-      if (inputs[10]) inputs[10].value = String(10 + sizeMod);
+      const armor = readBonus(inputs[2]), shield = readBonus(inputs[3]), natural = readBonus(inputs[6]);
+      const deflection = readBonus(inputs[7]);
+      if (inputs[8] && /^\\+4\\*/.test(String(inputs[8].value || '').trim())) inputs[8].value = '';
+      const other = readBonus(inputs[8]);
+      const normalCa = 10 + armor + shield + dexMod + sizeMod + natural + deflection + other;
+      const touchCa = 10 + dexMod + sizeMod + deflection + other;
+      const flatFootedCa = 10 + armor + shield + sizeMod + natural + deflection + other;
+      writeNumber(inputs[0], normalCa);
+      writeNumber(inputs[1], 10);
+      writeNumber(inputs[4], dexMod);
+      writeNumber(inputs[5], sizeMod);
+      writeNumber(inputs[9], touchCa);
+      writeNumber(inputs[10], flatFootedCa);
+      if (inputs[8]) inputs[8].title = race.id === 'anao' || race.id === 'gnomo'
+        ? 'Outros bônus de CA. A esquiva +4 contra gigantes é condicional e não entra automaticamente.'
+        : 'Outros bônus de CA; incluídos no total.';
     }
     const magic = panel('Magia');
     if (magic) {
