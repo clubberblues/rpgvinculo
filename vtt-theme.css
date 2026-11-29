@@ -259,3 +259,143 @@ body:has(#stage) .setting-row .setting-value{color:var(--vtt-bronze-bright)!impo
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+
+/* =========================================================
+   RESPONSIVIDADE ESTRUTURAL — celular, tablet e telas estreitas
+   Camada final compartilhada por login, lobby, ficha e VTT.
+   ========================================================= */
+html{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
+body{width:100%;max-width:100%;overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+button,a,[role="button"],input,select,textarea{touch-action:manipulation}
+input,select,textarea{font-size:16px!important;min-width:0;max-width:100%}
+button{max-width:100%;white-space:normal}
+:where(.modal,.modal-estante,.modal-briefing,.campaign-settings-overlay,#modal-criacao,#modal-livros,#modal-testes,#modal-equipamentos,#modal-npc-rapido,#botoes-rolagem-pendente){
+  overscroll-behavior:contain;
+}
+:where(.modal-box,.briefing-card,.campaign-settings-panel,.equip-modal-card,.modal-reforco-card,.grimorio-box){
+  min-width:0;max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;
+}
+:where(.modal-box,.briefing-card,.campaign-settings-panel) :where(input,select,textarea,button){min-width:0}
+:where(.grid,.grid-fichas,.grid-livros,.grimorio-grid,.quick-catalog-grid,.player-action-grid){
+  min-width:0;
+}
+@media(max-width:900px){
+  .lobby{min-height:100dvh}
+  .main{min-width:0}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important}
+  .ficha,.ficha.dnd35-mode{max-width:100%;min-width:0}
+}
+@media(max-width:700px){
+  body:has(.ficha){padding:0!important}
+  .ficha,.ficha.dnd35-mode{
+    width:100%!important;max-width:100%!important;margin:0!important;
+    padding:12px 10px!important;border-left:0!important;border-right:0!important;
+    border-radius:0!important;box-shadow:none!important;
+  }
+  .corpo{grid-template-columns:minmax(0,1fr)!important}
+  .col{min-width:0;width:100%;padding:7px 0!important;border-right:0!important}
+  .secao,.secao-corpo,.secao-titulo{min-width:0}
+  .secao-corpo{padding:8px!important}
+  .grid-rpg{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:9px!important}
+  .cab{height:clamp(116px,34vw,180px)!important}
+  .cab-logo-slot{left:12px!important;top:10px!important;width:min(48%,190px)!important;height:90px!important}
+  .info-bloco .nome{font-size:clamp(19px,6vw,26px)!important;letter-spacing:2px!important;white-space:normal!important;overflow-wrap:anywhere}
+  .info-bloco .linha{font-size:12px!important;letter-spacing:.5px!important;line-height:1.45}
+  .secao-titulo{font-size:10px!important;letter-spacing:.08em!important;flex-wrap:wrap}
+  .secao-titulo small{font-size:9px!important}
+  .atrs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .atr{min-width:0}
+  .tab{width:100%;font-size:11px!important}
+  .tab th{font-size:8px!important;letter-spacing:.04em!important}
+  .tab td,.tab th{padding:4px 3px!important;overflow-wrap:anywhere}
+  .tab input,.tab select{width:100%!important;min-width:0!important;padding:5px 3px!important}
+  .foto-heroi{max-width:44vw}
+  .foto-heroi .foto-acoes{display:flex}
+  .foto-heroi .foto-acoes button{min-height:34px;padding:6px!important;font-size:9px!important}
+  .btn-titulo{min-height:36px;padding:6px 9px!important}
+  .secao button,.secao input,.secao select{max-width:100%}
+  .sidebar{grid-template-columns:54px minmax(0,1fr) auto!important}
+  .side-logo img{width:50px!important;height:38px!important;object-fit:contain}
+  .side-user{min-width:0}
+  .side-user .nome{overflow-wrap:anywhere}
+  .side-nav{width:100%;max-width:100%;scrollbar-width:thin;padding-bottom:3px}
+  .side-nav a{min-height:40px;display:flex;align-items:center}
+  .main{padding:16px 12px calc(28px + env(safe-area-inset-bottom))!important}
+  .topo{align-items:flex-start!important;flex-wrap:wrap}
+  .topo>*{min-width:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .grid>.card{min-width:0}
+  .card-nome{overflow-wrap:anywhere}
+  .grid-fichas{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .modal,.modal-estante,.modal-briefing{padding:8px!important}
+  .modal-box,.briefing-card,.confirm-box{
+    width:100%!important;max-width:100%!important;max-height:calc(100dvh - 16px)!important;
+    margin:0!important;overflow-y:auto!important;
+  }
+  .modal-tabs{display:flex;gap:6px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+  .modal-tabs button{flex:0 0 auto;min-height:40px}
+  .campaign-settings-overlay{padding:8px!important}
+  .campaign-settings-panel{width:100%!important;max-height:calc(100dvh - 16px)!important;overflow:auto}
+  .campaign-settings-actions{gap:8px}
+  .campaign-settings-actions button{min-height:44px}
+  .briefing-info{min-width:0}
+  .perfil-crop-layout{grid-template-columns:minmax(0,1fr)!important}
+  .srd-library-box{width:100%!important;max-height:calc(100dvh - 16px)!important}
+  .srd-library-content{min-width:0}
+  .grimorio-box{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 8px)!important}
+}
+@media(max-width:480px){
+  .sidebar{grid-template-columns:44px minmax(0,1fr) auto!important;gap:7px!important;padding:9px 8px!important}
+  .side-logo img{width:42px!important;height:34px!important}
+  .side-user{padding:6px!important}
+  .side-user .nome{font-size:11px!important}
+  .side-user .papel{font-size:9px!important}
+  .side-sair{font-size:9px!important;padding:7px!important}
+  .side-nav{gap:4px!important}
+  .side-nav a{font-size:9px!important;padding:8px 9px!important}
+  .main{padding:14px 9px calc(24px + env(safe-area-inset-bottom))!important}
+  .topo{gap:8px!important}
+  .titulo{font-size:clamp(19px,6vw,23px)!important;letter-spacing:.04em!important}
+  .grid{gap:8px!important}
+  .grid>.card{padding:7px!important}
+  .card-capa{height:clamp(88px,27vw,120px)!important}
+  .card-ficha-user{min-width:0;padding:9px!important}
+  .card-ficha-user img,.avatar-placeholder{width:46px!important;height:46px!important}
+  .ficha,.ficha.dnd35-mode{padding:10px 7px!important}
+  .col{gap:7px!important}
+  .secao-titulo{padding:7px 8px!important}
+  .secao-corpo{padding:7px 6px!important}
+  .atrs{gap:4px!important}
+  .atr{padding:6px 2px!important}
+  .atr-val{font-size:17px!important}
+  .tab{font-size:10px!important}
+  .tab td,.tab th{padding:3px 2px!important}
+  .grid-rpg{grid-template-columns:minmax(0,1fr)!important}
+  .grid-fichas{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:9px!important;gap:8px!important}
+  .btn-titulo,.btn-sec,.btn-dourado,.btn-criar,.btn-entrar{min-height:42px}
+  .vtt-ui-dialog{width:calc(100vw - 16px)!important;max-width:none!important;max-height:calc(100dvh - 16px)!important}
+  .vtt-ui-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .vtt-ui-actions button{min-width:0;min-height:44px;padding:8px}
+  .grimorio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grimorio-seletor{grid-template-columns:minmax(0,1fr)!important}
+  .mage-catalog-backdrop,.mage-lore-backdrop{padding:8px!important}
+  .mage-catalog-shell{width:100%!important;max-width:100%!important;max-height:calc(100dvh - 16px)!important;overflow:auto}
+  .mage-catalog-row{min-width:0}
+}
+@media(max-width:360px){
+  .grid,.grid-fichas{grid-template-columns:minmax(0,1fr)!important}
+  .atrs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .side-nav a{padding:7px!important;font-size:8px!important}
+  .secao-titulo{letter-spacing:.02em!important}
+}
+@media(hover:none){
+  .foto-heroi .foto-acoes{display:flex}
+  .btn-titulo,.btn-sec,.btn-dourado,.btn-criar,.btn-entrar{min-height:44px}
+}
+@supports(padding:max(0px)){
+  body:has(.lobby) .main{padding-bottom:max(28px,env(safe-area-inset-bottom))!important}
+  body:has(.ficha) .ficha{padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+}
