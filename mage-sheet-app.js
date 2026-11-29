@@ -2005,12 +2005,19 @@
       bindLocalDraftAutosave();
     } else if (characterId) {
       const [result, profile] = await Promise.all([
-        sb.from('srd_character_sheets').select('identidade').eq('character_id', characterId).maybeSingle(),
+        sb.from('srd_character_sheets').select('identidade,raca_id').eq('character_id', characterId).maybeSingle(),
         sb.from('profiles').select('username').eq('id', user.id).maybeSingle()
       ]);
       if (result.error) throw result.error;
       if (!result.data) throw new Error('Ficha não encontrada ou sem permissão de leitura.');
       const identity = result.data.identidade && typeof result.data.identidade === 'object' ? result.data.identidade : {};
+      // A raça canônica fica na coluna raca_id; identidade pode não conter o nome.
+      let raceName = identity.raceName || identity.raca_nome || identity.raca || '';
+      if (!raceName && result.data.raca_id) {
+        const raceResult = await sb.from('srd_races').select('nome').eq('id', result.data.raca_id).maybeSingle();
+        if (raceResult.error) throw raceResult.error;
+        raceName = raceResult.data?.nome || '';
+      }
       identity.playerName = identity.playerName || profile.data?.username || user.email?.split('@')[0] || '';
       identity.className = identity.className || 'Mago';
       await loadCatalogs();
@@ -2021,8 +2028,10 @@
       core.hydrate(savedSheet);
       const savedFields = savedSheet && savedSheet.fields || {};
       const savedRaceField = Object.entries(savedFields).find(([key]) => /(^|[._])raca(\.|$)/i.test(key));
-      const raceName = identity.raceName || identity.raca_nome || identity.raca || (savedRaceField && savedRaceField[1]) || '';
+      raceName = raceName || (savedRaceField && savedRaceField[1]) || '';
       core.applyIdentity({ raceName, className: identity.className || 'Mago', playerName: identity.playerName || '' });
+      // Preenche pelo rótulo real da ficha também, sem depender da estrutura do cabeçalho.
+      setGroupValue('Raça', raceName);
       lockWizardBonusFeatField();
       showFamiliarStatus(identity);
       status('Ficha carregada. Edite os campos e salve quando terminar.');
