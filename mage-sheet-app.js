@@ -1888,6 +1888,8 @@
       applyCalculatedFields(baseAttributes,raceData,selectedSpells);
       const identity = {
         raceName: raceData.nome,
+        className: classData.nome || 'Mago',
+        playerName: groupValue('Jogador') || user.email?.split('@')[0] || '',
         tendencia: groupValue('Tendência'),
         tamanho: groupValue('Tamanho'),
         idade: groupValue('Idade'),
@@ -1943,6 +1945,9 @@
       if (current.error) throw current.error;
       if (!current.data) throw new Error('Ficha não encontrada ou sem permissão.');
       const identity = current.data.identidade && typeof current.data.identidade === 'object' ? current.data.identidade : {};
+      identity.raceName = identity.raceName || raceData?.nome || groupValue('Raça');
+      identity.className = identity.className || classData?.nome || 'Mago';
+      identity.playerName = groupValue('Jogador') || identity.playerName || user.email?.split('@')[0] || '';
       identity.wizard_specialization = choices.wizard_specialization;
       identity.wizard_prohibited_schools = choices.wizard_prohibited_schools;
       if (selectedFamiliar) { identity.wizard_familiar_choice = 'selected'; identity.wizard_familiar_id = selectedFamiliar.id; identity.wizard_familiar_name = familiarLabel(selectedFamiliar); }
@@ -1999,16 +2004,21 @@
       initializeCreationDefaults(draftRestored);
       bindLocalDraftAutosave();
     } else if (characterId) {
-      const result = await sb.from('srd_character_sheets').select('identidade').eq('character_id', characterId).maybeSingle();
+      const [result, profile] = await Promise.all([
+        sb.from('srd_character_sheets').select('identidade').eq('character_id', characterId).maybeSingle(),
+        sb.from('profiles').select('username').eq('id', user.id).maybeSingle()
+      ]);
       if (result.error) throw result.error;
       if (!result.data) throw new Error('Ficha não encontrada ou sem permissão de leitura.');
       const identity = result.data.identidade && typeof result.data.identidade === 'object' ? result.data.identidade : {};
-      if (identity.raceName) core.applyIdentity({ raceName: identity.raceName });
+      identity.playerName = identity.playerName || profile.data?.username || user.email?.split('@')[0] || '';
+      identity.className = identity.className || 'Mago';
       await loadCatalogs();
       selectedFamiliar = identity.wizard_familiar_id ? (monsterCatalog.find(item=>item.id===identity.wizard_familiar_id) || null) : null;
       setupWizardChoiceFields(identity);
       renderSpellInputs();
       core.hydrate(identity.ficha_mago_v2 || identity.ficha_original_v1);
+      core.applyIdentity({ raceName: identity.raceName || '', className: identity.className || 'Mago', playerName: identity.playerName || '' });
       lockWizardBonusFeatField();
       showFamiliarStatus(identity);
       status('Ficha carregada. Edite os campos e salve quando terminar.');
