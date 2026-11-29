@@ -1961,7 +1961,7 @@
       identity.wizard_prohibited_schools = choices.wizard_prohibited_schools;
       if (selectedFamiliar) { identity.wizard_familiar_choice = 'selected'; identity.wizard_familiar_id = selectedFamiliar.id; identity.wizard_familiar_name = familiarLabel(selectedFamiliar); }
       identity.ficha_mago_v2 = core.collect();
-      const result = await sb.from('srd_character_sheets').update({ identidade }).eq('character_id', characterId).select('character_id').maybeSingle();
+      const result = await sb.from('srd_character_sheets').update({ identidade: identity }).eq('character_id', characterId).select('character_id').maybeSingle();
       if (result.error) throw result.error;
       if (!result.data) throw new Error('O banco não confirmou a gravação.');
       status('Ficha salva. ' + Object.keys(identity.ficha_mago_v2.fields).length + ' campos registrados.');
