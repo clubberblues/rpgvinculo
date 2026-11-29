@@ -2017,8 +2017,12 @@
       selectedFamiliar = identity.wizard_familiar_id ? (monsterCatalog.find(item=>item.id===identity.wizard_familiar_id) || null) : null;
       setupWizardChoiceFields(identity);
       renderSpellInputs();
-      core.hydrate(identity.ficha_mago_v2 || identity.ficha_original_v1);
-      core.applyIdentity({ raceName: identity.raceName || '', className: identity.className || 'Mago', playerName: identity.playerName || '' });
+      const savedSheet = identity.ficha_mago_v2 || identity.ficha_original_v1;
+      core.hydrate(savedSheet);
+      const savedFields = savedSheet && savedSheet.fields || {};
+      const savedRaceField = Object.entries(savedFields).find(([key]) => /(^|[._])raca(\.|$)/i.test(key));
+      const raceName = identity.raceName || identity.raca_nome || identity.raca || (savedRaceField && savedRaceField[1]) || '';
+      core.applyIdentity({ raceName, className: identity.className || 'Mago', playerName: identity.playerName || '' });
       lockWizardBonusFeatField();
       showFamiliarStatus(identity);
       status('Ficha carregada. Edite os campos e salve quando terminar.');
