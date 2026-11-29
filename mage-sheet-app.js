@@ -2077,6 +2077,7 @@
       throw new Error('Abra a ficha a partir do Lobby ou da Mesa.');
     }
     bindEquipmentWeightUpdates();
+    updateEquipmentWeight(collectEquipment());
     if (isCreate) { updateFeatSelectionRows(); showStep(0); }
   }
   function reportBootstrapError(error) {
