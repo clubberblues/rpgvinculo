@@ -891,6 +891,19 @@
         }
       });
     }
+    const attackPanel = panel('Ataques');
+    if (attackPanel) attackPanel.querySelectorAll('.atk-block').forEach(block => {
+      const weapon = block.querySelector('.atk-header input');
+      const bonus = block.querySelectorAll('.atk-header input')[1];
+      if (!bonus) return;
+      const notes = [];
+      if (['pequeno','miudo'].includes(normalize(race.tamanho))) notes.push('+1 racial de tamanho em ataques; já considere no bônus quando preencher a arma.');
+      if (['halfling','gnomo'].includes(race.id)) notes.push('+1 racial em ataques com armas de arremesso (halfling) ou contra kobolds/goblinoides (gnomo); aplique somente quando pertinente.');
+      if (race.id === 'anao') notes.push('+1 racial em ataques contra orcs e goblinoides; aplique somente quando pertinente.');
+      if (race.id === 'elfo') notes.push('Proficiência racial com espada longa, rapieira, arco longo e arco curto; confirme a arma antes de aplicar.');
+      bonus.title = notes.join(' ');
+      if (weapon && notes.length) weapon.title = notes.join(' ');
+    });
     const sizeMod = sizeModifier(race.tamanho);
     const grappleMod = grappleSizeModifier(race.tamanho);
     const basePanel = panel('Base e Agarrar');
