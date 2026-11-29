@@ -839,8 +839,7 @@
     Object.keys(base).forEach(key => { final[key] = Number(base[key]) + Number(adjustments[key] || 0) + Number(temporary[key] || 0); });
     const modifiers = {};
     Object.keys(final).forEach(key => { modifiers[key] = Math.floor((final[key] - 10) / 2); });
-    const attrPanel = panel('Atributos');
-    attrPanel.querySelectorAll('.attr-row').forEach(row => {
+    if (attrPanel) attrPanel.querySelectorAll('.attr-row').forEach(row => {
       const stat = clean(row.querySelector('.attr-name'));
       if (!stat || !(stat in final)) return;
       const cols = row.querySelectorAll('.attr-col');
