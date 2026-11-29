@@ -723,7 +723,7 @@
     });
     refreshSkillAllocationUI();
   }
-  const SUGGESTED_WIZARD_ATTRIBUTES={FOR:8,DES:13,CON:14,INT:15,SAB:12,CAR:10};
+  const DEFAULT_WIZARD_ATTRIBUTES={FOR:10,DES:10,CON:10,INT:10,SAB:10,CAR:10};
   function setBaseAttributeValues(base) {
     const adjustments=raceData&&raceData.ajustes_atributos||{},p=panel('Atributos');if(!p)return;
     p.querySelectorAll('.attr-row').forEach(row=>{
@@ -815,13 +815,13 @@
   }
   function initializeCreationDefaults(draftRestored) {
     let base;
-    if(!draftRestored){base={...SUGGESTED_WIZARD_ATTRIBUTES};setBaseAttributeValues(base);}
+    if(!draftRestored){base={...DEFAULT_WIZARD_ATTRIBUTES};setBaseAttributeValues(base);}
     else {
       try{base=getBaseAttributes();if(pointBuyTotal(base)>25)throw new Error('Rascunho excede o orçamento de atributos.');}
       catch(_){base={...SUGGESTED_WIZARD_ATTRIBUTES};setBaseAttributeValues(base);}
     }
     applyCalculatedFields(base,raceData,[]);setupAttributeControls();setupSkillAllocationControls();addWizardBonusFeatToSheet();updateAttributeBudget();
-    status('Ficha pré-preenchida com uma distribuição sugerida para Mago de 1º nível. As regras permitem redistribuir os 25 pontos e escolher onde aplicar os pontos de perícia.');
+    status('Atributos iniciados em 10 antes dos ajustes raciais. Distribua os pontos conforme as regras de criação.');
   }
 
   function updateEquipmentWeight(items) {
