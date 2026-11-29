@@ -856,7 +856,7 @@
       if (movementInput) {
         const meters = Number(race && race.deslocamento);
         if (Number.isFinite(meters) && meters > 0) movementInput.value = meters + ' m';
-        movementInput.title = 'Deslocamento base racial. Ajustes por carga, armadura ou habilidades podem ser aplicados durante a campanha.';
+        movementInput.title = race.id === 'anao' ? 'Deslocamento base racial: 6 m. Anões mantêm esse deslocamento mesmo usando armadura média ou pesada ou carregando carga média ou pesada.' : ['gnomo','halfling'].includes(race.id) ? 'Deslocamento base racial: 6 m. Por serem Pequenos, os limites de carga são reduzidos conforme as regras de D&D 3.5; confira a carga durante a campanha.' : 'Deslocamento base racial. Ajustes por carga, armadura ou habilidades podem ser aplicados durante a campanha.';
       }
     }
     const conMod = modifiers.CON, dexMod = modifiers.DES, wisMod = modifiers.SAB;
