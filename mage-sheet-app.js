@@ -122,7 +122,7 @@
       '.mage-feat-category.ativo{color:#2b1808;text-shadow:0 0 5px #fff1c4,0 0 10px rgba(211,158,67,.98),0 0 19px rgba(190,128,36,.9);filter:brightness(1.12)}' +
       '.mage-feat-category:focus-visible{outline:1px dotted #8b5e24;outline-offset:3px}' +
       '.mage-catalog-content .mage-catalog-list{flex:1;min-width:0;min-height:0}' +
-      '@media(max-width:650px){.mage-catalog-content{gap:12px}.mage-feat-categories{flex-basis:142px;gap:11px}.mage-feat-category{font-size:11px}}'
+      '@media(max-width:650px){.mage-catalog-content{gap:12px}.mage-feat-categories{flex-basis:142px;gap:11px}.mage-feat-category{font-size:11px}}' +
       '.mage-catalog-empty{padding:28px 12px;text-align:center;color:#5a3f28;font:italic 16px EB Garamond,serif}' +
       '.mage-lore-backdrop{position:fixed;inset:0;z-index:10006;display:none;align-items:center;justify-content:center;padding:7vh 8vw;background:rgba(10,7,4,.58);backdrop-filter:blur(24px) saturate(.55);-webkit-backdrop-filter:blur(24px) saturate(.55);cursor:pointer}' +
       '.mage-lore-backdrop.ativo{display:flex}' +
