@@ -908,7 +908,7 @@
           const conditionalSave = race.id === 'anao' ? '+2 contra venenos e +2 contra magias/efeitos similares a magia' :
             race.id === 'gnomo' ? '+2 contra ilusões' :
             ['elfo','meio-elfo'].includes(race.id) ? '+2 contra encantamentos' : '';
-          inputs[4].value = racialSave ? String(racialSave) : (conditionalSave ? '+2*' : '0');
+          inputs[4].value = racialSave ? String(racialSave) : (conditionalSave ? '' : '0');
           inputs[4].readOnly = true;
           inputs[4].title = racialSave ? 'Bônus racial geral do halfling: +1 em todos os testes de resistência.' :
             (conditionalSave ? 'Bônus racial condicional (não somado ao total automaticamente): '+conditionalSave+'.' : 'Sem bônus racial fixo nesta coluna.');
