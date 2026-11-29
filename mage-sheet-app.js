@@ -890,7 +890,6 @@
       const inputs = hpPanel.querySelectorAll('input');
       if (inputs[0]) inputs[0].value = String(hp);
       if (inputs[1]) inputs[1].value = '1d4';
-      if (inputs[2]) inputs[2].value = '0';
     }
     const readBonus = input => {
       if (!input) return 0;
@@ -942,6 +941,7 @@
     if (basePanel) {
       const inputs = basePanel.querySelectorAll('input');
       const baseAttack = readBonus(inputs[0]), grappleOther = readBonus(inputs[6]);
+      writeNumber(inputs[0], baseAttack);
       writeNumber(inputs[2], baseAttack + modifiers.FOR + grappleMod + grappleOther);
       writeNumber(inputs[3], baseAttack);
       writeNumber(inputs[4], modifiers.FOR);
