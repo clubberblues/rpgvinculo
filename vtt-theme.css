@@ -399,3 +399,25 @@ button{max-width:100%;white-space:normal}
   body:has(.lobby) .main{padding-bottom:max(28px,env(safe-area-inset-bottom))!important}
   body:has(.ficha) .ficha{padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
 }
+
+
+/* Dados 3D em celular: respeita áreas seguras e evita controles fora da tela. */
+body:has(#stage){min-height:100dvh;overflow:hidden}
+#stage{width:100vw!important;height:100dvh!important;touch-action:none}
+body:has(#stage) .menu-panel{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+body:has(#stage) .action-stack{max-width:calc(100vw - 16px)}
+@media(max-width:700px){
+  body:has(#stage) .info{top:max(10px,env(safe-area-inset-top));left:64px;right:10px;max-width:calc(100vw - 82px)}
+  body:has(#stage) .info .title{font-size:clamp(16px,5vw,21px)}
+  body:has(#stage) .info .hint{font-size:10px;line-height:1.35;margin-top:4px;max-width:100%}
+  body:has(#stage) .menu-toggle{top:max(10px,env(safe-area-inset-top));left:10px;width:42px;height:42px}
+  body:has(#stage) .result{left:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:55vw;font-size:11px}
+  body:has(#stage) .action-stack{right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:6px}
+  body:has(#stage) .action-stack button{min-width:84px;min-height:40px;padding:8px;font-size:9px;letter-spacing:.1em}
+  body:has(#stage) .throw-control,body:has(#stage) .modifier-strip{max-width:calc(100vw - 16px)}
+  body:has(#stage) .menu-panel{inset:8px!important;width:min(360px,calc(100vw - 16px))!important}
+}
+@media(max-width:380px){
+  body:has(#stage) .info .hint{display:none}
+  body:has(#stage) .action-stack button{min-width:72px;font-size:8px}
+}
