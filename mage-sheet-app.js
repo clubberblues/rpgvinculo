@@ -398,21 +398,32 @@
   function skillRankCost(name) { return isClassSkill(name)?1:2; }
   function skillRankMaximum(name) { return isClassSkill(name)?4:2; }
   function racialSkillBonus(race,name) {
-    const key=normalize(name).replace(/-/g,' ');
+    const raceKey=normalize(race&&race.id||race&&race.nome||'').replace(/ /g,'-');
+    const skillKey=normalize(name).replace(/-/g,' ');
+    const aliases={
+      'mover-se silenciosamente':'mover se silenciosamente',
+      'mover silenciosamente':'mover se silenciosamente',
+      'esconder-se':'esconder',
+      'obter informações':'obter informacao',
+      'obter informacoes':'obter informacao',
+      'ouvir':'ouvir','observar':'observar','procurar':'procurar'
+    };
+    const key=aliases[skillKey]||skillKey;
     const bonuses={
       anao:{},
       elfo:{ouvir:2,procurar:2,observar:2},
-      'meio-elfo':{ouvir:1,procurar:1,observar:1,diplomacia:2,'obter informacao':2,'obter informacoes':2},
-      halfling:{escalar:2,saltar:2,ouvir:2,'mover se silenciosamente':2,esconder:4,'esconder se':4},
-      gnomo:{ouvir:2,esconder:4,'esconder se':4}
+      'meio-elfo':{ouvir:1,procurar:1,observar:1,diplomacia:2,'obter informacao':2},
+      halfling:{escalar:2,saltar:2,ouvir:2,'mover se silenciosamente':2,esconder:4},
+      gnomo:{ouvir:2,esconder:4}
     };
-    return (bonuses[race&&race.id]||{})[key]||0;
+    return (bonuses[raceKey]||{})[key]||0;
   }
   function conditionalRacialSkillNote(race,name) {
-    const key=normalize(name);
-    if(race&&race.id==='anao'&&key==='procurar')return '+2 racial em Procurar para notar construções incomuns de pedra, armadilhas de pedra e detalhes subterrâneos.';
-    if(race&&race.id==='anao'&&['avaliacao','oficio'].includes(key))return '+2 racial em Avaliação/Ofício somente em testes relacionados a pedra ou metal; some ao teste quando pertinente.';
-    if(race&&race.id==='gnomo'&&key==='oficio')return '+2 racial em Ofício (alquimia); some ao teste quando a especialização for alquimia.';
+    const raceKey=normalize(race&&race.id||race&&race.nome||'').replace(/ /g,'-');
+    const key=normalize(name).replace(/-/g,' ');
+    if(raceKey==='anao'&&key==='procurar')return '+2 racial em Procurar para notar construções incomuns de pedra, armadilhas de pedra e detalhes subterrâneos.';
+    if(raceKey==='anao'&&['avaliacao','oficio'].includes(key))return '+2 racial em Avaliação/Ofício somente em testes relacionados a pedra ou metal; some ao teste quando pertinente.';
+    if(raceKey==='gnomo'&&key==='oficio')return '+2 racial em Ofício (alquimia); some ao teste quando a especialização for alquimia.';
     return '';
   }
   function skillAllocationStats() {
