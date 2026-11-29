@@ -398,7 +398,7 @@
   function skillRankCost(name) { return isClassSkill(name)?1:2; }
   function skillRankMaximum(name) { return isClassSkill(name)?4:2; }
   function racialSkillBonus(race,name) {
-    const key=normalize(name);
+    const key=normalize(name).replace(/-/g,' ');
     const bonuses={
       anao:{},
       elfo:{ouvir:2,procurar:2,observar:2},
@@ -895,12 +895,13 @@
         if (inputs[1]) inputs[1].value = String(baseSave);
         if (inputs[2]) inputs[2].value = String(mod);
         if (inputs[4]) {
-          inputs[4].value = String(racialSave);
+          const conditionalSave = race.id === 'anao' ? '+2 contra venenos e +2 contra magias/efeitos similares a magia' :
+            race.id === 'gnomo' ? '+2 contra ilusões' :
+            ['elfo','meio-elfo'].includes(race.id) ? '+2 contra encantamentos' : '';
+          inputs[4].value = racialSave ? String(racialSave) : (conditionalSave ? '+2*' : '0');
           inputs[4].readOnly = true;
           inputs[4].title = racialSave ? 'Bônus racial geral do halfling: +1 em todos os testes de resistência.' :
-            (race.id === 'anao' ? '+2 racial contra venenos, magias e efeitos similares a magia; aplique quando pertinente.' :
-             race.id === 'gnomo' ? '+2 racial contra ilusões; aplique quando pertinente.' :
-             ['elfo','meio-elfo'].includes(race.id) ? '+2 racial contra encantamentos; aplique quando pertinente.' : '');
+            (conditionalSave ? 'Bônus racial condicional (não somado ao total automaticamente): '+conditionalSave+'.' : 'Sem bônus racial fixo nesta coluna.');
         }
       });
     }
@@ -934,6 +935,8 @@
       const inputs = initPanel.querySelectorAll('input');
       if (inputs[0]) inputs[0].value = String(dexMod);
       if (inputs[1]) inputs[1].value = String(dexMod);
+      if (inputs[2]) { inputs[2].value = '0'; inputs[2].title = 'Sem bônus racial ou de classe fixo de iniciativa para esta ficha.'; }
+      if (inputs[3]) inputs[3].value = '0';
     }
     const caPanel = panel('Armadura (CA)');
     if (caPanel) {
@@ -947,7 +950,12 @@
       if (inputs[5]) inputs[5].value = String(sizeMod);
       if (inputs[6]) inputs[6].value = '0';
       if (inputs[7]) inputs[7].value = '0';
-      if (inputs[8]) inputs[8].value = '0';
+      if (inputs[8]) {
+        const conditionalDefense = race.id === 'anao' ? '+4 de esquiva contra criaturas do tipo gigante' :
+          race.id === 'gnomo' ? '+4 de esquiva contra criaturas do tipo gigante' : '';
+        inputs[8].value = conditionalDefense ? '+4*' : '0';
+        inputs[8].title = conditionalDefense ? 'Bônus condicional, não somado ao total automaticamente: '+conditionalDefense+'.' : 'Sem bônus racial fixo nesta coluna.';
+      }
       if (inputs[9]) inputs[9].value = String(baseCa);
       if (inputs[10]) inputs[10].value = String(10 + sizeMod);
     }
