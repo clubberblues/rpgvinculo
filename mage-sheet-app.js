@@ -897,8 +897,8 @@
       const bonus = block.querySelectorAll('.atk-header input')[1];
       if (!bonus) return;
       const notes = [];
-      if (['pequeno','miudo'].includes(normalize(race.tamanho))) notes.push('+1 racial de tamanho em ataques; já considere no bônus quando preencher a arma.');
-      if (['halfling','gnomo'].includes(race.id)) notes.push('+1 racial em ataques com armas de arremesso (halfling) ou contra kobolds/goblinoides (gnomo); aplique somente quando pertinente.');
+      if (['pequeno','miudo'].includes(normalize(race.tamanho))) notes.push('+1 de tamanho em ataques; já considere no bônus quando preencher a arma.');
+      if (['halfling','gnomo'].includes(race.id)) notes.push('Halfling: +1 em ataques com armas de arremesso e fundas. Gnomo: +1 contra kobolds e goblinoides. Aplique somente quando pertinente.');
       if (race.id === 'anao') notes.push('+1 racial em ataques contra orcs e goblinoides; aplique somente quando pertinente.');
       if (race.id === 'elfo') notes.push('Proficiência racial com espada longa, rapieira, arco longo e arco curto; confirme a arma antes de aplicar.');
       bonus.title = notes.join(' ');
