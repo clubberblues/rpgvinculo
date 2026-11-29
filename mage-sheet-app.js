@@ -908,7 +908,7 @@
         const baseSave = label === 'vontade' ? 2 : 0;
         const racialSave = race.id === 'halfling' ? 1 : 0;
         const inputs = row.querySelectorAll('input');
-        if (inputs[4] && /^\\+?2\\s+(contra|racial)/i.test(String(inputs[4].value || '').trim())) inputs[4].value = '';
+        if (inputs[4] && String(inputs[4].value || '').trim().startsWith('+2')) inputs[4].value = '';
         const magicBonus = readBonus(inputs[3]), otherBonus = readBonus(inputs[4]);
         writeNumber(inputs[0], baseSave + mod + racialSave + magicBonus + otherBonus);
         writeNumber(inputs[1], baseSave);
@@ -962,7 +962,7 @@
       const inputs = caPanel.querySelectorAll('input');
       const armor = readBonus(inputs[2]), shield = readBonus(inputs[3]), natural = readBonus(inputs[6]);
       const deflection = readBonus(inputs[7]);
-      if (inputs[8] && /^\\+4\\*/.test(String(inputs[8].value || '').trim())) inputs[8].value = '';
+      if (inputs[8] && String(inputs[8].value || '').trim().startsWith('+4*')) inputs[8].value = '';
       const other = readBonus(inputs[8]);
       const normalCa = 10 + armor + shield + dexMod + sizeMod + natural + deflection + other;
       const touchCa = 10 + dexMod + sizeMod + deflection + other;
