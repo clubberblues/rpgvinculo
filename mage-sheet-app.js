@@ -403,8 +403,8 @@
       anao:{},
       elfo:{ouvir:2,procurar:2,observar:2},
       'meio-elfo':{ouvir:1,procurar:1,observar:1,diplomacia:2,'obter informacao':2,'obter informacoes':2},
-      halfling:{escalar:2,saltar:2,ouvir:2,'mover se silenciosamente':2},
-      gnomo:{ouvir:2}
+      halfling:{escalar:2,saltar:2,ouvir:2,'mover se silenciosamente':2,esconder:4,'esconder se':4},
+      gnomo:{ouvir:2,esconder:4,'esconder se':4}
     };
     return (bonuses[race&&race.id]||{})[key]||0;
   }
