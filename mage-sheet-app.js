@@ -2001,6 +2001,11 @@
       setupWizardChoiceFields(null);
       renderSpellInputs();
       const draftRestored=restoreLocalDraft();
+      // O rascunho local pode conter valores antigos/vazios de identidade.
+      // A raça e a classe escolhidas no Lobby são a fonte de verdade da criação atual.
+      core.applyIdentity({raceName:raceData.nome,className:classData.nome,playerName:profile.data?.username||user.email?.split('@')[0]||''});
+      setGroupValue('Raça',raceData.nome);
+      setGroupValue('Classe',classData.nome);
       initializeCreationDefaults(draftRestored);
       bindLocalDraftAutosave();
     } else if (characterId) {
