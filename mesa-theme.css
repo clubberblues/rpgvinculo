@@ -133,3 +133,58 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #magia-detalhe .magia-detalhe-head h3,#magia-detalhe .magia-detalhe-description,#magia-detalhe .magia-detalhe-facts b{white-space:normal;overflow-wrap:anywhere;color:#eee8d8!important}
 #magia-detalhe .magia-detalhe-head h3,#magia-detalhe .magia-detalhe-facts small{color:#f1d58e!important}
 @media(max-width:620px){#modal-magias-lista{grid-template-columns:minmax(0,1fr)!important;max-height:36dvh!important}#modal-magias-lista .magia-opcao{min-height:72px}}
+
+
+/* Ajustes finais de tela pequena para a mesa: prioridade ao tabuleiro,
+   painéis laterais em gaveta e controles acessíveis ao toque. */
+html,body{min-width:0;max-width:100%;overscroll-behavior:none}
+.mesa{height:100dvh;min-height:0;min-width:0;overflow:hidden}
+.mesa-header,.mesa-corpo,.mesa-footer{min-width:0;max-width:100%}
+.mesa-corpo>*{min-width:0;min-height:0}
+#area-tabuleiro,#cba-live-world,.tabuleiro canvas{max-width:100%;max-height:100%}
+@media(max-width:900px){
+  .mesa-header{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));gap:7px}
+  .turno-info{max-width:24vw;overflow-wrap:anywhere}
+  .mesa-corpo{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .col-esq,.col-dir{min-width:0}
+  .painel-cab{font-size:9px;padding:7px 9px}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .mesa{height:100dvh!important;min-height:0!important;grid-template-rows:auto minmax(0,1fr)!important}
+  .mesa-header{min-height:46px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}
+  .mesa-header .titulo-mesa{min-width:0;overflow:hidden}
+  .mesa-header .titulo-mesa .nome{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  .mesa-header .turno-info{display:none}
+  .mesa-header .mobile-panel-toggle{min-width:40px!important;min-height:40px!important;padding:6px!important;font-size:9px!important}
+  .mesa>.mesa-corpo{min-height:0!important;height:auto!important}
+  .mesa>.mesa-corpo>.tabuleiro{min-height:0!important}
+  .mesa.mobile-chat-open>.mesa-corpo>.col-esq,
+  .mesa.mobile-actions-open>.mesa-corpo>#acoes-dir{
+    top:calc(46px + env(safe-area-inset-top))!important;
+    bottom:env(safe-area-inset-bottom)!important;
+    width:min(88vw,360px)!important;max-width:360px!important;
+    padding-bottom:max(10px,env(safe-area-inset-bottom))!important;
+  }
+  .mesa.mobile-chat-open:after,.mesa.mobile-actions-open:after{inset:calc(46px + env(safe-area-inset-top)) 0 0!important}
+  .painel-chat-mesa>#chat-lista{overscroll-behavior:contain}
+  .chat-input{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .chat-input input{font-size:16px!important;min-height:42px}
+  .chat-input button{min-width:44px;min-height:42px}
+  #acoes-dir .btn-acao,#acoes-dir button{min-height:44px!important}
+  #area-tabuleiro,#cba-live-world{touch-action:none!important}
+}
+@media(max-width:760px) and (orientation:landscape){
+  .mesa{height:100dvh!important;grid-template-rows:auto minmax(0,1fr) auto!important}
+  .mesa-header{min-height:38px;padding:4px 8px}
+  .mesa-header .titulo-mesa .nome{font-size:11px}
+  .mesa-header .turno-info{font-size:8px}
+  .mesa-corpo{min-height:0}
+  .cards-strip{min-height:66px!important;max-height:76px;overflow-x:auto}
+  .card-pers{min-width:170px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .mesa-header{min-height:34px}
+  .mesa-header .estado{display:none}
+  .painel-cab{padding:5px 8px}
+  .cards-strip{min-height:54px!important;max-height:60px}
+}
