@@ -106,6 +106,7 @@
       '.mage-ability-adjust button,.mage-skill-adjust button{display:inline-flex;align-items:center;justify-content:center;width:9px;height:19px;min-width:9px;max-width:9px;padding:0;border:0;background:transparent;color:rgba(90,63,40,.62);font:700 11px Georgia,serif;line-height:18px;cursor:pointer;flex:0 0 9px}' +
       '.mage-ability-adjust button:hover,.mage-skill-adjust button:hover{color:#2b1a0e;background:rgba(139,111,71,.16)}' +
       '.mage-skill-budget{margin-left:auto;font:700 9px Cinzel,serif;letter-spacing:.2px;color:#6a4a29;white-space:nowrap}' +
+      '.mage-class-skill-name{font-weight:800!important;color:#3b2815!important;text-shadow:0 0 7px rgba(190,143,69,.34)}.mage-class-skill-row .mage-class-skill-name:after{content:" · classe";font:700 9px Georgia,serif;letter-spacing:.2px;color:#8b6f47}' +
       '.mage-skill-adjust{display:flex;align-items:center;justify-content:center;gap:1px;min-width:62px}' +
       '.mage-skill-adjust input{width:25px;min-width:20px;max-width:32px}' +
       '.mage-skill-adjust button{width:14px;min-width:14px;font-size:12px}' +
@@ -702,12 +703,13 @@
       const ability=skill&&skill.atributo||clean(cells[1]),mod=Number(modifiers[ability]||0);
       const ranksInput=cells[4]&&cells[4].querySelector('input');
       if(isCreate&&ranksInput&&!String(ranksInput.value).trim())ranksInput.value='0';
-      const ranks=Number(ranksInput&&ranksInput.value||0),racial=racialSkillBonus(race,label);
-      const classBonus=isClassSkill(label)&&ranks>0?3:0,other=Number(cells[6]&&cells[6].querySelector('input')&&cells[6].querySelector('input').value||0);
-      const total=cells[2]&&cells[2].querySelector('input'),abilityInput=cells[3]&&cells[3].querySelector('input'),misc=cells[5]&&cells[5].querySelector('input');
-      if(total){total.value=String(mod+ranks+racial+classBonus+other);total.readOnly=true;}
+      const ranks=Number(ranksInput&&ranksInput.value||0),racial=racialSkillBonus(race,label),other=Number(cells[6]&&cells[6].querySelector('input')&&cells[6].querySelector('input').value||0);
+      const classSkill=isClassSkill(label),total=cells[2]&&cells[2].querySelector('input'),abilityInput=cells[3]&&cells[3].querySelector('input'),misc=cells[5]&&cells[5].querySelector('input');
+      row.classList.toggle('mage-class-skill-row',classSkill);
+      const nameCell=cells[0];if(nameCell){nameCell.classList.toggle('mage-class-skill-name',classSkill);nameCell.title=classSkill?'Perícia de classe do Mago: cada graduação custa 1 ponto.':'';}
+      if(total){total.value=String(mod+ranks+racial+other);total.readOnly=true;}
       if(abilityInput){abilityInput.value=String(mod);abilityInput.readOnly=true;}
-      if(misc){misc.value=String(racial+classBonus);misc.readOnly=true;const notes=[];if(classBonus)notes.push('+3 por perícia de classe treinada');if(racial)notes.push('bônus racial +'+racial);const conditional=conditionalRacialSkillNote(race,label);if(conditional)notes.push(conditional);misc.title=notes.join('; ');}
+      if(misc){misc.value=String(racial);misc.readOnly=true;const notes=[];if(racial)notes.push('bônus racial +'+racial);const conditional=conditionalRacialSkillNote(race,label);if(conditional)notes.push(conditional);misc.title=notes.join('; ');}
     });
     refreshSkillAllocationUI();
   }
@@ -2079,7 +2081,7 @@
       'pontos de vida':'Seus pontos de vida representam quanto dano você pode suportar antes de cair.',
       'armadura ca':'Sua Classe de Armadura indica o quão difícil é acertar você em combate.',
       'ataques':'Aqui ficam seus ataques, com os bônus e os danos usados para resolver cada golpe.',
-      'pericias':'Suas perícias representam conhecimentos e habilidades que você pode usar em diferentes situações.',
+      'pericias':'Perícias de classe do Mago aparecem destacadas. Cada graduação nelas custa 1 ponto; nas demais, custa 2. O destaque não concede bônus automático: o total considera graduações, modificador de atributo, bônus raciais e Outros.',
       'talentos':'Aqui ficam os talentos escolhidos pelo personagem e seus benefícios.',
       'familiar':'Se seu personagem possui um familiar, esta seção reúne as informações dele.',
       'magia':'Aqui ficam as informações das magias do personagem.',
