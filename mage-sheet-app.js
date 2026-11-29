@@ -819,11 +819,16 @@
     if (!p) return;
     const inputs = p.querySelectorAll('input');
     const total = inputs[inputs.length - 1];
-    const weights = items.map(item => {
-      const match = String(item.peso || '').replace(',', '.').match(/-?\d+(?:\.\d+)?/);
+    // Count every entered weight, even if the item name is still being typed.
+    const rows = Array.from(p.querySelectorAll('div[style*="grid-template-columns: 2fr 1fr 30px 30px"]'));
+    const weights = rows.map(row => {
+      const fields = row.querySelectorAll('input');
+      return fields.length === 4 ? String(fields[3].value || '') : '';
+    }).map(raw => {
+      const match = raw.replace(',', '.').match(/-?\\d+(?:\\.\\d+)?/);
       return match ? Number(match[0]) : 0;
     });
-    if (total) total.value = weights.reduce((sum,value) => sum + value,0).toFixed(2).replace(/\.00$/,'') + ' kg';
+    if (total) total.value = weights.reduce((sum,value) => sum + value,0).toFixed(2).replace(/\\.00$/,'') + ' kg';
   }
   function bindEquipmentWeightUpdates() {
     const p = panel('Equipamentos');
