@@ -876,10 +876,18 @@
         if (!label) return;
         const mod = label === 'fortitude' ? conMod : label === 'reflexos' ? dexMod : wisMod;
         const baseSave = label === 'vontade' ? 2 : 0;
+        const racialSave = race.id === 'halfling' ? 1 : 0;
         const inputs = row.querySelectorAll('input');
-        if (inputs[0]) inputs[0].value = String(baseSave + mod);
+        if (inputs[0]) inputs[0].value = String(baseSave + mod + racialSave);
         if (inputs[1]) inputs[1].value = String(baseSave);
         if (inputs[2]) inputs[2].value = String(mod);
+        if (inputs[4]) {
+          inputs[4].value = String(racialSave);
+          inputs[4].readOnly = true;
+          inputs[4].title = racialSave ? 'Bônus racial geral do halfling: +1 em todos os testes de resistência.' :
+            (race.id === 'anao' ? '+2 racial contra venenos, magias e efeitos similares a magia; aplique quando pertinente.' :
+             ['elfo','meio-elfo'].includes(race.id) ? '+2 racial contra encantamentos; aplique quando pertinente.' : '');
+        }
       });
     }
     const sizeMod = sizeModifier(race.tamanho);
