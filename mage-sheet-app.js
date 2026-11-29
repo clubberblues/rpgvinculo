@@ -825,6 +825,14 @@
     });
     if (total) total.value = weights.reduce((sum,value) => sum + value,0).toFixed(2).replace(/\.00$/,'') + ' kg';
   }
+  function bindEquipmentWeightUpdates() {
+    const p = panel('Equipamentos');
+    if (!p || p.dataset.weightAutoUpdate === 'true') return;
+    p.dataset.weightAutoUpdate = 'true';
+    p.addEventListener('input', event => {
+      if (event.target && event.target.matches('input')) updateEquipmentWeight(collectEquipment());
+    });
+  }
   function applyCalculatedFields(base, race, selectedSpells) {
     const adjustments = race.ajustes_atributos || {};
     const temporary = {};
@@ -2068,6 +2076,7 @@
     } else {
       throw new Error('Abra a ficha a partir do Lobby ou da Mesa.');
     }
+    bindEquipmentWeightUpdates();
     if (isCreate) { updateFeatSelectionRows(); showStep(0); }
   }
   function reportBootstrapError(error) {
