@@ -4,6 +4,8 @@ Data: 2026-11-16
 Branch: `feature/complete-character-sheet-rework`  
 Escopo: D&D 3.5, Mago (Wizard), classe única, níveis 1–20.
 
+> **Referência histórica:** este blueprint descreve a auditoria e a arquitetura anterior baseada em `ficha.html`. A implementação atual independente do Mago está documentada em `MAGE_SHEET_REBUILD_STATUS.md`. Use este arquivo como contexto histórico/requisitos a reconciliar, não como descrição do fluxo vigente.
+
 ## Objetivo do produto
 
 O jogador cria e preenche uma ficha completa por etapas guiadas. Depois, dentro da mesa, consulta a mesma ficha em modo somente leitura. A ficha apresenta valores calculados e seus componentes; não executa rolagens, conjuração, testes ou resolução de combate. A narração continua no Discord. As ferramentas do Mestre permanecem independentes.
