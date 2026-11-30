@@ -96,3 +96,12 @@ Comparei os hashes de blob do Git (conteúdo exato) dos 92 SQL na raiz com os 69
 - Hash idêntico comprova apenas igualdade do conteúdo versionado. Não comprova que a migration foi aplicada ao Supabase, nem que o SQL raiz seja seguro para executar novamente.
 
 A lista de 26 pares exatos foi obtida diretamente dos hashes de blob do Git; a comparação nominal anterior não deve ser usada como critério de remoção. Próxima verificação: referências dos nomes candidatos nos HTML/JS/README/scripts e distinguir arquivos de carga reproduzíveis de registros históricos. Até essa confirmação, preservar todos os SQL.
+
+
+## Referências locais das páginas ativas — 29/11/2026
+
+A inspeção dos atributos `src`/`href` em `index.html`, `lobby.html`, `ficha.html`, `mesa.html` e `dice.html` confirma dependências relativas na raiz: `vinculo-ui.css`, `vtt-theme.css`, `vinculo-ui.js`, `mesa-theme.css`, `friends-vtt-ui.js`, `dice.html`, `lobby.html`, `ficha.html` e imagens usadas pelo lobby. As páginas também navegam entre si por caminhos relativos e parâmetros de URL. O script `scripts/check-static.mjs` valida a existência de scripts locais referenciados, além de exigir os arquivos compartilhados `vinculo-ui.js`, `mage-sheet-core.js` e `mage-sheet-app.js`.
+
+O README ainda contém instruções de implantação e aplicação de migrations específicas, incluindo afirmações históricas sobre quais SQL foram aplicados. Elas não foram tratadas como prova do estado atual do banco. A reorganização deve preservar esses registros até que sejam reconciliados com o histórico remoto; não converter nomes de arquivos em ordem de execução presumida.
+
+**Limite desta verificação:** referências de páginas e contratos de CI foram conferidos; não foi concluída uma busca exaustiva de cada nome SQL em todos os arquivos e serviços externos. Assim, os 26 blobs idênticos continuam apenas candidatos a revisão, não a exclusão. Nenhum arquivo foi movido ou removido.
