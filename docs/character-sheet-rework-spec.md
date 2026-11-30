@@ -1,5 +1,7 @@
 # Reestruturação da criação e consulta de fichas — D&D 3.5
 
+> **Especificação de produto, não status de implementação.** O escopo geral descreve a direção pretendida para as classes básicas; a implementação atual está focada no Mago e seu estado está registrado em `MAGE_SHEET_REBUILD_STATUS.md`. Não presumir que as 11 classes estejam implementadas.
+
 ## Decisão de produto
 
 A ficha do jogador será um documento digital completo do personagem, com criação orientada por etapas e consulta durante a campanha. O painel do jogador não será um conjunto de ações automatizadas de jogo.
