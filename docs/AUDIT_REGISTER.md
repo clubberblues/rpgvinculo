@@ -32,7 +32,7 @@ Use os estados: **verificado**, **parcial**, **pendente**, **bloqueado**, **obso
 ### Ficha, mesa e integração
 - [RPC_INVENTORY.md](RPC_INVENTORY.md) registra 106 nomes de função distintos (100 literais + 6 nomes adicionais únicos alcançados por 4 call sites dinâmicos), 114 assinaturas públicas e marcadores de guarda. A correspondência nominal foi revalidada; compatibilidade completa de argumentos, autorização e runtime ainda precisa ser verificada por fluxo.
 - **Mapa inicial criado:** [INTEGRATION_MAP.md](INTEGRATION_MAP.md) registra a varredura estática dos arquivos principais e a correspondência nominal das RPCs.
-- **Divergência encontrada:** lobby_atualizado.html não é espelho sincronizado de lobby.html (4 RPCs versus 10; consultas a catálogos legados). A publicação descrita no README usa lobby.html; não atualizar nem publicar o arquivo legado sem decisão explícita.
+- **Divergência encontrada:** ../archive/legacy-pages/lobby_atualizado.html não é espelho sincronizado de lobby.html (4 RPCs versus 10; consultas a catálogos legados). A publicação descrita no README usa lobby.html; não atualizar nem publicar o arquivo legado sem decisão explícita.
 - **Referência:** PLANO_MESTRE_MESA.md contém matriz de fluxos, decisões de iniciativa, tokens, movimento, combate, inventário e conjuração.
 - **Parcial:** há fluxos implementados e testes transacionais revertidos documentados.
 - **Pendente:** aceite ponta a ponta com sessões autenticadas simultâneas de Mestre e Jogador em campanha descartável.
@@ -116,7 +116,7 @@ A auditoria manual de entradas, a verificação da fonte SRD e a implementação
 - dice.html: nenhuma chamada .rpc() ou .from() detectada.
 - Os quatro arquivos são páginas grandes com scripts inline; a varredura não representa grafo completo de chamadas nem teste de execução.
 - Foram identificados 100 nomes distintos de RPC nas três páginas com chamadas; todos os 100 nomes existem em public no Supabase. Ainda falta conferir assinatura/argumentos, grants, autorização e resultado em execução.
-- index.html e lobby_atualizado.html existem em main; dex.html não foi encontrado no caminho consultado.
+- index.html e ../archive/legacy-pages/lobby_atualizado.html existem em main; dex.html não foi encontrado no caminho consultado.
 
 Nenhum dado de personagem, ficha, campanha, token ou progresso foi modificado nesta fotografia. Nenhuma migration foi aplicada nesta etapa.
 
@@ -280,9 +280,9 @@ Este contrato está confirmado por inspeção do frontend e das funções SQL. A
 ## Rotas e páginas candidatas a legado
 - index.html autentica e redireciona explicitamente para lobby.html.
 - lobby.html é a página ativa observada: 10 RPCs literais, incluindo entrada, seleção de ficha, configuração e exclusão de campanha.
-- lobby_atualizado.html existe (1.761 linhas), mas não é referenciada por index.html nem pelas páginas ativas. Tem somente 4 RPCs literais e ainda consulta os catálogos antigos public.spells/public.talents; sua navegação interna aponta para lobby.html.
+- ../archive/legacy-pages/lobby_atualizado.html existe (1.761 linhas), mas não é referenciada por index.html nem pelas páginas ativas. Tem somente 4 RPCs literais e ainda consulta os catálogos antigos public.spells/public.talents; sua navegação interna aponta para lobby.html.
 - dex.html não existe no HEAD atual do repositório (404).
-- Classificação: lobby_atualizado.html é candidato a arquivo legado/backup; dex.html é referência histórica ausente. Não apagar nem recriar nesta etapa.
+- Classificação: ../archive/legacy-pages/lobby_atualizado.html é candidato a arquivo legado/backup; dex.html é referência histórica ausente. Não apagar nem recriar nesta etapa.
 
 
 ## Segunda execução CI — 2026-11-08

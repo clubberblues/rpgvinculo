@@ -21,7 +21,7 @@ O código atual contém lógica distribuída entre páginas HTML/JavaScript, fun
 
 
 ### Fichas de personagem — implementação atual conhecida
-- **Mago:** criação e apresentação usam `ficha-original.html`, com `mage-sheet-core.js` e `mage-sheet-app.js`; o status, limitações e pendências estão detalhados em [MAGE_SHEET_REBUILD_STATUS.md](MAGE_SHEET_REBUILD_STATUS.md).
+- **Mago:** criação e apresentação usam `../archive/legacy-pages/ficha-original.html`, com `mage-sheet-core.js` e `mage-sheet-app.js`; o status, limitações e pendências estão detalhados em [MAGE_SHEET_REBUILD_STATUS.md](MAGE_SHEET_REBUILD_STATUS.md).
 - **Demais classes:** personagens existentes não-Mago continuam usando `ficha.html`; isso não implica que o fluxo de criação dessas classes esteja implementado.
 - Não tratar a ficha original do Mago como uma refatoração concluída ou substituição universal de `ficha.html`. A integração da ficha na Mesa e a edição sincronizada com dados normalizados permanecem pendências conforme o status específico.
 
@@ -166,7 +166,7 @@ O snapshot atual mostra 76 relações em public e 7 em priv, com funções distr
 
 A varredura identificou 100 nomes literais distintos e 4 call sites dinâmicos em mesa.html, ficha.html e lobby.html. Os quatro dispatches dinâmicos possuem 11 alternativas e 9 alvos únicos (três também aparecem literalmente), resultando em 106 nomes de função distintos e 114 assinaturas públicas correspondentes, incluindo sobrecargas. Isso é correspondência estática; não valida tipos em runtime, semântica, autorização por papel ou execução ponta a ponta.
 
-index.html e lobby_atualizado.html estão presentes no repositório; dex.html não foi encontrado em main no caminho consultado.
+index.html e ../archive/legacy-pages/lobby_atualizado.html estão presentes no repositório; dex.html não foi encontrado em main no caminho consultado.
 
 Esses números são fotografia de implementação, não arquitetura final nem critério de qualidade isolado.
 
