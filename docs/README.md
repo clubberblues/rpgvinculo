@@ -76,7 +76,10 @@ Snapshots e inventários são registros de auditoria datados; não os trate como
 
 ## Arquivos preservados e histórico
 
-- [Cópias SQL históricas da raiz](../archive/sql-root-duplicates/README.md) — 26 cópias byte a byte idênticas a migrations em `supabase/migrations/`, preservadas fora da raiz e não destinadas à execução.
+- [Cópias SQL históricas idênticas](../archive/sql-root-duplicates/README.md) — 26 cópias byte a byte idênticas a migrations.
+- [SQL sem versão arquivados](../supabase/manual_sql_archive/README.md) — scripts auxiliares e 66 SQL antes mantidos na raiz, sem correspondência idêntica em migrations.
+- [Páginas web antigas](../archive/legacy-pages/README.md) — versões antigas do lobby e da ficha, com redirecionamentos nos caminhos originais.
+- [Artefatos de entrega antigos](../archive/release-artifacts/README.md) — pacote ZIP preservado para referência.
 
 ## Histórico e snapshots
 
