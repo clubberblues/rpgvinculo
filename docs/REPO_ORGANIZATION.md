@@ -157,3 +157,14 @@ A inspeção de `mage-sheet-app.js` confirma que o fluxo atual do Mago já apres
 A inspeção também encontrou referências de ajuda a “equipamento inicial da classe” e cálculo derivado de armadura/CA, mas isso, isoladamente, não confirma compra por catálogo, kits ou persistência de inventário. Não usei esses trechos como prova desses recursos.
 
 **Resultado:** há evidência de divergência funcional concreta na preparação de magias do Mago. A verificação permanece parcial: não foi auditado todo o fluxo legado de ficha nem o estado remoto do banco; nenhuma correção de código/README ou operação no Supabase foi realizada.
+
+
+## Conferência adicional do README: compra de equipamento e preparação do Mago — 29/11/2026
+
+A revisão de `mage-sheet-app.js` reforça a divergência já registrada para o Mago: a interface habilita marcar/desmarcar magias preparadas e declara que a preparação é livre, sem contador diário ou bloqueio por descanso. O texto do README que descreve reposição após descanso e bloqueio de espaços preparados não representa esse comportamento atual do fluxo inspecionado.
+
+Na mesma inspeção, não foi encontrada ocorrência do termo `comprar` no arquivo `mage-sheet-app.js`; há referências de ajuda a equipamento inicial da classe e a valores derivados de ataque/armadura. Isso é evidência limitada ao arquivo, não prova de ausência de compra em outros módulos, nem confirmação de que o inventário manual/persistência esteja completo. A descrição do README sobre kits, compra no catálogo e finalização por RPC permanece sem reconciliação ponta a ponta nesta etapa.
+
+A leitura pontual de `mesa.html` confirma que a página contém interface de catálogo/entrega de equipamentos e controles de combate. Isso não basta para validar as alegações do README sobre autorização, transações, consumo de ações ou estado remoto; essas afirmações exigem rastrear handlers/RPCs e, quando aplicável, verificar o banco. Nenhum desses fluxos foi alterado.
+
+**Próxima verificação:** rastrear no código os pontos de entrada de equipamento inicial e conjuração na mesa até suas chamadas RPC, e separar o que está implementado no frontend do que depende de migrações remotas. Não executar SQL nem alterar comportamento nesta revisão documental.
