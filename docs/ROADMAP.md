@@ -1,3 +1,5 @@
+> **Nota de reconciliação — 2026-11-29:** Este roadmap contém uma fotografia de execução antiga; os itens da Fase 1 e os bloqueios datados de 2026-11-16 não devem ser tratados como status atual. A implementação corrente da ficha do Mago está documentada em [MAGE_SHEET_REBUILD_STATUS.md](MAGE_SHEET_REBUILD_STATUS.md). A ficha original do Mago é independente do fluxo antigo de `ficha.html`; este último continua atendendo fichas não-Mago. As fases futuras de ficha compartilhada, outras classes e validação integrada permanecem como direção, sujeitas ao escopo vigente. Antes de retomar qualquer item antigo, reconciliá-lo com o status atual e verificar no código/banco; esta nota não declara os itens antigos concluídos.
+
 # Roadmap — criação das fichas D&D 3.5
 
 A execução permanece subordinada a `PROJECT_CHARTER.md`. O roadmap não autoriza automações fora do escopo.
