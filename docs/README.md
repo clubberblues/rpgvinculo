@@ -2,6 +2,16 @@
 
 Este arquivo é o ponto de entrada para a documentação do repositório. Os documentos permanecem em suas localizações atuais; este índice organiza sua descoberta sem mover arquivos nem alterar o produto.
 
+## Como interpretar a documentação
+
+- **Estado e comportamento observados:** consulte os documentos de estado e, para comportamento implementado, confirme no código da branch `main`.
+- **Escopo e decisões:** consulte a carta do projeto e decisões registradas; elas descrevem a direção acordada, não necessariamente o estado implementado.
+- **Planos, blueprints e especificações:** podem ser históricos ou representar intenção. Compare-os com o estado atual antes de tratá-los como requisitos executáveis.
+- **Snapshots, inventários e reconciliações de banco:** são evidências datadas. Não comprovam o estado remoto atual nem que uma migration foi aplicada.
+- **SQL:** não execute arquivos isolados com base apenas no nome ou em instruções antigas. Verifique propósito, dependências, histórico e estado remoto.
+
+Para a classificação dos arquivos da raiz, dependências de publicação/CI, comparação de SQL e limites conhecidos da organização, consulte [Inventário e plano de organização do repositório](REPO_ORGANIZATION.md).
+
 ## Estado atual e direção
 
 - [Estado atual do projeto](PROJECT_STATE.md) — visão geral do estado registrado.
