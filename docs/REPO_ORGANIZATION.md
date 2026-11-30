@@ -52,3 +52,10 @@ A raiz contém migrations de várias áreas: segurança, papéis, iniciativa/mov
 ## Limite desta etapa
 
 Este inventário é baseado na listagem da raiz da branch `main`; não prova uso em produção, aplicação de migrations nem ausência de referências externas. Nenhum arquivo de aplicação ou SQL foi movido, renomeado ou removido nesta etapa.
+
+
+## Resultado da busca de referências — 29/11/2026
+
+A busca de código do GitHub pela branch padrão não retornou ocorrências para `lobby_atualizado.html`, `mobile-build-trigger.txt`, `vinculo_dnd35_entrega` ou `vtt_dnd35_final_migration.sql`. Esse resultado é inconclusivo: a busca pode não indexar todos os arquivos, não cobre referências externas nem comprova o consumo por serviços de publicação. Portanto, nenhum dos quatro arquivos foi removido ou movido com base apenas nessa busca.
+
+O README da raiz confirma que `lobby_atualizado.html` é tratado como legado e que o pacote publicado utiliza caminhos da raiz. Também contém instruções e afirmações históricas de implantação; revisar e reconciliar esse conteúdo com o escopo atual antes de reescrevê-lo. A próxima ação segura é comparar os arquivos SQL da raiz com `supabase/migrations` por conteúdo e conferir os workflows de publicação/empacotamento.
