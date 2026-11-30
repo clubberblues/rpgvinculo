@@ -10,6 +10,7 @@ Este arquivo é o ponto de entrada para a documentação do repositório. Os doc
 - [Carta do projeto](../PROJECT_CHARTER.md) — escopo e princípios.
 - [Roadmap](ROADMAP.md) — planejamento, com ressalvas de atualidade descritas no próprio documento.
 - [Item de trabalho ativo/histórico](ACTIVE_WORK_ITEM.md) — registro de trabalho anterior; consultar o aviso de status no início.
+- [Inventário e plano de organização do repositório](REPO_ORGANIZATION.md) — classificação da raiz e sequência segura antes de mover arquivos.
 
 ## Fichas de personagem
 
