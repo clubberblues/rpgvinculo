@@ -70,3 +70,18 @@ Isso não determina duplicidade de conteúdo nem estado de aplicação: nomes se
 A pasta `.github/workflows` contém workflows de APK Android, validações de sintaxe da ficha e mesa, smoke check do Pages, testes PostgreSQL e validação estática. Antes de alterar caminhos da raiz, revisar os `paths` e comandos desses workflows, além do `capacitor.config.json` e dos imports das páginas.
 
 **Resultado desta rodada:** inventário e comparação nominal documentados; nenhuma alteração em código, SQL, banco ou caminhos de publicação.
+
+
+## Dependências confirmadas nos workflows e no empacotamento — 29/11/2026
+
+A leitura dos seis workflows confirma dependências diretas de caminhos da raiz:
+
+- `android-apk.yml` observa páginas HTML, arquivos JS/CSS/PNG da raiz, `package.json`, `capacitor.config.json`, `scripts/prepare-mobile.mjs` e `mobile-build-trigger.txt`; executa `npm run mobile:prepare`, `npx cap add android` e `npx cap sync android`.
+- `ficha-syntax-check.yml` lê `ficha.html` e `lobby.html`; `mesa-syntax-check.yml` lê `mesa.html`.
+- `pages-smoke-check.yml` observa as páginas publicadas e executa `scripts/pages-smoke-check.mjs` contra o endereço do GitHub Pages.
+- `validate-static.yml` executa `scripts/check-static.mjs` e observa HTML/JS da raiz e `scripts/**`.
+- `postgres-fixture-tests.yml` executa especificamente `tests/sql/footprint_fixture.sql`, `tests/sql/footprint_test.sql` e `tests/sql/lock_cycle_test.sh`.
+
+O `capacitor.config.json` define `webDir: "www"`. Já `scripts/prepare-mobile.mjs` apaga e recria `www/` e copia uma lista explícita de páginas, scripts, estilos e imagens a partir da raiz. Portanto, mover qualquer item dessa lista exige atualizar o script e validar o APK; não basta corrigir imports HTML. A lista também nomeia capas específicas, cuja presença deve ser confirmada antes de tratar o empacotamento como reproduzível.
+
+**Conclusão operacional:** os caminhos da raiz são contratos ativos de CI/publicação/empacotamento. A organização segura continua sendo documental até que cada candidato tenha referências e destino validados. Nenhum workflow, script, arquivo de aplicação ou SQL foi alterado nesta rodada.
