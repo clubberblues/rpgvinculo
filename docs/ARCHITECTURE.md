@@ -1,3 +1,5 @@
+> **Nota de atualização — 2026-11-29:** Este documento reúne princípios e arquitetura-alvo, além de fotografias de implementação datadas de 2026-11-08/09. Essas fotografias são históricas e não devem ser tomadas como estado atual sem nova verificação. Para o estado da ficha do Mago, consultar [MAGE_SHEET_REBUILD_STATUS.md](MAGE_SHEET_REBUILD_STATUS.md). A ficha original do Mago é uma implementação independente; `ficha.html` permanece no fluxo legado de fichas não-Mago. Os princípios e propostas abaixo não significam que a arquitetura-alvo já esteja implementada.
+
 # Vínculo RPG — Arquitetura
 
 ## Propósito
@@ -16,6 +18,12 @@ Consolidar a arquitetura do produto sem apagar ou contradizer os documentos espe
 A aplicação é descrita no README como um conjunto de páginas web HTML, com páginas para entrada/lobby, ficha, mesa e dados. A interface chama serviços/RPCs do Supabase; PostgreSQL mantém campanhas, membros, personagens, fichas, tokens, catálogos e estado de jogo. Realtime e Storage são usados em partes dos fluxos descritos pelo projeto.
 
 O código atual contém lógica distribuída entre páginas HTML/JavaScript, funções SQL/RPCs e estruturas relacionais. O grau exato de separação, duplicação e acoplamento precisa ser confirmado pelo inventário do código atual. Não presumir que a arquitetura conceitual já esteja implementada como módulos isolados.
+
+
+### Fichas de personagem — implementação atual conhecida
+- **Mago:** criação e apresentação usam `ficha-original.html`, com `mage-sheet-core.js` e `mage-sheet-app.js`; o status, limitações e pendências estão detalhados em [MAGE_SHEET_REBUILD_STATUS.md](MAGE_SHEET_REBUILD_STATUS.md).
+- **Demais classes:** personagens existentes não-Mago continuam usando `ficha.html`; isso não implica que o fluxo de criação dessas classes esteja implementado.
+- Não tratar a ficha original do Mago como uma refatoração concluída ou substituição universal de `ficha.html`. A integração da ficha na Mesa e a edição sincronizada com dados normalizados permanecem pendências conforme o status específico.
 
 ## Arquitetura-alvo
 **Experiência/apresentação:** Lobby · Mesa · Ficha · Dados · Interfaces Mestre/Jogador.
