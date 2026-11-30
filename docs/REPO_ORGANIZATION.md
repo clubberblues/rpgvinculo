@@ -310,3 +310,12 @@ A API do GitHub Actions mostrou a execução mais recente de publicação do Pag
 7. A Constituição do Projeto em `PROJECT_CHARTER.md` prevalece sobre planos e instruções antigas; conflito de escopo deve ser registrado antes de qualquer alteração funcional.
 
 **Encerramento:** a estrutura está documentada e navegável, os arquivos têm classificação e critérios claros de manutenção, e os caminhos operacionais foram preservados. A organização física adicional fica deliberadamente condicionada a uma decisão específica sobre arquivamento de históricos, não sendo seguro inferi-la de uma auditoria documental.
+
+
+### Verificação final do índice e publicação — 30/11/2026
+
+O índice `docs/README.md` foi complementado com as duas referências de proveniência que permaneciam na raiz: `srd35_compendium_sources.md` e `srd35_spellcasting_sources.md`. A conferência automática dos 45 destinos Markdown do índice contra a árvore Git encontrou apenas o link de diretório `snapshots/`, que existe como diretório (e contém snapshots SQL); não há destino de arquivo ausente.
+
+A execução do GitHub Pages para o commit de fechamento `c972902b6580f733e6c68630658734b8b7eef3be` terminou com sucesso. O commit subsequente, que apenas adicionou as duas entradas ao índice (`2aec775e47ab2bc901e4cc6d2027c5cc773a2d2c`), disparou nova publicação; seu resultado será acompanhado separadamente. A validação bem-sucedida do commit anterior não deve ser atribuída automaticamente ao posterior.
+
+A organização documental está concluída. A raiz permanece estável por depender diretamente de publicação e empacotamento; os históricos SQL ficam preservados; e os documentos Markdown em `docs/` estão representados no índice. Não há mudança estrutural adicional que possa ser feita com segurança sem alterar contratos de caminho, descartar evidência histórica ou receber uma decisão explícita de arquivamento.
