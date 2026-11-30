@@ -85,3 +85,14 @@ A leitura dos seis workflows confirma dependências diretas de caminhos da raiz:
 O `capacitor.config.json` define `webDir: "www"`. Já `scripts/prepare-mobile.mjs` apaga e recria `www/` e copia uma lista explícita de páginas, scripts, estilos e imagens a partir da raiz. Portanto, mover qualquer item dessa lista exige atualizar o script e validar o APK; não basta corrigir imports HTML. A lista também nomeia capas específicas, cuja presença deve ser confirmada antes de tratar o empacotamento como reproduzível.
 
 **Conclusão operacional:** os caminhos da raiz são contratos ativos de CI/publicação/empacotamento. A organização segura continua sendo documental até que cada candidato tenha referências e destino validados. Nenhum workflow, script, arquivo de aplicação ou SQL foi alterado nesta rodada.
+
+
+## Comparação de SQL por conteúdo Git — 29/11/2026
+
+Comparei os hashes de blob do Git (conteúdo exato) dos 92 SQL na raiz com os 693 SQL em `supabase/migrations`:
+
+- **26 arquivos da raiz têm conteúdo byte a byte idêntico** a um arquivo de migration, embora o nome normalmente não seja igual. Esses pares podem ser candidatos a arquivo redundante, mas ainda não devem ser apagados: confirmar referências e finalidade de cópia local/histórica.
+- **66 SQL da raiz não têm correspondência exata** entre os arquivos de `supabase/migrations`. Isso inclui os arquivos de carga de catálogo por partes e scripts antigos/temáticos; ausência de hash igual não significa que estejam obsoletos ou não aplicados.
+- Hash idêntico comprova apenas igualdade do conteúdo versionado. Não comprova que a migration foi aplicada ao Supabase, nem que o SQL raiz seja seguro para executar novamente.
+
+A lista de 26 pares exatos foi obtida diretamente dos hashes de blob do Git; a comparação nominal anterior não deve ser usada como critério de remoção. Próxima verificação: referências dos nomes candidatos nos HTML/JS/README/scripts e distinguir arquivos de carga reproduzíveis de registros históricos. Até essa confirmação, preservar todos os SQL.
