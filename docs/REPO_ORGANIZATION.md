@@ -223,3 +223,17 @@ A consulta ao catálogo de funções confirmou no banco remoto as assinaturas at
 A listagem remota também confirma os catálogos SRD: 607 magias, 110 talentos, 1.021 equipamentos e 445 monstros; existem ainda tabelas de grimório, magias conhecidas e preparadas. A contagem de linhas, isoladamente, não atesta completude, qualidade de tradução ou estado de cada ficha.
 
 **Reconciliação:** o estado remoto já pode ser usado para comparar versões e objetos com o repositório. Ainda não foi feito o diff integral entre os 981 registros remotos e os arquivos locais de migration, nem verificada a finalidade dos SQL de raiz sem par exato. Nenhuma migration foi aplicada; nenhuma tabela, função ou dado foi alterado. As consultas desta seção foram somente leitura.
+
+
+## Diff integral do histórico remoto de migrations — 29/11/2026
+
+A comparação programática dos **981 registros remotos** com os **693 arquivos locais** em `supabase/migrations` foi concluída por versão e por nome:
+
+- **692 nomes de migration aparecem nos dois lados** (a versão local nem sempre coincide com a remota).
+- **289 registros remotos não têm arquivo local com o mesmo nome**.
+- **3 arquivos locais não têm registro remoto com o mesmo nome**: `20261104190000_dwarf_barbarian_n1_racial_movement_fixes.sql`, `20261104194500_dwarf_armor_load_classification.sql` e `20261114100500_srd_equipment_toggle_column_grant.sql`.
+- A comparação exata por versão+nome não corresponde para a maioria dos registros, pois há divergências de timestamp/versão mesmo quando o nome é igual.
+
+Isso revela **drift significativo entre o histórico remoto e a pasta versionada**, mas não permite concluir que os 289 registros estejam “perdidos”, nem que os 3 arquivos locais devam ser aplicados: migrations podem ter sido registradas fora deste repositório, renomeadas/reversionadas, ou representar históricos diferentes. Aplicar os arquivos locais ausentes sem comparar seus SQL com o schema/estado remoto pode duplicar ou alterar objetos; reconstruir arquivos ausentes a partir de nomes também seria inseguro.
+
+**Pendência documental atualizada:** antes de reorganizar ou executar qualquer SQL, é necessário obter o conteúdo dos registros remotos sem arquivo correspondente e compará-lo semanticamente com os arquivos locais (incluindo os 3 sem registro por nome), além de classificar os 92 SQL da raiz. Nesta rodada, a comparação foi somente leitura; nenhum SQL foi executado e nenhum arquivo foi movido ou removido.
