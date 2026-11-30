@@ -148,3 +148,12 @@ A tabela identifica duplicação byte a byte, não redundância operacional. A d
 A leitura do README identifica descrições operacionais que não devem ser tomadas como especificação vigente sem conferência: compra por catálogo e kits sugeridos no equipamento inicial; preparação de magias vinculada a descanso/reposição; controles de conjuração e consumo de ações no VTT; e várias afirmações de migrations “aplicadas”. Essas descrições podem refletir estados anteriores do produto e/ou do banco. O escopo atualmente confirmado para a ficha prioriza equipamento manual, preparação de magias conduzida pela narrativa e ausência de automação de descansos/limites de uso. Não alterei o README nesta etapa para evitar apagar histórico ou transformar intenção em estado implementado.
 
 Próxima verificação necessária antes de editar o README: confrontar cada afirmação com o código atualmente publicado, decisões/escopo vigente e estado remoto do Supabase. Separar explicitamente “histórico”, “implementado no código” e “confirmado no banco”. Nenhuma migration foi executada e nenhuma alteração de aplicação foi feita.
+
+
+## Conferência pontual do fluxo atual do Mago — 29/11/2026
+
+A inspeção de `mage-sheet-app.js` confirma que o fluxo atual do Mago já apresenta preparação livre: os controles permitem marcar/desmarcar magias, e o texto da interface declara que não há contador diário nem bloqueio por descanso. Isso contradiz a descrição do README sobre reposição após descanso e bloqueio de usos preparados, ao menos para esse fluxo de ficha.
+
+A inspeção também encontrou referências de ajuda a “equipamento inicial da classe” e cálculo derivado de armadura/CA, mas isso, isoladamente, não confirma compra por catálogo, kits ou persistência de inventário. Não usei esses trechos como prova desses recursos.
+
+**Resultado:** há evidência de divergência funcional concreta na preparação de magias do Mago. A verificação permanece parcial: não foi auditado todo o fluxo legado de ficha nem o estado remoto do banco; nenhuma correção de código/README ou operação no Supabase foi realizada.
