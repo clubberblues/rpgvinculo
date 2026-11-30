@@ -168,3 +168,14 @@ Na mesma inspeção, não foi encontrada ocorrência do termo `comprar` no arqui
 A leitura pontual de `mesa.html` confirma que a página contém interface de catálogo/entrega de equipamentos e controles de combate. Isso não basta para validar as alegações do README sobre autorização, transações, consumo de ações ou estado remoto; essas afirmações exigem rastrear handlers/RPCs e, quando aplicável, verificar o banco. Nenhum desses fluxos foi alterado.
 
 **Próxima verificação:** rastrear no código os pontos de entrada de equipamento inicial e conjuração na mesa até suas chamadas RPC, e separar o que está implementado no frontend do que depende de migrações remotas. Não executar SQL nem alterar comportamento nesta revisão documental.
+
+
+## Rastreamento parcial das chamadas de equipamento e conjuração na mesa — 29/11/2026
+
+A inspeção de `mesa.html` encontrou leitura do inventário de personagens pela relação `srd_character_equipment`, com junção a `srd_equipment`; a página também carrega inventário de tokens pela relação `srd_cba_token_equipment`. Isso comprova dependência do schema dessas relações para exibir equipamento, mas não demonstra por si só regras completas de edição, autorização ou persistência.
+
+O fluxo de conjuração da mesa chama RPCs distintas conforme o tipo de magia: `conjurar_magia_com_acao_srd_manual`, `conjurar_missil_magico_srd_manual` e uma variante de múltiplos alvos. A resposta pode atualizar o estado de magias da ficha, dados de combate e cena CBA. Portanto, o README não deve ser interpretado como se a mesa chamasse diretamente apenas `conjurar_magia_srd`; há wrappers/variantes no frontend atual. Ainda falta rastrear as definições SQL exatas dessas RPCs e confirmar quais migrations estão presentes no banco remoto.
+
+A criação de Mago em `mage-sheet-app.js` chama `criar_mago_ficha_original_v2` e envia `p_equipamentos` junto aos demais dados da ficha. Isso não equivale ao fluxo descrito no README para `finalizar_equipamento_inicial_srd`: o código inspecionado aponta para uma RPC de criação própria e não prova compra/kit pelo catálogo. O SQL de equipamento inicial, por sua vez, define `finalizar_equipamento_inicial_srd` e coluna `equipamento_inicial`; sua existência no repositório não confirma que seja chamada pela interface ativa nem que esteja aplicada remotamente.
+
+**Limite:** este rastreamento é parcial, baseado em chamadas encontradas nos arquivos citados. Não foram inspecionadas todas as definições SQL das RPCs de conjuração, o fluxo completo de edição de inventário ou o estado remoto. Não houve execução de SQL nem alteração funcional.
