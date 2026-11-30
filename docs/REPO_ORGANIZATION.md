@@ -179,3 +179,17 @@ O fluxo de conjuração da mesa chama RPCs distintas conforme o tipo de magia: `
 A criação de Mago em `mage-sheet-app.js` chama `criar_mago_ficha_original_v2` e envia `p_equipamentos` junto aos demais dados da ficha. Isso não equivale ao fluxo descrito no README para `finalizar_equipamento_inicial_srd`: o código inspecionado aponta para uma RPC de criação própria e não prova compra/kit pelo catálogo. O SQL de equipamento inicial, por sua vez, define `finalizar_equipamento_inicial_srd` e coluna `equipamento_inicial`; sua existência no repositório não confirma que seja chamada pela interface ativa nem que esteja aplicada remotamente.
 
 **Limite:** este rastreamento é parcial, baseado em chamadas encontradas nos arquivos citados. Não foram inspecionadas todas as definições SQL das RPCs de conjuração, o fluxo completo de edição de inventário ou o estado remoto. Não houve execução de SQL nem alteração funcional.
+
+
+## Definições SQL localizadas para conjuração e equipamento inicial — 29/11/2026
+
+A busca no snapshot versionado `docs/snapshots/remote_public_functions.sql` localizou definições para as RPCs de conjuração citadas no rastreamento anterior. O snapshot é evidência documental versionada, não consulta ao banco remoto atual.
+
+- `conjurar_magia_com_acao_srd_manual` valida autenticação e propriedade da ficha, obtém a campanha e, quando ela está em `COMBATE`, chama `consumir_acao_turno_srd(..., 'padrao')`; em seguida delega a resolução a `conjurar_magia_srd_manual`. A resposta inclui dados de combate/economia de ações durante combate.
+- `conjurar_magia_com_acao_srd_multialvo` segue o mesmo padrão de autorização/consumo de ação padrão em combate e delega a `conjurar_magia_srd_multialvo`. O snapshot também contém variantes `_v2` e `_v3`; não se deve presumir que sejam a variante chamada pelo frontend sem conferir o nome e os argumentos no ponto de chamada.
+- `conjurar_missil_magico_srd_manual` restringe a resolução ao identificador de Míssil Mágico, valida ficha/nível e resultados individuais de d4, calcula o dano e delega a `conjurar_missil_magico_srd`. A definição encontrada não consome ação por si só; a camada de chamada precisa ser verificada separadamente.
+- `finalizar_equipamento_inicial_srd` aceita método `pacote` ou `ouro`, valida itens contra `srd_equipment`, verifica custo contra riqueza inicial e grava em `srd_character_equipment`; os itens são inseridos inicialmente sem equipamento ativo. A função também grava o resumo de equipamento inicial na ficha. Isso comprova a lógica existente no snapshot, mas não que o frontend ativo a invoque nem que a definição esteja hoje aplicada remotamente.
+
+O snapshot consultado não contém uma definição com o nome exato `criar_mago_ficha_original_v2`; isso não prova ausência no banco atual ou em outro snapshot. A evidência localizada reforça que há lógica SQL de compra/pacote inicial e consumo de ação em combate, mas não resolve o alinhamento dessas rotinas com o fluxo vigente de ficha nem a implantação remota.
+
+**Limite desta rodada:** comparação entre chamadas frontend já registradas e definições presentes no snapshot documental. Não houve conexão/consulta ao Supabase, execução de SQL ou alteração funcional.
