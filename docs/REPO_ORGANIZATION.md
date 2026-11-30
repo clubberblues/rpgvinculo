@@ -1,8 +1,8 @@
-# Organização do repositório — inventário e plano seguro
+# Organização do repositório — histórico de auditoria e estado final
 
 ## Princípio
 
-Este documento registra a organização lógica da raiz sem mover arquivos. A aplicação publica páginas e recursos a partir de caminhos existentes; migrations e scripts SQL também podem ter dependências operacionais. Antes de mover qualquer arquivo, verificar referências no código, workflows, publicação e histórico de aplicação no Supabase.
+Os levantamentos datados abaixo preservam o histórico da auditoria inicial e suas conclusões à época. **Para a estrutura vigente, consulte a seção final “Estado final da organização física”.** A organização física foi aplicada seletivamente após comparar hashes, referências internas e contratos de CI/publicação. Páginas e recursos ativos continuam nos caminhos exigidos pela aplicação; SQL histórico e artefatos sem uso operacional foram arquivados, sem apagar conteúdo.
 
 ## Raiz — grupos identificados
 
