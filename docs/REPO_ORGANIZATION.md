@@ -319,3 +319,12 @@ O índice `docs/README.md` foi complementado com as duas referências de proveni
 A execução do GitHub Pages para o commit de fechamento `c972902b6580f733e6c68630658734b8b7eef3be` terminou com sucesso. O commit subsequente, que apenas adicionou as duas entradas ao índice (`2aec775e47ab2bc901e4cc6d2027c5cc773a2d2c`), disparou nova publicação; seu resultado será acompanhado separadamente. A validação bem-sucedida do commit anterior não deve ser atribuída automaticamente ao posterior.
 
 A organização documental está concluída. A raiz permanece estável por depender diretamente de publicação e empacotamento; os históricos SQL ficam preservados; e os documentos Markdown em `docs/` estão representados no índice. Não há mudança estrutural adicional que possa ser feita com segurança sem alterar contratos de caminho, descartar evidência histórica ou receber uma decisão explícita de arquivamento.
+
+
+## Arquivamento seletivo de cópias SQL idênticas — 30/11/2026
+
+A pedido do usuário, foi feita uma organização física conservadora: **26 dos 92 SQL que estavam na raiz** foram movidos para `archive/sql-root-duplicates/`. Cada um foi comparado pelo SHA do blob Git e é byte a byte idêntico a um arquivo em `supabase/migrations/`. O arquivo preserva a lista de pares e a orientação de não executar cópias arquivadas.
+
+Os 66 SQL restantes continuam na raiz porque não há substituto idêntico confirmado. Não foram apagados nem alterados conteúdos SQL; somente seus caminhos foram reorganizados. Referências históricas no README foram atualizadas para os caminhos arquivados. Nenhuma migration foi executada e o Supabase não foi alterado.
+
+A pasta `supabase/migrations/` permanece como repositório canônico de migrations versionadas. `archive/sql-root-duplicates/` é somente preservação de cópias redundantes da raiz.

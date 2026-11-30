@@ -74,6 +74,10 @@ Snapshots e inventários são registros de auditoria datados; não os trate como
 - [Fontes do compêndio D&D 3.5](../srd35_compendium_sources.md) — referências e proveniência do catálogo.
 - [Fontes de conjuração D&D 3.5](../srd35_spellcasting_sources.md) — referências específicas do sistema de magia.
 
+## Arquivos preservados e histórico
+
+- [Cópias SQL históricas da raiz](../archive/sql-root-duplicates/README.md) — 26 cópias byte a byte idênticas a migrations em `supabase/migrations/`, preservadas fora da raiz e não destinadas à execução.
+
 ## Histórico e snapshots
 
 - [Snapshots](snapshots/) — materiais preservados para referência histórica.
