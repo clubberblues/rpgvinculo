@@ -8,7 +8,7 @@ Este documento registra a organização lógica da raiz sem mover arquivos. A ap
 
 ### Aplicação web e recursos diretamente associados
 
-- Páginas: `index.html`, `lobby.html`, `mesa.html`, `ficha.html`, `ficha-original.html`, `dice.html`.
+- Páginas: `index.html`, `lobby.html`, `mesa.html`, `ficha.html`, `../archive/legacy-pages/ficha-original.html`, `dice.html`.
 - Implementação da ficha Mago: `mage-sheet-app.js`, `mage-sheet-core.js`.
 - Interface/estilos compartilhados e VTT: `friends-vtt-ui.js`, `mesa-theme.css`, `vinculo-ui.css`, `vinculo-ui.js`, `vtt-theme.css`.
 - Configuração de empacotamento: `capacitor.config.json`, `package.json`, `mobile-build-trigger.txt`.
@@ -36,7 +36,7 @@ A raiz contém migrations de várias áreas: segurança, papéis, iniciativa/mov
 
 ### Arquivos que exigem confirmação de uso
 
-- `lobby_atualizado.html`: indicado no README como legado e não sincronizado com `lobby.html`; manter até verificar referências externas e intenção de arquivamento.
+- `../archive/legacy-pages/lobby_atualizado.html`: indicado no README como legado e não sincronizado com `lobby.html`; manter até verificar referências externas e intenção de arquivamento.
 - `archive/release-artifacts/vinculo_dnd35_entrega (5).zip`: identificar conteúdo, origem e se é artefato reproduzível antes de arquivar ou remover.
 - `mobile-build-trigger.txt`: verificar qual workflow/serviço o consome antes de editar ou remover.
 - `supabase/manual_sql_archive/root-unversioned/vtt_dnd35_final_migration.sql` e demais SQL de raiz: preservar até reconciliação explícita com migrations e banco remoto.
@@ -56,9 +56,9 @@ Este inventário é baseado na listagem da raiz da branch `main`; não prova uso
 
 ## Resultado da busca de referências — 29/11/2026
 
-A busca de código do GitHub pela branch padrão não retornou ocorrências para `lobby_atualizado.html`, `mobile-build-trigger.txt`, `vinculo_dnd35_entrega` ou `supabase/manual_sql_archive/root-unversioned/vtt_dnd35_final_migration.sql`. Esse resultado é inconclusivo: a busca pode não indexar todos os arquivos, não cobre referências externas nem comprova o consumo por serviços de publicação. Portanto, nenhum dos quatro arquivos foi removido ou movido com base apenas nessa busca.
+A busca de código do GitHub pela branch padrão não retornou ocorrências para `../archive/legacy-pages/lobby_atualizado.html`, `mobile-build-trigger.txt`, `vinculo_dnd35_entrega` ou `supabase/manual_sql_archive/root-unversioned/vtt_dnd35_final_migration.sql`. Esse resultado é inconclusivo: a busca pode não indexar todos os arquivos, não cobre referências externas nem comprova o consumo por serviços de publicação. Portanto, nenhum dos quatro arquivos foi removido ou movido com base apenas nessa busca.
 
-O README da raiz confirma que `lobby_atualizado.html` é tratado como legado e que o pacote publicado utiliza caminhos da raiz. Também contém instruções e afirmações históricas de implantação; revisar e reconciliar esse conteúdo com o escopo atual antes de reescrevê-lo. A próxima ação segura é comparar os arquivos SQL da raiz com `supabase/migrations` por conteúdo e conferir os workflows de publicação/empacotamento.
+O README da raiz confirma que `../archive/legacy-pages/lobby_atualizado.html` é tratado como legado e que o pacote publicado utiliza caminhos da raiz. Também contém instruções e afirmações históricas de implantação; revisar e reconciliar esse conteúdo com o escopo atual antes de reescrevê-lo. A próxima ação segura é comparar os arquivos SQL da raiz com `supabase/migrations` por conteúdo e conferir os workflows de publicação/empacotamento.
 
 
 ## Reconciliação inicial dos SQL — 29/11/2026
@@ -282,11 +282,11 @@ A classificação abaixo é feita pelo nome e pelo papel aparente; ela organiza 
 
 A árvore Git recursiva da branch `main` foi consultada integralmente (1.272 entradas; sem truncamento). A raiz contém:
 
-- **Aplicação/publicação:** páginas `index.html`, `lobby.html`, `ficha.html`, `mesa.html`, `dice.html` e `ficha-original.html); scripts `mage-sheet-app.js`, `mage-sheet-core.js`, `friends-vtt-ui.js`, `vinculo-ui.js`; folhas de estilo; `package.json` e `capacitor.config.json`.
+- **Aplicação/publicação:** páginas `index.html`, `lobby.html`, `ficha.html`, `mesa.html`, `dice.html` e `../archive/legacy-pages/ficha-original.html); scripts `mage-sheet-app.js`, `mage-sheet-core.js`, `friends-vtt-ui.js`, `vinculo-ui.js`; folhas de estilo; `package.json` e `capacitor.config.json`.
 - **Arte e recursos:** capas de jogador, Mestre, monstros e mundo; `fundo-livro.png`; imagens da coruja.
 - **Documentação e especificações:** `README.md`, `PROJECT_CHARTER.md`, `DND35_RULE_ENGINE_ARCHITECTURE.md`, os dois planos da mesa, `srd35_compendium_sources.md` e `srd35_spellcasting_sources.md`.
 - **SQL:** 92 arquivos, classificados funcionalmente na seção anterior.
-- **Itens para confirmação:** `lobby_atualizado.html`, `mobile-build-trigger.txt` e `archive/release-artifacts/vinculo_dnd35_entrega (5).zip`. O arquivo legado, o gatilho de build e o pacote ZIP foram mantidos; ausência de referência encontrada por busca não prova ausência de consumidor externo.
+- **Itens para confirmação:** `../archive/legacy-pages/lobby_atualizado.html`, `mobile-build-trigger.txt` e `archive/release-artifacts/vinculo_dnd35_entrega (5).zip`. O arquivo legado, o gatilho de build e o pacote ZIP foram mantidos; ausência de referência encontrada por busca não prova ausência de consumidor externo.
 - **Diretórios especializados:** `.github/` (workflows), `docs/` (documentação e snapshots), `scripts/` (ferramentas de validação/empacotamento), `supabase/` (migrations e configuração do backend) e `tests/` (testes e fixtures).
 
 ### Decisão de estrutura
@@ -342,3 +342,18 @@ Os arquivos agora ficam organizados por função:
 - `supabase/manual_sql_archive/root-unversioned/`: SQL antes mantidos na raiz sem cópia idêntica nas migrations.
 - `supabase/verification/`: consultas e evidências de verificação.
 - `archive/sql-root-duplicates/`: cópias da raiz idênticas a migrations.
+
+
+## Estado final da organização física — 30/11/2026
+
+A organização seletiva foi aplicada na branch `main`, preservando conteúdos e atualizando as referências internas:
+
+- 26 SQL idênticos a migrations foram arquivados em `archive/sql-root-duplicates/`.
+- Os outros 66 SQL antes na raiz, sem cópia byte a byte em migrations, foram arquivados em `supabase/manual_sql_archive/root-unversioned/`.
+- O pacote ZIP antigo foi preservado em `archive/release-artifacts/`.
+- `lobby_atualizado.html` e `ficha-original.html` foram preservados em `archive/legacy-pages/`; os caminhos originais na raiz agora redirecionam para as cópias arquivadas. Os recursos relativos nas cópias foram ajustados para manter o acesso aos arquivos compartilhados da raiz.
+- Permanecem na raiz os pontos de entrada atuais da aplicação, recursos compartilhados, configurações e workflows, `README.md`, `PROJECT_CHARTER.md`, licença e documentos de referência ainda usados.
+
+A estrutura SQL agora separa migrations versionadas, SQL manual/histórico, verificações e cópias redundantes. Os scripts arquivados não são uma sequência executável nem evidência de que tenham sido aplicados. Nenhum arquivo foi apagado; nenhum SQL foi executado; o Supabase não foi alterado.
+
+A validação final deve confirmar a árvore, referências Markdown, sintaxe dos redirects e os workflows de publicação/validação. Arquivos mantidos na raiz por contrato de caminho não devem ser movidos sem atualizar e validar os consumidores.

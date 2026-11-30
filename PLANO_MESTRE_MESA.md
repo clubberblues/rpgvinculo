@@ -318,7 +318,7 @@ A continuidade do desenvolvimento foi formalizada em documentação versionada:
 - A mesa contém 87 nomes distintos de RPC, a ficha 12 e o lobby 10. Entre as três páginas foram identificados 100 nomes distintos; todos existem no schema public por nome. Assinaturas, grants, autorização e execução ponta a ponta ainda exigem validação.
 - A mesa contém 9 subscriptions Realtime identificadas estaticamente.
 - A interface de dados usa iframe e postMessage; o modo prepareRoll prepara a expressão e aguarda clique do usuário em “ROLAR AGORA”. A varredura não encontrou chamadas explícitas true,false que acionem a rolagem automaticamente.
-- lobby_atualizado.html diverge de lobby.html (4 RPCs contra 10 e catálogos legados); não é um espelho sincronizado no estado observado. dex.html não foi encontrado em main.
+- archive/legacy-pages/lobby_atualizado.html diverge de lobby.html (4 RPCs contra 10 e catálogos legados); não é um espelho sincronizado no estado observado. dex.html não foi encontrado em main.
 
 ### Diretriz de continuidade
 Não repetir auditorias já concluídas sem evidência de mudança. A próxima fase é reconciliar documentos históricos e completar o mapa de dependências, depois executar o roadmap por dependências e critérios de aceite. As correções funcionais seguem sujeitas a testes e não devem alterar dados reais de personagens/campanhas durante auditorias.
