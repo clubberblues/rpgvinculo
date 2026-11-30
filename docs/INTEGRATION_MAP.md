@@ -14,17 +14,17 @@ O fluxo é distribuído entre páginas independentes. Cada página inicializa se
 |---|---|---|
 | index.html | Entrada/autenticação e encaminhamento ao lobby | Inicializa cliente Supabase e consulta sessão; carrega vinculo-ui.js |
 | lobby.html | Listagem, criação/entrada em campanha e escolha/vínculo de ficha | 10 RPCs distintas e 10 referências .from(); carrega vinculo-ui.js |
-| lobby_atualizado.html | Arquivo legado com nome de espelho, mas conteúdo divergente do lobby atual | 4 RPCs distintas; lê também os catálogos legados spells/talents; não inclui vinculo-ui.js |
+| ../archive/legacy-pages/lobby_atualizado.html | Arquivo legado com nome de espelho, mas conteúdo divergente do lobby atual | 4 RPCs distintas; lê também os catálogos legados spells/talents; não inclui vinculo-ui.js |
 | ficha.html | Visualização e edição de personagem, progressão, equipamento, grimório e recursos | 12 RPCs distintas e 31 referências .from(); carrega vinculo-ui.js e comunica-se com o iframe de dados |
 | mesa.html | Orquestração da sessão: cena, tokens, turnos, combate, inventário, magias, condições, chat e log | 87 RPCs distintas, 27 referências .from(), 9 chamadas channel()/on(); carrega vinculo-ui.js |
 | dice.html | Interface visual de dados e retorno dos resultados ao documento pai | Sem chamadas .rpc() ou .from() detectadas; usa postMessage e carrega vinculo-ui.js |
 | dex.html | Não encontrado no caminho consultado na branch main | Confirmar se é arquivo local/antigo ou se foi descontinuado |
 
 ## Utilitário compartilhado
-O arquivo vinculo-ui.js (3.944 caracteres no snapshot) é um utilitário de interface para diálogos/entrada/confirmação, não um cliente de dados ou módulo de regras. index.html, lobby.html, ficha.html, mesa.html e dice.html o carregam; lobby_atualizado.html não o carrega.
+O arquivo vinculo-ui.js (3.944 caracteres no snapshot) é um utilitário de interface para diálogos/entrada/confirmação, não um cliente de dados ou módulo de regras. index.html, lobby.html, ficha.html, mesa.html e dice.html o carregam; ../archive/legacy-pages/lobby_atualizado.html não o carrega.
 
 ## Divergência do lobby legado
-A comparação estática encontrou lobby.html com 10 RPCs distintas e lobby_atualizado.html com 4; seis RPCs do lobby atual não aparecem no arquivo legado. O arquivo legado consulta spells/talents, enquanto o lobby atual consulta vinculo_spells/vinculo_talents e recursos SRD. Os arquivos também diferem em cerca de 30 mil caracteres e na inclusão de vinculo-ui.js. Portanto, lobby_atualizado.html **não é um espelho sincronizado** do lobby atual no HEAD observado. Não publicar nem editar como se fosse equivalente; primeiro decidir se deve ser removido, arquivado ou atualizado.
+A comparação estática encontrou lobby.html com 10 RPCs distintas e ../archive/legacy-pages/lobby_atualizado.html com 4; seis RPCs do lobby atual não aparecem no arquivo legado. O arquivo legado consulta spells/talents, enquanto o lobby atual consulta vinculo_spells/vinculo_talents e recursos SRD. Os arquivos também diferem em cerca de 30 mil caracteres e na inclusão de vinculo-ui.js. Portanto, ../archive/legacy-pages/lobby_atualizado.html **não é um espelho sincronizado** do lobby atual no HEAD observado. Não publicar nem editar como se fosse equivalente; primeiro decidir se deve ser removido, arquivado ou atualizado.
 
 ## Inventário de contratos RPC
 O [RPC_INVENTORY.md](RPC_INVENTORY.md) registra as 100 chamadas literais e 108 assinaturas públicas correspondentes, com flags de acesso e marcadores estáticos de guarda. A próxima etapa é cruzar argumentos/tipos do JavaScript com sobrecargas e validar os fluxos críticos.
@@ -109,7 +109,7 @@ Essa evidência estática é consistente com a decisão de não gerar automatica
 - Relacionar cada RPC às tabelas que lê/escreve e aos papéis autorizados.
 - Mapear as 9 subscriptions Realtime com evento, tabela, filtro e handler.
 - Identificar todas as fontes canônicas de CA, PV, ataque, dano, iniciativa e estado de turno.
-- Comparar lobby.html e lobby_atualizado.html para confirmar o papel do espelho.
+- Comparar lobby.html e ../archive/legacy-pages/lobby_atualizado.html para confirmar o papel do espelho.
 - Confirmar se dex.html é obsoleto ou apenas local.
 - Completar o grafo de dependências antes de propor extração de módulos.
 
@@ -325,9 +325,9 @@ Este contrato está confirmado por inspeção do frontend e das funções SQL. A
 ## Rotas e páginas candidatas a legado
 - index.html autentica e redireciona explicitamente para lobby.html.
 - lobby.html é a página ativa observada: 10 RPCs literais, incluindo entrada, seleção de ficha, configuração e exclusão de campanha.
-- lobby_atualizado.html existe (1.761 linhas), mas não é referenciada por index.html nem pelas páginas ativas. Tem somente 4 RPCs literais e ainda consulta os catálogos antigos public.spells/public.talents; sua navegação interna aponta para lobby.html.
+- ../archive/legacy-pages/lobby_atualizado.html existe (1.761 linhas), mas não é referenciada por index.html nem pelas páginas ativas. Tem somente 4 RPCs literais e ainda consulta os catálogos antigos public.spells/public.talents; sua navegação interna aponta para lobby.html.
 - dex.html não existe no HEAD atual do repositório (404).
-- Classificação: lobby_atualizado.html é candidato a arquivo legado/backup; dex.html é referência histórica ausente. Não apagar nem recriar nesta etapa.
+- Classificação: ../archive/legacy-pages/lobby_atualizado.html é candidato a arquivo legado/backup; dex.html é referência histórica ausente. Não apagar nem recriar nesta etapa.
 
 
 ## Storage e mídia

@@ -6,7 +6,7 @@ A ficha enviada em `mago.feiticeiro(2).html` é a interface canônica. A nova im
 
 ## Implementado
 
-- `ficha-original.html` preserva o modelo visual original e carrega `mage-sheet-core.js` e `mage-sheet-app.js`.
+- `../archive/legacy-pages/ficha-original.html` preserva o modelo visual original e carrega `mage-sheet-core.js` e `mage-sheet-app.js`.
 - O Lobby abre a ficha original depois da escolha de raça e classe para novos Magos; fichas existentes identificadas como Mago também abrem nesse modelo.
 - O núcleo novo coleta e hidrata os campos da ficha em um snapshot versionado. Rascunhos incompletos são recuperados e salvos localmente por usuário e raça.
 - A RPC transacional `criar_mago_ficha_original_v2` está aplicada no Supabase pelas migrations:
