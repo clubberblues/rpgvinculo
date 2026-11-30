@@ -37,7 +37,7 @@ A raiz contém migrations de várias áreas: segurança, papéis, iniciativa/mov
 ### Arquivos que exigem confirmação de uso
 
 - `lobby_atualizado.html`: indicado no README como legado e não sincronizado com `lobby.html`; manter até verificar referências externas e intenção de arquivamento.
-- `vinculo_dnd35_entrega (5).zip`: identificar conteúdo, origem e se é artefato reproduzível antes de arquivar ou remover.
+- `archive/release-artifacts/vinculo_dnd35_entrega (5).zip`: identificar conteúdo, origem e se é artefato reproduzível antes de arquivar ou remover.
 - `mobile-build-trigger.txt`: verificar qual workflow/serviço o consome antes de editar ou remover.
 - `supabase/manual_sql_archive/root-unversioned/vtt_dnd35_final_migration.sql` e demais SQL de raiz: preservar até reconciliação explícita com migrations e banco remoto.
 
@@ -286,7 +286,7 @@ A árvore Git recursiva da branch `main` foi consultada integralmente (1.272 ent
 - **Arte e recursos:** capas de jogador, Mestre, monstros e mundo; `fundo-livro.png`; imagens da coruja.
 - **Documentação e especificações:** `README.md`, `PROJECT_CHARTER.md`, `DND35_RULE_ENGINE_ARCHITECTURE.md`, os dois planos da mesa, `srd35_compendium_sources.md` e `srd35_spellcasting_sources.md`.
 - **SQL:** 92 arquivos, classificados funcionalmente na seção anterior.
-- **Itens para confirmação:** `lobby_atualizado.html`, `mobile-build-trigger.txt` e `vinculo_dnd35_entrega (5).zip`. O arquivo legado, o gatilho de build e o pacote ZIP foram mantidos; ausência de referência encontrada por busca não prova ausência de consumidor externo.
+- **Itens para confirmação:** `lobby_atualizado.html`, `mobile-build-trigger.txt` e `archive/release-artifacts/vinculo_dnd35_entrega (5).zip`. O arquivo legado, o gatilho de build e o pacote ZIP foram mantidos; ausência de referência encontrada por busca não prova ausência de consumidor externo.
 - **Diretórios especializados:** `.github/` (workflows), `docs/` (documentação e snapshots), `scripts/` (ferramentas de validação/empacotamento), `supabase/` (migrations e configuração do backend) e `tests/` (testes e fixtures).
 
 ### Decisão de estrutura
