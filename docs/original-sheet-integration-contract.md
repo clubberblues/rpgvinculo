@@ -1,6 +1,6 @@
 # Integração do modelo original de ficha — contrato de implementação
 
-Status: contrato de referência; implementação do Mago iniciada na branch feat/original-sheet-integration. A integração visual dos catálogos auxiliares está em andamento; validação ponta a ponta em navegador e round-trip completo permanecem pendentes.
+Status: contrato de decisões e requisitos. A implementação atual do Mago está descrita em `docs/MAGE_SHEET_REBUILD_STATUS.md`; este documento preserva decisões e critérios, mas seus itens de implementação/validação devem ser conferidos contra esse status antes de serem tratados como pendências atuais.
 
 ## Decisão de produto obrigatória
 
