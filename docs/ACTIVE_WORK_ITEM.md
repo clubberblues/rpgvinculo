@@ -1,3 +1,5 @@
+> **Arquivo histórico — 2026-11-29:** Este documento registra uma auditoria de locks/transações de novembro de 2026, não o trabalho ativo da ficha D&D 3.5. Não usar suas “próximas ações” como instruções atuais. Para o estado da ficha do Mago, consultar [MAGE_SHEET_REBUILD_STATUS.md](MAGE_SHEET_REBUILD_STATUS.md); para prioridades atuais, confirmar o escopo e o roadmap reconciliado. O conteúdo abaixo foi preservado como histórico.
+
 ## Atualização consolidada — 2026-11-09 (continuidade 2)
 
 - Run [42673548023](https://github.com/clubberblues/rpgvinculo/actions/runs/42673548023) concluiu **success** para o commit `502b47bc28b61ed7ed5c3dab181fee62c9f433ec`.
