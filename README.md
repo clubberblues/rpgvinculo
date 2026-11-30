@@ -1,3 +1,5 @@
+> **Aviso de organização — 2026-11-29:** Este README reúne instruções e fotografias operacionais históricas; não deve ser usado isoladamente como estado atual de implementação ou do Supabase. A reconciliação documental e os limites de segurança estão em [docs/REPO_ORGANIZATION.md](docs/REPO_ORGANIZATION.md). Em especial, afirmações sobre equipamento inicial, preparação/descanso de magias e migrations aplicadas precisam ser lidas como históricas até validação específica. Não execute SQL com base apenas neste README.
+
 # Vínculo — entrega D&D 3.5 SRD
 
 ## Engenharia e continuidade do projeto
