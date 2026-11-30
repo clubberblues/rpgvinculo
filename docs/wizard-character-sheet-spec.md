@@ -1,7 +1,9 @@
 # Especificação de ficha — Mago D&D 3.5
 
-**Status:** primeira ficha-modelo em definição e implementação  
+**Status:** especificação de produto/requisitos; não é retrato do estado atual do código.  
 **Escopo:** personagem Mago de nível 1–20, classe única, regras D&D 3.5.
+
+> A implementação atual do Mago está descrita em `MAGE_SHEET_REBUILD_STATUS.md`. Trechos que pressupõem reutilização do fluxo de `ficha.html` devem ser reconciliados com esse status antes de orientar mudanças.
 
 ## 1. Objetivo
 
