@@ -213,3 +213,13 @@ O frontend também consulta inventário de ficha e token por relações distinta
 A organização realizada é **lógica e documental**: inventário, agrupamento por função, dependências de publicação/CI, comparação de SQL por hash, referências locais, divergências do README e rastreamento parcial das rotas de ficha/equipamento/conjuração. Não houve reorganização física de diretórios, exclusão/arquivamento de arquivos, execução de SQL, alteração do Supabase ou teste de campanha real.
 
 A reorganização física permanece bloqueada por três evidências ausentes: finalidade operacional dos SQL da raiz sem par exato; confirmação do estado remoto das migrations/RPCs; e validação de referências externas/serviços para candidatos sem referência interna. Remover ou mover arquivos antes disso não seria uma conclusão segura. A lista de candidatos e os limites acima constituem o inventário de pendências, não uma autorização para apagá-los.
+
+## Conferência direta do Supabase remoto — 29/11/2026
+
+Foi consultado em modo somente leitura o projeto Supabase `Vinculo` (`grrgwxcagvvafdmzsmro`), que está ativo. A tabela `supabase_migrations.schema_migrations` contém **981 registros**, do primeiro versionamento `20261031160944` até `20261123004307`. Foram confirmados registros remotos para as migrations de textos de magias em português (`20261118020707`), conclusão da criação de ficha (`20261121022356`), grimório/preparação/idiomas livres (`20261121023852`), criação da ficha original do Mago v2 (`20261121215802`) e descrições de monstros em português (`20261123004307`).
+
+A consulta ao catálogo de funções confirmou no banco remoto as assinaturas atuais de `criar_mago_ficha_original_v2`, `conjurar_magia_com_acao_srd_manual`, `conjurar_missil_magico_srd_manual`, `conjurar_magia_com_acao_srd_multialvo_v3`, `finalizar_equipamento_inicial_srd` e `equipar_item_npc_vinculado_srd`. Isso elimina a incerteza anterior sobre a presença dessas rotinas no banco, mas não valida seu comportamento integral nem sua correspondência exata com cada arquivo SQL local.
+
+A listagem remota também confirma os catálogos SRD: 607 magias, 110 talentos, 1.021 equipamentos e 445 monstros; existem ainda tabelas de grimório, magias conhecidas e preparadas. A contagem de linhas, isoladamente, não atesta completude, qualidade de tradução ou estado de cada ficha.
+
+**Reconciliação:** o estado remoto já pode ser usado para comparar versões e objetos com o repositório. Ainda não foi feito o diff integral entre os 981 registros remotos e os arquivos locais de migration, nem verificada a finalidade dos SQL de raiz sem par exato. Nenhuma migration foi aplicada; nenhuma tabela, função ou dado foi alterado. As consultas desta seção foram somente leitura.
