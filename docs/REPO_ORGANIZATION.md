@@ -59,3 +59,14 @@ Este inventário é baseado na listagem da raiz da branch `main`; não prova uso
 A busca de código do GitHub pela branch padrão não retornou ocorrências para `lobby_atualizado.html`, `mobile-build-trigger.txt`, `vinculo_dnd35_entrega` ou `vtt_dnd35_final_migration.sql`. Esse resultado é inconclusivo: a busca pode não indexar todos os arquivos, não cobre referências externas nem comprova o consumo por serviços de publicação. Portanto, nenhum dos quatro arquivos foi removido ou movido com base apenas nessa busca.
 
 O README da raiz confirma que `lobby_atualizado.html` é tratado como legado e que o pacote publicado utiliza caminhos da raiz. Também contém instruções e afirmações históricas de implantação; revisar e reconciliar esse conteúdo com o escopo atual antes de reescrevê-lo. A próxima ação segura é comparar os arquivos SQL da raiz com `supabase/migrations` por conteúdo e conferir os workflows de publicação/empacotamento.
+
+
+## Reconciliação inicial dos SQL — 29/11/2026
+
+A listagem da branch `main` mostra 92 arquivos `.sql` na raiz e 693 arquivos em `supabase/migrations`. A comparação por nomes identificou diversos pares de raiz/migration com nomes equivalentes (por exemplo, segurança, economia de ações, iniciativa, catálogo e equipamento), mas também SQL raiz sem par de nome evidente e arquivos de carga `*_catalog_part_*.sql` que não aparecem como migrations com o mesmo nome.
+
+Isso não determina duplicidade de conteúdo nem estado de aplicação: nomes semelhantes podem conter ajustes diferentes, e arquivos de catálogo por partes podem ser fontes de carga. Não mover, apagar ou executar esses arquivos como parte da organização. A reconciliação correta exige comparar conteúdo/hash e identificar quais arquivos são fontes de carga, histórico de implantação ou migrations efetivamente registradas no banco.
+
+A pasta `.github/workflows` contém workflows de APK Android, validações de sintaxe da ficha e mesa, smoke check do Pages, testes PostgreSQL e validação estática. Antes de alterar caminhos da raiz, revisar os `paths` e comandos desses workflows, além do `capacitor.config.json` e dos imports das páginas.
+
+**Resultado desta rodada:** inventário e comparação nominal documentados; nenhuma alteração em código, SQL, banco ou caminhos de publicação.
