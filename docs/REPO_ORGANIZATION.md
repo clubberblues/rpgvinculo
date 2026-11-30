@@ -141,3 +141,10 @@ A comparação por SHA de blob foi detalhada em pares. Em cada linha, o arquivo 
 | `srd35_verify_recent_spells_migration.sql` | `supabase/migrations/20261101225238_srd35_verify_recent_spells.sql` |
 
 A tabela identifica duplicação byte a byte, não redundância operacional. A decisão sobre arquivar/remover qualquer cópia depende de referências, propósito histórico e confirmação do estado remoto do Supabase; esta etapa não executou SQL nem alterou arquivos de aplicação.
+
+
+## Divergências documentais a reconciliar antes de reorganizar — 29/11/2026
+
+A leitura do README identifica descrições operacionais que não devem ser tomadas como especificação vigente sem conferência: compra por catálogo e kits sugeridos no equipamento inicial; preparação de magias vinculada a descanso/reposição; controles de conjuração e consumo de ações no VTT; e várias afirmações de migrations “aplicadas”. Essas descrições podem refletir estados anteriores do produto e/ou do banco. O escopo atualmente confirmado para a ficha prioriza equipamento manual, preparação de magias conduzida pela narrativa e ausência de automação de descansos/limites de uso. Não alterei o README nesta etapa para evitar apagar histórico ou transformar intenção em estado implementado.
+
+Próxima verificação necessária antes de editar o README: confrontar cada afirmação com o código atualmente publicado, decisões/escopo vigente e estado remoto do Supabase. Separar explicitamente “histórico”, “implementado no código” e “confirmado no banco”. Nenhuma migration foi executada e nenhuma alteração de aplicação foi feita.
