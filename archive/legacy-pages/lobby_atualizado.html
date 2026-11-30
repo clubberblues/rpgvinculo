@@ -331,7 +331,7 @@ button,input,textarea,select{font-family:inherit}
 /* ============ GRIMÓRIO DE CRIAÇÃO D&D 3.5 ============ */
 #modal-criacao{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,5,5,.95);backdrop-filter:blur(8px)}
 #modal-criacao.ativo{display:flex}
-.grimorio-box{position:relative;width:min(1000px,95vw);height:min(85vh,850px);min-height:500px;display:flex;flex-direction:column;padding:clamp(24px,5vw,60px) clamp(20px,8vw,84px);color:#3b2a1a;background:#f5ecd6 url('fundo-livro.png') center/100% 100% no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.9);overflow:hidden}
+.grimorio-box{position:relative;width:min(1000px,95vw);height:min(85vh,850px);min-height:500px;display:flex;flex-direction:column;padding:clamp(24px,5vw,60px) clamp(20px,8vw,84px);color:#3b2a1a;background:#f5ecd6 url('../../fundo-livro.png') center/100% 100% no-repeat;box-shadow:0 20px 50px rgba(0,0,0,.9);overflow:hidden}
 .btn-fechar-grimorio{position:absolute;top:5%;right:7%;z-index:2;background:transparent;border:none;color:#6a3e22;font-size:28px;cursor:pointer}
 .grimorio-titulo{font-family:'Cinzel',serif;color:#4a1c1c;font-size:clamp(19px,3vw,27px);text-align:center;letter-spacing:1.5px;margin:0 38px 8px;border-bottom:2px solid #8a6a3a;padding-bottom:10px}
 .grimorio-subtitulo{text-align:center;color:#5a4a2f;font-style:italic;margin-bottom:16px}
@@ -1488,7 +1488,7 @@ button,input,textarea,select{font-family:inherit}
         var avatar = ch.retrato_url
           ? '<img src="' + escapeHtml(ch.retrato_url) + '" alt="Retrato de ' + escapeHtml(ch.nome || 'herói') + '">'
           : '<div class="avatar-placeholder" aria-hidden="true">👤</div>';
-        return '<div class="card-ficha-admin"><a href="ficha.html?char=' + encodeURIComponent(ch.id) + '" class="card-ficha-user">' + avatar +
+        return '<div class="card-ficha-admin"><a href="../../ficha.html?char=' + encodeURIComponent(ch.id) + '" class="card-ficha-user">' + avatar +
           '<div class="nome">' + escapeHtml(ch.nome || 'Sem Nome') + '</div><div class="info">' + escapeHtml(resumo) + '</div></a>' +
           '<button type="button" class="btn-excluir-ficha js-excluir-ficha" data-char-id="' + escapeHtml(ch.id) + '" data-char-name="' + escapeHtml(ch.nome || 'Sem Nome') + '" aria-label="Excluir ficha ' + escapeHtml(ch.nome || 'Sem Nome') + '">Excluir ficha</button></div>';
       }).join('');
