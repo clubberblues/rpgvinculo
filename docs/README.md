@@ -68,6 +68,12 @@ Snapshots e inventários são registros de auditoria datados; não os trate como
 - [Progresso](PROGRESS.md)
 - [Snapshot do consultor — 9 nov. 2026](ADVISOR_SNAPSHOT_2026-11-09.md)
 
+## Fontes e proveniência dos catálogos
+
+
+- [Fontes do compêndio D&D 3.5](../srd35_compendium_sources.md) — referências e proveniência do catálogo.
+- [Fontes de conjuração D&D 3.5](../srd35_spellcasting_sources.md) — referências específicas do sistema de magia.
+
 ## Histórico e snapshots
 
 - [Snapshots](snapshots/) — materiais preservados para referência histórica.
