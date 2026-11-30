@@ -237,3 +237,16 @@ A comparação programática dos **981 registros remotos** com os **693 arquivos
 Isso revela **drift significativo entre o histórico remoto e a pasta versionada**, mas não permite concluir que os 289 registros estejam “perdidos”, nem que os 3 arquivos locais devam ser aplicados: migrations podem ter sido registradas fora deste repositório, renomeadas/reversionadas, ou representar históricos diferentes. Aplicar os arquivos locais ausentes sem comparar seus SQL com o schema/estado remoto pode duplicar ou alterar objetos; reconstruir arquivos ausentes a partir de nomes também seria inseguro.
 
 **Pendência documental atualizada:** antes de reorganizar ou executar qualquer SQL, é necessário obter o conteúdo dos registros remotos sem arquivo correspondente e compará-lo semanticamente com os arquivos locais (incluindo os 3 sem registro por nome), além de classificar os 92 SQL da raiz. Nesta rodada, a comparação foi somente leitura; nenhum SQL foi executado e nenhum arquivo foi movido ou removido.
+
+
+## Análise dos três SQL locais sem registro remoto por nome — 29/11/2026
+
+Os três arquivos foram lidos e confrontados com o objeto remoto quando aplicável:
+
+- `20261104190000_dwarf_barbarian_n1_racial_movement_fixes.sql` redefine `public.srd35_deslocamento_personagem` com cálculo de carga, armadura, movimento acelerado e exceção de anão; também redefine funções de resistência/resolução de magia.
+- `20261104194500_dwarf_armor_load_classification.sql` redefine a mesma função de deslocamento, com classificação de armadura por categoria e bônus de monge/bárbaro.
+- `20261114100500_srd_equipment_toggle_column_grant.sql` concede UPDATE somente na coluna `equipado` para `authenticated`, mantendo a alteração de quantidade fora desse grant.
+
+A definição remota atual de `srd35_deslocamento_personagem` foi consultada somente para leitura. Ela contém, além do cálculo funcional, verificações de autenticação/autorização e tratamento de peso importado que não aparecem integralmente nesses arquivos locais. Portanto, os dois SQL de deslocamento são versões parciais/anteriores em relação ao objeto remoto; **não devem ser aplicados por repetição**. O grant de coluna foi identificado como alteração de privilégio; a presença remota do privilégio ainda precisa ser verificada diretamente antes de classificar esse arquivo como já refletido.
+
+**Decisão segura:** manter os três arquivos versionados, marcados como históricos/fora do registro remoto nominal, sem aplicar ou remover. A próxima reconciliação deve verificar o privilégio efetivo de `UPDATE(equipado)` e examinar os 92 SQL da raiz por categoria (migration histórica, carga de catálogo, auditoria/consulta ou artefato), preservando os caminhos enquanto houver consumidores não descartados.
