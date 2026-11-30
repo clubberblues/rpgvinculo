@@ -274,3 +274,39 @@ A classificação abaixo é feita pelo nome e pelo papel aparente; ela organiza 
 | Não classificado só pelo nome | `vtt_dnd35_final_migration.sql` | Revisar conteúdo e histórico de aplicação; o sufixo “final” não é evidência de estado final. |
 
 **Resultado:** os SQL da raiz estão agrupados por finalidade aparente para orientar a revisão. Não foi feita reorganização física, execução, exclusão ou alteração do banco. O próximo passo seguro é cruzar cada arquivo com referências textuais no repositório e com seu conteúdo, começando pelos grupos de auditoria/verificação e pelas cargas por partes, sem assumir que ausência de referência significa descarte seguro.
+
+
+## Fechamento da organização lógica — 29/11/2026
+
+### Inventário consolidado da raiz
+
+A árvore Git recursiva da branch `main` foi consultada integralmente (1.272 entradas; sem truncamento). A raiz contém:
+
+- **Aplicação/publicação:** páginas `index.html`, `lobby.html`, `ficha.html`, `mesa.html`, `dice.html` e `ficha-original.html); scripts `mage-sheet-app.js`, `mage-sheet-core.js`, `friends-vtt-ui.js`, `vinculo-ui.js`; folhas de estilo; `package.json` e `capacitor.config.json`.
+- **Arte e recursos:** capas de jogador, Mestre, monstros e mundo; `fundo-livro.png`; imagens da coruja.
+- **Documentação e especificações:** `README.md`, `PROJECT_CHARTER.md`, `DND35_RULE_ENGINE_ARCHITECTURE.md`, os dois planos da mesa, `srd35_compendium_sources.md` e `srd35_spellcasting_sources.md`.
+- **SQL:** 92 arquivos, classificados funcionalmente na seção anterior.
+- **Itens para confirmação:** `lobby_atualizado.html`, `mobile-build-trigger.txt` e `vinculo_dnd35_entrega (5).zip`. O arquivo legado, o gatilho de build e o pacote ZIP foram mantidos; ausência de referência encontrada por busca não prova ausência de consumidor externo.
+- **Diretórios especializados:** `.github/` (workflows), `docs/` (documentação e snapshots), `scripts/` (ferramentas de validação/empacotamento), `supabase/` (migrations e configuração do backend) e `tests/` (testes e fixtures).
+
+### Decisão de estrutura
+
+A organização foi concluída no nível de inventário, classificação, índice e regras de manutenção. **Não foi feita movimentação física de arquivos da raiz.** Isso é intencional, não uma pendência esquecida: os caminhos das páginas, scripts, estilos, imagens e gatilho de build são contratos consumidos por GitHub Pages, workflows, validação estática e empacotamento Capacitor. O histórico de SQL também é divergente em relação ao diretório de migrations e ao histórico remoto; mover ou eliminar cópias agora criaria uma falsa impressão de reconciliação operacional.
+
+Os 26 pares de SQL byte a byte idênticos permanecem preservados. Os outros 66 arquivos sem par idêntico também permanecem, pois incluem fontes de carga e scripts sem substituto equivalente. Nenhum dos 92 deve ser tratado como instrução de execução. A decisão de manter os SQL na raiz evita quebrar instruções históricas e conserva a rastreabilidade até que haja uma política explícita de arquivamento.
+
+### Validação após os commits documentais
+
+A API do GitHub Actions mostrou a execução mais recente de publicação do Pages na branch `main`, para o commit `44f74e5b9e00f85dab2ec6bef92bbba5b08a9f4b`, concluída com sucesso. Essa evidência confirma a publicação documental desse commit; não equivale à execução de todos os workflows de teste nem valida mudanças de aplicação, pois esta rodada alterou apenas documentação.
+
+### Regras permanentes de manutenção
+
+1. Novos documentos de engenharia, auditoria e decisões devem entrar em `docs/` e ser adicionados ao índice `docs/README.md`.
+2. A raiz deve permanecer reservada aos pontos de entrada da aplicação, recursos diretamente referenciados, arquivos de configuração essenciais e documentos-raiz que já tenham referências estáveis.
+3. Novos scripts SQL de implantação devem ser criados em `supabase/migrations/` com timestamp e nome descritivo. Scripts de carga, auditoria e consulta não devem ser misturados às migrations sem justificativa explícita.
+4. Não reaplicar SQL histórico da raiz. Confirmar primeiro o histórico remoto, os efeitos existentes e as permissões envolvidas.
+5. Antes de qualquer movimentação futura, atualizar todas as referências, workflows e scripts de empacotamento no mesmo conjunto de mudanças e executar as validações correspondentes.
+6. Manter os snapshots datados como evidência histórica; atualizar o estado atual em documentos próprios, sem reescrever auditorias passadas.
+7. A Constituição do Projeto em `PROJECT_CHARTER.md` prevalece sobre planos e instruções antigas; conflito de escopo deve ser registrado antes de qualquer alteração funcional.
+
+**Encerramento:** a estrutura está documentada e navegável, os arquivos têm classificação e critérios claros de manutenção, e os caminhos operacionais foram preservados. A organização física adicional fica deliberadamente condicionada a uma decisão específica sobre arquivamento de históricos, não sendo seguro inferi-la de uma auditoria documental.
