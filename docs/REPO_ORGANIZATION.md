@@ -193,3 +193,23 @@ A busca no snapshot versionado `docs/snapshots/remote_public_functions.sql` loca
 O snapshot consultado não contém uma definição com o nome exato `criar_mago_ficha_original_v2`; isso não prova ausência no banco atual ou em outro snapshot. A evidência localizada reforça que há lógica SQL de compra/pacote inicial e consumo de ação em combate, mas não resolve o alinhamento dessas rotinas com o fluxo vigente de ficha nem a implantação remota.
 
 **Limite desta rodada:** comparação entre chamadas frontend já registradas e definições presentes no snapshot documental. Não houve conexão/consulta ao Supabase, execução de SQL ou alteração funcional.
+
+
+## Rastreamento final das rotas de conjuração da mesa — 29/11/2026
+
+A conferência do handler de conjuração em `mesa.html` identificou os nomes efetivamente chamados pelo frontend:
+
+- Alvo único, exceto Míssil Mágico: `conjurar_magia_com_acao_srd_manual`, com personagem, magia, nível do espaço, alvo e resultados de rolagem.
+- Míssil Mágico: `conjurar_missil_magico_srd_manual`, com resultados individuais de dano.
+- Cura multialvo: `conjurar_magia_com_acao_srd_multialvo_v3`.
+- Outras resoluções multialvo: `conjurar_magia_dano_multialvo_srd` ou `conjurar_magia_efeitos_multialvo`, conforme classificação e regra de efeito.
+
+Após resposta bem-sucedida, o frontend pode atualizar a lista de magias preparadas, dados de combate e cena CBA quando esses campos vêm na resposta. A função `conjurar_magia_com_acao_srd_multialvo_v3` é, portanto, a variante específica de cura multialvo chamada pelo código observado; não se deve confundi-la com as variantes sem sufixo ou `_v2`.
+
+O frontend também consulta inventário de ficha e token por relações distintas e, no caso de NPC vinculado, consulta equipamento/instâncias da ficha de origem e chama `equipar_item_npc_vinculado_srd`. Isso documenta caminhos existentes na mesa, mas não valida o contrato completo de todas as RPCs, sua autorização no estado remoto ou o comportamento em produção.
+
+## Fechamento do escopo documental desta rodada
+
+A organização realizada é **lógica e documental**: inventário, agrupamento por função, dependências de publicação/CI, comparação de SQL por hash, referências locais, divergências do README e rastreamento parcial das rotas de ficha/equipamento/conjuração. Não houve reorganização física de diretórios, exclusão/arquivamento de arquivos, execução de SQL, alteração do Supabase ou teste de campanha real.
+
+A reorganização física permanece bloqueada por três evidências ausentes: finalidade operacional dos SQL da raiz sem par exato; confirmação do estado remoto das migrations/RPCs; e validação de referências externas/serviços para candidatos sem referência interna. Remover ou mover arquivos antes disso não seria uma conclusão segura. A lista de candidatos e os limites acima constituem o inventário de pendências, não uma autorização para apagá-los.
