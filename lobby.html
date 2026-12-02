@@ -569,14 +569,10 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     <button type="button" class="btn-fechar-grimorio dnd35-forge-close" id="btn-fechar-grimorio" aria-label="Fechar criação">×</button>
     <div id="grimorio-passo-1" class="grimorio-passo">
       <header class="dnd35-forge-intro">
-        <span>CRIAÇÃO DE PERSONAGEM · D&D 3.5 · ETAPA 01</span>
-        <h2 id="grimorio-titulo" class="grimorio-titulo">Escolha sua origem</h2>
-        <p>Sete povos. Sete heranças. Escolha um estandarte para revelar todos os detalhes técnicos da raça.</p>
+        <h2 id="grimorio-titulo" class="grimorio-titulo">Raças</h2>
       </header>
       <div class="dnd35-race-banners" id="lista-racas" aria-label="Selecione uma das sete raças"></div>
-      <aside class="dnd35-race-briefing" id="grimorio-raca-detalhe" aria-live="polite">
-        <div class="dnd35-race-empty"><span>✧</span><p>Selecione um estandarte para revelar o briefing completo da raça.</p></div>
-      </aside>
+      <aside class="dnd35-race-briefing" id="grimorio-raca-detalhe" aria-live="polite" hidden></aside>
       <div class="dnd35-race-footer">
         <span class="dnd35-race-step">ORIGEM <i>→</i> VOCAÇÃO <i>→</i> HERÓI</span>
         <button type="button" class="btn-iniciar-jornada dnd35-race-next" id="btn-prosseguir-classe" disabled>Avançar para classes <span>→</span></button>
@@ -1159,7 +1155,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     card.addEventListener('click',function(){
       var collection=tipo==='raca'?listaRacasGrimorio:listaClassesGrimorio;
       collection.querySelectorAll(tipo==='raca'?'.dnd35-race-banner':'.card-opcao').forEach(function(el){el.classList.toggle('is-selected',el===card);el.classList.toggle('selecionado',el===card);el.setAttribute('aria-pressed',el===card?'true':'false');});
-      if(tipo==='raca'){racaSelecionadaGrimorio=item;renderBriefingGrimorio(item,'raca',document.getElementById('grimorio-raca-detalhe'));botaoProsseguirClasse.disabled=false;definirStatusGrimorio('Raça selecionada. Avance para escolher sua classe.');}
+      if(tipo==='raca'){racaSelecionadaGrimorio=item;document.getElementById('grimorio-passo-1').classList.add('has-selection');document.getElementById('grimorio-raca-detalhe').hidden=false;renderBriefingGrimorio(item,'raca',document.getElementById('grimorio-raca-detalhe'));botaoProsseguirClasse.disabled=false;definirStatusGrimorio('Raça selecionada. Avance para escolher sua classe.');}
       else{classeSelecionadaGrimorio=item;renderBriefingGrimorio(item,'classe',document.getElementById('grimorio-classe-detalhe'));botaoIniciarJornada.disabled=!racaSelecionadaGrimorio;definirStatusGrimorio('Classe selecionada. Prossiga para criar a ficha.');}
     });
     return card;
@@ -1184,6 +1180,8 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     botaoProsseguirClasse.disabled = true;
     passoRacasGrimorio.hidden = false;
     passoClassesGrimorio.hidden = true;
+    document.getElementById('grimorio-passo-1').classList.remove('has-selection');
+    document.getElementById('grimorio-raca-detalhe').hidden = true;
     document.getElementById('grimorio-indicador-raca').classList.add('atual');
     document.getElementById('grimorio-indicador-classe').classList.remove('atual');
     renderBriefingGrimorio(null,'raca',document.getElementById('grimorio-raca-detalhe'));
@@ -2052,9 +2050,14 @@ function uploadCapaMesa(mesaId) {
 <script src="vinculo-ui.js"></script>
 
 <style id="dnd35-lobby-race-banners">
-#modal-criacao{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:rgba(5,6,8,.78)!important;backdrop-filter:blur(12px)}
-#modal-criacao .grimorio-box.dnd35-lobby-forge{position:relative;width:100vw;height:100dvh;max-width:none;max-height:none;min-height:0;margin:0;padding:clamp(22px,4vh,48px) clamp(16px,4vw,58px) 18px;border:0;border-radius:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:16px;color:#f5ecd9;background:radial-gradient(ellipse at 50% 15%,#49402f 0,#211e1a 43%,#090c10 100%)}
-#modal-criacao .grimorio-box.dnd35-lobby-forge:before{content:"";position:fixed;inset:-20px;z-index:0;pointer-events:none;background:linear-gradient(135deg,#0c1115d9,#2b241bd9),radial-gradient(ellipse at 20% 75%,#72604455,transparent 52%),radial-gradient(ellipse at 80% 25%,#53616a44,transparent 48%);filter:blur(12px)}
+#modal-criacao{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:rgba(5,6,8,.24)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#modal-criacao .grimorio-box.dnd35-lobby-forge{position:relative;width:100vw;height:100dvh;max-width:none;max-height:none;min-height:0;margin:0;padding:clamp(26px,5vh,58px) clamp(16px,4vw,58px) 24px;border:0;border-radius:0;overflow:auto;display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(22px,5vh,52px);color:#f5ecd9;background:transparent!important;box-shadow:none!important}
+#modal-criacao .grimorio-box.dnd35-lobby-forge:before{content:none!important}
+#modal-criacao #grimorio-passo-1{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,5vh,52px);width:100%}
+#modal-criacao #grimorio-passo-1 .dnd35-forge-intro{width:100%;padding:0;text-align:center}
+#modal-criacao #grimorio-passo-1 .dnd35-forge-intro h2{margin:0;color:#f3e6c9;font:700 clamp(28px,3.4vw,42px) Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 3px 18px #000}
+#modal-criacao #grimorio-raca-detalhe[hidden],#modal-criacao #grimorio-passo-1 .dnd35-race-footer{display:none}
+#modal-criacao #grimorio-passo-1.has-selection .dnd35-race-footer{display:flex}
 #modal-criacao .grimorio-box.dnd35-lobby-forge>*{position:relative;z-index:1}
 #modal-criacao .dnd35-forge-close{position:absolute;z-index:4;right:clamp(16px,3vw,38px);top:clamp(14px,2.5vw,30px);width:42px;height:42px;border:1px solid #c3a66c88;border-radius:50%;background:#090b0dcc;color:#f3dfb6;font-size:29px;line-height:1;cursor:pointer}
 #modal-criacao .dnd35-forge-close:hover{box-shadow:0 0 18px #e6c47b99;border-color:#f1d18c}
@@ -2062,8 +2065,8 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-forge-intro>span{color:#c6a96e;font:700 10px Cinzel,serif;letter-spacing:.22em}
 #modal-criacao .dnd35-forge-intro h2{margin:9px 0 5px;color:#f6e8c8;font:700 clamp(27px,4vw,42px) Cinzel,serif;text-shadow:0 4px 20px #000}
 #modal-criacao .dnd35-forge-intro p{margin:0;color:#c5bba8;font-size:14px}
-#modal-criacao .dnd35-race-banners{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.15vw,15px);align-items:stretch}
-#modal-criacao .dnd35-race-banner{position:relative;min-width:0;min-height:clamp(105px,13vw,172px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 6px;border:1px solid #9d8455aa;border-radius:2px 8px 2px 8px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(145deg,#4a3c2cdd,#171b1ddd 65%,#0d1114ee);box-shadow:0 12px 25px #0008;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
+#modal-criacao .dnd35-race-banners{width:min(100%,1500px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.25vw,18px);align-items:stretch}
+#modal-criacao .dnd35-race-banner{position:relative;min-width:0;min-height:clamp(155px,22vw,285px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 6px;border:1px solid #9d8455aa;border-radius:2px 8px 2px 8px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(145deg,#4a3c2cdd,#171b1ddd 65%,#0d1114ee);box-shadow:0 12px 25px #0008;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
 #modal-criacao .dnd35-race-banner:before{content:"";position:absolute;inset:5px;border:1px solid #d0b47b55;pointer-events:none}
 #modal-criacao .dnd35-race-banner:hover{transform:translateY(-5px);border-color:#e4c27c;filter:brightness(1.18)}
 #modal-criacao .dnd35-race-banner.is-selected{transform:translateY(-7px);border:2px solid #f1d18c;box-shadow:0 0 0 1px #f1d18c66,0 0 16px #e7c06caa,0 0 38px #e7c06c66,0 18px 30px #000b;filter:brightness(1.28)}
@@ -2099,7 +2102,7 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-class-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 #modal-criacao .dnd35-class-actions button{min-height:40px;padding:9px 16px}
 #modal-criacao .grimorio-footer{display:none}
-@media(max-width:760px){#modal-criacao .grimorio-box.dnd35-lobby-forge{justify-content:flex-start;padding:66px 16px 18px;gap:14px}#modal-criacao .dnd35-race-banners{display:flex;overflow-x:auto;gap:9px;padding:10px 3px 16px;scroll-snap-type:x mandatory}#modal-criacao .dnd35-race-banner{flex:0 0 112px;min-height:124px;scroll-snap-align:center}#modal-criacao .dnd35-race-banner-art{width:42px;height:42px}#modal-criacao .dnd35-race-banner-name{font-size:11px}#modal-criacao .dnd35-race-briefing{max-height:42vh}#modal-criacao .dnd35-race-briefing .grimorio-briefing-tags{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-criacao .dnd35-race-briefing .grimorio-info-list{grid-template-columns:1fr}#modal-criacao .dnd35-class-layout{grid-template-columns:1fr;overflow:auto}#modal-criacao .dnd35-class-layout .grimorio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#modal-criacao .grimorio-box.dnd35-lobby-forge{justify-content:flex-start;padding:66px 16px 18px;gap:14px}#modal-criacao .dnd35-race-banners{display:flex;overflow-x:auto;gap:9px;padding:10px 3px 16px;scroll-snap-type:x mandatory}#modal-criacao .dnd35-race-banner{flex:0 0 112px;min-height:160px;scroll-snap-align:center}#modal-criacao .dnd35-race-banner-art{width:42px;height:42px}#modal-criacao .dnd35-race-banner-name{font-size:11px}#modal-criacao .dnd35-race-briefing{max-height:42vh}#modal-criacao .dnd35-race-briefing .grimorio-briefing-tags{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-criacao .dnd35-race-briefing .grimorio-info-list{grid-template-columns:1fr}#modal-criacao .dnd35-class-layout{grid-template-columns:1fr;overflow:auto}#modal-criacao .dnd35-class-layout .grimorio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#modal-criacao .dnd35-race-banner{transition:none}}
 </style>
 </body>
