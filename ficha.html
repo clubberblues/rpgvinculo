@@ -3750,73 +3750,39 @@ function dnd35LanguageNormalize(value){
   }
   async function renderizarEscolhaInicialDND35(races,classes) {
     var root=document.getElementById('root');root.classList.add('dnd35-mode');
-    var raceOrder=['anao','elfo','gnomo','halfling','humano','meio-elfo','meio-orc'];
-    races=raceOrder.map(function(id){return races.find(function(r){return String(r.id)===id;});}).filter(Boolean);
     var selectedRace=RACE_ID&&races.some(function(x){return String(x.id)===String(RACE_ID);})?String(RACE_ID):'';
     var selectedClass=CLASS_ID&&classes.some(function(x){return String(x.id)===String(CLASS_ID);})?String(CLASS_ID):'';
     var stage='race';
-    var favored={anao:'Guerreiro',elfo:'Mago',gnomo:'Bardo',halfling:'Ladino',humano:'Qualquer uma', 'meio-elfo':'Qualquer uma','meio-orc':'Bárbaro'};
     function compactList(value){
-      if(Array.isArray(value))return value.map(function(x){return typeof x==='string'?x:(x&&(x.nome||x.name||x.id))||JSON.stringify(x);}).filter(Boolean).join(' · ');
+      if(Array.isArray(value))return value.map(function(x){return typeof x==='string'?x:(x&&(x.nome||x.name||x.id))||'';}).filter(Boolean).slice(0,5).join(' · ');
       if(value&&typeof value==='object')return Object.keys(value).map(function(k){return k+': '+value[k];}).join(' · ');
       return String(value||'');
     }
-    function technicalText(value){
-      var safe=esc(String(value||''));
-      safe=safe.replace(/^([^:]{2,64}:)/, '<b>$1</b>');
-      safe=safe.replace(/([+-]\s?\d+(?:\s?(?:m|metros|%|d\d+))?|\b\d+\s?\/\s?dia\b|\b\d+\s?vez(?:es)?\s?por\s?dia\b|\bCD\s?\d+(?:\s?\+\s?[^,;.]+)?)/gi,'<strong class="dnd35-race-value">$1</strong>');
-      return safe;
-    }
     function detailsFor(item,type){
       if(type==='race'){
-        var mods=dnd35Objeto(item.ajustes_atributos),modText=Object.keys(mods).length?Object.keys(mods).map(function(k){return k+' '+(Number(mods[k])>0?'+':'')+mods[k];}).join(' · '):'Nenhum ajuste racial';
-        var traits=Array.isArray(item.habilidades_raciais)?item.habilidades_raciais:(item.habilidades_raciais?[String(item.habilidades_raciais)]:[]);
-        var traitHtml=traits.map(function(t){return '<li>'+technicalText(typeof t==='string'?t:compactList(t))+'</li>';}).join('');
-        var languages=compactList(item.idiomas);
-        return '<div class="dnd35-race-briefing-grid">'+
-          '<section class="dnd35-race-fact"><small>AJUSTES DE ATRIBUTOS</small><strong>'+esc(modText)+'</strong></section>'+
-          '<section class="dnd35-race-fact"><small>TAMANHO</small><strong>'+esc(item.tamanho||'—')+'</strong></section>'+
-          '<section class="dnd35-race-fact"><small>DESLOCAMENTO BASE</small><strong>'+esc(item.deslocamento==null?'—':item.deslocamento+' m')+'</strong></section>'+
-          '<section class="dnd35-race-fact"><small>CLASSE FAVORECIDA</small><strong>'+esc(favored[String(item.id)]||'Conforme regras da raça')+'</strong></section>'+
-        '</div>'+
-        (item.briefing?'<p class="dnd35-race-lore">'+technicalText(item.briefing)+'</p>':'')+
-        '<section class="dnd35-race-traits"><h3>Traços raciais e benefícios</h3><ul>'+traitHtml+'</ul></section>'+
-        (languages?'<section class="dnd35-race-traits dnd35-race-language"><h3>Idiomas cadastrados</h3><p>'+technicalText(languages)+'</p></section>':'');
+        var mods=dnd35Objeto(item.ajustes_atributos),modText=Object.keys(mods).length?Object.keys(mods).map(function(k){return k+' '+(Number(mods[k])>0?'+':'')+mods[k];}).join(' · '):'Sem ajustes de atributo';
+        return '<p><b>Atributos:</b> '+esc(modText)+'</p><p><b>Tamanho:</b> '+esc(item.tamanho||'—')+' · <b>Deslocamento:</b> '+esc(item.deslocamento==null?'—':item.deslocamento+' m')+'</p><p><b>Características:</b> '+esc(compactList(item.habilidades_raciais)||'Consulte as características raciais na ficha.')+'</p><p><b>Idiomas:</b> '+esc(compactList(item.idiomas)||'Conforme as regras da raça.')+'</p>';
       }
       var prof=dnd35Objeto(item.dados_tecnicos).proficiencias||{};
       return '<p><b>Dado de vida:</b> d'+esc(item.dado_vida||'—')+'</p><p><b>Perícias por nível:</b> '+esc(item.pericias_por_nivel==null?'—':item.pericias_por_nivel)+'</p><p><b>Perícias de classe:</b> '+esc(compactList(item.pericias_classe)||'Consulte a ficha da classe.')+'</p><p><b>Proficiências:</b> '+esc(compactList(prof.armas)||'Conforme a classe')+'</p>';
     }
-    function makeClassCard(item){
-      var id=String(item.id),name=esc(item.nome||item.name||id),chosen=selectedClass;
-      return '<article class="dnd35-choice-card '+(chosen===id?'is-selected':'')+'" data-choice-card="class" data-choice-id="'+esc(id)+'"><div class="dnd35-choice-inner"><div class="dnd35-choice-face dnd35-choice-front"><div class="dnd35-choice-copy"><h3>'+name+'</h3><p>Habilidades, progressão e recursos de classe.</p></div><div class="dnd35-choice-actions"><button type="button" class="dnd35-choice-select" data-select-class="'+esc(id)+'">'+(chosen===id?'Selecionada':'Escolher')+'</button><button type="button" class="dnd35-choice-flip" data-flip-card>Visualizar</button></div></div><div class="dnd35-choice-face dnd35-choice-back"><div class="dnd35-choice-backhead"><h3>'+name+'</h3></div><div class="dnd35-choice-details">'+detailsFor(item,'class')+'</div><div class="dnd35-choice-actions"><button type="button" class="dnd35-choice-select" data-select-class="'+esc(id)+'">'+(chosen===id?'Selecionada':'Escolher')+'</button><button type="button" class="dnd35-choice-flip" data-flip-card>Voltar</button></div></div></div></article>';
+    function makeCard(item,type){
+      var id=String(item.id),name=esc(item.nome||item.name||id),isRace=type==='race',chosen=isRace?selectedRace:selectedClass;
+      return '<article class="dnd35-choice-card '+(chosen===id?'is-selected':'')+'" data-choice-card="'+type+'" data-choice-id="'+esc(id)+'"><div class="dnd35-choice-inner"><div class="dnd35-choice-face dnd35-choice-front"><div class="dnd35-choice-copy"><h3>'+name+'</h3><p>'+(isRace?'Origem, atributos e características raciais.':'Habilidades, progressão e recursos de classe.')+'</p></div><div class="dnd35-choice-actions"><button type="button" class="dnd35-choice-select" '+(isRace?'data-select-race':'data-select-class')+'="'+esc(id)+'">'+(chosen===id?'Selecionada':'Escolher')+'</button><button type="button" class="dnd35-choice-flip" data-flip-card>Visualizar</button></div></div><div class="dnd35-choice-face dnd35-choice-back"><div class="dnd35-choice-backhead"><h3>'+name+'</h3></div><div class="dnd35-choice-details">'+detailsFor(item,type)+'</div><div class="dnd35-choice-actions"><button type="button" class="dnd35-choice-select" '+(isRace?'data-select-race':'data-select-class')+'="'+esc(id)+'">'+(chosen===id?'Selecionada':'Escolher')+'</button><button type="button" class="dnd35-choice-flip" data-flip-card>Voltar</button></div></div></div></article>';
     }
-    function renderRaceStage(){
-      var chosen=races.find(function(x){return String(x.id)===String(selectedRace);});
-      root.innerHTML='<main class="dnd35-race-screen" aria-label="Escolha sua raça">'+
-        '<button type="button" class="dnd35-race-close" id="dnd35-race-close" aria-label="Fechar seleção">×</button>'+
-        '<header class="dnd35-race-intro"><span>CRIAÇÃO DE PERSONAGEM · 01</span><h1>Escolha sua origem</h1><p>Sete povos. Sete heranças. Escolha um estandarte para descobrir todos os seus traços raciais.</p></header>'+
-        '<nav class="dnd35-race-banners" aria-label="Sete raças">'+races.map(function(item){
-          var id=String(item.id),name=esc(item.nome||item.name||id);
-          return '<button type="button" class="dnd35-race-banner '+(selectedRace===id?'is-selected':'')+'" data-select-race="'+esc(id)+'" aria-pressed="'+(selectedRace===id?'true':'false')+'"><span class="dnd35-race-banner-art" aria-hidden="true"></span><span class="dnd35-race-banner-name">'+name+'</span><span class="dnd35-race-banner-mark" aria-hidden="true">✦</span></button>';
-        }).join('')+'</nav>'+
-        '<section class="dnd35-race-briefing '+(chosen?'has-selection':'')+'" id="dnd35-race-briefing" aria-live="polite">'+
-          (chosen?'<div class="dnd35-race-briefing-heading"><span>REGISTRO RACIAL · D&D 3.5</span><h2>'+esc(chosen.nome||chosen.name)+'</h2><p>Características, modificadores e benefícios da sua herança.</p></div>'+detailsFor(chosen,'race'):'<div class="dnd35-race-empty"><span>✧</span><p>Selecione um estandarte para revelar o briefing completo da raça.</p></div>')+
-        '</section>'+
-        '<footer class="dnd35-race-footer"><span class="dnd35-race-step">ORIGEM <i>→</i> VOCAÇÃO <i>→</i> HERÓI</span><button type="button" id="dnd35-next-stage" class="dnd35-race-next" '+(!selectedRace?'disabled':'')+'>Avançar para classes <span>→</span></button></footer>'+
-      '</main>';
-      root.querySelectorAll('[data-select-race]').forEach(function(button){button.addEventListener('click',function(){selectedRace=String(button.dataset.selectRace);RACE_ID=selectedRace;renderRaceStage();});});
-      document.getElementById('dnd35-race-close').addEventListener('click',function(){window.location.href='lobby.html';});
-      document.getElementById('dnd35-next-stage').addEventListener('click',function(){if(!selectedRace)return;stage='class';renderStage();});
-    }
-    function renderClassStage(){
-      var items=classes,chosen=selectedClass;
-      root.innerHTML='<div class="dnd35-page dnd35-selection-page"><header class="dnd35-header"><div><div class="dnd35-kicker">CRIAÇÃO DE PERSONAGEM · ETAPA 02</div><h1>Escolha sua classe</h1><p>Origem selecionada: <strong>'+esc((races.find(function(x){return String(x.id)===String(selectedRace);})||{}).nome||'Raça')+'</strong>. Agora escolha sua vocação.</p></div><button type="button" class="dnd35-link" id="dnd35-back-race">← Voltar às raças</button></header><section class="dnd35-selection-section"><div class="dnd35-selection-heading"><div><h2>Seu caminho</h2><p>Conheça as características da classe antes de avançar.</p></div><span class="dnd35-selection-count">'+items.length+' opções</span></div><div class="dnd35-choice-grid dnd35-class-grid">'+items.map(makeClassCard).join('')+'</div></section><footer class="dnd35-selection-footer"><p id="dnd35-selection-status" role="status" aria-live="polite">'+(chosen?'Classe selecionada.':'Nenhuma classe selecionada.')+'</p><div class="dnd35-selection-footer-actions"><button type="button" id="dnd35-next-stage" class="dnd35-save" '+(!chosen?'disabled':'')+'>Continuar para construir a ficha →</button></div></footer></div>';
-      root.querySelectorAll('[data-select-class]').forEach(function(button){button.addEventListener('click',function(){selectedClass=String(button.dataset.selectClass);CLASS_ID=selectedClass;renderClassStage();});});
+    function renderStage(){
+      var isRace=stage==='race',items=isRace?races:classes,chosen=isRace?selectedRace:selectedClass;
+      root.innerHTML='<div class="dnd35-page dnd35-selection-page"><header class="dnd35-header"><div><div class="dnd35-kicker">CRIAÇÃO DE PERSONAGEM</div><h1>'+(isRace?'Escolha sua raça':'Escolha sua classe')+'</h1><p>'+(isRace?'Defina primeiro a origem do personagem. Depois, as classes serão apresentadas em uma nova etapa.':'Agora escolha a classe que seguirá a origem selecionada: <strong>'+esc((races.find(function(x){return String(x.id)===String(selectedRace);})||{}).nome||'Raça')+'</strong>.')+'</p></div><a class="dnd35-link" href="lobby.html">Voltar ao Lobby</a></header><div class="dnd35-selection-progress"><span class="'+(isRace?'current':'done')+'">01 · RAÇA</span><i></i><span class="'+(!isRace?'current':'')+'">02 · CLASSE</span><i></i><span>03 · CONSTRUÇÃO</span><i></i><span>04 · CONCLUSÃO</span></div><section class="dnd35-selection-section"><div class="dnd35-selection-heading"><div><h2>'+(isRace?'Sua origem':'Seu caminho')+'</h2><p>'+(isRace?'Escolha uma raça. Use “Visualizar” para consultar suas características.':'Escolha uma classe. Use “Visualizar” para conhecer suas características e progressão.')+'</p></div><span class="dnd35-selection-count">'+items.length+' opções</span></div><div class="dnd35-choice-grid '+(isRace?'dnd35-race-grid':'dnd35-class-grid')+'">'+items.map(function(item){return makeCard(item,stage);}).join('')+'</div></section><footer class="dnd35-selection-footer"><p id="dnd35-selection-status" role="status" aria-live="polite">'+(chosen?'Seleção atual: '+esc((items.find(function(x){return String(x.id)===String(chosen);})||{}).nome||''):'Nenhuma opção selecionada.')+'</p><div class="dnd35-selection-footer-actions">'+(isRace?'':'<button type="button" id="dnd35-back-race" class="dnd35-stage-back">← Voltar às raças</button>')+'<button type="button" id="dnd35-next-stage" class="dnd35-save" '+(!chosen?'disabled':'')+'>'+(isRace?'Continuar para classes':'Continuar para construir a ficha')+' <span aria-hidden="true">→</span></button></div></footer></div>';
+      root.querySelectorAll('[data-select-race]').forEach(function(button){button.addEventListener('click',function(){selectedRace=String(button.dataset.selectRace);RACE_ID=selectedRace;renderStage();});});
+      root.querySelectorAll('[data-select-class]').forEach(function(button){button.addEventListener('click',function(){selectedClass=String(button.dataset.selectClass);CLASS_ID=selectedClass;renderStage();});});
       root.querySelectorAll('[data-flip-card]').forEach(function(button){button.addEventListener('click',function(){var card=button.closest('.dnd35-choice-card');if(card)card.classList.toggle('is-flipped');});});
-      document.getElementById('dnd35-back-race').addEventListener('click',function(){stage='race';renderStage();});
-      document.getElementById('dnd35-next-stage').addEventListener('click',function(){if(!selectedRace||!selectedClass)return;RACE_ID=selectedRace;CLASS_ID=selectedClass;carregarNovaFichaSRD35();});
+      var back=document.getElementById('dnd35-back-race');if(back)back.addEventListener('click',function(){stage='race';renderStage();});
+      document.getElementById('dnd35-next-stage').addEventListener('click',function(){
+        if(!chosen)return;
+        if(isRace){stage='class';renderStage();var section=root.querySelector('.dnd35-selection-section');if(section)section.scrollIntoView({behavior:'smooth',block:'start'});return;}
+        RACE_ID=selectedRace;CLASS_ID=selectedClass;carregarNovaFichaSRD35();
+      });
     }
-    function renderStage(){if(stage==='race')renderRaceStage();else renderClassStage();}
     renderStage();
   }
   async function carregarNovaFichaSRD35() {
@@ -4418,57 +4384,5 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at top,#2a1f14 0%
 .dnd35-inline-creation .dnd35-attack-panel{grid-column:1/-1}
 @media(max-width:760px){.dnd35-inline-creation>.dnd35-grid{display:contents!important}.dnd35-inline-creation>.dnd35-grid>section{width:100%}}
 </style>
-<style id="dnd35-header-name-field">.dnd35-inline-creation .dnd35-header .dnd35-name-input{display:block;width:min(100%,520px);min-height:42px;margin:6px 0 8px;padding:7px 10px;font:700 clamp(20px,3vw,28px) Cinzel,serif;letter-spacing:1px;color:#1a0f08!important;background:rgba(255,249,233,.92)!important;border:1px solid #b08d57!important}.dnd35-inline-creation .dnd35-header .dnd35-name-label{display:block;color:#f4d07a;font:700 9px Cinzel,serif;letter-spacing:1.2px;text-transform:uppercase}</style>
-<style id="dnd35-race-banner-selection">
-.dnd35-race-screen{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.2vh,26px);padding:clamp(22px,4vw,54px);overflow:hidden;color:#f5ecd9;background:radial-gradient(ellipse at 50% 18%,#4b402f 0,#201d19 42%,#0b0d0f 100%)}
-.dnd35-race-screen:before{content:"";position:absolute;inset:-24px;z-index:-1;background:linear-gradient(135deg,#0c1115d9,#2b241bd9),radial-gradient(ellipse at 20% 75%,#72604466,transparent 52%),radial-gradient(ellipse at 80% 25%,#53616a55,transparent 48%);filter:blur(12px);transform:scale(1.04)}
-.dnd35-race-close{position:absolute;right:clamp(16px,3vw,38px);top:clamp(14px,2.5vw,30px);width:42px;height:42px;border:1px solid #c3a66c88;border-radius:50%;background:#090b0dcc;color:#f3dfb6;font-size:29px;line-height:1;cursor:pointer;transition:all .2s}
-.dnd35-race-close:hover{color:#fff;box-shadow:0 0 18px #e6c47b99;border-color:#f1d18c}
-.dnd35-race-intro{text-align:center;padding:0 50px}
-.dnd35-race-intro>span,.dnd35-race-briefing-heading>span{color:#c6a96e;font:700 10px Cinzel,serif;letter-spacing:.22em}
-.dnd35-race-intro h1{margin:9px 0 5px;color:#f6e8c8;font:700 clamp(27px,4vw,42px) Cinzel,serif;text-shadow:0 4px 20px #000}
-.dnd35-race-intro p{margin:0;color:#c5bba8;font-size:14px;letter-spacing:.02em}
-.dnd35-race-banners{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.15vw,15px);align-items:stretch}
-.dnd35-race-banner{position:relative;min-width:0;min-height:clamp(105px,13vw,172px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 6px;border:1px solid #9d8455aa;border-radius:2px 8px 2px 8px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(145deg,#4a3c2cdd,#171b1ddd 65%,#0d1114ee);box-shadow:0 12px 25px #0008;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
-.dnd35-race-banner:before{content:"";position:absolute;inset:5px;border:1px solid #d0b47b55;pointer-events:none}
-.dnd35-race-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff2 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s}
-.dnd35-race-banner:hover{transform:translateY(-5px);border-color:#e4c27c;filter:brightness(1.18)}
-.dnd35-race-banner.is-selected{transform:translateY(-7px);border:2px solid #f1d18c;box-shadow:0 0 0 1px #f1d18c66,0 0 16px #e7c06caa,0 0 38px #e7c06c66,0 18px 30px #000b;filter:brightness(1.28)}
-.dnd35-race-banner.is-selected:after{transform:translateX(130%)}
-.dnd35-race-banner-art{display:block;width:clamp(38px,5vw,68px);height:clamp(38px,5vw,68px);border:1px dashed #c3a66b99;border-radius:50%;background:radial-gradient(circle,#d4b7781c,transparent 68%);box-shadow:inset 0 0 20px #d7b66c18}
-.dnd35-race-banner-name{position:relative;z-index:1;color:#f3e5c8;font:700 clamp(9px,1.05vw,14px) Cinzel,serif;text-align:center;line-height:1.25;overflow-wrap:anywhere;text-shadow:0 2px 5px #000}
-.dnd35-race-banner-mark{color:#c9a969;font-size:13px;opacity:.6}
-.dnd35-race-banner.is-selected .dnd35-race-banner-mark{opacity:1;text-shadow:0 0 10px #f4d88f}
-.dnd35-race-briefing{width:min(100%,1080px);min-height:120px;max-height:min(39vh,390px);overflow:auto;align-self:center;padding:0 clamp(4px,1vw,14px);scrollbar-color:#8c7449 #171717}
-.dnd35-race-briefing.has-selection{animation:dnd35-race-reveal .3s ease-out}
-@keyframes dnd35-race-reveal{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.dnd35-race-briefing-heading{text-align:center;margin-bottom:15px}
-.dnd35-race-briefing-heading h2{margin:5px 0;color:#f3d99e;font:700 clamp(21px,2.6vw,29px) Cinzel,serif}
-.dnd35-race-briefing-heading p{margin:0;color:#c6b99f;font-size:12px}
-.dnd35-race-empty{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#c8b998}
-.dnd35-race-empty span{color:#c6a96e;font-size:28px}
-.dnd35-race-empty p{font:italic 15px 'EB Garamond',serif}
-.dnd35-race-briefing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 15px}
-.dnd35-race-fact{padding:9px 10px;border-left:2px solid #c3a66b;background:linear-gradient(90deg,#c3a66b1c,transparent);min-width:0}
-.dnd35-race-fact small{display:block;margin-bottom:4px;color:#c6a96e;font:700 9px Cinzel,serif;letter-spacing:.1em}
-.dnd35-race-fact strong{display:block;color:#f4e7ca;font:700 14px 'EB Garamond',serif;overflow-wrap:anywhere}
-.dnd35-race-lore{color:#d4c6aa;font:italic 14px 'EB Garamond',serif;text-align:center;margin:8px auto 14px;max-width:900px}
-.dnd35-race-traits{margin:12px 0}
-.dnd35-race-traits h3{margin:0 0 7px;color:#e4c27c;font:700 12px Cinzel,serif;letter-spacing:.08em;text-transform:uppercase}
-.dnd35-race-traits ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 22px;margin:0;padding:0 0 0 18px}
-.dnd35-race-traits li,.dnd35-race-traits p{color:#e5dccb;font:13px/1.45 'EB Garamond',serif}
-.dnd35-race-traits li::marker{color:#c6a96e}
-.dnd35-race-traits b{color:#f0d49a}
-.dnd35-race-value{color:#f4cf78;font-weight:700;text-shadow:0 0 8px #d6a84c33}
-.dnd35-race-footer{width:min(100%,1080px);align-self:center;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:12px;border-top:1px solid #a58a5544}
-.dnd35-race-step{color:#b9a987;font:700 10px Cinzel,serif;letter-spacing:.12em}
-.dnd35-race-step i{padding:0 8px;color:#c6a96e;font-style:normal}
-.dnd35-race-next{min-height:44px;padding:10px 20px;border:1px solid #e2c27c;border-radius:3px;background:linear-gradient(180deg,#e5c985,#ae884c);color:#1a1711;font:700 11px Cinzel,serif;letter-spacing:.05em;cursor:pointer;box-shadow:0 5px 18px #0005;transition:filter .2s,transform .2s}
-.dnd35-race-next:not(:disabled):hover{filter:brightness(1.13);transform:translateY(-2px)}
-.dnd35-race-next:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed;box-shadow:none}
-@media(max-width:760px){.dnd35-race-screen{justify-content:flex-start;padding:66px 16px 20px;gap:15px}.dnd35-race-banners{overflow-x:auto;display:flex;gap:9px;padding:10px 3px 16px;scroll-snap-type:x mandatory}.dnd35-race-banner{flex:0 0 112px;min-height:124px;scroll-snap-align:center}.dnd35-race-banner-art{width:42px;height:42px}.dnd35-race-banner-name{font-size:11px}.dnd35-race-briefing{max-height:42vh}.dnd35-race-briefing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dnd35-race-traits ul{grid-template-columns:1fr}.dnd35-race-footer{align-items:flex-end}.dnd35-race-step{font-size:8px;letter-spacing:.05em}.dnd35-race-step i{padding:0 3px}}
-@media(max-width:420px){.dnd35-race-intro{padding:0 25px}.dnd35-race-intro p{font-size:12px}.dnd35-race-footer{gap:8px}.dnd35-race-next{padding:9px 12px;font-size:10px}.dnd35-race-step{max-width:125px;line-height:1.8}}
-@media(prefers-reduced-motion:reduce){.dnd35-race-banner,.dnd35-race-next,.dnd35-race-briefing.has-selection{transition:none;animation:none}}
-</style>
-</body>
+<style id="dnd35-header-name-field">.dnd35-inline-creation .dnd35-header .dnd35-name-input{display:block;width:min(100%,520px);min-height:42px;margin:6px 0 8px;padding:7px 10px;font:700 clamp(20px,3vw,28px) Cinzel,serif;letter-spacing:1px;color:#1a0f08!important;background:rgba(255,249,233,.92)!important;border:1px solid #b08d57!important}.dnd35-inline-creation .dnd35-header .dnd35-name-label{display:block;color:#f4d07a;font:700 9px Cinzel,serif;letter-spacing:1.2px;text-transform:uppercase}</style></body>
 </html>
