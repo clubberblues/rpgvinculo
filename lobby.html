@@ -1201,21 +1201,35 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     listaRacasGrimorio.replaceChildren();
     listaClassesGrimorio.replaceChildren();
     try {
-      var resultados = await Promise.all([
-        sb.from('srd_races').select('*').order('nome'),
-        sb.from('srd_classes').select('*').order('nome')
-      ]);
-      if (resultados[0].error) throw new Error('Raças: ' + resultados[0].error.message);
-      if (resultados[1].error) throw new Error('Classes: ' + resultados[1].error.message);
-      racasGrimorio = resultados[0].data || [];
-      classesGrimorio = resultados[1].data || [];
-      racasGrimorio.sort(function(a,b){var ia=["Anão","Elfo","Gnomo","Halfling","Humano","Meio-elfo","Meio-orc"].indexOf(a.nome),ib=["Anão","Elfo","Gnomo","Halfling","Humano","Meio-elfo","Meio-orc"].indexOf(b.nome);return (ia<0?99:ia)-(ib<0?99:ib);});
-      racasGrimorio.forEach(function(item) { listaRacasGrimorio.appendChild(criarCardGrimorio(item, 'raca')); });
-      classesGrimorio.forEach(function(item) { listaClassesGrimorio.appendChild(criarCardGrimorio(item, 'classe')); });
-      if (!racasGrimorio.length || !classesGrimorio.length) throw new Error('O catálogo de raças ou classes está vazio.');
+      // A seleção de raça não pode depender da disponibilidade do catálogo de classes.
+      var resultadoRacas = await sb.from('srd_races').select('*').order('nome');
+      if (resultadoRacas.error) throw new Error('Raças: ' + resultadoRacas.error.message);
+      racasGrimorio = resultadoRacas.data || [];
+      racasGrimorio.sort(function(a,b){
+        var ordem=["Anão","Elfo","Gnomo","Halfling","Humano","Meio-elfo","Meio-orc"];
+        var nomeA=String(a.nome||'').toLocaleLowerCase('pt-BR').replace('meio-','meio-');
+        var nomeB=String(b.nome||'').toLocaleLowerCase('pt-BR').replace('meio-','meio-');
+        var ia=ordem.findIndex(function(n){return n.toLocaleLowerCase('pt-BR')===nomeA;});
+        var ib=ordem.findIndex(function(n){return n.toLocaleLowerCase('pt-BR')===nomeB;});
+        return (ia<0?99:ia)-(ib<0?99:ib);
+      });
+      racasGrimorio.forEach(function(item){listaRacasGrimorio.appendChild(criarCardGrimorio(item,'raca'));});
+      if (!racasGrimorio.length) throw new Error('O catálogo de raças está vazio.');
       definirStatusGrimorio('Escolha uma raça para continuar.');
+
+      // O catálogo de classes é carregado em separado; uma falha nele não apaga as bandeiras.
+      try {
+        var resultadoClasses = await sb.from('srd_classes').select('*').order('nome');
+        if (resultadoClasses.error) throw new Error(resultadoClasses.error.message);
+        classesGrimorio = resultadoClasses.data || [];
+        classesGrimorio.forEach(function(item){listaClassesGrimorio.appendChild(criarCardGrimorio(item,'classe'));});
+        if (!classesGrimorio.length) throw new Error('O catálogo de classes está vazio.');
+      } catch (erroClasses) {
+        classesGrimorio = [];
+        definirStatusGrimorio('As raças estão disponíveis. O catálogo de classes precisa ser carregado novamente ao avançar.', true);
+      }
     } catch (err) {
-      definirStatusGrimorio('Não foi possível carregar o catálogo: ' + (err.message || err), true);
+      definirStatusGrimorio('Não foi possível carregar as raças: ' + (err.message || err), true);
     }
   }
 
@@ -2076,8 +2090,10 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-forge-intro>span{color:#c6a96e;font:700 10px Cinzel,serif;letter-spacing:.22em}
 #modal-criacao .dnd35-forge-intro h2{margin:9px 0 5px;color:#f6e8c8;font:700 clamp(27px,4vw,42px) Cinzel,serif;text-shadow:0 4px 20px #000}
 #modal-criacao .dnd35-forge-intro p{margin:0;color:#c5bba8;font-size:14px}
-#modal-criacao .dnd35-race-banners{width:min(100%,1500px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.25vw,18px);align-items:stretch}
-#modal-criacao .dnd35-race-banner{position:relative;isolation:isolate;min-width:0;min-height:clamp(170px,23vw,295px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 8px 22px;border:1px solid #c2a66b99;border-radius:2px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(155deg,#30291fc9,#111519d9 72%);box-shadow:0 8px 22px #0005;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
+#modal-criacao .dnd35-race-banners{position:relative;z-index:3;visibility:visible!important;opacity:1!important;filter:none!important;width:min(100%,1500px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.25vw,18px);align-items:stretch}
+#modal-criacao #grimorio-passo-1 .dnd35-forge-intro{align-self:stretch;width:100%;text-align:center!important}
+#modal-criacao #grimorio-passo-1 .dnd35-forge-intro h2{display:block;width:100%;text-align:center!important;border:0;padding:0;margin:0}
+#modal-criacao .dnd35-race-banner{position:relative;z-index:1;isolation:isolate;visibility:visible!important;opacity:1!important;filter:none;min-width:0;min-height:clamp(170px,23vw,295px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 8px 22px;border:1px solid #c2a66b99;border-radius:2px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(155deg,#30291fc9,#111519d9 72%);box-shadow:0 8px 22px #0005;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
 #modal-criacao .dnd35-race-banner:before{content:"";position:absolute;inset:5px;z-index:-1;border:1px solid #d5b97955;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);pointer-events:none}
 #modal-criacao .dnd35-race-banner:after{content:"";position:absolute;inset:0;z-index:-2;opacity:.22;background:radial-gradient(ellipse at 50% 20%,#d8bc7b55,transparent 68%)}
 #modal-criacao .dnd35-race-banner:hover{transform:translateY(-4px);border-color:#dfc17d;filter:brightness(1.12)}
