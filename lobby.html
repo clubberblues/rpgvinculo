@@ -1122,8 +1122,19 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       var raceKey=String(item.nome||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
       var favoredClass={'anao':'Guerreiro','elfo':'Mago','gnomo':'Bardo','halfling':'Ladino','humano':'Qualquer uma','meio-elfo':'Qualquer uma','meio-orc':'Bárbaro'}[raceKey];
       addRow(list,'Classe favorecida',favoredClass||'Conforme registro SRD');
-      addRow(list,'Idiomas',item.idiomas);
-      addRow(list,'Traços e benefícios raciais',item.habilidades_raciais);
+      var traits=Array.isArray(item.habilidades_raciais)?item.habilidades_raciais:[];
+      var languageTraits=traits.filter(function(line){return /^Idiomas?\s/i.test(String(line));});
+      var otherTraits=traits.filter(function(line){return !/^Idiomas?\s/i.test(String(line)) && !/^Classe favorecida:/i.test(String(line));});
+      function addTraitSection(parent,label,items){
+        if(!items.length)return;
+        var section=document.createElement('section');section.className='dnd35-race-trait-section';
+        var heading=document.createElement('h4');heading.textContent=label;section.appendChild(heading);
+        var ul=document.createElement('ul');ul.className='dnd35-race-trait-list';
+        items.forEach(function(line){var li=document.createElement('li');appendHighlighted(li,line);ul.appendChild(li);});
+        section.appendChild(ul);parent.appendChild(section);
+      }
+      addTraitSection(container,'Benefícios e traços raciais',otherTraits);
+      addTraitSection(container,'Idiomas',languageTraits);
       addRow(list,'Descrição completa',item.descricao);
       addRow(list,'Tamanho',item.tamanho);
       addRow(list,'Deslocamento base',item.deslocamento==null?'':item.deslocamento+' m');
@@ -2066,14 +2077,16 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-forge-intro h2{margin:9px 0 5px;color:#f6e8c8;font:700 clamp(27px,4vw,42px) Cinzel,serif;text-shadow:0 4px 20px #000}
 #modal-criacao .dnd35-forge-intro p{margin:0;color:#c5bba8;font-size:14px}
 #modal-criacao .dnd35-race-banners{width:min(100%,1500px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.25vw,18px);align-items:stretch}
-#modal-criacao .dnd35-race-banner{position:relative;min-width:0;min-height:clamp(155px,22vw,285px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 6px;border:1px solid #9d8455aa;border-radius:2px 8px 2px 8px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(145deg,#4a3c2cdd,#171b1ddd 65%,#0d1114ee);box-shadow:0 12px 25px #0008;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
-#modal-criacao .dnd35-race-banner:before{content:"";position:absolute;inset:5px;border:1px solid #d0b47b55;pointer-events:none}
-#modal-criacao .dnd35-race-banner:hover{transform:translateY(-5px);border-color:#e4c27c;filter:brightness(1.18)}
-#modal-criacao .dnd35-race-banner.is-selected{transform:translateY(-7px);border:2px solid #f1d18c;box-shadow:0 0 0 1px #f1d18c66,0 0 16px #e7c06caa,0 0 38px #e7c06c66,0 18px 30px #000b;filter:brightness(1.28)}
-#modal-criacao .dnd35-race-banner-art{display:block;width:clamp(38px,5vw,68px);height:clamp(38px,5vw,68px);border:1px dashed #c3a66b99;border-radius:50%;background:radial-gradient(circle,#d4b7781c,transparent 68%);box-shadow:inset 0 0 20px #d7b66c18}
-#modal-criacao .dnd35-race-banner-art img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-#modal-criacao .dnd35-race-banner-name{position:relative;z-index:1;color:#f3e5c8;font:700 clamp(9px,1.05vw,14px) Cinzel,serif;text-align:center;line-height:1.25;overflow-wrap:anywhere;text-shadow:0 2px 5px #000}
-#modal-criacao .dnd35-race-banner-mark{color:#c9a969;font-size:13px;opacity:.6}
+#modal-criacao .dnd35-race-banner{position:relative;isolation:isolate;min-width:0;min-height:clamp(170px,23vw,295px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 8px 22px;border:1px solid #c2a66b99;border-radius:2px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(155deg,#30291fc9,#111519d9 72%);box-shadow:0 8px 22px #0005;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .22s,border-color .22s,filter .22s,box-shadow .22s}
+#modal-criacao .dnd35-race-banner:before{content:"";position:absolute;inset:5px;z-index:-1;border:1px solid #d5b97955;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);pointer-events:none}
+#modal-criacao .dnd35-race-banner:after{content:"";position:absolute;inset:0;z-index:-2;opacity:.22;background:radial-gradient(ellipse at 50% 20%,#d8bc7b55,transparent 68%)}
+#modal-criacao .dnd35-race-banner:hover{transform:translateY(-4px);border-color:#dfc17d;filter:brightness(1.12)}
+#modal-criacao .dnd35-race-banner.is-selected{transform:translateY(-6px);border:1px solid #f0d28e;box-shadow:0 0 0 1px #f1d18c55,0 0 18px #e7c06c88,0 0 34px #e7c06c44,0 14px 24px #0008;filter:brightness(1.2)}
+#modal-criacao .dnd35-race-banner-art{position:relative;display:grid;place-items:center;width:100%;height:clamp(88px,12vw,158px);border:0;border-bottom:1px solid #c3a66b55;border-radius:0;background:linear-gradient(180deg,#0b0d10aa,#29221644);box-shadow:none}
+#modal-criacao .dnd35-race-banner-art:empty:after{content:"✧";color:#d5b979aa;font:clamp(34px,5vw,58px) Cinzel,serif;text-shadow:0 0 18px #d5b97955}
+#modal-criacao .dnd35-race-banner-art img{width:100%;height:100%;object-fit:cover;border-radius:0;opacity:.92}
+#modal-criacao .dnd35-race-banner-name{position:relative;z-index:1;color:#f3e5c8;font:700 clamp(10px,1.05vw,14px) Cinzel,serif;text-align:center;line-height:1.25;overflow-wrap:anywhere;text-shadow:0 2px 5px #000;letter-spacing:.06em}
+#modal-criacao .dnd35-race-banner-mark{position:absolute;bottom:13px;color:#c9a969;font-size:11px;opacity:.55}
 #modal-criacao .dnd35-race-banner.is-selected .dnd35-race-banner-mark{opacity:1;text-shadow:0 0 10px #f4d88f}
 #modal-criacao .dnd35-race-briefing{width:min(100%,1080px);min-height:112px;max-height:min(43vh,420px);overflow:auto;align-self:center;padding:0 clamp(4px,1vw,14px);scrollbar-color:#8c7449 #171717}
 #modal-criacao .dnd35-race-empty{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#c8b998}
@@ -2089,6 +2102,12 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-race-briefing .grimorio-info-row strong{color:#e4c27c;font:700 11px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase}
 #modal-criacao .dnd35-race-briefing .grimorio-info-row span{color:#e5dccb;font:13px/1.5 'EB Garamond',serif;white-space:pre-line;overflow-wrap:anywhere}
 #modal-criacao .dnd35-race-briefing .grimorio-info-row span strong{color:#f4cf78;font-weight:700}
+#modal-criacao .dnd35-race-trait-section{margin:16px 0 12px}
+#modal-criacao .dnd35-race-trait-section h4{margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid #c3a66b66;color:#e7ca8a;font:700 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase}
+#modal-criacao .dnd35-race-trait-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px;margin:0;padding:0;list-style:none}
+#modal-criacao .dnd35-race-trait-list li{position:relative;padding:6px 8px 6px 17px;border-left:1px solid #c3a66b66;color:#e7dece;font:14px/1.45 'EB Garamond',serif}
+#modal-criacao .dnd35-race-trait-list li:before{content:"✦";position:absolute;left:0;top:8px;color:#c9aa6d;font-size:8px}
+#modal-criacao .dnd35-race-trait-list li strong{color:#f4cf78;font-weight:700}
 #modal-criacao .dnd35-race-footer{width:min(100%,1080px);align-self:center;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:12px;border-top:1px solid #a58a5544}
 #modal-criacao .dnd35-race-step{color:#b9a987;font:700 10px Cinzel,serif;letter-spacing:.12em}
 #modal-criacao .dnd35-race-step i{padding:0 8px;color:#c6a96e;font-style:normal}
@@ -2102,7 +2121,7 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-class-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 #modal-criacao .dnd35-class-actions button{min-height:40px;padding:9px 16px}
 #modal-criacao .grimorio-footer{display:none}
-@media(max-width:760px){#modal-criacao .grimorio-box.dnd35-lobby-forge{justify-content:flex-start;padding:66px 16px 18px;gap:14px}#modal-criacao .dnd35-race-banners{display:flex;overflow-x:auto;gap:9px;padding:10px 3px 16px;scroll-snap-type:x mandatory}#modal-criacao .dnd35-race-banner{flex:0 0 112px;min-height:160px;scroll-snap-align:center}#modal-criacao .dnd35-race-banner-art{width:42px;height:42px}#modal-criacao .dnd35-race-banner-name{font-size:11px}#modal-criacao .dnd35-race-briefing{max-height:42vh}#modal-criacao .dnd35-race-briefing .grimorio-briefing-tags{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-criacao .dnd35-race-briefing .grimorio-info-list{grid-template-columns:1fr}#modal-criacao .dnd35-class-layout{grid-template-columns:1fr;overflow:auto}#modal-criacao .dnd35-class-layout .grimorio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#modal-criacao .grimorio-box.dnd35-lobby-forge{justify-content:flex-start;padding:66px 16px 18px;gap:14px}#modal-criacao .dnd35-race-banners{display:flex;overflow-x:auto;gap:9px;padding:10px 3px 16px;scroll-snap-type:x mandatory}#modal-criacao .dnd35-race-banner{flex:0 0 112px;min-height:160px;scroll-snap-align:center}#modal-criacao .dnd35-race-banner-art{width:42px;height:42px}#modal-criacao .dnd35-race-banner-name{font-size:11px}#modal-criacao .dnd35-race-briefing{max-height:42vh}#modal-criacao .dnd35-race-briefing .grimorio-briefing-tags{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-criacao .dnd35-race-briefing .grimorio-info-list{grid-template-columns:1fr}#modal-criacao .dnd35-race-trait-list{grid-template-columns:1fr}#modal-criacao .dnd35-class-layout{grid-template-columns:1fr;overflow:auto}#modal-criacao .dnd35-class-layout .grimorio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#modal-criacao .dnd35-race-banner{transition:none}}
 </style>
 </body>
