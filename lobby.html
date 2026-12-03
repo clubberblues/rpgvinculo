@@ -1962,16 +1962,16 @@ function uploadCapaMesa(mesaId) {
   botaoProsseguirClasse.addEventListener('click', function() {
     if(!racaSelecionadaGrimorio)return;
     passoRacasGrimorio.hidden=true;passoClassesGrimorio.hidden=false;botaoIniciarJornada.disabled=!classeSelecionadaGrimorio;
-    document.getElementById('grimorio-indicador-raca').classList.remove('atual');
-    document.getElementById('grimorio-indicador-classe').classList.add('atual');
+    if(document.getElementById('grimorio-indicador-raca')) document.getElementById('grimorio-indicador-raca').classList.remove('atual');
+    if(document.getElementById('grimorio-indicador-classe')) document.getElementById('grimorio-indicador-classe').classList.add('atual');
     document.getElementById('grimorio-raca-escolhida').textContent='Raça selecionada: '+racaSelecionadaGrimorio.nome;
     definirStatusGrimorio('Agora compare as classes e leia o briefing completo antes de escolher.');
   });
   document.getElementById('btn-voltar-racas').addEventListener('click', function() {
     passoClassesGrimorio.hidden=true;passoRacasGrimorio.hidden=false;classeSelecionadaGrimorio=null;
     botaoIniciarJornada.disabled=true;
-    document.getElementById('grimorio-indicador-raca').classList.add('atual');
-    document.getElementById('grimorio-indicador-classe').classList.remove('atual');
+    if(document.getElementById('grimorio-indicador-raca')) document.getElementById('grimorio-indicador-raca').classList.add('atual');
+    if(document.getElementById('grimorio-indicador-classe')) document.getElementById('grimorio-indicador-classe').classList.remove('atual');
     definirStatusGrimorio('Você pode trocar a raça ou rever suas características.');
   });
   botaoIniciarJornada.addEventListener('click', iniciarJornadaDnd35);
