@@ -1212,8 +1212,11 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     passoClassesGrimorio.hidden = true;
     document.getElementById('grimorio-passo-1').classList.remove('has-selection');
     document.getElementById('grimorio-raca-detalhe').hidden = true;
-    document.getElementById('grimorio-indicador-raca').classList.add('atual');
-    document.getElementById('grimorio-indicador-classe').classList.remove('atual');
+    // Os indicadores de progresso foram removidos do novo layout; não bloquear a abertura por IDs inexistentes.
+    var indicadorRaca=document.getElementById('grimorio-indicador-raca');
+    var indicadorClasse=document.getElementById('grimorio-indicador-classe');
+    if(indicadorRaca) indicadorRaca.classList.add('atual');
+    if(indicadorClasse) indicadorClasse.classList.remove('atual');
     renderBriefingGrimorio(null,'raca',document.getElementById('grimorio-raca-detalhe'));
     renderBriefingGrimorio(null,'classe',document.getElementById('grimorio-classe-detalhe'));
     definirStatusGrimorio('Consultando raças e classes do compêndio…');
