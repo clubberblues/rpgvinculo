@@ -1350,7 +1350,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     }
     var nomeClasse = String(classeSelecionadaGrimorio.nome || classeSelecionadaGrimorio.class_key || classeSelecionadaGrimorio.id).toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
     if (!nomeClasse.includes('mago') && !nomeClasse.includes('wizard')) {
-      alert('A nova ficha original está sendo implementada primeiro para Mago. As demais classes serão migradas depois.');
+      definirStatusGrimorio('A seleção e os briefings das 11 classes estão disponíveis. A ficha original, por enquanto, está integrada apenas ao Mago; as fichas das demais classes exigem implementação própria.', true);
       return;
     }
     var destino = new URL('ficha-original.html', window.location.href);
