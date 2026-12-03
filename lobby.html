@@ -1151,7 +1151,14 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       companheiro_animal:{title:'Companheiro animal',columns:[['class_level','Nível'],['nivel_efetivo_druida','Nível efetivo de druida'],['dv_adicionais','DV adicionais'],['armadura_natural_adicional','Armadura natural'],['bonus_forca_destreza','Bônus FOR/DES'],['truques_adicionais','Truques bônus'],['habilidades_especiais','Habilidades']]},
       montaria_especial:{title:'Montaria especial',columns:[['class_level','Nível'],['dv_adicionais','DV adicionais'],['armadura_natural_adicional','Armadura natural'],['bonus_forca','Bônus de Força'],['inteligencia','Inteligência'],['habilidades_especiais','Habilidades']]},
       familiar:{title:'Familiar arcano',columns:[['class_level','Nível de classe'],['armadura_natural_adicional','Armadura natural'],['inteligencia','Inteligência'],['habilidades_especiais','Habilidades']]},
-      grimorio_arcano:{title:'Evolução do grimório',columns:[['class_level','Nível de mago'],['novas_magias_no_nivel','Novas magias'],['conteudo_inicial','Conteúdo inicial / regra']] }
+      grimorio_arcano:{title:'Evolução do grimório',columns:[['class_level','Nível de mago'],['novas_magias_no_nivel','Novas magias'],['conteudo_inicial','Conteúdo inicial / regra']]},
+      furia:{title:'Fúria',columns:[['class_level','Nível'],['usos_por_dia','Usos por dia'],['bonus_forca_constituicao','Bônus FOR/CON'],['bonus_vontade_moral','Bônus de Vontade'],['penalidade_ca','Penalidade na CA'],['duracao','Duração'],['observacao','Evolução']]},
+      musica_de_bardo:{title:'Música de bardo',columns:[['class_level','Nível'],['usos_por_dia','Usos por dia'],['inspirar_coragem_bonus','Inspirar coragem'],['observacao','Regra']]},
+      ataque_furtivo:{title:'Ataque furtivo e sentido para armadilhas',columns:[['class_level','Nível'],['dano_adicional_d6','Ataque furtivo'],['sentido_para_armadilhas','Sentido para armadilhas'],['habilidades_especiais_conquistadas','Habilidades especiais acumuladas']]},
+      progressao_monge:{title:'Técnicas do monge',columns:[['class_level','Nível'],['dano_desarmado_medio','Dano desarmado (Médio)'],['bonus_ataque_rajada','BBA na rajada'],['bonus_ca_sem_armadura','Bônus de CA'],['deslocamento_adicional_metros','Deslocamento adicional'],['queda_lenta','Queda lenta'],['ataque_ki','Ataque ki']]},
+      forma_selvagem:{title:'Forma selvagem',columns:[['class_level','Nível'],['usos_diarios','Usos diários'],['tamanho_maximo_animal','Tamanho animal'],['forma_vegetal','Forma vegetal'],['usos_elemental_diarios','Forma elemental / dia'],['tamanho_maximo_elemental','Tamanho elemental']]},
+      inimigo_predileto:{title:'Inimigo predileto',columns:[['class_level','Nível'],['quantidade_escolhida','Inimigos escolhidos'],['nova_escolha_neste_nivel','Nova escolha neste nível'],['bonus_adicional_a_inimigo_anterior','Aumento em inimigo anterior']]},
+      recursos_paladino:{title:'Recursos do paladino',columns:[['class_level','Nível'],['destruir_o_mal_usos_diarios','Destruir o Mal / dia'],['remover_doenca_usos_semanais','Remover Doença / semana'],['curar_pelas_maos','Curar pelas mãos']]}
     };
     Object.keys(definitions).forEach(function(key){
       var rows=levels.filter(function(level){return level.special_tracks&&level.special_tracks[key];});
@@ -1173,6 +1180,8 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
           var td=document.createElement('td'),field=col[0];
           if(field==='class_level'){var th=document.createElement('th');th.scope='row';th.textContent=String(level.class_level);tr.appendChild(th);return;}
           var value=data[field];
+          if(key==='ataque_furtivo'&&field==='dano_adicional_d6'&&value!==null&&value!==undefined)value='+'+value+'d6';
+          if(key==='ataque_furtivo'&&field==='sentido_para_armadilhas'&&Number(value)>0)value='+'+value;
           td.textContent=value===null||value===undefined||value===''?'—':String(value);
           tr.appendChild(td);
         });
