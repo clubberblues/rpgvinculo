@@ -1120,7 +1120,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
   function formatarTrilhasProgressao(trilhas) {
     if(!trilhas||typeof trilhas!=='object')return '';
     var nomes={companheiro_animal:'Companheiro animal',montaria_especial:'Montaria especial',familiar:'Familiar arcano',grimorio_arcano:'Grimório arcano',espacos_de_dominio_por_circulo:'Espaços de domínio'};
-    var campos={nivel_efetivo_druida:'Nível efetivo de druida',dv_adicionais:'Dados de Vida adicionais',armadura_natural_adicional:'Bônus de armadura natural',bonus_forca_destreza:'Bônus de Força/Destreza',bonus_forca:'Bônus de Força',truques_adicionais:'Truques adicionais',habilidades_especiais:'Habilidades',inteligencia:'Inteligência',observacao:'Observação',novas_magias_no_nivel:'Novas magias neste nível',conteudo_inicial:'Conteúdo inicial do grimório',regra:'Regra',espacos_de_dominio_por_circulo:'Espaços de domínio',nota:'Nota'};
+    var campos={nivel_efetivo_druida:'Nível efetivo de druida',dv_adicionais:'Dados de Vida adicionais',armadura_natural_adicional:'Bônus de armadura natural',bonus_forca_destreza:'Bônus de Força/Destreza',bonus_forca:'Bônus de Força',truques_adicionais:'Truques adicionais',habilidades_especiais:'Habilidades',inteligencia:'Inteligência do familiar',observacao:'Observação',novas_magias_no_nivel:'Novas magias neste nível',conteudo_inicial:'Conteúdo inicial do grimório',regra:'Regra',espacos_de_dominio_por_circulo:'Espaços de domínio',nota:'Nota'};
     return Object.keys(trilhas).map(function(key){
       var valor=trilhas[key],titulo=nomes[key]||key.replace(/_/g,' ');
       if(valor&&typeof valor==='object'){
