@@ -1204,13 +1204,14 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     var card=document.createElement('button');card.type='button';
     card.className='dnd35-race-banner';
     card.dataset.id=String(item.id);
+    card.setAttribute('aria-pressed','false');
     var art=document.createElement('span');art.className='dnd35-race-banner-art';art.setAttribute('aria-hidden','true');
     var imageUrl=String(item.imagem_url||'').trim();
     if(/^https?:\/\/[^\s"'<>]+$/i.test(imageUrl)){
       var image=document.createElement('img');image.src=imageUrl;image.alt='';image.loading='lazy';
-      image.addEventListener('error',function(){var mark=document.createElement('span');mark.className='dnd35-race-banner-mark';mark.textContent='✦';art.replaceChildren(mark);});
+      image.addEventListener('error',function(){art.replaceChildren();});
       art.appendChild(image);
-    }else{var mark=document.createElement('span');mark.className='dnd35-race-banner-mark';mark.textContent='✦';art.appendChild(mark);}
+    }
     var name=document.createElement('span');name.className='dnd35-race-banner-name';name.textContent=item.nome||'Sem nome';
     card.append(art,name);
     var star=document.createElement('span');star.className='dnd35-race-banner-mark';star.textContent='✦';card.appendChild(star);
