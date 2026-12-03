@@ -1219,7 +1219,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     if(!levels.length) return;
     var section=document.createElement('section');section.className='dnd35-race-trait-section dnd35-class-progression';
     var heading=document.createElement('h4');heading.textContent='Evolução da classe · níveis 1–20';section.appendChild(heading);
-    var intro=document.createElement('p');intro.className='dnd35-progression-intro';intro.textContent='Valores-base da classe. Os modificadores de habilidade são aplicados separadamente aos testes de resistência e às perícias.';section.appendChild(intro);
+    var intro=document.createElement('p');intro.className='dnd35-progression-intro';intro.textContent='Valores-base da classe. Os modificadores de habilidade são aplicados separadamente aos testes de resistência e às perícias. Talentos por nível do personagem: 1º, 3º, 6º, 9º, 12º, 15º e 18º. Eles são diferentes dos talentos adicionais concedidos por algumas classes.';section.appendChild(intro);
     var scroll=document.createElement('div');scroll.className='dnd35-progression-scroll';
     var table=document.createElement('table');table.className='dnd35-progression-table';
     var hasSlots=levels.some(function(level){return level.spell_slots&&Object.keys(level.spell_slots).length;});
@@ -1245,13 +1245,13 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       if(features.length){
         features.forEach(function(feature){
           var featureBlock=document.createElement('details');featureBlock.className='dnd35-progression-feature dnd35-feature-detail';
-          var name=document.createElement('summary');name.textContent=feature.name||'Característica';featureBlock.appendChild(name);
+          var name=document.createElement('summary');var concedeTalento=/talento adicional/i.test(String(feature.summary||''))||/talento adicional/i.test(String(feature.name||''));name.textContent=(concedeTalento?'Talento adicional da classe · ':'')+(feature.name||'Característica');featureBlock.appendChild(name);
           if(feature.summary){var summary=document.createElement('p');summary.textContent=feature.summary;featureBlock.appendChild(summary);}
           featureCell.appendChild(featureBlock);
         });
-      }else{
-        var none=document.createElement('span');none.className='dnd35-progression-none';none.textContent='—';featureCell.appendChild(none);
       }
+      if([1,3,6,9,12,15,18].indexOf(Number(level.class_level))!==-1){var levelFeat=document.createElement('div');levelFeat.className='dnd35-progression-feature dnd35-level-feat';var levelFeatTitle=document.createElement('strong');levelFeatTitle.textContent='Talento por nível do personagem';var levelFeatNote=document.createElement('p');levelFeatNote.textContent=Number(level.class_level)===1?'Talento inicial recebido por todo personagem.':'Talento recebido por avanço do nível total do personagem; escolha qualquer talento cujos pré-requisitos sejam atendidos.';levelFeat.append(levelFeatTitle,levelFeatNote);featureCell.appendChild(levelFeat);}
+      if(!featureCell.childNodes.length){var none=document.createElement('span');none.className='dnd35-progression-none';none.textContent='—';featureCell.appendChild(none);}
       row.appendChild(featureCell);tbody.appendChild(row);
     });
     table.appendChild(tbody);scroll.appendChild(table);section.appendChild(scroll);
