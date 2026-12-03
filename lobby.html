@@ -1139,7 +1139,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     var section=document.createElement('section');section.className='dnd35-race-trait-section dnd35-spellcasting-rules';
     var heading=document.createElement('h4');heading.textContent='Regras de conjuração';section.appendChild(heading);
     var line=document.createElement('p');line.className='dnd35-spellcasting-line';
-    line.textContent=(rules.tipo==='arcana'?'Magia arcana':'Magia divina')+' · '+(rules.estilo==='espontânea'?'conjuração espontânea':'conjuração preparada')+' · atributo-chave: '+(rules.habilidade||'—');
+    line.textContent=(rules.tipo==='arcana'?'Magia arcana':'Magia divina')+' · '+(rules.estilo==='espontânea'?'conjuração espontânea':'conjuração preparada')+' · atributo-chave: '+(rules.habilidade||'—')+' · nível de conjurador: '+(rules.nivel_conjurador||'—')+' · atributo mínimo: '+(rules.atributo_minimo||'—');
     section.appendChild(line);
     if(rules.preparacao){var prep=document.createElement('p');prep.textContent=rules.preparacao;section.appendChild(prep);}
     if(rules.nota){var note=document.createElement('p');note.className='dnd35-progression-note';note.textContent=rules.nota;section.appendChild(note);}
