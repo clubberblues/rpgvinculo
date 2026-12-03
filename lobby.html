@@ -1146,6 +1146,60 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     parent.appendChild(section);
   }
 
+  function addSpecialTracksTable(parent,item,levels) {
+    var definitions={
+      companheiro_animal:{title:'Companheiro animal',columns:[['class_level','Nível'],['nivel_efetivo_druida','Nível efetivo de druida'],['dv_adicionais','DV adicionais'],['armadura_natural_adicional','Armadura natural'],['bonus_forca_destreza','Bônus FOR/DES'],['truques_adicionais','Truques bônus'],['habilidades_especiais','Habilidades']]},
+      montaria_especial:{title:'Montaria especial',columns:[['class_level','Nível'],['dv_adicionais','DV adicionais'],['armadura_natural_adicional','Armadura natural'],['bonus_forca','Bônus de Força'],['inteligencia','Inteligência'],['habilidades_especiais','Habilidades']]},
+      familiar:{title:'Familiar arcano',columns:[['class_level','Nível de classe'],['armadura_natural_adicional','Armadura natural'],['inteligencia','Inteligência'],['habilidades_especiais','Habilidades']]},
+      grimorio_arcano:{title:'Evolução do grimório',columns:[['class_level','Nível de mago'],['novas_magias_no_nivel','Novas magias'],['conteudo_inicial','Conteúdo inicial / regra']] }
+    };
+    Object.keys(definitions).forEach(function(key){
+      var rows=levels.filter(function(level){return level.special_tracks&&level.special_tracks[key];});
+      if(!rows.length)return;
+      var def=definitions[key],section=document.createElement('section');section.className='dnd35-race-trait-section dnd35-special-track-table';
+      var heading=document.createElement('h4');heading.textContent='Progressão especial · '+def.title;section.appendChild(heading);
+      if(key==='companheiro_animal'&&item.id==='ranger'){
+        var note=document.createElement('p');note.className='dnd35-progression-intro';note.textContent='O Patrulheiro usa metade do próprio nível como nível efetivo de druida para determinar os benefícios do companheiro.';section.appendChild(note);
+      }
+      var scroll=document.createElement('div');scroll.className='dnd35-progression-scroll';
+      var table=document.createElement('table');table.className='dnd35-progression-table dnd35-special-track-grid';
+      var thead=document.createElement('thead'),hr=document.createElement('tr');
+      def.columns.forEach(function(col){var th=document.createElement('th');th.scope='col';th.textContent=col[1];hr.appendChild(th);});
+      thead.appendChild(hr);table.appendChild(thead);
+      var tbody=document.createElement('tbody');
+      rows.forEach(function(level){
+        var data=level.special_tracks[key],tr=document.createElement('tr');
+        def.columns.forEach(function(col){
+          var td=document.createElement('td'),field=col[0];
+          if(field==='class_level'){var th=document.createElement('th');th.scope='row';th.textContent=String(level.class_level);tr.appendChild(th);return;}
+          var value=data[field];
+          td.textContent=value===null||value===undefined||value===''?'—':String(value);
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);scroll.appendChild(table);section.appendChild(scroll);parent.appendChild(section);
+    });
+    var domainRows=levels.filter(function(level){return level.special_tracks&&level.special_tracks.espacos_de_dominio_por_circulo;});
+    if(domainRows.length){
+      var section=document.createElement('section');section.className='dnd35-race-trait-section dnd35-special-track-table';
+      var heading=document.createElement('h4');heading.textContent='Progressão especial · Espaços de domínio';section.appendChild(heading);
+      var scroll=document.createElement('div');scroll.className='dnd35-progression-scroll';
+      var table=document.createElement('table');table.className='dnd35-progression-table dnd35-special-track-grid';
+      var thead=document.createElement('thead'),hr=document.createElement('tr');
+      ['Nível','Círculos disponíveis','Espaços adicionais','Regra'].forEach(function(label){var th=document.createElement('th');th.scope='col';th.textContent=label;hr.appendChild(th);});
+      thead.appendChild(hr);table.appendChild(thead);
+      var tbody=document.createElement('tbody');
+      domainRows.forEach(function(level){
+        var tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=String(level.class_level);tr.appendChild(th);
+        var circles=Object.keys(level.spell_slots||{}).filter(function(k){return Number(k)>0;}).length;
+        [String(circles),'+1 por círculo disponível',String(level.special_tracks.nota||'—')].forEach(function(value){var td=document.createElement('td');td.textContent=value;tr.appendChild(td);});
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);scroll.appendChild(table);section.appendChild(scroll);parent.appendChild(section);
+    }
+  }
+
   function addClassProgressionTable(parent,item) {
     var levels=Array.isArray(item.progressao_niveis)?item.progressao_niveis.slice().sort(function(a,b){return Number(a.class_level)-Number(b.class_level);}):[];
     if(!levels.length) return;
@@ -1156,11 +1210,9 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     var table=document.createElement('table');table.className='dnd35-progression-table';
     var hasSlots=levels.some(function(level){return level.spell_slots&&Object.keys(level.spell_slots).length;});
     var hasKnown=levels.some(function(level){return level.spells_known&&Object.keys(level.spells_known).length;});
-    var hasTracks=levels.some(function(level){return level.special_tracks&&Object.keys(level.special_tracks).length;});
     var columns=['Nível','BBA','Fort.','Ref.','Vont.','Pontos de perícia'];
     if(hasSlots)columns.push('Magias por dia');
     if(hasKnown)columns.push('Magias conhecidas');
-    if(hasTracks)columns.push('Progressões especiais');
     columns.push('Características adquiridas');
     var thead=document.createElement('thead'),headRow=document.createElement('tr');
     columns.forEach(function(label){var th=document.createElement('th');th.scope='col';th.textContent=label;headRow.appendChild(th);});
@@ -1174,7 +1226,6 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       skillCell.textContent=Number.isFinite(points)?(level.class_level===1?'('+points+' + INT) × '+multiplier:points+' + INT'):'—';row.appendChild(skillCell);
       if(hasSlots){var slotsCell=document.createElement('td');slotsCell.className='dnd35-progression-magic';slotsCell.textContent=formatarMapaProgressao(level.spell_slots);row.appendChild(slotsCell);}
       if(hasKnown){var knownCell=document.createElement('td');knownCell.className='dnd35-progression-magic';knownCell.textContent=formatarMapaProgressao(level.spells_known);row.appendChild(knownCell);}
-      if(hasTracks){var trackCell=document.createElement('td');trackCell.className='dnd35-progression-track';trackCell.textContent=formatarTrilhasProgressao(level.special_tracks);row.appendChild(trackCell);}
       var featureCell=document.createElement('td');featureCell.className='dnd35-progression-features';
       var features=(item.caracteristicas_niveis||[]).filter(function(feature){return Number(feature.class_level)===Number(level.class_level);});
       if(features.length){
@@ -1192,6 +1243,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     table.appendChild(tbody);scroll.appendChild(table);section.appendChild(scroll);
     var source=document.createElement('p');source.className='dnd35-progression-note';source.textContent='A tabela exibe os 20 níveis. “—” indica ausência de progressão naquele campo. “0*” indica que o personagem só recebe espaços daquele círculo se o atributo-chave conceder magia bônus.';section.appendChild(source);
     parent.appendChild(section);
+    addSpecialTracksTable(parent,item,levels);
   }
 
   function renderBriefingGrimorio(item, tipo, container) {
@@ -2383,6 +2435,12 @@ function uploadCapaMesa(mesaId) {
 @media(prefers-reduced-motion:reduce){#modal-criacao .dnd35-race-banner{transition:none}}
 </style>
 
+<style id="dnd35-special-track-table-style">
+#modal-criacao .dnd35-special-track-table{margin-top:16px}
+#modal-criacao .dnd35-special-track-grid{min-width:760px}
+#modal-criacao .dnd35-special-track-grid td{white-space:normal!important;min-width:100px}
+#modal-criacao .dnd35-special-track-grid td:last-child{min-width:220px}
+</style>
 <style id="dnd35-class-progression-extra">
 #modal-criacao .dnd35-spellcasting-rules{margin:20px 0 12px;padding:14px 16px;border-left:2px solid #b79a62;background:rgba(8,10,13,.36)}
 #modal-criacao .dnd35-spellcasting-rules h4{margin:0 0 8px;color:#e8ca88;font:700 11px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase}
