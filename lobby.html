@@ -1300,9 +1300,9 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       if(scroll){var granted=document.createElement('div');granted.className='dnd35-bonus-feat-granted';var strong=document.createElement('strong');strong.textContent='Nível 1 · Escrever Pergaminho';var p=document.createElement('p');p.textContent='Concedido automaticamente ao Mago; não ocupa uma escolha dos talentos adicionais dos níveis 5, 10, 15 e 20.';granted.append(strong,p);section.appendChild(granted);}
     }else if(classId==='monge'){
       var monkLevels=[
-        {level:1,ids:['srd35_feat_improved_grapple','srd35_feat_stunning_fist'],note:'Escolha uma opção. Agarrar Aprimorado pode ser escolhido mesmo sem cumprir seus pré-requisitos.'},
-        {level:2,ids:['reflexos_de_combate','srd35_feat_deflect_arrows'],note:'Escolha uma opção.'},
-        {level:6,ids:['srd35_feat_improved_disarm','srd35_feat_improved_trip'],note:'Escolha uma opção. Desarmar Aprimorado ou Imobilização Aprimorada pode ser escolhido mesmo sem cumprir seus pré-requisitos.'}
+        {level:1,ids:['srd35_feat_improved_grapple','srd35_feat_stunning_fist'],note:'Escolha uma opção. O Monge não precisa cumprir os pré-requisitos normais de nenhuma das duas opções.'},
+        {level:2,ids:['reflexos_de_combate','srd35_feat_deflect_arrows'],note:'Escolha uma opção. O Monge não precisa cumprir os pré-requisitos normais de nenhuma das duas opções.'},
+        {level:6,ids:['srd35_feat_improved_disarm','srd35_feat_improved_trip'],note:'Escolha uma opção. O Monge não precisa cumprir os pré-requisitos normais de nenhuma das duas opções.'}
       ];
       monkLevels.forEach(function(entry){var group=document.createElement('details');group.className='dnd35-bonus-feat-group';var label=document.createElement('summary');label.textContent='Nível '+entry.level+' · escolha 1 de '+entry.ids.length;group.appendChild(label);var note=document.createElement('p');note.className='dnd35-bonus-feat-note';note.textContent=entry.note;group.appendChild(note);entry.ids.forEach(function(id){addFeatDetail(group,featById(id));});section.appendChild(group);});
     }else if(classId==='ranger'){
