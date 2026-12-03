@@ -1306,7 +1306,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       ];
       monkLevels.forEach(function(entry){var group=document.createElement('details');group.className='dnd35-bonus-feat-group';var label=document.createElement('summary');label.textContent='Nível '+entry.level+' · escolha 1 de '+entry.ids.length;group.appendChild(label);var note=document.createElement('p');note.className='dnd35-bonus-feat-note';note.textContent=entry.note;group.appendChild(note);entry.ids.forEach(function(id){addFeatDetail(group,featById(id));});section.appendChild(group);});
     }else if(classId==='ranger'){
-      var automatic=document.createElement('div');automatic.className='dnd35-bonus-feat-granted';var at=document.createElement('strong');at.textContent='Benefícios automáticos';var ap=document.createElement('p');ap.textContent='Nível 1: Rastrear. Nível 3: Resistência. Esses talentos são concedidos automaticamente e não são escolhas livres.';automatic.append(at,ap);section.appendChild(automatic);
+      var automatic=document.createElement('div');automatic.className='dnd35-bonus-feat-granted';var at=document.createElement('strong');at.textContent='Benefícios automáticos';var ap=document.createElement('p');ap.textContent='Nível 1: Rastrear. Nível 3: Resistência. Esses talentos são concedidos automaticamente e não são escolhas livres.';automatic.append(at,ap);addFeatDetail(automatic,featById('srd35_feat_track'),'concedido automaticamente no 1º nível');addFeatDetail(automatic,featById('srd35_feat_endurance'),'concedido automaticamente no 3º nível');section.appendChild(automatic);
       var styles=[
         {level:2,title:'Estilo de combate',options:[['Arquearia','srd35_feat_rapid_shot'],['Combate com duas armas','srd35_feat_two_weapon_fighting']]},
         {level:6,title:'Estilo de combate aprimorado',options:[['Arquearia','srd35_feat_manyshot'],['Combate com duas armas','srd35_feat_improved_two_weapon_fighting']]},
@@ -2585,6 +2585,23 @@ function uploadCapaMesa(mesaId) {
 #modal-criacao .dnd35-class-briefing-layout .grimorio-info-list:empty{display:none}
 #modal-criacao .dnd35-class-briefing-layout .dnd35-race-trait-section{margin-top:18px}
 #modal-criacao .dnd35-class-briefing-layout .dnd35-race-trait-section h4{margin-bottom:9px}
+</style>
+
+<style id="dnd35-class-bonus-feat-catalog">
+#modal-criacao .dnd35-bonus-feat-catalog{width:100%;margin-top:22px;padding:clamp(12px,2vw,20px);border:1px solid #b79a6255;background:linear-gradient(135deg,rgba(35,29,20,.72),rgba(10,12,15,.76));}
+#modal-criacao .dnd35-bonus-feat-catalog>h4{margin:0 0 8px;color:#e8ca88;font:700 16px Cinzel,serif;letter-spacing:.04em;text-align:left}
+#modal-criacao .dnd35-bonus-feat-note{margin:4px 0 10px;color:#c6baa5;font:14px/1.45 'EB Garamond',serif}
+#modal-criacao .dnd35-bonus-feat-group{margin:9px 0;border:1px solid #b79a6244;background:rgba(5,7,9,.42)}
+#modal-criacao .dnd35-bonus-feat-group>summary{cursor:pointer;padding:11px 13px;color:#f0d8a5;font:700 12px Cinzel,serif;letter-spacing:.035em;list-style-position:inside}
+#modal-criacao .dnd35-bonus-feat-group[open]>summary{border-bottom:1px solid #b79a6244;background:rgba(183,154,98,.09)}
+#modal-criacao .dnd35-bonus-feat-group>.dnd35-bonus-feat-note{padding:0 13px}
+#modal-criacao .dnd35-bonus-feat-card{margin:7px 10px;border:1px solid #b79a6233;background:rgba(255,255,255,.025)}
+#modal-criacao .dnd35-bonus-feat-card>summary{cursor:pointer;padding:8px 10px;color:#ead8b6;font:700 14px/1.35 'EB Garamond',serif}
+#modal-criacao .dnd35-bonus-feat-card>p{margin:0;padding:0 10px 9px;color:#ded5c5;font:14px/1.5 'EB Garamond',serif;white-space:pre-line}
+#modal-criacao .dnd35-bonus-feat-card>p.dnd35-bonus-feat-requirement{color:#c8ad79;font-size:12px}
+#modal-criacao .dnd35-bonus-feat-granted{margin:9px 0;padding:10px 12px;border-left:2px solid #c3a66b;background:rgba(195,166,107,.07)}
+#modal-criacao .dnd35-bonus-feat-granted>strong{display:block;color:#e8ca88;font:700 12px Cinzel,serif}
+#modal-criacao .dnd35-bonus-feat-granted>p{margin:4px 0;color:#d7cbb5;font:14px/1.45 'EB Garamond',serif}
 </style>
 </body>
 </html>
