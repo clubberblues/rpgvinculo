@@ -1220,23 +1220,31 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     listaRacasGrimorio.replaceChildren();
     listaClassesGrimorio.replaceChildren();
     try {
-      // A seleção de raça não pode depender da disponibilidade do catálogo de classes.
-      var resultadoRacas = await sb.from('srd_races').select('*').order('nome');
-      racasGrimorio = resultadoRacas.error || !resultadoRacas.data || !resultadoRacas.data.length
-        ? obterRacasBaseGrimorio()
-        : resultadoRacas.data;
+      // Mostra as sete bandeiras imediatamente, sem esperar pela rede ou pelo Supabase.
+      racasGrimorio=obterRacasBaseGrimorio();
       var ordemIds=['anao','elfo','gnomo','halfling','humano','meio-elfo','meio-orc'];
-      racasGrimorio.sort(function(a,b){
-        var ia=ordemIds.indexOf(String(a.id||'').toLowerCase());
-        var ib=ordemIds.indexOf(String(b.id||'').toLowerCase());
-        return (ia<0?99:ia)-(ib<0?99:ib);
-      });
-      // Renderização imediata: as sete bandeiras são inseridas antes de qualquer outra consulta.
-      var fragmentoRacas=document.createDocumentFragment();
-      racasGrimorio.forEach(function(item){fragmentoRacas.appendChild(criarCardGrimorio(item,'raca'));});
-      listaRacasGrimorio.replaceChildren(fragmentoRacas);
-      if (!racasGrimorio.length) throw new Error('Não foi possível montar as sete bandeiras.');
+      function ordenarRacas(lista){
+        lista.sort(function(a,b){
+          var ia=ordemIds.indexOf(String(a.id||'').toLowerCase());
+          var ib=ordemIds.indexOf(String(b.id||'').toLowerCase());
+          return (ia<0?99:ia)-(ib<0?99:ib);
+        });
+        return lista;
+      }
+      function desenharBandeiras(){
+        var fragmentoRacas=document.createDocumentFragment();
+        racasGrimorio.forEach(function(item){fragmentoRacas.appendChild(criarCardGrimorio(item,'raca'));});
+        listaRacasGrimorio.replaceChildren(fragmentoRacas);
+      }
+      desenharBandeiras();
       definirStatusGrimorio('Escolha uma raça para continuar.');
+
+      // Atualiza com os registros oficiais quando a consulta responder; a tela já está utilizável.
+      var resultadoRacas = await sb.from('srd_races').select('*').order('nome');
+      if (!resultadoRacas.error && resultadoRacas.data && resultadoRacas.data.length) {
+        racasGrimorio=ordenarRacas(resultadoRacas.data);
+        desenharBandeiras();
+      }
 
       // O catálogo de classes é carregado em separado; uma falha nele não apaga as bandeiras.
       try {
