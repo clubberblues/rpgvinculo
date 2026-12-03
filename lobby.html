@@ -1119,7 +1119,13 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       var favoredClass={'anao':'Guerreiro','elfo':'Mago','gnomo':'Bardo','halfling':'Ladino','humano':'Qualquer uma','meio-elfo':'Qualquer uma','meio-orc':'Bárbaro'}[raceKey]||'Conforme registro SRD';
       if(item.briefing){var summary=document.createElement('p');summary.className='grimorio-briefing-resumo';appendHighlighted(summary,item.briefing);container.appendChild(summary);}
       var stats=document.createElement('div');stats.className='dnd35-race-facts';
-      [['TAMANHO',item.tamanho],['DESLOCAMENTO',item.deslocamento==null?'':item.deslocamento+' m'],['AJUSTES DE ATRIBUTOS',item.ajustes_atributos],['CLASSE FAVORECIDA',favoredClass]].forEach(function(pair){
+      function formatRaceAdjustments(value){
+        if(value===null||value===undefined)return 'Nenhum';
+        if(typeof value!=='object'||Array.isArray(value))return valorBriefingGrimorio(value)||'Nenhum';
+        var entries=Object.keys(value).filter(function(key){return Number(value[key])!==0;}).map(function(key){var n=Number(value[key]);return (n>0?'+':'')+n+' '+key;});
+        return entries.length?entries.join(' · '):'Nenhum';
+      }
+      [['TAMANHO',item.tamanho],['DESLOCAMENTO',item.deslocamento==null?'':item.deslocamento+' m'],['AJUSTES DE ATRIBUTOS',formatRaceAdjustments(item.ajustes_atributos)],['CLASSE FAVORECIDA',favoredClass]].forEach(function(pair){
         if(pair[1]===null||pair[1]===undefined||pair[1]==='')return;
         var fact=document.createElement('div');fact.className='dnd35-race-fact';
         var label=document.createElement('span');label.className='dnd35-race-fact-label';label.textContent=pair[0];
@@ -1129,7 +1135,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       container.appendChild(stats);
       var traits=Array.isArray(item.habilidades_raciais)?item.habilidades_raciais:[];
       var languageTraits=traits.filter(function(line){return /^Idiomas?\s/i.test(String(line));});
-      var otherTraits=traits.filter(function(line){return !/^Idiomas?\s/i.test(String(line)) && !/^Classe favorecida:/i.test(String(line));});
+      var otherTraits=traits.filter(function(line){var value=String(line);return !/^Idiomas?\s/i.test(value) && !/^Classe favorecida:/i.test(value) && !/^Tamanho (?:Médio|Pequeno)\b/i.test(value) && !/^Deslocamento base\b/i.test(value) && !/^[+−–-]\s?\d+\s+(?:Força|Destreza|Constituição|Inteligência|Carisma)\b/i.test(value);});
       function addTraitSection(parent,label,items,kind){
         if(!items.length)return;
         var section=document.createElement('section');section.className='dnd35-race-trait-section'+(kind?' '+kind:'');
@@ -1188,7 +1194,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
   function obterRacasBaseGrimorio() {
     return [
       {id:'anao',nome:'Anão',tamanho:'Médio',deslocamento:6,ajustes_atributos:{CON:2,CAR:-2},briefing:'Povo resistente das montanhas, treinado para sobreviver sob a terra e enfrentar gigantes e goblinoides.',habilidades_raciais:[
-        '+2 Constituição, –2 Carisma.','Tamanho Médio; sem ajustes de tamanho em CA, ataques ou testes.','Deslocamento base 6 m; não é reduzido por armadura média/pesada nem por carga média/pesada.','Visão no escuro 18 m, apenas em preto e branco.','Astúcia com pedras: +2 em Procurar para notar construções incomuns de pedra; pode procurar armadilhas de pedra e intuir profundidade subterrânea.','Familiaridade com armas: machado de guerra anão e urgrosh anão são tratados como armas marciais.','Estabilidade: +4 em testes para resistir a encontrão e rasteira quando firmemente no chão.','+2 nos testes de resistência contra veneno e contra magias e efeitos similares a magia.','+1 nas jogadas de ataque contra orcs e goblinoides.','+4 de esquiva na CA contra criaturas do tipo gigante; perde o bônus quando perde o bônus de Destreza na CA.','+2 em Avaliação e Ofício relacionados a itens de pedra ou metal.','Idiomas automáticos: Comum e Anão. Idiomas adicionais: Gigante, Gnômico, Goblin, Orc, Terrano e Subcomum.','Classe favorecida: Guerreiro.']},
+        '+2 Constituição, –2 Carisma.','Tamanho Médio; sem ajustes de tamanho em CA, ataques ou testes.','Deslocamento base 6 m; não é reduzido por armadura média/pesada nem por carga média/pesada.','Visão no escuro 18 m, apenas em preto e branco.','Astúcia com pedras: +2 em Procurar para notar construções incomuns de pedra ao passar a até 3 m; pode procurar armadilhas de pedra e intuir profundidade subterrânea.','Familiaridade com armas: machado de guerra anão e urgrosh anão são tratados como armas marciais.','Estabilidade: +4 em testes para resistir a encontrão e rasteira quando firmemente no chão.','+2 nos testes de resistência contra veneno e contra magias e efeitos similares a magia.','+1 nas jogadas de ataque contra orcs e goblinoides.','+4 de esquiva na CA contra criaturas do tipo gigante; perde o bônus quando perde o bônus de Destreza na CA.','+2 em Avaliação e Ofício relacionados a itens de pedra ou metal.','Idiomas automáticos: Comum e Anão. Idiomas adicionais: Gigante, Gnômico, Goblin, Orc, Terrano e Subcomum.','Classe favorecida: Guerreiro.']},
       {id:'elfo',nome:'Elfo',tamanho:'Médio',deslocamento:9,ajustes_atributos:{DES:2,CON:-2},briefing:'Povo ágil e perceptivo, com sentidos aguçados e afinidade com magia arcana.',habilidades_raciais:[
         '+2 Destreza, –2 Constituição.','Tamanho Médio; deslocamento base 9 m.','Imunidade a efeitos mágicos de sono; +2 nos testes de resistência contra encantamentos.','Visão na penumbra: enxerga duas vezes mais longe que um humano sob iluminação fraca.','Proficiência adicional com espada longa, rapieira, arco longo e arco curto, inclusive versões compostas.','+2 em Ouvir, Procurar e Observar; pode notar portas secretas ou escondidas ao passar a até 1,5 m.','Idiomas automáticos: Comum e Élfico. Idiomas adicionais: Dracônico, Gnoll, Gnômico, Goblin, Orc e Silvestre.','Classe favorecida: Mago.']},
       {id:'gnomo',nome:'Gnomo',tamanho:'Pequeno',deslocamento:6,ajustes_atributos:{CON:2,FOR:-2},briefing:'Povo pequeno e inventivo, particularmente resistente a ilusões e hábil com alquimia.',habilidades_raciais:[
