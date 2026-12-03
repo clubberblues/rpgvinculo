@@ -1092,13 +1092,14 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
 
   function renderBriefingGrimorio(item, tipo, container) {
     container.replaceChildren();
+    container.classList.toggle('dnd35-race-briefing-layout', tipo === 'raca');
     if (!item) {
       var vazio=document.createElement('div');vazio.className=tipo==='raca'?'dnd35-race-empty':'grimorio-vazio';
       var sigilo=document.createElement('span');sigilo.textContent='✦';
       var dica=document.createElement('p');dica.textContent=tipo==='raca'?'Selecione um estandarte para revelar o briefing completo da raça.':'Selecione uma classe para ver suas regras, perícias e progressão.';
       vazio.append(sigilo,dica);container.appendChild(vazio);return;
     }
-    var kicker=document.createElement('div');kicker.className='grimorio-briefing-kicker';kicker.textContent=tipo==='raca'?'REGISTRO RACIAL · REGRAS D&D 3.5':'Caminho de classe · Regras SRD 3.5';
+    var kicker=document.createElement('div');kicker.className='grimorio-briefing-kicker';kicker.textContent=tipo==='raca'?'COMPÊNDIO RACIAL  /  D&D 3.5':'CAMINHO DE CLASSE  /  SRD 3.5';
     var title=document.createElement('h3');title.className='grimorio-briefing-titulo';title.textContent=item.nome||'Sem nome';
     container.append(kicker,title);
     function appendHighlighted(parent,value){
@@ -1114,42 +1115,38 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       row.append(heading,body);parent.appendChild(row);
     }
     if(tipo==='raca'){
-      var tags=document.createElement('div');tags.className='grimorio-briefing-tags';
-      [['Tamanho',item.tamanho],['Deslocamento',item.deslocamento==null?'':item.deslocamento+' m'],['Ajustes de atributos',item.ajustes_atributos]].forEach(function(pair){
-        if(pair[1]===null||pair[1]===undefined||pair[1]==='')return;
-        var tag=document.createElement('div');tag.className='grimorio-briefing-tag';var strong=document.createElement('strong');strong.textContent=pair[0]+': ';tag.append(strong);appendHighlighted(tag,valorBriefingGrimorio(pair[1]));tags.appendChild(tag);
-      });
-      if(tags.childNodes.length)container.appendChild(tags);
+      var raceKey=String(item.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      var favoredClass={'anao':'Guerreiro','elfo':'Mago','gnomo':'Bardo','halfling':'Ladino','humano':'Qualquer uma','meio-elfo':'Qualquer uma','meio-orc':'Bárbaro'}[raceKey]||'Conforme registro SRD';
       if(item.briefing){var summary=document.createElement('p');summary.className='grimorio-briefing-resumo';appendHighlighted(summary,item.briefing);container.appendChild(summary);}
-      var list=document.createElement('div');list.className='grimorio-info-list';
-      addRow(list,'Ajustes de atributos',item.ajustes_atributos);
-      var raceKey=String(item.nome||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-      var favoredClass={'anao':'Guerreiro','elfo':'Mago','gnomo':'Bardo','halfling':'Ladino','humano':'Qualquer uma','meio-elfo':'Qualquer uma','meio-orc':'Bárbaro'}[raceKey];
-      addRow(list,'Classe favorecida',favoredClass||'Conforme registro SRD');
+      var stats=document.createElement('div');stats.className='dnd35-race-facts';
+      [['TAMANHO',item.tamanho],['DESLOCAMENTO',item.deslocamento==null?'':item.deslocamento+' m'],['AJUSTES DE ATRIBUTOS',item.ajustes_atributos],['CLASSE FAVORECIDA',favoredClass]].forEach(function(pair){
+        if(pair[1]===null||pair[1]===undefined||pair[1]==='')return;
+        var fact=document.createElement('div');fact.className='dnd35-race-fact';
+        var label=document.createElement('span');label.className='dnd35-race-fact-label';label.textContent=pair[0];
+        var value=document.createElement('strong');value.className='dnd35-race-fact-value';appendHighlighted(value,valorBriefingGrimorio(pair[1]));
+        fact.append(label,value);stats.appendChild(fact);
+      });
+      container.appendChild(stats);
       var traits=Array.isArray(item.habilidades_raciais)?item.habilidades_raciais:[];
       var languageTraits=traits.filter(function(line){return /^Idiomas?\s/i.test(String(line));});
       var otherTraits=traits.filter(function(line){return !/^Idiomas?\s/i.test(String(line)) && !/^Classe favorecida:/i.test(String(line));});
-      function addTraitSection(parent,label,items){
+      function addTraitSection(parent,label,items,kind){
         if(!items.length)return;
-        var section=document.createElement('section');section.className='dnd35-race-trait-section';
+        var section=document.createElement('section');section.className='dnd35-race-trait-section'+(kind?' '+kind:'');
         var heading=document.createElement('h4');heading.textContent=label;section.appendChild(heading);
         var ul=document.createElement('ul');ul.className='dnd35-race-trait-list';
         items.forEach(function(line){var li=document.createElement('li');appendHighlighted(li,line);ul.appendChild(li);});
         section.appendChild(ul);parent.appendChild(section);
       }
-      addTraitSection(container,'Benefícios e traços raciais',otherTraits);
-      addTraitSection(container,'Idiomas',languageTraits);
-      addRow(list,'Descrição completa',item.descricao);
-      addRow(list,'Tamanho',item.tamanho);
-      addRow(list,'Deslocamento base',item.deslocamento==null?'':item.deslocamento+' m');
-      addRow(list,'Fonte',item.srd_source_url?'Referência SRD 3.5: '+item.srd_source_url:'SRD 3.5');
-      if(list.childNodes.length)container.appendChild(list);
+      addTraitSection(container,'Características raciais',otherTraits,'dnd35-race-traits-main');
+      addTraitSection(container,'Idiomas',languageTraits,'dnd35-race-traits-languages');
+      if(item.descricao){var description=document.createElement('p');description.className='dnd35-race-description';description.textContent=item.descricao;container.appendChild(description);}
     }else{
       var summary=String(item.briefing||item.descricao||'').trim();if(summary){var p=document.createElement('p');p.className='grimorio-briefing-resumo';p.textContent=summary;container.appendChild(p);}
       var fields=[['Dado de vida',item.dado_vida?'d'+item.dado_vida:''],['BBA',item.bab_progression],['Perícias por nível',item.pericias_por_nivel],['Resistências boas',[item.fort_bom?'Fortitude':'',item.ref_bom?'Reflexos':'',item.von_bom?'Vontade':''].filter(Boolean)],['Perícias de classe',item.pericias_classe],['Características e progressão',item.dados_tecnicos],['Descrição completa',item.descricao]];
       var list=document.createElement('div');list.className='grimorio-info-list';fields.forEach(function(field){addRow(list,field[0],field[1]);});container.appendChild(list);
     }
-    if(item.srd_source_url&&/^https?:\/\//i.test(item.srd_source_url)){var source=document.createElement('a');source.className='grimorio-fonte';source.href=item.srd_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Abrir referência SRD ↗';container.appendChild(source);}
+    if(item.srd_source_url&&/^https?:\/\//i.test(item.srd_source_url)){var source=document.createElement('a');source.className='grimorio-fonte';source.href=item.srd_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Consultar fonte SRD 3.5';container.appendChild(source);}
   }
 
   function criarCardGrimorio(item, tipo) {
@@ -2199,5 +2196,30 @@ function uploadCapaMesa(mesaId) {
 @media(max-width:760px){#modal-criacao .grimorio-box.dnd35-lobby-forge{justify-content:flex-start;padding:66px 16px 18px;gap:14px}#modal-criacao .dnd35-race-banners{display:flex;overflow-x:auto;gap:9px;padding:10px 3px 16px;scroll-snap-type:x mandatory}#modal-criacao .dnd35-race-banner{flex:0 0 112px;min-height:160px;scroll-snap-align:center}#modal-criacao .dnd35-race-banner-art{width:42px;height:42px}#modal-criacao .dnd35-race-banner-name{font-size:11px}#modal-criacao .dnd35-race-briefing{max-height:42vh}#modal-criacao .dnd35-race-briefing .grimorio-briefing-tags{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-criacao .dnd35-race-briefing .grimorio-info-list{grid-template-columns:1fr}#modal-criacao .dnd35-race-trait-list{grid-template-columns:1fr}#modal-criacao .dnd35-class-layout{grid-template-columns:1fr;overflow:auto}#modal-criacao .dnd35-class-layout .grimorio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#modal-criacao .dnd35-race-banner{transition:none}}
 </style>
+
+<style id="dnd35-race-briefing-editorial">
+#modal-criacao .dnd35-race-briefing-layout{width:min(100%,1040px);max-height:calc(100% - 68px);overflow-y:auto;padding:clamp(12px,2vw,24px) clamp(10px,2.4vw,30px);display:flex;flex-direction:column;align-items:center;gap:0;scrollbar-color:#9a8050 transparent}
+#modal-criacao .dnd35-race-briefing-layout .grimorio-briefing-kicker{width:100%;text-align:center;color:#c9ad75;font:700 10px Cinzel,serif;letter-spacing:.24em;margin:0 0 10px}
+#modal-criacao .dnd35-race-briefing-layout .grimorio-briefing-titulo{width:100%;text-align:center;color:#f3e5c8;font:700 clamp(30px,4vw,46px) Cinzel,serif;letter-spacing:.08em;line-height:1.12;margin:0 0 18px;padding:0 0 17px;border-bottom:1px solid #c3a66b66}
+#modal-criacao .dnd35-race-briefing-layout .grimorio-briefing-resumo{max-width:790px;margin:0 auto 24px;text-align:center;color:#ded2bd;font:italic 17px/1.65 'EB Garamond',serif}
+#modal-criacao .dnd35-race-facts{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 26px;border-top:1px solid #c3a66b77;border-bottom:1px solid #c3a66b77;background:linear-gradient(90deg,#17140f55,#30271955,#17140f55)}
+#modal-criacao .dnd35-race-fact{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:15px 10px}
+#modal-criacao .dnd35-race-fact+.dnd35-race-fact{border-left:1px solid #c3a66b44}
+#modal-criacao .dnd35-race-fact-label{color:#bca77e;font:700 9px Cinzel,serif;letter-spacing:.13em}
+#modal-criacao .dnd35-race-fact-value{color:#f3e3c2;font:700 16px/1.35 'EB Garamond',serif}
+#modal-criacao .dnd35-race-fact-value strong{color:#f1cb7d}
+#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-section{width:100%;margin:0 0 22px;padding:0}
+#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-section h4{margin:0 0 12px;padding:0 0 9px;border:0;border-bottom:1px solid #c3a66b66;color:#e6c987;font:700 12px Cinzel,serif;letter-spacing:.17em;text-align:left}
+#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-list li{padding:10px 8px 10px 19px;border-left:0;border-bottom:1px solid #d2c09a22;color:#e4dccd;font:15px/1.55 'EB Garamond',serif}
+#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-list li:before{top:15px;color:#c9aa6d;font-size:8px}
+#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-list li strong{color:#f3d18a;font-weight:700}
+#modal-criacao .dnd35-race-traits-languages .dnd35-race-trait-list{grid-template-columns:1fr}
+#modal-criacao .dnd35-race-description{width:100%;margin:2px 0 16px;padding-top:14px;border-top:1px solid #c3a66b44;color:#bfb39e;font:italic 14px/1.55 'EB Garamond',serif;text-align:center}
+#modal-criacao .dnd35-race-briefing-layout .grimorio-fonte{align-self:center;margin:2px 0 8px;color:#d7bd83;font:700 10px Cinzel,serif;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid #c3a66b66;padding-bottom:4px}
+#modal-criacao .dnd35-race-briefing-layout .grimorio-fonte:hover{color:#fff0c9;border-color:#fff0c9}
+@media(max-width:700px){#modal-criacao .dnd35-race-facts{grid-template-columns:repeat(2,minmax(0,1fr))}#modal-criacao .dnd35-race-fact:nth-child(3){border-left:0;border-top:1px solid #c3a66b44}#modal-criacao .dnd35-race-fact:nth-child(4){border-top:1px solid #c3a66b44}#modal-criacao .dnd35-race-briefing-layout .dnd35-race-trait-list{grid-template-columns:1fr}#modal-criacao .dnd35-race-briefing-layout .grimorio-briefing-resumo{font-size:15px}}
+</style>
+
 </body>
 </html>
