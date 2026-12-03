@@ -1180,6 +1180,8 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
           var td=document.createElement('td'),field=col[0];
           if(field==='class_level'){var th=document.createElement('th');th.scope='row';th.textContent=String(level.class_level);tr.appendChild(th);return;}
           var value=data[field];
+          if(key==='grimorio_arcano'&&field==='conteudo_inicial'&&(value===null||value===undefined||value===''))value=data.regra;
+          if(key==='familiar'&&field==='habilidades_especiais'&&(value===null||value===undefined||value===''))value='Nenhuma habilidade nova neste patamar; os benefícios dos níveis anteriores continuam ativos.';
           if(key==='ataque_furtivo'&&field==='dano_adicional_d6'&&value!==null&&value!==undefined)value='+'+value+'d6';
           if(key==='ataque_furtivo'&&field==='sentido_para_armadilhas'&&Number(value)>0)value='+'+value;
           td.textContent=value===null||value===undefined||value===''?'—':String(value);
