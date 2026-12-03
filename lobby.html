@@ -886,6 +886,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
   var botaoProsseguirClasse = document.getElementById('btn-prosseguir-classe');
   var racasGrimorio = [];
   var classesGrimorio = [];
+  var talentosClasseGrimorio = [];
   var racaSelecionadaGrimorio = null;
   var classeSelecionadaGrimorio = null;
   var entradaMesaEmAndamento = false;
@@ -1260,6 +1261,64 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     addSpecialTracksTable(parent,item,levels);
   }
 
+
+  function addClassBonusFeatCatalog(parent,item) {
+    var classId=String(item.id||'');
+    var all=Array.isArray(talentosClasseGrimorio)?talentosClasseGrimorio:[];
+    if(!all.length)return;
+    function featById(id){return all.find(function(f){return String(f.id)===id;});}
+    function featType(f){return String((f.requisitos||{}).type||'General');}
+    function addFeatDetail(target,feat,extra){
+      if(!feat)return;
+      var detail=document.createElement('details');detail.className='dnd35-bonus-feat-card';
+      var summary=document.createElement('summary');summary.textContent=String(feat.nome_pt||feat.nome||'Talento')+(extra?' · '+extra:'');detail.appendChild(summary);
+      var desc=document.createElement('p');desc.textContent=String(feat.descricao_pt||'Descrição em português ainda não cadastrada.');detail.appendChild(desc);
+      var req=(feat.requisitos||{}).raw;
+      if(req){var requirement=document.createElement('p');requirement.className='dnd35-bonus-feat-requirement';requirement.textContent='Pré-requisitos: '+req;detail.appendChild(requirement);}
+      target.appendChild(detail);
+    }
+    function addGroup(section,title,description,feats){
+      if(!feats.length)return;
+      var group=document.createElement('details');group.className='dnd35-bonus-feat-group';group.open=false;
+      var label=document.createElement('summary');label.textContent=title+' · '+feats.length+' opções';group.appendChild(label);
+      if(description){var note=document.createElement('p');note.className='dnd35-bonus-feat-note';note.textContent=description;group.appendChild(note);}
+      feats.slice().sort(function(a,b){return String(a.nome_pt||a.nome).localeCompare(String(b.nome_pt||b.nome),'pt-BR');}).forEach(function(feat){addFeatDetail(group,feat);});
+      section.appendChild(group);
+    }
+    var section=document.createElement('section');section.className='dnd35-race-trait-section dnd35-bonus-feat-catalog';
+    var heading=document.createElement('h4');heading.textContent='Opções de talentos da classe';section.appendChild(heading);
+    var intro=document.createElement('p');intro.className='dnd35-bonus-feat-note';intro.textContent='Consulte as escolhas concedidas pela classe. Os requisitos continuam valendo, exceto quando a própria habilidade disser expressamente que podem ser ignorados. Esta área é informativa: a escolha é registrada no fluxo da ficha.';section.appendChild(intro);
+    if(classId==='guerreiro'){
+      var fighter=all.filter(function(feat){var text=String(feat.descricao_pt||'').toLocaleLowerCase('pt-BR');var source=String((feat.mechanics||{}).source_text||'').toLowerCase();return text.indexOf('guerreiro pode escolher')!==-1||text.indexOf('guerreiro pode escolhê')!==-1||source.indexOf('fighter may select')!==-1;});
+      addGroup(section,'Talentos adicionais do Guerreiro','O Guerreiro escolhe entre os talentos identificados como talentos adicionais de guerreiro no texto de cada talento. É necessário cumprir os pré-requisitos.',fighter);
+    }else if(classId==='mago'){
+      addGroup(section,'Criação de itens','Disponíveis para os talentos adicionais de Mago dos níveis 5, 10, 15 e 20.',all.filter(function(feat){return featType(feat)==='Item Creation';}));
+      addGroup(section,'Metamágicos','Disponíveis para os talentos adicionais de Mago dos níveis 5, 10, 15 e 20.',all.filter(function(feat){return featType(feat)==='Metamagic';}));
+      var mastery=featById('srd35_feat_spell_mastery');
+      if(mastery)addGroup(section,'Talento específico do Mago','Também pode ser escolhido nos níveis 5, 10, 15 ou 20, respeitando os pré-requisitos.',[mastery]);
+      var scroll=featById('srd35_feat_scribe_scroll');
+      if(scroll){var granted=document.createElement('div');granted.className='dnd35-bonus-feat-granted';var strong=document.createElement('strong');strong.textContent='Nível 1 · Escrever Pergaminho';var p=document.createElement('p');p.textContent='Concedido automaticamente ao Mago; não ocupa uma escolha dos talentos adicionais dos níveis 5, 10, 15 e 20.';granted.append(strong,p);section.appendChild(granted);}
+    }else if(classId==='monge'){
+      var monkLevels=[
+        {level:1,ids:['srd35_feat_improved_grapple','srd35_feat_stunning_fist'],note:'Escolha uma opção. Agarrar Aprimorado pode ser escolhido mesmo sem cumprir seus pré-requisitos.'},
+        {level:2,ids:['reflexos_de_combate','srd35_feat_deflect_arrows'],note:'Escolha uma opção.'},
+        {level:6,ids:['srd35_feat_improved_disarm','srd35_feat_improved_trip'],note:'Escolha uma opção. Desarmar Aprimorado ou Imobilização Aprimorada pode ser escolhido mesmo sem cumprir seus pré-requisitos.'}
+      ];
+      monkLevels.forEach(function(entry){var group=document.createElement('details');group.className='dnd35-bonus-feat-group';var label=document.createElement('summary');label.textContent='Nível '+entry.level+' · escolha 1 de '+entry.ids.length;group.appendChild(label);var note=document.createElement('p');note.className='dnd35-bonus-feat-note';note.textContent=entry.note;group.appendChild(note);entry.ids.forEach(function(id){addFeatDetail(group,featById(id));});section.appendChild(group);});
+    }else if(classId==='ranger'){
+      var automatic=document.createElement('div');automatic.className='dnd35-bonus-feat-granted';var at=document.createElement('strong');at.textContent='Benefícios automáticos';var ap=document.createElement('p');ap.textContent='Nível 1: Rastrear. Nível 3: Resistência. Esses talentos são concedidos automaticamente e não são escolhas livres.';automatic.append(at,ap);section.appendChild(automatic);
+      var styles=[
+        {level:2,title:'Estilo de combate',options:[['Arquearia','srd35_feat_rapid_shot'],['Combate com duas armas','srd35_feat_two_weapon_fighting']]},
+        {level:6,title:'Estilo de combate aprimorado',options:[['Arquearia','srd35_feat_manyshot'],['Combate com duas armas','srd35_feat_improved_two_weapon_fighting']]},
+        {level:11,title:'Maestria no estilo de combate',options:[['Arquearia','srd35_feat_improved_precise_shot'],['Combate com duas armas','srd35_feat_greater_two_weapon_fighting']]}
+      ];
+      styles.forEach(function(entry){var group=document.createElement('details');group.className='dnd35-bonus-feat-group';var label=document.createElement('summary');label.textContent='Nível '+entry.level+' · '+entry.title;group.appendChild(label);var note=document.createElement('p');note.className='dnd35-bonus-feat-note';note.textContent='O talento depende do estilo de combate escolhido anteriormente. O benefício do estilo ignora os pré-requisitos, mas só funciona sem armadura ou com armadura leve.';group.appendChild(note);entry.options.forEach(function(opt){addFeatDetail(group,featById(opt[1]),opt[0]);});section.appendChild(group);});
+    }else{
+      return;
+    }
+    if(section.querySelector('.dnd35-bonus-feat-group,.dnd35-bonus-feat-granted'))parent.appendChild(section);
+  }
+
   function renderBriefingGrimorio(item, tipo, container) {
     container.replaceChildren();
     container.classList.toggle('dnd35-race-briefing-layout', tipo === 'raca' || tipo === 'classe');
@@ -1372,6 +1431,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       addListSection(container,'Perícias de classe',cleanSkills);
       addSpellcastingRules(container,item.spellcasting_rules);
       addClassProgressionTable(container,item);
+      addClassBonusFeatCatalog(container,item);
     }
     if(item.srd_source_url&&/^https?:\/\//i.test(item.srd_source_url)){var source=document.createElement('a');source.className='grimorio-fonte';source.href=item.srd_source_url;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Consultar fonte SRD 3.5';container.appendChild(source);}
   }
@@ -1504,6 +1564,8 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
         if (!classesGrimorio.length) throw new Error('O catálogo de classes está vazio.');
         var idsClasses=classesGrimorio.map(function(item){return item.id;});
         var resultadoCaracteristicas=await sb.from('srd_class_level_features').select('class_id,class_level,feature_key,name,summary,mechanics,source_id,verification_status').in('class_id',idsClasses).order('class_level');
+        var resultadoTalentos=await sb.from('srd_feats').select('id,nome,nome_pt,descricao_pt,requisitos,exige_parametro,mechanics').not('nome_pt','is',null).not('descricao_pt','is',null).order('nome_pt');
+        talentosClasseGrimorio=resultadoTalentos.error?[]:(resultadoTalentos.data||[]);
         var resultadoProgressao=await sb.from('srd_class_level_progressions').select('class_id,class_level,base_attack_bonus,base_fortitude,base_reflex,base_will,skill_points_per_level,first_level_skill_multiplier,spell_slots,spells_known,special_tracks,verification_status').in('class_id',idsClasses).order('class_level');
         classesGrimorio.forEach(function(item){
           item.caracteristicas_niveis=(resultadoCaracteristicas.error?[]:(resultadoCaracteristicas.data||[])).filter(function(feature){return String(feature.class_id)===String(item.id);});
