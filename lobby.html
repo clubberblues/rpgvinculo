@@ -1177,6 +1177,25 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     modalCriacaoPersonagem.setAttribute('aria-hidden', 'true');
   }
 
+  function obterRacasBaseGrimorio() {
+    return [
+      {id:'anao',nome:'Anão',tamanho:'Médio',deslocamento:6,ajustes_atributos:{CON:2,CAR:-2},briefing:'Povo resistente das montanhas, treinado para sobreviver sob a terra e enfrentar gigantes e goblinoides.',habilidades_raciais:[
+        '+2 Constituição, –2 Carisma.','Tamanho Médio; sem ajustes de tamanho em CA, ataques ou testes.','Deslocamento base 6 m; não é reduzido por armadura média/pesada nem por carga média/pesada.','Visão no escuro 18 m, apenas em preto e branco.','Astúcia com pedras: +2 em Procurar para notar construções incomuns de pedra; pode procurar armadilhas de pedra e intuir profundidade subterrânea.','Familiaridade com armas: machado de guerra anão e urgrosh anão são tratados como armas marciais.','Estabilidade: +4 em testes para resistir a encontrão e rasteira quando firmemente no chão.','+2 nos testes de resistência contra veneno e contra magias e efeitos similares a magia.','+1 nas jogadas de ataque contra orcs e goblinoides.','+4 de esquiva na CA contra criaturas do tipo gigante; perde o bônus quando perde o bônus de Destreza na CA.','+2 em Avaliação e Ofício relacionados a itens de pedra ou metal.','Idiomas automáticos: Comum e Anão. Idiomas adicionais: Gigante, Gnômico, Goblin, Orc, Terrano e Subcomum.','Classe favorecida: Guerreiro.']},
+      {id:'elfo',nome:'Elfo',tamanho:'Médio',deslocamento:9,ajustes_atributos:{DES:2,CON:-2},briefing:'Povo ágil e perceptivo, com sentidos aguçados e afinidade com magia arcana.',habilidades_raciais:[
+        '+2 Destreza, –2 Constituição.','Tamanho Médio; deslocamento base 9 m.','Imunidade a efeitos mágicos de sono; +2 nos testes de resistência contra encantamentos.','Visão na penumbra: enxerga duas vezes mais longe que um humano sob iluminação fraca.','Proficiência adicional com espada longa, rapieira, arco longo e arco curto, inclusive versões compostas.','+2 em Ouvir, Procurar e Observar; pode notar portas secretas ou escondidas ao passar a até 1,5 m.','Idiomas automáticos: Comum e Élfico. Idiomas adicionais: Dracônico, Gnoll, Gnômico, Goblin, Orc e Silvestre.','Classe favorecida: Mago.']},
+      {id:'gnomo',nome:'Gnomo',tamanho:'Pequeno',deslocamento:6,ajustes_atributos:{CON:2,FOR:-2},briefing:'Povo pequeno e inventivo, particularmente resistente a ilusões e hábil com alquimia.',habilidades_raciais:[
+        '+2 Constituição, –2 Força.','Tamanho Pequeno: +1 na CA e nas jogadas de ataque, +4 em Esconder-se; armas menores e capacidade de carga de três quartos de uma criatura Média.','Deslocamento base 6 m; visão na penumbra.','Familiaridade com armas: martelo-gancho gnomo é tratado como arma marcial.','+2 nos testes de resistência contra ilusões; +1 na CD das ilusões conjuradas pelo gnomo.','+1 nas jogadas de ataque contra kobolds e goblinoides.','+4 de esquiva na CA contra gigantes; perde o bônus quando perde o bônus de Destreza na CA.','+2 em Ouvir e Ofício (alquimia).','Pode falar com mamíferos escavadores. 1/dia: falar com animais, limitado a mamíferos escavadores, por 1 minuto. Com Carisma 10 ou mais, também pode usar 1/dia luzes dançantes, som fantasma e prestidigitação; nível de conjurador 1; CD 10 + modificador de Carisma + círculo da magia.','Idiomas automáticos: Comum e Gnômico. Idiomas adicionais: Dracônico, Anão, Élfico, Gigante, Goblin e Orc.','Classe favorecida: Bardo.']},
+      {id:'halfling',nome:'Halfling',tamanho:'Pequeno',deslocamento:6,ajustes_atributos:{DES:2,FOR:-2},briefing:'A pequena estatura dos halflings é compensada por agilidade, coragem e precisão com armas arremessadas.',habilidades_raciais:[
+        '+2 Destreza, –2 Força.','Tamanho Pequeno: +1 na CA e nas jogadas de ataque, +4 em Esconder-se; armas menores e capacidade de carga de três quartos de uma criatura Média.','Deslocamento base 6 m.','+2 em Escalar, Saltar, Ouvir e Mover-se Silenciosamente.','+1 em todos os testes de resistência.','+2 de bônus moral nos testes de resistência contra medo; acumula com o +1 racial geral.','+1 nas jogadas de ataque com armas arremessadas e fundas.','Idiomas automáticos: Comum e Halfling. Idiomas adicionais: Anão, Élfico, Gnômico, Goblin e Orc.','Classe favorecida: Ladino.']},
+      {id:'humano',nome:'Humano',tamanho:'Médio',deslocamento:9,ajustes_atributos:{},briefing:'A versatilidade humana abre espaço para aprender mais perícias e escolher um talento adicional desde o início.',habilidades_raciais:[
+        'Tamanho Médio; deslocamento base 9 m.','Recebe um talento adicional no 1º nível.','Recebe 4 pontos de perícia adicionais no 1º nível e 1 ponto adicional em cada nível seguinte.','Idioma automático: Comum. Pode escolher idiomas adicionais conforme Inteligência e as regras de Falar Idioma; idiomas secretos não são elegíveis.','Classe favorecida: qualquer classe.']},
+      {id:'meio-elfo',nome:'Meio-Elfo',tamanho:'Médio',deslocamento:9,ajustes_atributos:{},briefing:'Herdeiros de duas culturas, combinam sentidos élficos com adaptabilidade social.',habilidades_raciais:[
+        'Tamanho Médio; deslocamento base 9 m.','Imunidade a efeitos mágicos de sono e +2 nos testes de resistência contra encantamentos.','Visão na penumbra: enxerga duas vezes mais longe que um humano sob iluminação fraca.','+1 em Ouvir, Procurar e Observar; +2 em Diplomacia e Obter Informação.','Sangue élfico: para efeitos relacionados a raça, conta como elfo.','Idiomas automáticos: Comum e Élfico. Idiomas adicionais: qualquer idioma, exceto idiomas secretos.','Classe favorecida: qualquer classe.']},
+      {id:'meio-orc',nome:'Meio-Orc',tamanho:'Médio',deslocamento:9,ajustes_atributos:{FOR:2,INT:-2,CAR:-2},briefing:'Herdeiros de orcs e humanos, contam com força física e visão adaptada à escuridão.',habilidades_raciais:[
+        '+2 Força, –2 Inteligência, –2 Carisma; Inteligência inicial não pode ficar abaixo de 3 por esse ajuste.','Tamanho Médio; deslocamento base 9 m.','Visão no escuro 18 m, apenas em preto e branco.','Sangue orc: para efeitos relacionados a raça, conta como orc.','Idiomas automáticos: Comum e Orc. Idiomas adicionais: Dracônico, Gigante, Gnoll, Goblin e Abissal.','Classe favorecida: Bárbaro.']}
+    ];
+  }
+
   async function abrirGrimorioCriacao() {
     // O fluxo novo começa na ficha original somente depois da escolha de raça e classe.
     modalLivros.classList.remove('ativo');
@@ -1203,18 +1222,20 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     try {
       // A seleção de raça não pode depender da disponibilidade do catálogo de classes.
       var resultadoRacas = await sb.from('srd_races').select('*').order('nome');
-      if (resultadoRacas.error) throw new Error('Raças: ' + resultadoRacas.error.message);
-      racasGrimorio = resultadoRacas.data || [];
+      racasGrimorio = resultadoRacas.error || !resultadoRacas.data || !resultadoRacas.data.length
+        ? obterRacasBaseGrimorio()
+        : resultadoRacas.data;
+      var ordemIds=['anao','elfo','gnomo','halfling','humano','meio-elfo','meio-orc'];
       racasGrimorio.sort(function(a,b){
-        var ordem=["Anão","Elfo","Gnomo","Halfling","Humano","Meio-elfo","Meio-orc"];
-        var nomeA=String(a.nome||'').toLocaleLowerCase('pt-BR').replace('meio-','meio-');
-        var nomeB=String(b.nome||'').toLocaleLowerCase('pt-BR').replace('meio-','meio-');
-        var ia=ordem.findIndex(function(n){return n.toLocaleLowerCase('pt-BR')===nomeA;});
-        var ib=ordem.findIndex(function(n){return n.toLocaleLowerCase('pt-BR')===nomeB;});
+        var ia=ordemIds.indexOf(String(a.id||'').toLowerCase());
+        var ib=ordemIds.indexOf(String(b.id||'').toLowerCase());
         return (ia<0?99:ia)-(ib<0?99:ib);
       });
-      racasGrimorio.forEach(function(item){listaRacasGrimorio.appendChild(criarCardGrimorio(item,'raca'));});
-      if (!racasGrimorio.length) throw new Error('O catálogo de raças está vazio.');
+      // Renderização imediata: as sete bandeiras são inseridas antes de qualquer outra consulta.
+      var fragmentoRacas=document.createDocumentFragment();
+      racasGrimorio.forEach(function(item){fragmentoRacas.appendChild(criarCardGrimorio(item,'raca'));});
+      listaRacasGrimorio.replaceChildren(fragmentoRacas);
+      if (!racasGrimorio.length) throw new Error('Não foi possível montar as sete bandeiras.');
       definirStatusGrimorio('Escolha uma raça para continuar.');
 
       // O catálogo de classes é carregado em separado; uma falha nele não apaga as bandeiras.
