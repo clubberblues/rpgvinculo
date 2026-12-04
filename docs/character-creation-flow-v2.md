@@ -192,3 +192,15 @@ Os testes automatizados estão em `tests/character-creation-rules.test.js`. A in
 - A página e os dois scripts de regras foram adicionados à validação estática contínua.
 
 **Limite desta entrega:** a etapa de atributos e sua revisão estão funcionais; as etapas seguintes e a gravação final da ficha no banco ainda serão implementadas. O rascunho desta primeira etapa permanece no navegador e não cria uma ficha de campanha por si só.
+
+## 9. Implementação — etapa de identidade
+
+**Implementado na main:** após a confirmação e revisão dos atributos, o jogador avança para a etapa de identidade do Mago.
+
+- Nome do personagem é obrigatório.
+- Tendência, divindade, idade, gênero, altura, peso, olhos, cabelos, origem e descrição são campos opcionais.
+- Jogador autenticado, raça, classe e nível continuam vindo automaticamente do contexto; não são solicitados novamente.
+- A etapa pode ser revisitada e editada, e seus campos são salvos junto do rascunho local da criação.
+- A tela deixa explícito que esta gravação é apenas um rascunho no dispositivo: a ficha definitiva ainda não é criada no banco de dados.
+
+**Limite desta entrega:** identidade e atributos estão disponíveis no rascunho local. As etapas seguintes e a gravação definitiva no banco permanecem pendentes.
