@@ -75,8 +75,9 @@ function sizeModifier(size){return rules.sizeEffects(size).ac;}
 function renderReview(){
  const calc=result();const a=calc.abilities;const intMod=a.INT.modifier,conMod=a.CON.modifier,dexMod=a.DES.modifier,wisMod=a.SAB.modifier;
  const size=rules.sizeEffects(race.tamanho);const age=ageInfo();
+ const deity=(DEITIES_BY_CLASS[klass&&klass.class_key]||[]).find(item=>item.id===identity.deity);
  const entries=[
-  ['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
+  ['Divindade',deity?deity.name:'—'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
   ['Tamanho racial',size.label],
   ['Deslocamento racial',String(race.deslocamento||'—')],
   ['Pontos utilizados',calc.spent+' / 25'],
