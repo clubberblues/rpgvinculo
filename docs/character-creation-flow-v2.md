@@ -1,0 +1,180 @@
+# Novo fluxo de criação de personagem — D&D 3.5
+
+**Status:** base de produto e regras para a nova experiência.  
+**Primeiro modelo:** Mago, nível 1.  
+**Referência normativa:** D&D 3.5, Livro do Jogador e SRD 3.5; a compra de pontos é a variante padrão de 25 pontos apresentada no Livro do Mestre.
+
+## 1. Contrato de entrada
+
+A criação da ficha começa depois da escolha de raça e classe. O fluxo recebe, sem pedir novamente:
+
+- identificador e dados da raça;
+- identificador e dados da classe;
+- nível inicial definido pelo contexto da campanha (o primeiro modelo em implementação é nível 1);
+- usuário autenticado, que identifica o jogador/proprietário.
+
+Raça e classe podem aparecer como contexto informativo, mas não como seletores nesta jornada. Seus dados alimentam automaticamente características, restrições, perícias, proficiências, progressões e cálculos.
+
+Cada classe terá um modelo próprio. O que pode ser compartilhado é o motor de regras, a navegação, o salvamento e componentes visuais; não uma lista genérica de etapas que esconda particularidades da classe.
+
+## 2. Regra de interação
+
+Cada informação da ficha pertence a uma destas categorias:
+
+| Categoria | Comportamento |
+|---|---|
+| Escolha do jogador | Editável e validada conforme a regra que a permite. |
+| Informação fixa de raça/classe | Preenchida pelo sistema e exibida sem edição direta. |
+| Valor derivado | Calculado a partir das escolhas e exibido sem edição direta. |
+| Informação narrativa livre | Editável quando a etapa oferecer esse campo. |
+
+Se um valor automático estiver incorreto, a correção deve ocorrer na origem (raça, classe, nível ou escolha que o gerou), não pela edição manual do resultado. O jogador não precisa preencher novamente informações já determinadas pelo contexto.
+
+Cada etapa deve explicar brevemente a decisão, oferecer apenas opções válidas e mostrar imediatamente os efeitos que dela decorrem. O progresso deve ser salvo como rascunho para que a criação possa ser retomada.
+
+## 3. Etapas do primeiro modelo: Mago nível 1
+
+### Etapa 1 — Identidade
+
+**Escolhas:** nome do personagem e dados descritivos que o jogador queira registrar.  
+**Automático:** jogador/proprietário autenticado, raça, classe e nível recebidos do contexto.  
+**Não repetir:** seleção de raça ou classe.
+
+### Etapa 2 — Atributos
+
+Método padrão: compra de pontos do D&D 3.5, com orçamento de 25.
+
+- Os seis valores-base começam em 8.
+- O jogador distribui exatamente 25 pontos entre Força, Destreza, Constituição, Inteligência, Sabedoria e Carisma.
+- Os valores comprados ficam entre 8 e 18.
+- O custo de cada valor é:
+
+| Valor comprado | Custo |
+|---:|---:|
+| 8 | 0 |
+| 9 | 1 |
+| 10 | 2 |
+| 11 | 3 |
+| 12 | 4 |
+| 13 | 5 |
+| 14 | 6 |
+| 15 | 8 |
+| 16 | 10 |
+| 17 | 13 |
+| 18 | 16 |
+
+- O custo considera somente o valor comprado. Ajustes raciais são aplicados depois e não consomem pontos.
+- O sistema mostra valor comprado, ajuste racial, valor final e modificador.
+- A etapa só pode ser confirmada quando os seis valores forem válidos e o custo total for exatamente 25.
+
+Exemplo de distribuição válida: FOR 15, DES 14, CON 13, INT 10, SAB 10 e CAR 10. Custo total: 8 + 6 + 5 + 2 + 2 + 2 = 25.
+
+Modificador: floor((valor final − 10) / 2).
+
+### Etapa 3 — Resultado automático dos atributos e da classe
+
+Esta etapa apresenta, sem edição direta, os campos que já podem ser calculados com raça, classe, nível e atributos:
+
+- valores finais e modificadores dos seis atributos;
+- dado de vida d4 e PV de 1º nível (dado máximo + modificador de Constituição, mínimo de 1 PV);
+- BBA +0;
+- Fortitude +0, Reflexos +0 e Vontade +2 antes dos modificadores de atributo;
+- iniciativa derivada de Destreza;
+- CA e seus componentes disponíveis, incluindo modificador de Destreza e ajuste de tamanho racial;
+- deslocamento, tamanho, sentidos e traços raciais;
+- proficiências e características automáticas do Mago;
+- CD das magias e demais valores dependentes de Inteligência, quando aplicáveis.
+
+A interface deve mostrar os componentes de cada total. Não deve transformar equipamento narrativo em modificador automático.
+
+### Etapa 4 — Perícias
+
+Para Mago de 1º nível:
+
+- orçamento: (2 + modificador de Inteligência) × 4;
+- mínimo de 4 pontos no 1º nível, mesmo com penalidade de Inteligência;
+- Humano recebe +4 pontos adicionais no 1º nível;
+- máximo de 4 graduações em perícia de classe e 2 em perícia fora de classe;
+- cada graduação de classe custa 1 ponto; graduação fora de classe custa 2 pontos e pode ser adquirida em incrementos de 0,5.
+
+A lista deve partir do catálogo de perícias D&D 3.5 e indicar quais são de classe para o Mago. A escolha de graduações é editável; atributo-chave, modificadores raciais documentados, bônus e total são calculados.
+
+**Conferência de fonte obrigatória:** a lista SRD de perícias de classe do Mago inclui Concentração, Ofício, Decifrar Escrita, Conhecimento (cada especialidade individualmente), Profissão e Identificar Magia. A presença de Decifrar Escrita deve ser conferida no catálogo e corrigida se estiver ausente antes de liberar a etapa.
+
+### Etapa 5 — Talentos
+
+- Todo personagem recebe um talento geral no 1º nível.
+- Humano recebe um talento geral adicional.
+- O Mago recebe automaticamente Escrever Pergaminho (Scribe Scroll) como talento bônus de classe no 1º nível. Esse benefício não consome uma escolha geral.
+- A interface apresenta nome, descrição e pré-requisitos em português.
+- Somente as escolhas do jogador são editáveis; talentos automáticos são exibidos como concedidos pela raça/classe.
+- Pré-requisitos são avaliados usando atributos e graduações já definidos.
+
+### Etapa 6 — Especialização arcana
+
+- A especialização é opcional.
+- Se escolher especialização, o jogador seleciona uma das oito escolas: Abjuração, Conjuração, Adivinhação, Encantamento, Evocação, Ilusão, Necromancia ou Transmutação.
+- Um especialista escolhe duas escolas proibidas; se especializar em Adivinhação, escolhe somente uma.
+- Adivinhação não pode ser proibida. Universal não é opção de especialização nem escola proibida.
+- Sem especialização, não existem escolas proibidas.
+- A escolha afeta quais magias podem entrar no grimório e deve ser definida antes da seleção de magias.
+- O sistema exibe os efeitos da especialização, mas não cria botões de conjuração ou consumo de recursos.
+
+### Etapa 7 — Grimório inicial
+
+- O grimório inicial recebe automaticamente todas as magias de 0º círculo da lista de Mago, exceto as pertencentes às escolas proibidas.
+- O jogador escolhe três magias de 1º círculo, mais uma por ponto de bônus positivo de Inteligência.
+- Penalidade de Inteligência não reduz as três magias básicas: quantidade = 3 + max(0, modificador de Inteligência).
+- Magias de escolas proibidas não podem ser selecionadas.
+- Nome, descrição e dados técnicos devem vir do catálogo em português; lacunas do catálogo não podem ser preenchidas por valores inventados.
+- Grimório permanente e preparação diária são conceitos distintos. A decisão sobre incluir uma preparação inicial temporária nesta jornada fica separada da seleção permanente do grimório e não deve alterar o total de magias conhecidas.
+
+### Etapa 8 — Idiomas
+
+- Idiomas automáticos da raça são exibidos e não editáveis nesta etapa.
+- Idiomas adicionais dependem do modificador de Inteligência e da lista de idiomas bônus permitidos pela raça.
+- O Mago pode substituir um dos idiomas bônus disponíveis por Dracônico, conforme a regra da classe.
+- O sistema calcula quantas escolhas existem e apresenta apenas opções válidas.
+
+### Etapa 9 — Familiar
+
+Invocar Familiar é uma característica de classe concedida ao Mago. A possibilidade de obter um familiar não significa que ele já exista automaticamente. O fluxo deve distinguir “característica disponível” de “familiar adquirido”. Se a aquisição for escolhida durante a criação, apresentar as exigências de ritual e custo da regra; caso contrário, registrar a característica como disponível, sem exigir a escolha de uma criatura.
+
+### Etapa 10 — Riqueza e pertences
+
+A etapa deve seguir a alternativa de riqueza/pacote inicial realmente escolhida e documentada para a combinação raça + Mago. Não misturar pacote inicial com rolagem de riqueza como se fossem cumulativos. O inventário deve registrar o que o personagem recebe ou escolhe; não aplicar efeitos automáticos a atributos.
+
+**Ponto a fechar antes da interface:** confirmar, para a raça já selecionada, se o jogador utilizará o pacote inicial específico do Livro do Jogador ou a alternativa de riqueza inicial individual do Mago (3d4 × 10 PO). Não impor uma opção que não tenha sido definida.
+
+### Etapa 11 — Revisão e confirmação
+
+Apresentar a ficha completa, separar escolhas do jogador de informações automáticas, explicar os cálculos e apontar somente pendências reais. Confirmar a criação apenas quando todas as escolhas obrigatórias estiverem válidas.
+
+## 4. Dependências entre etapas
+
+1. Raça e classe vêm do contexto anterior.
+2. Atributos dependem da raça para exibir ajustes e alimentam perícias, talentos e magia.
+3. Perícias e talentos dependem dos atributos finais.
+4. Especialização e escolas proibidas precisam ser definidas antes da seleção do grimório.
+5. Idiomas adicionais dependem da raça e da Inteligência.
+6. Familiar e riqueza dependem da classe/raça, mas não devem alterar os atributos comprados.
+
+## 5. Regras reutilizáveis e particularidades
+
+O motor compartilhado deve conter fórmulas genéricas (modificadores, orçamento de pontos, validações, cálculo de graduações e dependências). Cada modelo de classe fornece seus próprios dados e etapas: perícias, proficiências, progressão, talentos bônus, recursos e opções de classe.
+
+Não criar uma ficha genérica com seções ocultas como substituto dos modelos específicos. O modelo do Mago valida primeiro a arquitetura comum; as outras classes terão seus próprios mapas de escolhas.
+
+## 6. Referências de regras
+
+- Livro do Mestre D&D 3.5, método padrão de compra de pontos: seis valores iniciam em 8; orçamento de 25; custos da tabela acima.
+- SRD 3.5 — Mago: https://www.d20srd.org/srd/classes/sorcererWizard.htm
+- SRD 3.5 — Perícias: https://www.d20srd.org/srd/skills/skillsSummary.htm
+- SRD 3.5 — Talentos: https://www.d20srd.org/srd/feats.htm
+- SRD 3.5 — Raças: https://www.d20srd.org/srd/races.htm
+
+## 7. Primeira base técnica
+
+O arquivo `character-creation-rules.js` implementa fórmulas puras compartilháveis: custos da compra, orçamento, aplicação posterior de ajustes raciais, modificadores, cálculo de magias iniciais do Mago e orçamento de perícias de 1º nível. Ele não consulta nem substitui os catálogos de raça/classe e ainda não está conectado à interface.
+
+Os testes automatizados estão em `tests/character-creation-rules.test.js`. A interface nova será construída sobre essa base, sem reutilizar o desenho ou a sequência visual anterior.
