@@ -34,14 +34,14 @@ Cada etapa deve explicar brevemente a decisão, oferecer apenas opções válida
 
 ## 3. Etapas do primeiro modelo: Mago nível 1
 
-### Etapa 1 — Atributos
+### Etapa 1 — Identidade
 
-**Escolhas:** nome do personagem e dados descritivos que o jogador queira registrar.  
-**Automático:** jogador/proprietário autenticado, raça, classe e nível recebidos do contexto.  
-**Não repetir:** seleção de raça ou classe.  
-**Navegação:** o botão **Avançar** da etapa de atributos leva diretamente a esta etapa; não existe uma tela intermediária de confirmação.
+**Escolhas:** nome e idade do personagem; tendência, divindade e origem podem ser registradas conforme as regras e opções da classe. Não solicitar gênero, olhos, cabelos, altura ou peso corporal. A representação visual será feita por imagem do personagem em uma etapa própria da ficha.
+**Automático:** jogador/proprietário autenticado, raça, classe e nível recebidos do contexto. A idade é interpretada conforme a tabela etária da raça.
+**Não repetir:** seleção de raça ou classe.
+**Validação:** exigir nome e idade válida; a idade deve alcançar a idade adulta mínima da raça. O sistema identifica a faixa etária e prepara os ajustes de atributos para a etapa seguinte.
 
-### Etapa 2 — Identidade
+### Etapa 2 — Atributos
 
 Método padrão: compra de pontos do D&D 3.5, com orçamento de 25.
 
@@ -64,9 +64,10 @@ Método padrão: compra de pontos do D&D 3.5, com orçamento de 25.
 | 17 | 13 |
 | 18 | 16 |
 
-- O custo considera somente o valor comprado. Ajustes raciais são aplicados depois e não consomem pontos.
-- O sistema mostra valor comprado, ajuste racial, valor final e modificador.
-- O botão **Avançar** só é liberado quando os seis valores forem válidos e o custo total for exatamente 25. Ao avançar, o sistema guarda a distribuição no rascunho e abre a etapa de identidade.
+- O custo considera somente o valor comprado. Ajustes raciais e etários são aplicados depois e não consomem pontos.
+- O sistema mostra valor comprado, ajuste racial, ajuste etário, valor final e modificador.
+- A faixa etária deriva da idade e da raça. Meia-idade: −1 Força/Destreza/Constituição e +1 Inteligência/Sabedoria/Carisma; idoso: −2 nos físicos e +1 nos mentais; venerável: −3 nos físicos e +1 nos mentais. Esses valores são os ajustes totais da faixa, não cumulativos entre categorias.
+- O botão **Avançar** só é liberado quando os seis valores forem válidos e o custo total for exatamente 25. Ao avançar, o sistema guarda a distribuição no rascunho e abre a revisão dos valores calculados.
 
 Exemplo de distribuição válida: FOR 15, DES 14, CON 13, INT 10, SAB 10 e CAR 10. Custo total: 8 + 6 + 5 + 2 + 2 + 2 = 25.
 
@@ -180,7 +181,7 @@ O arquivo `character-creation-rules.js` implementa fórmulas puras compartilháv
 
 Os testes automatizados estão em `tests/character-creation-rules.test.js`. A interface nova será construída sobre essa base, sem reutilizar o desenho ou a sequência visual anterior.
 
-## 8. Implementação inicial — etapa de atributos
+## 8. Implementação inicial — etapa de identidade e atributos
 
 **Implementado na main:** a jornada do Mago iniciada pelo compêndio agora abre `criacao-mago.html`, levando os identificadores de raça e classe já escolhidos. A página consulta os registros canônicos e não pede uma nova seleção.
 
@@ -194,12 +195,13 @@ Os testes automatizados estão em `tests/character-creation-rules.test.js`. A in
 
 **Limite desta entrega:** a etapa de atributos e sua revisão estão funcionais; as etapas seguintes e a gravação final da ficha no banco ainda serão implementadas. O rascunho desta primeira etapa permanece no navegador e não cria uma ficha de campanha por si só.
 
-## 9. Implementação — etapa de identidade
+## 9. Implementação — reordenação da identidade e idade
 
 **Implementado na main:** após a confirmação e revisão dos atributos, o jogador avança para a etapa de identidade do Mago.
 
-- Nome do personagem é obrigatório.
-- Tendência, divindade, idade, gênero, altura, peso, olhos, cabelos, origem e descrição são campos opcionais.
+- Nome e idade são obrigatórios. A idade deve ser compatível com a idade adulta mínima da raça.
+- Tendência, divindade e origem são informações de identidade; a apresentação de divindades será organizada por classe.
+- Gênero, altura, peso corporal, olhos e cabelos não são solicitados. A imagem do personagem será o recurso de representação visual.
 - Jogador autenticado, raça, classe e nível continuam vindo automaticamente do contexto; não são solicitados novamente.
 - A etapa pode ser revisitada e editada, e seus campos são salvos junto do rascunho local da criação.
 - A tela deixa explícito que esta gravação é apenas um rascunho no dispositivo: a ficha definitiva ainda não é criada no banco de dados.
@@ -209,4 +211,4 @@ Os testes automatizados estão em `tests/character-creation-rules.test.js`. A in
 
 ## 10. Ajuste de apresentação — atributos e navegação
 
-A etapa de atributos apresenta os seis atributos em uma tabela no estilo visual escuro do Vínculo. As colunas separam valor-base (com controles de ajuste), ajuste racial, valor final, modificador e custo em pontos. O botão principal chama-se **Avançar** e conduz diretamente à etapa seguinte, Identidade; não usa o rótulo “Etapa Confirmada” nem exige uma tela intermediária de revisão.
+A etapa de atributos vem depois da identidade e da idade. Apresenta os seis atributos em uma tabela no estilo visual escuro do Vínculo. As colunas separam valor comprado (com controles de ajuste), ajuste racial, ajuste etário, valor final, modificador e custo em pontos. O botão principal chama-se **Avançar** e conduz à revisão dos valores calculados; a identidade é preenchida antes da compra de atributos.
