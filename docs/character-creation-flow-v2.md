@@ -34,13 +34,14 @@ Cada etapa deve explicar brevemente a decisão, oferecer apenas opções válida
 
 ## 3. Etapas do primeiro modelo: Mago nível 1
 
-### Etapa 1 — Identidade
+### Etapa 1 — Atributos
 
 **Escolhas:** nome do personagem e dados descritivos que o jogador queira registrar.  
 **Automático:** jogador/proprietário autenticado, raça, classe e nível recebidos do contexto.  
-**Não repetir:** seleção de raça ou classe.
+**Não repetir:** seleção de raça ou classe.  
+**Navegação:** o botão **Avançar** da etapa de atributos leva diretamente a esta etapa; não existe uma tela intermediária de confirmação.
 
-### Etapa 2 — Atributos
+### Etapa 2 — Identidade
 
 Método padrão: compra de pontos do D&D 3.5, com orçamento de 25.
 
@@ -65,7 +66,7 @@ Método padrão: compra de pontos do D&D 3.5, com orçamento de 25.
 
 - O custo considera somente o valor comprado. Ajustes raciais são aplicados depois e não consomem pontos.
 - O sistema mostra valor comprado, ajuste racial, valor final e modificador.
-- A etapa só pode ser confirmada quando os seis valores forem válidos e o custo total for exatamente 25.
+- O botão **Avançar** só é liberado quando os seis valores forem válidos e o custo total for exatamente 25. Ao avançar, o sistema guarda a distribuição no rascunho e abre a etapa de identidade.
 
 Exemplo de distribuição válida: FOR 15, DES 14, CON 13, INT 10, SAB 10 e CAR 10. Custo total: 8 + 6 + 5 + 2 + 2 + 2 = 25.
 
@@ -204,3 +205,8 @@ Os testes automatizados estão em `tests/character-creation-rules.test.js`. A in
 - A tela deixa explícito que esta gravação é apenas um rascunho no dispositivo: a ficha definitiva ainda não é criada no banco de dados.
 
 **Limite desta entrega:** identidade e atributos estão disponíveis no rascunho local. As etapas seguintes e a gravação definitiva no banco permanecem pendentes.
+
+
+## 10. Ajuste de apresentação — atributos e navegação
+
+A etapa de atributos apresenta os seis atributos em uma tabela no estilo visual escuro do Vínculo. As colunas separam valor-base (com controles de ajuste), ajuste racial, valor final, modificador e custo em pontos. O botão principal chama-se **Avançar** e conduz diretamente à etapa seguinte, Identidade; não usa o rótulo “Etapa Confirmada” nem exige uma tela intermediária de revisão.
