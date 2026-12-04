@@ -129,6 +129,32 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 @media(max-width:620px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-specializations{grid-template-columns:1fr}}
 @media(max-width:360px){.skills-grid{grid-template-columns:1fr}}
 .derived-results{margin-top:26px;padding-top:22px;border-top:1px solid #41403a}.derived-heading{font:600 15px 'Cinzel',serif;color:#e9dfca;margin:0 0 5px}.derived-intro{margin:0 0 18px;color:#aaa69d;font-size:14px}.derived-group{margin-top:18px}.derived-group h3{margin:0 0 9px;color:#c9b98f;font:600 10px 'Cinzel',serif;letter-spacing:1.3px;text-transform:uppercase}.derived-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.derived-item{min-width:0;padding:12px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819)}.derived-item span{display:block;color:#9c9b92;font-size:12px;line-height:1.25}.derived-item strong{display:block;margin-top:5px;color:#eee4d0;font:600 19px 'Cinzel',serif;font-variant-numeric:tabular-nums}.derived-item small{display:block;margin-top:4px;color:#8f918b;font-size:11px;line-height:1.25}@media(max-width:760px){.derived-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.derived-grid{grid-template-columns:1fr 1fr}.derived-item{padding:10px}.derived-item strong{font-size:17px}}
+
+/* Perícias em tabela com decomposição transparente dos modificadores */
+.skill-table-wrap{width:100%;overflow-x:auto;margin-top:15px;border:1px solid #454238;border-radius:8px;background:#131718}
+.skill-breakdown-table{width:100%;min-width:900px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.skill-breakdown-table th{padding:11px 10px;text-align:center;white-space:nowrap;background:#222523;border-bottom:1px solid #62543b;color:#c9b98f;font:600 9px 'Cinzel',serif;letter-spacing:.7px;text-transform:uppercase}
+.skill-breakdown-table th:first-child{text-align:left;min-width:190px}
+.skill-breakdown-table td{padding:9px 10px;text-align:center;border-bottom:1px solid #303638;color:#d9d3c7;font-size:14px;white-space:nowrap}
+.skill-breakdown-table tbody tr:last-child td{border-bottom:0}
+.skill-breakdown-table tbody tr:hover{background:#202323}
+.skill-breakdown-table .skill-name-cell{text-align:left;white-space:normal;min-width:190px}
+.skill-table-name{display:block;color:#e8dfce;font:600 11px 'Cinzel',serif;line-height:1.35}
+.skill-table-name.class-skill-glow{color:#f3d99b;text-shadow:0 0 4px #e5bd69,0 0 10px #d6a94b99,0 0 18px #c58e3c66}
+.skill-class-marker,.skill-cross-marker,.skill-trained-marker{display:inline-block;margin:5px 5px 0 0;padding:2px 5px;border-radius:3px;font:600 8px 'Cinzel',serif;letter-spacing:.45px}
+.skill-class-marker{color:#f0d18e;border:1px solid #b9955266;background:#6f542522;box-shadow:0 0 8px #d6ad5540}
+.skill-cross-marker{color:#92938b;border:1px solid #45494a}
+.skill-trained-marker{color:#d4b88a;border:1px solid #806c4a}
+.skill-rank-cell .skill-adjustments{justify-content:center;gap:6px}
+.skill-rank-cell .skill-adjust{width:23px;height:23px;flex:0 0 23px}
+.skill-rank-cell strong{min-width:22px;color:#f0e6d2;font:600 14px 'Cinzel',serif}
+.skill-number-cell{color:#d6d0c5!important}
+.skill-number-cell.is-zero{color:#777d7b!important}
+.skill-breakdown-table .skill-total-cell{color:#f2d69a;font:700 16px 'Cinzel',serif;background:#30291d66}
+.skill-table-legend{margin:9px 0 0;color:#aaa69d;font-size:13px;line-height:1.4}
+.specialization-table-wrap{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.skill-table-name.class-skill-glow{animation:classSkillShimmer 3.8s ease-in-out infinite alternate}@keyframes classSkillShimmer{from{text-shadow:0 0 3px #d5b05d66,0 0 7px #d5b05d33}to{text-shadow:0 0 5px #f0d18e,0 0 12px #d5a94caa,0 0 19px #c58e3c66}}}
+
 </style>
 </head>
 <body>
@@ -159,17 +185,18 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
         <div id="skill-points-remaining">0 pontos restantes</div>
       </div>
       <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
-      <div id="skills-grid" class="skills-grid"></div>
+      <div class="skill-table-wrap"><div id="skills-grid"></div></div>
+      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos, sinergias, equipamentos e outros modificadores ficam discriminados em colunas próprias; só entram na soma quando houver uma regra correspondente cadastrada e validada.</p>
       <section class="skill-specializations">
         <div class="skill-specialization-block">
           <div class="skill-specialization-head"><div><h3>Ofício</h3><p>Cada atividade artesanal é uma especialização independente.</p></div></div>
           <div class="skill-specialization-add"><input id="craft-specialization-input" maxlength="60" placeholder="Ex.: Alquimia, Armeiro, Ferreiro"><button id="add-craft-specialization" class="secondary" type="button">Adicionar</button></div>
-          <div id="craft-specializations" class="specialization-list"></div>
+          <div class="skill-table-wrap specialization-table-wrap"><div id="craft-specializations"></div></div>
         </div>
         <div class="skill-specialization-block">
           <div class="skill-specialization-head"><div><h3>Profissão</h3><p>Cada vocação escolhida possui suas próprias graduações.</p></div></div>
           <div class="skill-specialization-add"><input id="profession-specialization-input" maxlength="60" placeholder="Ex.: Escriba, Marinheiro, Herbalista"><button id="add-profession-specialization" class="secondary" type="button">Adicionar</button></div>
-          <div id="profession-specializations" class="specialization-list"></div>
+          <div class="skill-table-wrap specialization-table-wrap"><div id="profession-specializations"></div></div>
         </div>
       </section>
       <div class="helper skill-footnote"><span><strong>Limite no 1º nível:</strong> até 4 graduações em perícias de classe e até 2 nas demais. Perícias que exigem treinamento estão identificadas nos cartões.</span></div>
@@ -181,6 +208,6 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 <div id="crop-modal" class="crop-modal" aria-hidden="true"><section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title"><h3 id="crop-title">Ajustar imagem do personagem</h3><p>Arraste a imagem para posicioná-la no quadrado e use o controle para aproximar ou afastar. O GIF mantém sua animação.</p><div id="crop-viewport" class="crop-viewport"><img id="crop-image" alt="Prévia do recorte"></div><label class="crop-zoom">Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label><div class="crop-actions"><button id="crop-cancel" type="button">Cancelar</button><button id="crop-save" class="crop-save" type="button">Salvar imagem</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=93d2241"></script>
+<script src="mage-creation-v2.js?v=skill-table-01"></script>
 </body>
 </html>
