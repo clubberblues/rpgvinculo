@@ -58,3 +58,31 @@ test('atributos fora da faixa e orçamento excedido são inválidos', () => {
   const overBudget = rules.calculateAbilityDistribution({ FOR: 18, DES: 18, CON: 8, INT: 8, SAB: 8, CAR: 8 }, {});
   assert.equal(overBudget.valid, false);
 });
+
+
+test('tamanho racial aplica os modificadores oficiais de combate e perícias', () => {
+  const small = rules.sizeEffects('Pequeno');
+  assert.equal(small.ac, 1);
+  assert.equal(small.attack, 1);
+  assert.equal(small.grapple, -4);
+  assert.equal(small.hide, 4);
+  assert.equal(small.space, '5 pés');
+  assert.equal(small.reach, '5 pés');
+  const large = rules.sizeEffects('Grande');
+  assert.equal(large.ac, -1);
+  assert.equal(large.attack, -1);
+  assert.equal(large.grapple, 4);
+  assert.equal(large.hide, -4);
+});
+
+test('categorias de tamanho extremas também são reconhecidas', () => {
+  assert.equal(rules.sizeEffects('Ínfimo').ac, 8);
+  assert.equal(rules.sizeEffects('Diminuto').grapple, -12);
+  assert.equal(rules.sizeEffects('Miúdo').hide, 8);
+  assert.equal(rules.sizeEffects('Colossal').grapple, 16);
+  assert.equal(rules.sizeEffects('Enorme').carryingCapacity, '4×');
+});
+
+test('tamanho desconhecido não é convertido silenciosamente em tamanho médio', () => {
+  assert.throws(() => rules.sizeEffects('Gigantesco'), /não reconhecida/);
+});
