@@ -194,7 +194,14 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .feat-detail-section li{padding:0 0 7px;font-size:15px;line-height:1.65}
 body.feat-detail-open{overflow:hidden}
 @media(max-width:650px){.feat-detail-modal{padding:12px}.feat-detail-dialog{max-height:88vh;padding:20px;border-radius:12px}.feat-detail-section p{font-size:15px}}
-\n</style>
+\n
+.feat-detail-table-wrap{width:100%;overflow-x:auto;margin:12px 0 16px;border:1px solid #5a503d;border-radius:8px}
+.feat-detail-table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px}
+.feat-detail-table th{padding:10px 12px;text-align:left;background:#302b22;color:#e4c98e;font:600 10px 'Cinzel',serif;letter-spacing:.04em}
+.feat-detail-table td{padding:9px 12px;border-top:1px solid #3d3c37;color:#e0d9ce;line-height:1.5;vertical-align:top}
+.feat-detail-table tbody tr:nth-child(even){background:#ffffff08}
+
+</style>
 </head>
 <body>
 <main class="creation-shell">
@@ -254,6 +261,6 @@ body.feat-detail-open{overflow:hidden}
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=talents-detail-modal-01"></script>
+<script src="mage-creation-v2.js?v=talents-detail-modal-02"></script>
 </body>
 </html>
