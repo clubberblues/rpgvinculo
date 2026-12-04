@@ -213,6 +213,59 @@ function featEligibility(feat){
  if(req.conditional_ability_min)reasons.push('Requisito de atributo condicionado à escolha precisa de conferência');
  return {eligible:reasons.length===0,reasons};
 }
+function featTextSections(raw){
+ const text=String(raw||'').replace(/\\r/g,'').replace(/[ \\t]+/g,' ').replace(/\\n{3,}/g,'\\n\\n').trim();
+ const labels=['Pré-requisitos?','Benefício','Normal','Especial','Descrição'];
+ const pattern=new RegExp('(?:^|\\\\n|\\\\s)(Pré-requisitos?|Benefício|Normal|Especial|Descrição)\\\\s*:', 'gi');
+ const matches=[];let match;
+ while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex});
+ if(!matches.length)return [{label:'',text}];
+ const sections=[];const first=text.slice(0,matches[0].index).trim();if(first)sections.push({label:'',text:first});
+ matches.forEach((item,index)=>{const end=index+1<matches.length?matches[index+1].index:text.length;const value=text.slice(item.start,end).trim();if(value)sections.push({label:item.label,text:value});});
+ return sections;
+}
+function featBenefitSummary(feat){
+ const sections=featTextSections(feat.descricao_pt);
+ const benefit=sections.find(section=>/^benefício$/i.test(section.label));
+ const source=benefit?benefit.text:(sections.find(section=>!/^normal$|^especial$|^pré-requisitos?$/i.test(section.label))||sections[0]||{}).text||'';
+ const compact=source.replace(/\\s+/g,' ').trim();
+ if(!compact)return 'Consulte os detalhes deste talento.';
+ const sentence=compact.match(/^.{1,230}?(?:[.!?](?:\\s|$)|$)/);
+ return (sentence?sentence[0]:compact.slice(0,220)+(compact.length>220?'…':'')).trim();
+}
+function featRequirementSummary(feat,eligibility){
+ const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
+ if(!eligibility.eligible)return eligibility.reasons.join(' · ');
+ const raw=String(req.raw||'').trim();
+ return raw&&raw.toLowerCase()!=='nenhum.'?raw:'Nenhum pré-requisito adicional.';
+}
+function renderFeatFullText(root,feat){
+ root.replaceChildren();
+ const sections=featTextSections(feat.descricao_pt);
+ sections.forEach(section=>{
+  const block=document.createElement('section');block.className='feat-detail-section';
+  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
+  const lines=section.text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
+  let list=null;
+  lines.forEach(line=>{
+   const bullet=line.match(/^(?:[-•*]|\\d+[.)])\\s+(.+)$/);
+   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
+   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
+  });
+  root.append(block);
+ });
+}
+function openFeatDetail(feat){
+ const modal=document.getElementById('feat-detail-modal');
+ document.getElementById('feat-detail-title').textContent=feat.nome_pt;
+ renderFeatFullText(document.getElementById('feat-detail-content'),feat);
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
+ document.getElementById('feat-detail-close').focus();
+}
+function closeFeatDetail(){
+ const modal=document.getElementById('feat-detail-modal');if(!modal)return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('feat-detail-open');
+}
 function renderTalents(){
  const slots=featSlotCount(),selectedIds=featSelections.map(item=>item.id),search=normalizeSkillName(els.talentsSearch&&els.talentsSearch.value||'');
  const sorted=featCatalog.slice().sort((a,b)=>Number(featEligibility(b).eligible)-Number(featEligibility(a).eligible)||String(a.nome_pt).localeCompare(String(b.nome_pt),'pt-BR'));
@@ -222,13 +275,15 @@ function renderTalents(){
  if(els.talentsSelected){const names=featSelections.map(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return feat?feat.nome_pt+(item.parameter?' ('+item.parameter+')':''):item.id;});els.talentsSelected.textContent=featSelections.length+' de '+slots+' talentos escolhidos'+(slots>1?' (inclui o talento adicional humano)':'')+(names.length?': '+names.join(' · '):'');}
  els.talentsGrid.replaceChildren();
  visible.forEach(feat=>{
-  const eligibility=featEligibility(feat),chosen=selectedIds.includes(feat.id),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible?' is-locked':'');
+  const eligibility=featEligibility(feat),chosen=selectedIds.includes(feat.id),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible?' is-locked':'');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Ver detalhes de '+feat.nome_pt);
   const head=document.createElement('div');head.className='feat-card-head';const title=document.createElement('h3');title.textContent=feat.nome_pt;const status=document.createElement('span');status.className='feat-status '+(chosen?'selected':eligibility.eligible?'available':'locked');status.textContent=chosen?'Escolhido':eligibility.eligible?'Disponível':'Bloqueado';head.append(title,status);card.append(head);
-  const description=document.createElement('p');description.className='feat-description';description.textContent=feat.descricao_pt||'Descrição ainda não cadastrada.';card.append(description);
-  const req=document.createElement('p');req.className='feat-requirements';req.textContent=eligibility.eligible?'Pré-requisitos: atendidos.':('Pré-requisitos: '+eligibility.reasons.join(' · '));card.append(req);
+  const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(featRequirementSummary(feat,eligibility)));card.append(req);
+  const benefit=document.createElement('p');benefit.className='feat-card-benefit';const benefitLabel=document.createElement('strong');benefitLabel.textContent='Benefício';benefit.append(benefitLabel,document.createTextNode(featBenefitSummary(feat)));card.append(benefit);
+  const parameterExisting=featSelections.find(item=>item.id===feat.id);
   let parameterInput=null;
-  if(feat.exige_parametro){const label=document.createElement('label');label.className='feat-parameter-label';label.textContent='Escolha '+featParameterLabel(feat.requisitos&&feat.requisitos.parameter_type)+':';parameterInput=document.createElement('input');parameterInput.type='text';parameterInput.maxLength=60;parameterInput.className='feat-parameter-input';parameterInput.placeholder='Informe sua escolha';const existing=featSelections.find(item=>item.id===feat.id);parameterInput.value=existing?existing.parameter:'';label.append(parameterInput);card.append(label);}
-  const action=document.createElement('button');action.type='button';action.className='feat-select-button';action.textContent=chosen?'Remover seleção':eligibility.eligible?'Escolher talento':'Indisponível';action.disabled=!chosen&&(!eligibility.eligible||featSelections.length>=slots);action.addEventListener('click',()=>{if(chosen){featSelections=featSelections.filter(item=>item.id!==feat.id);}else{if(featSelections.length>=slots){showError('Você já escolheu todos os talentos disponíveis.');return;}const parameter=parameterInput?parameterInput.value.trim():'';if(feat.exige_parametro&&!parameter){showError('Informe a opção exigida por este talento.');return;}featSelections.push({id:feat.id,parameter});}clearError();saveDraft();renderTalents();});card.append(action);
+  if(feat.exige_parametro){const label=document.createElement('label');label.className='feat-parameter-label';label.textContent='Escolha '+featParameterLabel(feat.requisitos&&feat.requisitos.parameter_type)+':';parameterInput=document.createElement('input');parameterInput.type='text';parameterInput.maxLength=60;parameterInput.className='feat-parameter-input';parameterInput.placeholder='Informe sua escolha';parameterInput.value=parameterExisting?parameterExisting.parameter:'';parameterInput.addEventListener('click',event=>event.stopPropagation());parameterInput.addEventListener('keydown',event=>event.stopPropagation());label.append(parameterInput);card.append(label);}
+  const action=document.createElement('button');action.type='button';action.className='feat-select-button';action.textContent=chosen?'Remover seleção':eligibility.eligible?'Escolher talento':'Indisponível';action.disabled=!chosen&&(!eligibility.eligible||featSelections.length>=slots);action.addEventListener('click',event=>{event.stopPropagation();if(chosen){featSelections=featSelections.filter(item=>item.id!==feat.id);}else{if(featSelections.length>=slots){showError('Você já escolheu todos os talentos disponíveis.');return;}const parameter=parameterInput?parameterInput.value.trim():'';if(feat.exige_parametro&&!parameter){showError('Informe a opção exigida por este talento.');return;}featSelections.push({id:feat.id,parameter});}clearError();saveDraft();renderTalents();});card.append(action);
+  card.addEventListener('click',()=>openFeatDetail(feat));card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFeatDetail(feat);}});
   els.talentsGrid.append(card);
  });
  els.continue.disabled=featSelections.length!==slots;
@@ -265,7 +320,7 @@ async function init(){
 els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();});
 els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='review')editAttributes();});
 ['name','alignment','age','age-category'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(key==='age-category')updateAgeControls();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}if(stage==='attributes')render();saveDraft();});field.addEventListener('change',()=>{if(key==='age-category')updateAgeControls();readIdentity();saveDraft();});});
-els.talentsSearch.addEventListener('input',renderTalents);
+els.talentsSearch.addEventListener('input',renderTalents);\ndocument.getElementById('feat-detail-close').addEventListener('click',closeFeatDetail);document.getElementById('feat-detail-modal').addEventListener('click',event=>{if(event.target.id==='feat-detail-modal')closeFeatDetail();});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeFeatDetail();});
 document.getElementById('add-craft-specialization').addEventListener('click',()=>addSkillSpecialization('oficio'));document.getElementById('add-profession-specialization').addEventListener('click',()=>addSkillSpecialization('profissao'));['craft-specialization-input','profession-specialization-input'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById(id==='craft-specialization-input'?'add-craft-specialization':'add-profession-specialization').click();}}));
 init().catch(error=>{els.loading.textContent=error&&error.message?error.message:'Não foi possível iniciar a criação.';els.loading.setAttribute('role','alert');});
 })();
