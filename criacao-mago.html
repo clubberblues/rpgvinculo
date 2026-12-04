@@ -96,6 +96,35 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 @media(max-width:620px){.deity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deity-banner{min-height:150px}.deity-banner-art{height:65px}.crop-dialog{padding:12px}}\n.wizard-section{margin-top:22px}.wizard-section-title{margin:0 0 7px;color:#d5c29b;font:600 11px 'Cinzel',serif;letter-spacing:1.3px;text-transform:uppercase}.wizard-section-intro{margin:0 0 13px;color:#aaa69d;font-size:14px;line-height:1.45}.wizard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wizard-banner{min-height:175px}.wizard-banner .deity-banner-meta{font-size:12px;line-height:1.35}.prohibited-banner{min-height:140px}.wizard-selection-summary{margin-top:18px;padding:13px 15px;border:1px solid #554a36;border-radius:8px;background:#201d17;color:#e1d1ae;font-size:14px;line-height:1.5}.wizard-detail-content h3{margin:18px 0 6px;color:#d6b978;font:600 12px 'Cinzel',serif}.wizard-detail-content p{margin:0 0 10px;color:#e0d9ce;font-size:16px;line-height:1.7}.wizard-detail-select{margin-top:18px;min-height:42px;padding:10px 18px;border:1px solid #b18e55;border-radius:7px;background:linear-gradient(180deg,#d0b277,#a98952);color:#171512;cursor:pointer;font:600 10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}.wizard-detail-actions{display:flex;justify-content:flex-end;margin-top:12px}@media(max-width:760px){.wizard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.wizard-grid{grid-template-columns:1fr}.wizard-banner{min-height:145px}}
 
 
+
+/* Características do Mago: tópicos separados e regras condicionais visíveis */
+.wizard-school-topic,.wizard-familiar-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718);box-shadow:inset 0 1px #d2b47712,0 12px 28px #0003}
+.wizard-familiar-topic{margin-top:24px;border-color:#3c4a4b;background:linear-gradient(145deg,#182020,#131819)}
+.wizard-topic-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
+.wizard-topic-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #a88b5b88;border-radius:10px;background:#282319;color:#e3c78e;font-size:23px}
+.wizard-familiar-topic .wizard-topic-symbol{border-color:#6b929088;background:#1b2929}
+.wizard-topic-heading .wizard-section-title{margin:0 0 5px;font-size:13px}
+.wizard-topic-heading .wizard-section-intro{margin:0}
+.wizard-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.school-banner,.familiar-banner{min-height:172px}
+.school-banner .wizard-icon,.familiar-banner .wizard-icon{height:72px;font-family:inherit;font-size:43px;line-height:1}
+.wizard-prohibited-topic{margin-top:20px;padding:16px;border:1px solid #704e45;border-radius:9px;background:linear-gradient(145deg,#261b19,#1b1716)}
+.wizard-prohibited-topic h4{margin:0 0 5px;color:#e2b19f;font:600 11px 'Cinzel',serif;letter-spacing:1.1px;text-transform:uppercase}
+.wizard-prohibited-topic .wizard-selection-summary{margin:10px 0;background:#241c19;border-color:#694b3e}
+.prohibited-banner{min-height:130px;border-color:#78554a;background:linear-gradient(155deg,#3a272355,#17181988 72%)}
+.prohibited-banner .wizard-icon{height:54px;font-size:32px}
+.prohibited-banner.is-unavailable{opacity:.35;filter:grayscale(1);cursor:not-allowed}
+.wizard-summary-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;padding:12px;background:#111516;border-color:#414747}
+.wizard-summary-part{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #514735;border-radius:8px;background:#1b1d1b}
+.wizard-summary-part strong{color:#c9b98f;font:600 9px 'Cinzel',serif;letter-spacing:1px}
+.wizard-summary-part span{color:#f0e5d0;font:600 15px 'Cinzel',serif}
+.wizard-summary-part small{color:#aaa69d;font-size:13px;line-height:1.4}
+.wizard-validation{grid-column:1/-1;margin:0;padding:8px 10px;border-radius:6px;font-size:13px}
+.wizard-validation.is-valid{color:#b7d1a9;background:#1b291d}
+.wizard-validation.is-pending{color:#dfb4a5;background:#2a1c19}
+@media(max-width:760px){.wizard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.wizard-school-topic,.wizard-familiar-topic{padding:13px}.wizard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.familiar-banner{min-height:150px}.wizard-summary-split{grid-template-columns:1fr}.wizard-topic-symbol{width:36px;height:36px;flex-basis:36px}}
+
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
 .skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
 .skill-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:34px}
@@ -253,23 +282,19 @@ body.feat-detail-open{overflow:hidden}
       <p class="talents-note">Os talentos bloqueados continuam visíveis para consulta. A seleção respeita os pré-requisitos identificados no catálogo; requisitos que ainda não podem ser verificados automaticamente permanecem bloqueados.</p>
     </div>
     <div id="wizard-features-stage" hidden>
-      <section class="wizard-section" aria-labelledby="wizard-school-title">
-        <h3 class="wizard-section-title" id="wizard-school-title">Escola de especialização</h3>
-        <p class="wizard-section-intro">Conheça as escolas antes de decidir. Você também pode permanecer generalista e manter acesso a todas elas.</p>
+      <section class="wizard-section wizard-school-topic" aria-labelledby="wizard-school-title">
+        <div class="wizard-topic-heading"><span class="wizard-topic-symbol" aria-hidden="true">✧</span><div><h3 class="wizard-section-title" id="wizard-school-title">1. Escola de magia</h3><p class="wizard-section-intro">Defina sua tradição arcana: escolha uma especialização ou permaneça generalista.</p></div></div>
         <div id="schools-grid" class="wizard-grid"></div>
+        <section id="prohibited-schools-section" class="wizard-prohibited-topic" hidden>
+          <h4>Escolas proibidas</h4><p class="wizard-section-intro">A especialização exige escolhas adicionais. Você não poderá preparar nem conjurar magias dessas escolas. Adivinhação nunca pode ser proibida.</p>
+          <div id="prohibited-school-count" class="wizard-selection-summary">0 escolas proibidas escolhidas</div><div id="prohibited-schools-grid" class="wizard-grid"></div>
+        </section>
       </section>
-      <section id="prohibited-schools-section" class="wizard-section" hidden>
-        <h3 class="wizard-section-title">Escolas proibidas</h3>
-        <p class="wizard-section-intro">Um especialista não pode preparar nem conjurar magias das escolas proibidas. Adivinhação não pode ser proibida; quem se especializa nela escolhe apenas uma escola proibida.</p>
-        <div id="prohibited-school-count" class="wizard-selection-summary">0 escolas proibidas escolhidas</div>
-        <div id="prohibited-schools-grid" class="wizard-grid"></div>
-      </section>
-      <section class="wizard-section" aria-labelledby="wizard-familiar-title">
-        <h3 class="wizard-section-title" id="wizard-familiar-title">Familiar arcano</h3>
-        <p class="wizard-section-intro">Escolha um companheiro mágico. Cada familiar concede um benefício específico ao Mago enquanto estiver ao seu alcance.</p>
+      <section class="wizard-section wizard-familiar-topic" aria-labelledby="wizard-familiar-title">
+        <div class="wizard-topic-heading"><span class="wizard-topic-symbol" aria-hidden="true">🐾</span><div><h3 class="wizard-section-title" id="wizard-familiar-title">2. Familiar arcano</h3><p class="wizard-section-intro">Escolha separadamente seu companheiro mágico. Cada criatura concede um benefício próprio ao Mago.</p></div></div>
         <div id="familiars-grid" class="wizard-grid"></div>
       </section>
-      <div id="wizard-selection-summary" class="wizard-selection-summary" aria-live="polite"></div>
+      <div id="wizard-selection-summary" class="wizard-selection-summary wizard-summary-split" aria-live="polite"></div>
     </div>
     <div id="spellbook-stage" hidden><section class="wizard-section"><h3 class="wizard-section-title">Seu grimório</h3><p class="wizard-section-intro">Nesta etapa serão apresentadas as magias disponíveis para o Mago, com seus nomes e descrições em português. Você poderá escolher quais delas conhece e deseja registrar no grimório.</p><div class="wizard-selection-summary">Importante: a preparação de magias não será definida aqui. Durante a campanha, você poderá preparar ou remover magias conforme a narrativa.</div></section></div>
     <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
@@ -281,6 +306,6 @@ body.feat-detail-open{overflow:hidden}
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>\n<div id="wizard-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="wizard-detail-title"><header class="feat-detail-head"><h2 id="wizard-detail-title"></h2><button id="wizard-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="wizard-detail-content" class="wizard-detail-content"></div><div class="wizard-detail-actions"><button id="wizard-detail-select" class="wizard-detail-select" type="button">Escolher</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=wizard-features-catalog-01"></script>
+<script src="mage-creation-v2.js?v=wizard-features-rules-ui-02"></script>
 </body>
 </html>
