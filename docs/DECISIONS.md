@@ -75,3 +75,14 @@ A criação não terá loja, compra de itens, catálogo, preço, peso, efeitos a
 O jogador rola a riqueza inicial da classe na etapa de equipamento. Para Mago, a interface usa 3d4 × 10 PO. Essa é uma decisão de produto solicitada pelo usuário para o fluxo atual, sem abrir compra de itens. O RPC existente já valida os três resultados d4, multiplica por 10 e grava o saldo em srd_character_sheets.ouro e characters.ouro; portanto, não é necessária nova tabela nem migration para essa rolagem. O pacote textual é salvo no JSON identidade.equipment_notes já enviado na criação.
 
 A roupa comum gratuita continua como escolha simples do Livro do Jogador.
+
+
+## DEC-017 — Novo fluxo de criação com raça e classe previamente definidas
+**Status:** vigente · **Data:** 2026-12-03
+
+- A seleção de raça e classe acontece antes da criação da ficha. O fluxo recebe essas escolhas como contexto e não apresenta uma segunda tela para escolhê-las novamente.
+- Cada classe terá seu próprio modelo de criação e ficha, respeitando suas características, progressões, opções e dependências. Regras e componentes comuns poderão ser compartilhados sem transformar as fichas em um formulário genérico.
+- A ficha distingue escolhas editáveis pelo jogador, informações fixas provenientes de raça/classe e valores derivados automaticamente. Informações fixas e calculadas são exibidas, não recebem edição direta; validações incidem sobre as escolhas que originam esses resultados.
+- O Mago de 1º nível é o primeiro modelo para mapear e implementar esse fluxo. A interface anterior não é a referência visual nem a sequência obrigatória para a nova experiência.
+- Compra de atributos padrão: 25 pontos; os seis atributos começam em 8; custos conforme a tabela oficial do DMG 3.5; valores comprados ficam entre 8 e 18; ajustes raciais são aplicados depois da compra e não consomem pontos. A distribuição precisa usar exatamente 25 pontos para ser confirmada.
+- Nenhuma tela de raça/classe será repetida dentro da ficha. A raça e a classe selecionadas alimentam automaticamente características, restrições, perícias, proficiências e cálculos aplicáveis.
