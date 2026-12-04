@@ -178,3 +178,17 @@ Não criar uma ficha genérica com seções ocultas como substituto dos modelos 
 O arquivo `character-creation-rules.js` implementa fórmulas puras compartilháveis: custos da compra, orçamento, aplicação posterior de ajustes raciais, modificadores, cálculo de magias iniciais do Mago e orçamento de perícias de 1º nível. Ele não consulta nem substitui os catálogos de raça/classe e ainda não está conectado à interface.
 
 Os testes automatizados estão em `tests/character-creation-rules.test.js`. A interface nova será construída sobre essa base, sem reutilizar o desenho ou a sequência visual anterior.
+
+## 8. Implementação inicial — etapa de atributos
+
+**Implementado na main:** a jornada do Mago iniciada pelo compêndio agora abre `criacao-mago.html`, levando os identificadores de raça e classe já escolhidos. A página consulta os registros canônicos e não pede uma nova seleção.
+
+- Seis atributos iniciam em 8 e são ajustados por controles de +/−.
+- O orçamento de 25 pontos, o custo individual e o saldo são atualizados em tempo real.
+- Ajustes raciais são apresentados separadamente e aplicados ao valor final, sem consumir orçamento.
+- A confirmação só é liberada quando os 25 pontos foram utilizados exatamente.
+- Após confirmar, uma tela de revisão apresenta modificadores, PV, iniciativa, CA, resistências e CD de magia calculados; esses valores são somente leitura.
+- O rascunho é salvo automaticamente no armazenamento local do navegador, associado ao usuário, raça e classe selecionados.
+- A página e os dois scripts de regras foram adicionados à validação estática contínua.
+
+**Limite desta entrega:** a etapa de atributos e sua revisão estão funcionais; as etapas seguintes e a gravação final da ficha no banco ainda serão implementadas. O rascunho desta primeira etapa permanece no navegador e não cria uma ficha de campanha por si só.
