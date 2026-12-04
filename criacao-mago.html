@@ -61,31 +61,25 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 <body>
 <main class="creation-shell">
   <header class="topline"><div class="brand">VÍNCULO · D&D 3.5</div><div class="context"><span id="race-context">Carregando raça…</span><span id="class-context">Mago · Nível 1</span></div></header>
-  <section class="hero"><div><div class="eyebrow">Jornada de criação · Mago</div><h1>Construa os atributos do seu personagem</h1><p class="intro">Distribua os 25 pontos entre os seis atributos. Os ajustes da sua raça são aplicados automaticamente e não consomem pontos.</p></div><div class="progress-wrap"><div class="progress-label"><span id="progress-step">ETAPA 1 DE 11</span><span id="progress-percent">09%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div></section>
-  <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-attributes"></span><span class="active" id="stage-attributes">Atributos</span><span>›</span><span class="dot" id="stage-dot-identity"></span><span id="stage-identity">Identidade</span><span>›</span><span class="dot"></span><span>Perícias e escolhas</span></nav>
+  <section class="hero"><div><div class="eyebrow">Jornada de criação · Mago</div><h1>Dê identidade ao seu personagem</h1><p class="intro">Defina o nome e a idade. A idade será considerada automaticamente quando você distribuir os atributos.</p></div><div class="progress-wrap"><div class="progress-label"><span id="progress-step">ETAPA 1 DE 11</span><span id="progress-percent">09%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:9%"></div></div></div></section>
+  <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span><span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span><span class="dot"></span><span>Perícias e escolhas</span></nav>
   <div id="loading" class="panel loading">PREPARANDO SUA JORNADA…</div>
   <section id="creation-panel" class="panel" hidden>
-    <div class="panel-head"><div><h2 id="panel-title">Distribuição de atributos</h2><p id="panel-description">Cada atributo começa em 8. Use os controles para distribuir seu orçamento.</p></div><div class="budget"><strong id="budget-value">0 / 25</strong><span id="budget-caption">PONTOS UTILIZADOS</span><div class="budget-meter"><span id="budget-fill"></span></div></div></div>
+    <div class="panel-head"><div><h2 id="panel-title">Identidade do personagem</h2><p id="panel-description">Dê um nome ao personagem e informe sua idade.</p></div><div class="budget" id="budget-box" hidden><strong id="budget-value">0 / 25</strong><span id="budget-caption">PONTOS UTILIZADOS</span><div class="budget-meter"><span id="budget-fill"></span></div></div></div>
     <div id="error" class="error" role="alert"></div>
-    <div id="attribute-stage"><div id="attributes" class="attributes"></div><div class="helper"><span><strong>Como funciona:</strong> os valores 8 a 13 custam 0 a 5 pontos; a partir de 14, o custo aumenta progressivamente.</span><span id="remaining-label">25 disponíveis</span></div></div>
-    <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
-    <div id="identity-stage" hidden>
+    <div id="identity-stage">
       <div class="identity-grid">
         <div class="identity-field wide"><label for="identity-name">Nome do personagem *</label><input id="identity-name" name="character_name" maxlength="80" autocomplete="off" placeholder="Como seu personagem será conhecido" required></div>
         <div class="identity-field"><label for="identity-alignment">Tendência</label><select id="identity-alignment" name="alignment"><option value="">Escolher depois</option><option>Leal e bom</option><option>Neutro e bom</option><option>Caótico e bom</option><option>Leal e neutro</option><option>Neutro</option><option>Caótico e neutro</option><option>Leal e mau</option><option>Neutro e mau</option><option>Caótico e mau</option></select></div>
         <div class="identity-field"><label for="identity-deity">Divindade</label><input id="identity-deity" name="deity" maxlength="80" placeholder="Opcional"></div>
-        <div class="identity-field"><label for="identity-age">Idade</label><input id="identity-age" name="age" maxlength="24" placeholder="Ex.: 120 anos"></div>
-        <div class="identity-field"><label for="identity-gender">Gênero</label><input id="identity-gender" name="gender" maxlength="40" placeholder="Opcional"></div>
-        <div class="identity-field"><label for="identity-height">Altura</label><input id="identity-height" name="height" maxlength="24" placeholder="Ex.: 1,75 m"></div>
-        <div class="identity-field"><label for="identity-weight">Peso</label><input id="identity-weight" name="weight" maxlength="24" placeholder="Ex.: 68 kg"></div>
-        <div class="identity-field"><label for="identity-eyes">Olhos</label><input id="identity-eyes" name="eyes" maxlength="40" placeholder="Opcional"></div>
-        <div class="identity-field"><label for="identity-hair">Cabelos</label><input id="identity-hair" name="hair" maxlength="40" placeholder="Opcional"></div>
+        <div class="identity-field"><label for="identity-age">Idade (anos) *</label><input id="identity-age" name="age" type="number" min="1" max="10000" step="1" placeholder="Informe a idade" required></div>
         <div class="identity-field wide"><label for="identity-origin">Origem / local de nascimento</label><input id="identity-origin" name="origin" maxlength="120" placeholder="Cidade, região ou reino"></div>
-        <div class="identity-field wide"><label for="identity-description">Aparência e descrição</label><textarea id="identity-description" name="description" maxlength="600" placeholder="Anote detalhes que ajudem a imaginar e interpretar o personagem."></textarea></div>
       </div>
-      <div class="identity-helper"><strong>Já preenchido automaticamente:</strong> jogador autenticado, raça, classe e nível. Aqui você define o nome e os detalhes narrativos; nenhum atributo ou valor calculado será editado nesta etapa.</div>
+      <div class="identity-helper"><strong>Já preenchido automaticamente:</strong> jogador autenticado, raça, classe e nível. A idade será usada na próxima etapa para determinar a faixa etária e aplicar os ajustes de atributos previstos nas regras da raça.</div>
     </div>
-    <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Editar atributos</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
+    <div id="attribute-stage" hidden><div id="attributes" class="attributes"></div><div class="helper"><span><strong>Como funciona:</strong> os valores 8 a 13 custam 0 a 5 pontos; a partir de 14, o custo aumenta progressivamente. Ajustes raciais e etários são aplicados depois da compra.</span><span id="remaining-label">25 disponíveis</span></div></div>
+    <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
+    <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
