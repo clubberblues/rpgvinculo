@@ -271,10 +271,11 @@ function renderFeatFullText(root,feat){
  });
 }
 function featRequirementSummary(feat,eligibility){
- const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
+ const sections=featTextSections(feat.descricao_pt);
+ const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ if(source&&source.text)return source.text;
  if(!eligibility.eligible)return eligibility.reasons.join(' · ');
- const raw=String(req.raw||'').trim();
- return raw&&raw.toLowerCase()!=='nenhum.'?raw:'Nenhum pré-requisito adicional.';
+ return 'Pré-requisitos atendidos.';
 }
 function renderFeatFullText(root,feat){
  root.replaceChildren();
