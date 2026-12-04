@@ -26,17 +26,15 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.panel-head h2{font:600 19px 'Cinzel',serif;margin:0 0 5px;color:#eee8dc}.panel-head p{margin:0;color:var(--muted);font-size:16px;line-height:1.3}
 .budget{min-width:150px;padding:10px 13px;border:1px solid #554a36;background:#201d17;border-radius:8px;text-align:right}.budget strong{display:block;font:700 22px 'Cinzel',serif;color:var(--gold2);font-variant-numeric:tabular-nums}.budget span{font:9px 'Cinzel',serif;color:#b9aa8b;letter-spacing:1px}
 .budget-meter{height:4px;margin-top:9px;background:#3a352b;border-radius:8px;overflow:hidden}.budget-meter span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-.attributes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.attribute{position:relative;min-width:0;border:1px solid #3a3d3e;border-radius:9px;background:linear-gradient(145deg,#202426,#171a1b);padding:15px 15px 13px;transition:border-color .18s,background .18s}
-.attribute:focus-within{border-color:#9a8053}
-.attribute-top{display:flex;justify-content:space-between;align-items:center;gap:6px}.attribute-name{font:600 12px 'Cinzel',serif;letter-spacing:1px;color:#d9d2c5;text-transform:uppercase}.racial{font:10px 'Cinzel',serif;color:#c9b17f;white-space:nowrap}
-.attribute-middle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 12px}
-.adjust{width:35px;height:35px;flex:0 0 35px;border:1px solid #55534b;border-radius:7px;background:#292b2b;color:#e9dfca;font:500 21px Georgia;cursor:pointer;transition:.15s}
-.adjust:hover:not(:disabled){border-color:var(--gold);background:#39352c;color:#fff}.adjust:disabled{opacity:.3;cursor:not-allowed}
-.base-value{font:700 36px 'Cinzel',serif;line-height:1;color:#f2eee5;font-variant-numeric:tabular-nums;text-align:center;min-width:44px}
-.cost{font:10px 'Cinzel',serif;color:#aaa69c;text-align:center;letter-spacing:.8px}
-.attribute-bottom{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #343839;padding-top:10px;color:#a9a59c;font-size:14px}
-.attribute-bottom strong{color:#e8dfce;font:600 14px 'Cinzel',serif}.attribute-bottom .modifier{color:var(--gold2)}
+.attribute-table-wrap{overflow-x:auto;border:1px solid #3a3d3e;border-radius:9px;background:#171a1b}
+.attribute-table{width:100%;border-collapse:collapse;min-width:610px;font-variant-numeric:tabular-nums}
+.attribute-table th{padding:13px 14px;text-align:left;background:#202426;color:#bca77d;font:600 10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #454238;white-space:nowrap}
+.attribute-table td{padding:11px 14px;border-bottom:1px solid #303536;color:#ddd7cb;font-size:16px;vertical-align:middle}
+.attribute-table tr:last-child td{border-bottom:0}.attribute-table tbody tr:hover{background:#1d2223}
+.attribute-table .attribute-name{font:600 12px 'Cinzel',serif;letter-spacing:.8px;color:#e5ddcf;text-transform:uppercase}
+.attribute-table .racial{color:#c9b17f;font-size:14px;white-space:nowrap}.attribute-table .final-value{font:700 19px 'Cinzel',serif;color:#f2eee5}.attribute-table .modifier{font:700 17px 'Cinzel',serif;color:var(--gold2)}
+.attribute-control{display:flex;align-items:center;gap:9px}.adjust{width:29px;height:29px;flex:0 0 29px;border:1px solid #55534b;border-radius:6px;background:#292b2b;color:#e9dfca;font:500 19px Georgia;cursor:pointer;transition:.15s}.adjust:hover:not(:disabled){border-color:var(--gold);background:#39352c;color:#fff}.adjust:disabled{opacity:.3;cursor:not-allowed}
+.base-value{min-width:24px;text-align:center;font:700 18px 'Cinzel',serif;color:#f2eee5}.cost{color:#aaa69c;font:13px 'Cinzel',serif;white-space:nowrap}
 .helper{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:17px;padding:12px 14px;border:1px solid #34383a;border-radius:8px;background:#131617;color:#aaa69d;font-size:15px;line-height:1.3}.helper strong{color:#e2d6bd;font-weight:600}
 .panel-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.draft-status{font-size:13px;color:#85877f}.primary,.secondary{min-height:43px;padding:10px 17px;border-radius:7px;cursor:pointer;font:600 10px 'Cinzel',serif;letter-spacing:1.1px;text-transform:uppercase;transition:.16s}
 .primary{border:1px solid #b18e55;background:linear-gradient(180deg,#d0b277,#a98952);color:#171512}.primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.primary:disabled{opacity:.35;cursor:not-allowed}
@@ -55,8 +53,8 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .identity-helper{margin-top:16px;padding:12px 14px;border:1px solid #34383a;border-radius:8px;background:#131617;color:#aaa69d;font-size:15px;line-height:1.4}
 .identity-helper strong{color:#e2d6bd}
 @media(max-width:560px){.identity-grid{grid-template-columns:1fr}.identity-field.wide{grid-column:auto}}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.progress-wrap{max-width:240px}.attributes{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-head{flex-direction:column}.budget{width:100%;text-align:left}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:430px){body{padding:14px}.topline{align-items:flex-start;flex-direction:column}.context{justify-content:flex-start}.attributes{gap:8px}.attribute{padding:12px 10px}.attribute-middle{gap:4px}.adjust{width:31px;height:33px;flex-basis:31px}.base-value{font-size:31px}.attribute-bottom{font-size:12px}.panel-actions{align-items:stretch;flex-direction:column-reverse}.panel-actions button{width:100%}.draft-status{text-align:center}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.progress-wrap{max-width:240px}.attribute-table{min-width:570px}.panel-head{flex-direction:column}.budget{width:100%;text-align:left}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){body{padding:14px}.topline{align-items:flex-start;flex-direction:column}.context{justify-content:flex-start}.attribute-table th,.attribute-table td{padding:10px 9px}.attribute-table{min-width:540px}.adjust{width:27px;height:27px;flex-basis:27px}.panel-actions{align-items:stretch;flex-direction:column-reverse}.panel-actions button{width:100%}.draft-status{text-align:center}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -87,7 +85,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
       </div>
       <div class="identity-helper"><strong>Já preenchido automaticamente:</strong> jogador autenticado, raça, classe e nível. Aqui você define o nome e os detalhes narrativos; nenhum atributo ou valor calculado será editado nesta etapa.</div>
     </div>
-    <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Editar atributos</button><button id="continue-button" class="primary" type="button" disabled>Confirmar distribuição</button></div></div>
+    <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Editar atributos</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
