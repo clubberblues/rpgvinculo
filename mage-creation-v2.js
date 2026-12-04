@@ -21,27 +21,32 @@ function saveDraft(){if(!draftKey)return;try{if(els.identityStage&&!els.identity
 function setProgress(step,title,intro){const identityActive=step==='identity';if(els.heroTitle)els.heroTitle.textContent=title;if(els.heroIntro)els.heroIntro.textContent=intro;if(els.progressStep)els.progressStep.textContent=identityActive?'ETAPA 2 DE 11':'ETAPA 1 DE 11';if(els.progressPercent)els.progressPercent.textContent=identityActive?'18%':'09%';if(els.progressFill)els.progressFill.style.width=identityActive?'18%':'9%';if(els.stageDotAttributes)els.stageDotAttributes.classList.toggle('active',!identityActive);if(els.stageDotIdentity)els.stageDotIdentity.classList.toggle('active',identityActive);if(els.stageAttributes)els.stageAttributes.classList.toggle('active',!identityActive);if(els.stageIdentity)els.stageIdentity.classList.toggle('active',identityActive);}
 function render(){
  const calc=result();els.attributes.replaceChildren();
+ const wrap=document.createElement('div');wrap.className='attribute-table-wrap';
+ const table=document.createElement('table');table.className='attribute-table';
+ const thead=document.createElement('thead'),headRow=document.createElement('tr');
+ ['Atributo','Valor base','Ajuste racial','Valor final','Modificador','Custo'].forEach(label=>{const th=document.createElement('th');th.textContent=label;headRow.append(th);});
+ thead.append(headRow);table.append(thead);
+ const tbody=document.createElement('tbody');
  keys.forEach(key=>{
-  const item=calc.abilities[key],card=document.createElement('article');card.className='attribute';
-  const top=document.createElement('div');top.className='attribute-top';
-  const name=document.createElement('span');name.className='attribute-name';name.textContent=names[key];top.append(name);
-  const raceTag=document.createElement('span');raceTag.className='racial';raceTag.textContent=racial(key)===0?'Sem ajuste racial':(racial(key)>0?'+':'')+racial(key)+' racial';top.append(raceTag);
-  const middle=document.createElement('div');middle.className='attribute-middle';
+  const item=calc.abilities[key],row=document.createElement('tr');
+  const nameCell=document.createElement('td');nameCell.className='attribute-name';nameCell.textContent=names[key];row.append(nameCell);
+  const baseCell=document.createElement('td');const controls=document.createElement('div');controls.className='attribute-control';
   const minus=document.createElement('button');minus.type='button';minus.className='adjust';minus.textContent='−';minus.setAttribute('aria-label','Diminuir '+names[key]);minus.disabled=base[key]<=8;minus.addEventListener('click',()=>change(key,-1));
-  const value=document.createElement('div');value.className='base-value';value.textContent=String(base[key]);value.setAttribute('aria-label','Valor comprado '+base[key]);
+  const value=document.createElement('span');value.className='base-value';value.textContent=String(base[key]);value.setAttribute('aria-label','Valor base '+base[key]);
   const plus=document.createElement('button');plus.type='button';plus.className='adjust';plus.textContent='+';plus.setAttribute('aria-label','Aumentar '+names[key]);plus.disabled=base[key]>=18||calc.remaining<nextCost(key);plus.addEventListener('click',()=>change(key,1));
-  middle.append(minus,value,plus);
-  const cost=document.createElement('div');cost.className='cost';cost.textContent='CUSTO · '+item.cost+' PONTO'+(item.cost===1?'':'S');
-  const bottom=document.createElement('div');bottom.className='attribute-bottom';
-  const bought=document.createElement('span');bought.textContent='Final com raça';const final=document.createElement('strong');final.textContent=item.final+'  ';const mod=document.createElement('span');mod.className='modifier';mod.textContent='('+modifierLabel(item.modifier)+')';final.append(mod);bottom.append(bought,final);
-  card.append(top,middle,cost,bottom);els.attributes.append(card);
+  controls.append(minus,value,plus);baseCell.append(controls);row.append(baseCell);
+  const racialCell=document.createElement('td');racialCell.className='racial';racialCell.textContent=(racial(key)>0?'+':'')+racial(key);row.append(racialCell);
+  const finalCell=document.createElement('td');finalCell.className='final-value';finalCell.textContent=String(item.final);row.append(finalCell);
+  const modCell=document.createElement('td');modCell.className='modifier';modCell.textContent=modifierLabel(item.modifier);row.append(modCell);
+  const costCell=document.createElement('td');costCell.className='cost';costCell.textContent=item.cost+' pt';row.append(costCell);
+  tbody.append(row);
  });
+ table.append(tbody);wrap.append(table);els.attributes.append(wrap);
  els.budget.textContent=calc.spent+' / '+calc.budget;
  els.fill.style.width=Math.min(100,calc.spent/calc.budget*100)+'%';
  els.remaining.textContent=calc.remaining+' pontos restantes';
  els.continue.disabled=!calc.complete;
- if(calc.complete){els.continue.textContent=confirmed?'Distribuição confirmada':'Confirmar distribuição';}
- else{els.continue.textContent='Use todos os 25 pontos';}
+ els.continue.textContent='Avançar';
 }
 function nextCost(key){const next=base[key]+1;return next<=18?rules.pointBuyCost(next)-rules.pointBuyCost(base[key]):Infinity;}
 function change(key,delta){if(confirmed)return;clearError();const next=base[key]+delta;if(next<8||next>18)return;const candidate={...base,[key]:next};const calc=rules.calculateAbilityDistribution(candidate,race.ajustes_atributos||{});if(!calc.valid){showError(calc.errors.join(' '));return;}base=candidate;saveDraft();render();}
@@ -65,11 +70,11 @@ function renderReview(){
  els.reviewNote.textContent='Valores finais calculados automaticamente após os ajustes raciais. '+parts.join(' · ')+'. Estes resultados são informativos e não podem ser editados diretamente.';
 }
 function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.reviewStage.hidden=false;els.back.hidden=false;els.back.textContent='Editar atributos';els.continue.textContent='Continuar: identidade';els.continue.disabled=false;els.title.textContent='Atributos definidos';els.description.textContent='Confira os resultados calculados automaticamente antes de seguir.';setProgress('attributes','Confira os atributos do personagem','Os valores finais já incluem os ajustes raciais. Eles são calculados pelo sistema e não podem ser editados diretamente.');saveDraft();}
-function confirmAttributes(){const calc=result();if(!calc.complete){showError('A distribuição só pode ser confirmada quando os 25 pontos estiverem utilizados.');return;}confirmed=true;showReview();}
-function showIdentity(){if(!confirmed){showError('Confirme primeiro a distribuição dos atributos.');return;}stage='identity';els.attributeStage.hidden=true;els.reviewStage.hidden=true;els.identityStage.hidden=false;els.back.hidden=false;els.back.textContent='Voltar à revisão';els.continue.textContent='Salvar identidade';els.continue.disabled=false;els.title.textContent='Identidade do personagem';els.description.textContent='Dê um nome ao personagem e registre os detalhes que quiser levar para a campanha.';setProgress('identity','Dê identidade ao seu personagem','Escolha um nome e acrescente detalhes narrativos se desejar. Raça, classe e nível já estão definidos.');writeIdentity();saveDraft();document.getElementById('identity-name').focus();}
+function confirmAttributes(){const calc=result();if(!calc.complete){showError('Distribua exatamente os 25 pontos para avançar.');return;}confirmed=true;showIdentity();}
+function showIdentity(){if(!confirmed){showError('Confirme primeiro a distribuição dos atributos.');return;}stage='identity';els.attributeStage.hidden=true;els.reviewStage.hidden=true;els.identityStage.hidden=false;els.back.hidden=false;els.back.textContent='Voltar aos atributos';els.continue.textContent='Avançar';els.continue.disabled=false;els.title.textContent='Identidade do personagem';els.description.textContent='Dê um nome ao personagem e registre os detalhes que quiser levar para a campanha.';setProgress('identity','Dê identidade ao seu personagem','Escolha um nome e acrescente detalhes narrativos se desejar. Raça, classe e nível já estão definidos.');writeIdentity();saveDraft();document.getElementById('identity-name').focus();}
 function backFromIdentity(){readIdentity();stage='review';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.reviewStage.hidden=false;els.back.textContent='Editar atributos';els.continue.textContent='Continuar: identidade';els.continue.disabled=false;els.title.textContent='Atributos definidos';els.description.textContent='Confira os resultados calculados automaticamente antes de seguir.';setProgress('attributes','Confira os atributos do personagem','Os valores finais já incluem os ajustes raciais. Eles são calculados pelo sistema e não podem ser editados diretamente.');saveDraft();}
 function editAttributes(){if(stage==='identity')readIdentity();confirmed=false;stage='attributes';saveDraft();els.attributeStage.hidden=false;els.reviewStage.hidden=true;els.identityStage.hidden=true;els.back.hidden=true;els.title.textContent='Distribuição de atributos';els.description.textContent='Cada atributo começa em 8. Use os controles para distribuir seu orçamento.';setProgress('attributes','Construa os atributos do seu personagem','Distribua os 25 pontos entre os seis atributos. Os ajustes da sua raça são aplicados automaticamente e não consomem pontos.');render();}
-function saveIdentity(){readIdentity();if(!String(identity.name||'').trim()){showError('Informe o nome do personagem para continuar.');document.getElementById('identity-name').focus();return;}clearError();identity.name=String(identity.name).trim();stage='identity';saveDraft();els.draft.textContent='Identidade salva no rascunho deste dispositivo';els.continue.textContent='Identidade salva';els.continue.disabled=true;}
+function saveIdentity(){readIdentity();if(!String(identity.name||'').trim()){showError('Informe o nome do personagem para continuar.');document.getElementById('identity-name').focus();return;}clearError();identity.name=String(identity.name).trim();stage='identity';saveDraft();els.draft.textContent='Identidade salva no rascunho deste dispositivo';els.continue.textContent='Avançar';els.continue.disabled=true;}
 async function init(){
  if(!rules)throw new Error('O motor de regras da criação não foi carregado.');
  if(!raceId||!classId)throw new Error('A raça e a classe precisam vir da etapa anterior. Volte ao compêndio e retome a criação.');
@@ -92,7 +97,7 @@ async function init(){
  if(confirmed){showReview();if(savedStage==='identity')showIdentity();}
 }
 els.continue.addEventListener('click',()=>{if(stage==='attributes')confirmAttributes();else if(stage==='review')showIdentity();else if(stage==='identity')saveIdentity();});
-els.back.addEventListener('click',()=>{if(stage==='identity')backFromIdentity();else if(stage==='review')editAttributes();});
-['name','alignment','deity','age','gender','height','weight','eyes','hair','origin','description'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Salvar identidade';}saveDraft();});field.addEventListener('change',()=>{readIdentity();saveDraft();});});
+els.back.addEventListener('click',()=>{if(stage==='identity')editAttributes();else if(stage==='review')editAttributes();});
+['name','alignment','deity','age','gender','height','weight','eyes','hair','origin','description'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar';}saveDraft();});field.addEventListener('change',()=>{readIdentity();saveDraft();});});
 init().catch(error=>{els.loading.textContent=error&&error.message?error.message:'Não foi possível iniciar a criação.';els.loading.setAttribute('role','alert');});
 })();
