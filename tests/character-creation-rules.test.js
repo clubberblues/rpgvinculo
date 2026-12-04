@@ -87,4 +87,5 @@ test('categorias de tamanho extremas também são reconhecidas', () => {
 
 test('tamanho desconhecido não é convertido silenciosamente em tamanho médio', () => {
   assert.throws(() => rules.sizeEffects('Gigantesco'), /não reconhecida/);
+  assert.throws(() => rules.sizeEffects(null), /não reconhecida/);
 });
