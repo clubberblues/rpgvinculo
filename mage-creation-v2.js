@@ -215,7 +215,7 @@ function featEligibility(feat){
 }
 function featTextSections(raw){
  const text=String(raw||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- const pattern=/(?:^|\n|\s)(Pré-requisitos?|Benefício|Normal|Especial|Descrição)\s*:/gi;
+ const pattern=/(?:^|\n|\s)(Pré-requisitos?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
  const matches=[];let match;
  while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex,index:match.index});
  if(!matches.length)return [{label:'',text}];
@@ -231,6 +231,44 @@ function featBenefitSummary(feat){
  if(!compact)return 'Consulte os detalhes deste talento.';
  const sentence=compact.match(/^.{1,230}?(?:[.!?](?:\s|$)|$)/);
  return (sentence?sentence[0]:compact.slice(0,220)+(compact.length>220?'…':'')).trim();
+}
+function appendFeatTable(parent,headers,rows){
+ const wrap=document.createElement('div');wrap.className='feat-detail-table-wrap';
+ const table=document.createElement('table');table.className='feat-detail-table';
+ const thead=document.createElement('thead'),headRow=document.createElement('tr');
+ headers.forEach(value=>{const th=document.createElement('th');th.textContent=value;headRow.append(th);});thead.append(headRow);table.append(thead);
+ const tbody=document.createElement('tbody');
+ rows.forEach(values=>{const row=document.createElement('tr');values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});tbody.append(row);});
+ table.append(tbody);wrap.append(table);parent.append(wrap);
+}
+function renderFeatFullText(root,feat){
+ root.replaceChildren();
+ const sections=featTextSections(feat.descricao_pt);
+ sections.forEach(section=>{
+  const block=document.createElement('section');block.className='feat-detail-section';
+  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
+  const lines=section.text.split(/\n+/).map(line=>line.trim()).filter(Boolean);
+  const pipeRows=lines.filter(line=>line.includes('|')).map(line=>line.split('|').map(cell=>cell.trim()));
+  if(pipeRows.length>=2){
+   const headers=pipeRows[0],rows=pipeRows.slice(1).filter(row=>row.length===headers.length);
+   if(rows.length){appendFeatTable(block,headers,rows);root.append(block);return;}
+  }
+  const modifierItems=section.text.split(';').map(item=>item.trim()).filter(item=>item.includes('—'));
+  if(modifierItems.length>=2){
+   const rows=modifierItems.map(item=>{const parts=item.split('—');return [parts[0].trim(),parts.slice(1).join('—').trim()];});
+   appendFeatTable(block,['Fator','Modificador'],rows);
+   const remaining=section.text.split(';').map(item=>item.trim()).filter(item=>item&&!item.includes('—'));
+   remaining.forEach(line=>{const p=document.createElement('p');p.textContent=line;block.append(p);});
+   root.append(block);return;
+  }
+  let list=null;
+  lines.forEach(line=>{
+   const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
+   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
+  });
+  root.append(block);
+ });
 }
 function featRequirementSummary(feat,eligibility){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
