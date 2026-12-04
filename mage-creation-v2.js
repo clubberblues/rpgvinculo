@@ -35,7 +35,7 @@ function clearError(){els.error.textContent='';els.error.classList.remove('show'
 function modifierLabel(value){return value>0?'+'+value:String(value);}
 function racial(key){return Number((race&&race.ajustes_atributos||{})[key]||0);}
 function result(){return rules.calculateAbilityDistribution(base,combinedAdjustments());}
-function readIdentity(){const fields=['name','alignment','age','origin'];fields.forEach(key=>{const field=document.getElementById('identity-'+key);if(field)identity[key]=field.value;});}
+function readIdentity(){const fields=['name','alignment','age'];fields.forEach(key=>{const field=document.getElementById('identity-'+key);if(field)identity[key]=field.value;});}
 function writeIdentity(){Object.keys(identity).forEach(key=>{const field=document.getElementById('identity-'+key);if(field)field.value=identity[key]||'';});renderDeityCatalog();renderPortrait();}
 function saveDraft(){if(!draftKey)return;try{if(els.identityStage&&!els.identityStage.hidden)readIdentity();localStorage.setItem(draftKey,JSON.stringify({version:3,base,confirmed,stage,identity,updatedAt:new Date().toISOString()}));els.draft.textContent='Rascunho salvo neste dispositivo';}catch(_){els.draft.textContent='Não foi possível salvar automaticamente neste navegador.';}}
 function setProgress(step,title,intro){const identityActive=step==='identity';if(els.heroTitle)els.heroTitle.textContent=title;if(els.heroIntro)els.heroIntro.textContent=intro;if(els.progressStep)els.progressStep.textContent=identityActive?'ETAPA 1 DE 11':'ETAPA 2 DE 11';if(els.progressPercent)els.progressPercent.textContent=identityActive?'09%':'18%';if(els.progressFill)els.progressFill.style.width=identityActive?'9%':'18%';if(els.stageDotAttributes)els.stageDotAttributes.classList.toggle('active',!identityActive);if(els.stageDotIdentity)els.stageDotIdentity.classList.toggle('active',identityActive);if(els.stageAttributes)els.stageAttributes.classList.toggle('active',!identityActive);if(els.stageIdentity)els.stageIdentity.classList.toggle('active',identityActive);}
@@ -129,6 +129,6 @@ async function init(){
 }
 els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();});
 els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='review')editAttributes();});
-['name','alignment','age','origin'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}saveDraft();});field.addEventListener('change',()=>{readIdentity();saveDraft();});});
+['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}saveDraft();});field.addEventListener('change',()=>{readIdentity();saveDraft();});});
 init().catch(error=>{els.loading.textContent=error&&error.message?error.message:'Não foi possível iniciar a criação.';els.loading.setAttribute('role','alert');});
 })();
