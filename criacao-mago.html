@@ -96,6 +96,38 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 @media(max-width:620px){.deity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deity-banner{min-height:150px}.deity-banner-art{height:65px}.crop-dialog{padding:12px}}
 
 
+.skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
+.skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
+.skill-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:34px}
+.skill-card-name{color:#e8dfce;font:600 11px 'Cinzel',serif;line-height:1.35;overflow-wrap:anywhere}
+.skill-card-attribute{flex:0 0 auto;color:#bda675;font:600 9px 'Cinzel',serif}
+.skill-card-meta{display:flex;gap:5px;flex-wrap:wrap;color:#92938b;font-size:10px}
+.skill-tag{padding:2px 5px;border:1px solid #45443d;border-radius:4px}
+.skill-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto}
+.skill-card-total{color:#eee4d0;font:600 17px 'Cinzel',serif}
+.skill-card-ranks{color:#aaa69d;font-size:11px}
+.skill-adjustments{display:flex;align-items:center;gap:5px}
+.skill-adjust{width:25px;height:25px;border:1px solid #55534b;border-radius:5px;background:#292b2b;color:#e9dfca;font:17px Georgia;cursor:pointer}
+.skill-adjust:disabled{opacity:.28;cursor:not-allowed}
+.skill-budget-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px solid #554a36;background:#201d17;border-radius:8px;color:#b9aa8b;font-size:13px}
+.skill-budget-line strong{color:#e1c58d;font:700 18px 'Cinzel',serif}
+.skill-instruction{margin:12px 0;color:#aaa69d;font-size:14px;line-height:1.4}
+.skill-specializations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.skill-specialization-block{min-width:0;padding:14px;border:1px solid #383d3d;border-radius:8px;background:#171a1b}
+.skill-specialization-head h3{margin:0;color:#e5d7b9;font:600 13px 'Cinzel',serif}
+.skill-specialization-head p{margin:4px 0 10px;color:#999990;font-size:13px}
+.skill-specialization-add{display:flex;gap:7px}
+.skill-specialization-add input{min-width:0;flex:1;padding:9px 10px;border:1px solid #45494a;border-radius:6px;background:#111516;color:#eee9df;font:15px 'EB Garamond',Georgia,serif}
+.skill-specialization-add button{padding:8px 10px;min-height:36px}
+.specialization-list{display:grid;gap:8px;margin-top:10px}
+.specialization-list:empty{display:none}
+.skill-specialization-card{padding:9px;border:1px solid #34383a;border-radius:6px;background:#1c2020}
+.skill-specialization-card .skill-card-top{min-height:0}
+.skill-specialization-remove{border:0;background:transparent;color:#a98c7d;font-size:11px;cursor:pointer}
+.skill-footnote{margin-top:18px}
+@media(max-width:900px){.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-specializations{grid-template-columns:1fr}}
+@media(max-width:360px){.skills-grid{grid-template-columns:1fr}}
 .derived-results{margin-top:26px;padding-top:22px;border-top:1px solid #41403a}.derived-heading{font:600 15px 'Cinzel',serif;color:#e9dfca;margin:0 0 5px}.derived-intro{margin:0 0 18px;color:#aaa69d;font-size:14px}.derived-group{margin-top:18px}.derived-group h3{margin:0 0 9px;color:#c9b98f;font:600 10px 'Cinzel',serif;letter-spacing:1.3px;text-transform:uppercase}.derived-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.derived-item{min-width:0;padding:12px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819)}.derived-item span{display:block;color:#9c9b92;font-size:12px;line-height:1.25}.derived-item strong{display:block;margin-top:5px;color:#eee4d0;font:600 19px 'Cinzel',serif;font-variant-numeric:tabular-nums}.derived-item small{display:block;margin-top:4px;color:#8f918b;font-size:11px;line-height:1.25}@media(max-width:760px){.derived-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.derived-grid{grid-template-columns:1fr 1fr}.derived-item{padding:10px}.derived-item strong{font-size:17px}}
 </style>
 </head>
@@ -103,7 +135,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 <main class="creation-shell">
   <header class="topline"><div class="brand">VÍNCULO · D&D 3.5</div><div class="context"><span id="race-context">Carregando raça…</span><span id="class-context">Mago · Nível 1</span></div></header>
   <section class="hero"><div><div class="eyebrow">Jornada de criação · Mago</div><h1>Dê identidade ao seu personagem</h1><p class="intro">Defina o nome e a idade. A idade será considerada automaticamente quando você distribuir os atributos.</p></div><div class="progress-wrap"><div class="progress-label"><span id="progress-step">ETAPA 1 DE 11</span><span id="progress-percent">09%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:9%"></div></div></div></section>
-  <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span><span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span><span class="dot"></span><span>Perícias e escolhas</span></nav>
+  <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span><span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span><span class="dot" id="stage-dot-skills"></span><span id="stage-skills">Perícias</span></nav>
   <div id="loading" class="panel loading">PREPARANDO SUA JORNADA…</div>
   <section id="creation-panel" class="panel" hidden>
     <div class="panel-head"><div><h2 id="panel-title">Identidade do personagem</h2><p id="panel-description">Dê um nome ao personagem e informe sua idade.</p></div><div class="budget" id="budget-box" hidden><strong id="budget-value">0 / 25</strong><span id="budget-caption">PONTOS UTILIZADOS</span><div class="budget-meter"><span id="budget-fill"></span></div></div></div>
@@ -120,6 +152,28 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
       <section class="portrait-section" aria-label="Imagem do personagem"><div class="portrait-heading">Representação visual do personagem</div><div class="portrait-tools"><button id="portrait-choose" class="secondary" type="button">Adicionar imagem</button><button id="portrait-edit" class="secondary" type="button" hidden>Ajustar recorte</button><button id="portrait-remove" class="secondary" type="button" hidden>Remover imagem</button><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/gif" hidden></div><div id="portrait-frame" class="portrait-frame empty"><img id="portrait-render" alt="Prévia da imagem do personagem" hidden><span class="portrait-empty-label">A imagem do personagem aparecerá aqui</span></div><p class="portrait-help">PNG, JPEG ou GIF · enquadramento quadrado · arraste e ajuste o zoom antes de salvar.</p></section>
     </div>
     <div id="attribute-stage" hidden><div id="attributes" class="attributes"></div><div class="helper"><span><strong>Como funciona:</strong> os valores 8 a 13 custam 0 a 5 pontos; a partir de 14, o custo aumenta progressivamente. Ajustes raciais e etários são aplicados depois da compra.</span><span id="remaining-label">25 disponíveis</span></div><section id="derived-results" class="derived-results" aria-live="polite"></section></div>
+    
+    <div id="skills-stage" hidden>
+      <div class="skill-budget-line">
+        <div><strong id="skill-points-used">0 / 0</strong><span> pontos distribuídos</span></div>
+        <div id="skill-points-remaining">0 pontos restantes</div>
+      </div>
+      <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
+      <div id="skills-grid" class="skills-grid"></div>
+      <section class="skill-specializations">
+        <div class="skill-specialization-block">
+          <div class="skill-specialization-head"><div><h3>Ofício</h3><p>Cada atividade artesanal é uma especialização independente.</p></div></div>
+          <div class="skill-specialization-add"><input id="craft-specialization-input" maxlength="60" placeholder="Ex.: Alquimia, Armeiro, Ferreiro"><button id="add-craft-specialization" class="secondary" type="button">Adicionar</button></div>
+          <div id="craft-specializations" class="specialization-list"></div>
+        </div>
+        <div class="skill-specialization-block">
+          <div class="skill-specialization-head"><div><h3>Profissão</h3><p>Cada vocação escolhida possui suas próprias graduações.</p></div></div>
+          <div class="skill-specialization-add"><input id="profession-specialization-input" maxlength="60" placeholder="Ex.: Escriba, Marinheiro, Herbalista"><button id="add-profession-specialization" class="secondary" type="button">Adicionar</button></div>
+          <div id="profession-specializations" class="specialization-list"></div>
+        </div>
+      </section>
+      <div class="helper skill-footnote"><span><strong>Limite no 1º nível:</strong> até 4 graduações em perícias de classe e até 2 nas demais. Perícias que exigem treinamento estão identificadas nos cartões.</span></div>
+    </div>
     <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
     <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
@@ -127,6 +181,6 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 <div id="crop-modal" class="crop-modal" aria-hidden="true"><section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title"><h3 id="crop-title">Ajustar imagem do personagem</h3><p>Arraste a imagem para posicioná-la no quadrado e use o controle para aproximar ou afastar. O GIF mantém sua animação.</p><div id="crop-viewport" class="crop-viewport"><img id="crop-image" alt="Prévia do recorte"></div><label class="crop-zoom">Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label><div class="crop-actions"><button id="crop-cancel" type="button">Cancelar</button><button id="crop-save" class="crop-save" type="button">Salvar imagem</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=e7bd1d6"></script>
+<script src="mage-creation-v2.js?v=skills01"></script>
 </body>
 </html>
