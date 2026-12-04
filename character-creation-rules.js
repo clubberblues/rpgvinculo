@@ -83,6 +83,42 @@
     });
   }
 
+
+  const SIZE_RULES = Object.freeze({
+    fine: Object.freeze({ label: 'Ínfimo', ac: 8, attack: 8, grapple: -16, hide: 16, space: '½ pé', reach: '0 pés', carryingCapacity: '⅛' }),
+    diminutive: Object.freeze({ label: 'Diminuto', ac: 4, attack: 4, grapple: -12, hide: 12, space: '1 pé', reach: '0 pés', carryingCapacity: '¼' }),
+    tiny: Object.freeze({ label: 'Miúdo', ac: 2, attack: 2, grapple: -8, hide: 8, space: '2½ pés', reach: '0 pés', carryingCapacity: '½' }),
+    small: Object.freeze({ label: 'Pequeno', ac: 1, attack: 1, grapple: -4, hide: 4, space: '5 pés', reach: '5 pés', carryingCapacity: '¾' }),
+    medium: Object.freeze({ label: 'Médio', ac: 0, attack: 0, grapple: 0, hide: 0, space: '5 pés', reach: '5 pés', carryingCapacity: '1×' }),
+    large: Object.freeze({ label: 'Grande', ac: -1, attack: -1, grapple: 4, hide: -4, space: '10 pés', reach: '10 pés', carryingCapacity: '2×' }),
+    huge: Object.freeze({ label: 'Enorme', ac: -2, attack: -2, grapple: 8, hide: -8, space: '15 pés', reach: '15 pés', carryingCapacity: '4×' }),
+    gargantuan: Object.freeze({ label: 'Imenso', ac: -4, attack: -4, grapple: 12, hide: -12, space: '20 pés', reach: '20 pés', carryingCapacity: '8×' }),
+    colossal: Object.freeze({ label: 'Colossal', ac: -8, attack: -8, grapple: 16, hide: -16, space: '30 pés', reach: '30 pés', carryingCapacity: '16×' })
+  });
+
+  function normalizeSizeCategory(size) {
+    const value = String(size || '').trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+    if (!value) return 'medium';
+    if (value.includes('colossal')) return 'colossal';
+    if (value.includes('gargant') || value.includes('imenso')) return 'gargantuan';
+    if (value.includes('enorme') || value.includes('huge')) return 'huge';
+    if (value.includes('grande') || value.includes('large')) return 'large';
+    if (value.includes('pequeno') || value.includes('small')) return 'small';
+    if (value.includes('medio') || value.includes('medium')) return 'medium';
+    if (value.includes('miudo') || value.includes('tiny')) return 'tiny';
+    if (value.includes('diminut') || value.includes('diminutive')) return 'diminutive';
+    if (value.includes('infimo') || value.includes('fine')) return 'fine';
+    return null;
+  }
+
+  function sizeEffects(size) {
+    const category = normalizeSizeCategory(size);
+    if (!category) {
+      throw new RangeError('Categoria de tamanho não reconhecida: ' + String(size) + '.');
+    }
+    return Object.freeze({ category, ...SIZE_RULES[category] });
+  }
+
   function wizardInitialFirstLevelSpellCount(finalIntelligence) {
     return 3 + Math.max(0, abilityModifier(finalIntelligence));
   }
@@ -107,6 +143,9 @@
     pointBuyCost,
     pointBuyTotal,
     calculateAbilityDistribution,
+    normalizeSizeCategory,
+    sizeEffects,
+    SIZE_RULES,
     wizardInitialFirstLevelSpellCount,
     firstLevelSkillPoints
   });
