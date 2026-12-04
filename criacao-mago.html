@@ -93,7 +93,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .crop-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
 .crop-actions button{min-height:40px;padding:8px 16px;border:1px solid #8a744d;border-radius:4px;background:#202526;color:#e9dcc0;cursor:pointer;font:600 11px 'Cinzel',serif}
 .crop-actions .crop-save{background:linear-gradient(180deg,#d4ad5a,#b89050);color:#111;border-color:#b89050}
-@media(max-width:620px){.deity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deity-banner{min-height:150px}.deity-banner-art{height:65px}.crop-dialog{padding:12px}}
+@media(max-width:620px){.deity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deity-banner{min-height:150px}.deity-banner-art{height:65px}.crop-dialog{padding:12px}}\n.wizard-section{margin-top:22px}.wizard-section-title{margin:0 0 7px;color:#d5c29b;font:600 11px 'Cinzel',serif;letter-spacing:1.3px;text-transform:uppercase}.wizard-section-intro{margin:0 0 13px;color:#aaa69d;font-size:14px;line-height:1.45}.wizard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wizard-banner{min-height:175px}.wizard-banner .deity-banner-meta{font-size:12px;line-height:1.35}.prohibited-banner{min-height:140px}.wizard-selection-summary{margin-top:18px;padding:13px 15px;border:1px solid #554a36;border-radius:8px;background:#201d17;color:#e1d1ae;font-size:14px;line-height:1.5}.wizard-detail-content h3{margin:18px 0 6px;color:#d6b978;font:600 12px 'Cinzel',serif}.wizard-detail-content p{margin:0 0 10px;color:#e0d9ce;font-size:16px;line-height:1.7}.wizard-detail-select{margin-top:18px;min-height:42px;padding:10px 18px;border:1px solid #b18e55;border-radius:7px;background:linear-gradient(180deg,#d0b277,#a98952);color:#171512;cursor:pointer;font:600 10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}.wizard-detail-actions{display:flex;justify-content:flex-end;margin-top:12px}@media(max-width:760px){.wizard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.wizard-grid{grid-template-columns:1fr}.wizard-banner{min-height:145px}}
 
 
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
@@ -207,7 +207,7 @@ body.feat-detail-open{overflow:hidden}
 <main class="creation-shell">
   <header class="topline"><div class="brand">VÍNCULO · D&D 3.5</div><div class="context"><span id="race-context">Carregando raça…</span><span id="class-context">Mago · Nível 1</span></div></header>
   <section class="hero"><div><div class="eyebrow">Jornada de criação · Mago</div><h1>Dê identidade ao seu personagem</h1><p class="intro">Defina o nome e a idade. A idade será considerada automaticamente quando você distribuir os atributos.</p></div><div class="progress-wrap"><div class="progress-label"><span id="progress-step">ETAPA 1 DE 11</span><span id="progress-percent">09%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:9%"></div></div></div></section>
-  <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span><span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span><span class="dot" id="stage-dot-skills"></span><span id="stage-skills">Perícias</span><span>›</span><span class="dot" id="stage-dot-talents"></span><span id="stage-talents">Talentos</span></nav>
+  <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span><span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span><span class="dot" id="stage-dot-skills"></span><span id="stage-skills">Perícias</span><span>›</span><span class="dot" id="stage-dot-talents"></span><span id="stage-talents">Talentos</span><span>›</span><span class="dot" id="stage-dot-wizard"></span><span id="stage-wizard">Características</span></nav>
   <div id="loading" class="panel loading">PREPARANDO SUA JORNADA…</div>
   <section id="creation-panel" class="panel" hidden>
     <div class="panel-head"><div><h2 id="panel-title">Identidade do personagem</h2><p id="panel-description">Dê um nome ao personagem e informe sua idade.</p></div><div class="budget" id="budget-box" hidden><strong id="budget-value">0 / 25</strong><span id="budget-caption">PONTOS UTILIZADOS</span><div class="budget-meter"><span id="budget-fill"></span></div></div></div>
@@ -252,15 +252,34 @@ body.feat-detail-open{overflow:hidden}
       <div id="talents-grid" class="talents-grid"></div>
       <p class="talents-note">Os talentos bloqueados continuam visíveis para consulta. A seleção respeita os pré-requisitos identificados no catálogo; requisitos que ainda não podem ser verificados automaticamente permanecem bloqueados.</p>
     </div>
+    <div id="wizard-features-stage" hidden>
+      <section class="wizard-section" aria-labelledby="wizard-school-title">
+        <h3 class="wizard-section-title" id="wizard-school-title">Escola de especialização</h3>
+        <p class="wizard-section-intro">Conheça as escolas antes de decidir. Você também pode permanecer generalista e manter acesso a todas elas.</p>
+        <div id="schools-grid" class="wizard-grid"></div>
+      </section>
+      <section id="prohibited-schools-section" class="wizard-section" hidden>
+        <h3 class="wizard-section-title">Escolas proibidas</h3>
+        <p class="wizard-section-intro">Um especialista não pode preparar nem conjurar magias das escolas proibidas. Adivinhação não pode ser proibida; quem se especializa nela escolhe apenas uma escola proibida.</p>
+        <div id="prohibited-school-count" class="wizard-selection-summary">0 escolas proibidas escolhidas</div>
+        <div id="prohibited-schools-grid" class="wizard-grid"></div>
+      </section>
+      <section class="wizard-section" aria-labelledby="wizard-familiar-title">
+        <h3 class="wizard-section-title" id="wizard-familiar-title">Familiar arcano</h3>
+        <p class="wizard-section-intro">Escolha um companheiro mágico. Cada familiar concede um benefício específico ao Mago enquanto estiver ao seu alcance.</p>
+        <div id="familiars-grid" class="wizard-grid"></div>
+      </section>
+      <div id="wizard-selection-summary" class="wizard-selection-summary" aria-live="polite"></div>
+    </div>
     <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
     <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
 </main>
 <div id="crop-modal" class="crop-modal" aria-hidden="true"><section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title"><h3 id="crop-title">Ajustar imagem do personagem</h3><p>Arraste a imagem para posicioná-la no quadrado e use o controle para aproximar ou afastar. O GIF mantém sua animação.</p><div id="crop-viewport" class="crop-viewport"><img id="crop-image" alt="Prévia do recorte"></div><label class="crop-zoom">Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label><div class="crop-actions"><button id="crop-cancel" type="button">Cancelar</button><button id="crop-save" class="crop-save" type="button">Salvar imagem</button></div></section></div>
 
-<div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>
+<div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>\n<div id="wizard-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="wizard-detail-title"><header class="feat-detail-head"><h2 id="wizard-detail-title"></h2><button id="wizard-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="wizard-detail-content" class="wizard-detail-content"></div><div class="wizard-detail-actions"><button id="wizard-detail-select" class="wizard-detail-select" type="button">Escolher</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=talents-detail-modal-02"></script>
+<script src="mage-creation-v2.js?v=wizard-features-catalog-01"></script>
 </body>
 </html>
