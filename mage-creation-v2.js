@@ -350,7 +350,7 @@ const WIZARD_FAMILIARS=[
 {id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em testes de Avaliação',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade extraordinária.'},
 {id:'viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em testes de Blefar',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar.'},
 {id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 pontos de vida',briefing:'O sapo compartilha sua resistência com o mestre. Enquanto estiver ao alcance do familiar, concede +3 pontos de vida ao total do mestre.'},
-{id:'weasel',name:'Doninha',icon:'🦦',bonus:'+2 em testes de Reflexos',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos.'}
+{id:'weasel',name:'Doninha',icon:'🐾',bonus:'+2 em testes de Reflexos',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos.'}
 ];
 function wizardSchool(id){return WIZARD_SCHOOLS.find(item=>item.id===id);}
 function wizardFamiliar(id){return WIZARD_FAMILIARS.find(item=>item.id===id);}
