@@ -127,9 +127,58 @@ function specializationSkill(kind,name){const baseSkill=skillCatalog.find(x=>x.i
 function allAllocatableSkills(){const regular=visibleSkillCatalog();const special=[];['oficio','profissao'].forEach(kind=>{(skillSpecializations[kind]||[]).forEach(name=>special.push(specializationSkill(kind,name)));});return regular.concat(special);}
 function skillPointsSpent(){return allAllocatableSkills().reduce((sum,skill)=>sum+skillRankCost(skill,Number(skillRanks[skill.id]||0)),0);}
 function racialSkillBonus(skill){const features=race&&Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];let bonus=0;features.forEach(line=>{const text=String(line);const re=/([+-]?\d+)\s+em\s+([^.;]+)/gi;let match;while((match=re.exec(text))){const phrase=match[2];if(/relacionad|contra|para notar|quando|ao passar/i.test(phrase))continue;const parts=phrase.replace(/\s+e\s+/gi,',').split(',').map(x=>normalizeSkillName(x.trim()));if(parts.includes(normalizeSkillName(skill.nome)))bonus+=Number(match[1]);}});return bonus;}
-function skillTotal(skill){const ability=result().abilities[skill.atributo];return Number(skillRanks[skill.id]||0)+(ability?ability.modifier:0)+racialSkillBonus(skill);}
-function renderSkillCard(skill,container,removable){const classSkill=skillIsClass(skill);const rank=Number(skillRanks[skill.id]||0);const step=classSkill?1:0.5;const max=classSkill?4:2;const used=skillPointsSpent();const cost=classSkill?1:2;const card=document.createElement('article');card.className=removable?'skill-specialization-card':'skill-card';card.title=skill.descricao||skill.nome;const top=document.createElement('div');top.className='skill-card-top';const name=document.createElement('div');name.className='skill-card-name';name.textContent=skill.nome;const attr=document.createElement('span');attr.className='skill-card-attribute';attr.textContent=skill.atributo||'';top.append(name,attr);card.append(top);const meta=document.createElement('div');meta.className='skill-card-meta';const type=document.createElement('span');type.className='skill-tag';type.textContent=classSkill?'Perícia de classe':'Fora da classe';meta.append(type);if(skill.treinada_apenas){const trained=document.createElement('span');trained.className='skill-tag';trained.textContent='Exige treino';meta.append(trained);}card.append(meta);const bottom=document.createElement('div');bottom.className='skill-card-bottom';const totals=document.createElement('div');const total=document.createElement('div');total.className='skill-card-total';total.textContent=(skillTotal(skill)>=0?'+':'')+skillTotal(skill);const ranks=document.createElement('div');ranks.className='skill-card-ranks';ranks.textContent=String(rank).replace('.',',')+' grad. · '+(classSkill?'1':'2')+' pt/grad.';totals.append(total,ranks);const controls=document.createElement('div');controls.className='skill-adjustments';const minus=document.createElement('button');minus.type='button';minus.className='skill-adjust';minus.textContent='−';minus.disabled=rank<=0;minus.setAttribute('aria-label','Diminuir graduações em '+skill.nome);minus.addEventListener('click',()=>{skillRanks[skill.id]=Math.max(0,Math.round((rank-step)*2)/2);skillsConfirmed=false;saveDraft();renderSkills();});const plus=document.createElement('button');plus.type='button';plus.className='skill-adjust';plus.textContent='+';plus.disabled=rank+step>max||used+step*cost>skillBudget;plus.setAttribute('aria-label','Aumentar graduações em '+skill.nome);plus.addEventListener('click',()=>{skillRanks[skill.id]=Math.round((rank+step)*2)/2;skillsConfirmed=false;saveDraft();renderSkills();});controls.append(minus,plus);bottom.append(totals,controls);card.append(bottom);if(removable){const remove=document.createElement('button');remove.type='button';remove.className='skill-specialization-remove';remove.textContent='Remover especialização';remove.addEventListener('click',()=>{const kind=skill._specializationKind;skillSpecializations[kind]=skillSpecializations[kind].filter(x=>x!==skill._specializationName);delete skillRanks[skill.id];saveDraft();renderSkills();});card.append(remove);}container.append(card);}
-function renderSkills(){if(!els.skillsStage)return;skillBudget=skillBudgetTotal();const used=skillPointsSpent();document.getElementById('skill-points-used').textContent=used+' / '+skillBudget;document.getElementById('skill-points-remaining').textContent=(skillBudget-used)+' pontos restantes';els.budget.textContent=used+' / '+skillBudget;document.getElementById('budget-caption').textContent='PONTOS DE PERÍCIA';els.fill.style.width=Math.min(100,used/Math.max(1,skillBudget)*100)+'%';els.remaining.textContent=(skillBudget-used)+' pontos restantes';const grid=document.getElementById('skills-grid');grid.replaceChildren();visibleSkillCatalog().forEach(skill=>renderSkillCard(skill,grid,false));['oficio','profissao'].forEach(kind=>{const root=document.getElementById(kind==='oficio'?'craft-specializations':'profession-specializations');root.replaceChildren();(skillSpecializations[kind]||[]).forEach(name=>{const skill=specializationSkill(kind,name);skill._specializationName=name;renderSkillCard(skill,root,true);});});els.continue.disabled=used!==skillBudget;els.continue.textContent=used===skillBudget?'Confirmar perícias':'Distribua os pontos';}
+function skillBreakdown(skill){
+ const ability=result().abilities[skill.atributo];
+ const rank=Number(skillRanks[skill.id]||0);
+ const attribute=ability?ability.modifier:0;
+ const racial=racialSkillBonus(skill);
+ // These sources are shown separately; they remain zero until a verified
+ // feat, synergy, equipment or situational rule is explicitly implemented.
+ const talents=0,synergy=0,equipment=0,other=0;
+ return {rank,attribute,racial,talents,synergy,equipment,other,total:rank+attribute+racial+talents+synergy+equipment+other};
+}
+function skillTotal(skill){return skillBreakdown(skill).total;}
+function formatSkillMod(value){return value>0?'+'+value:String(value);}
+function renderSkillTable(skills,container,removable){
+ const table=document.createElement('table');table.className='skill-breakdown-table';
+ const thead=document.createElement('thead'),head=document.createElement('tr');
+ ['Perícia','Graduações','Atributo','Raça','Talentos','Sinergia','Equip./itens','Outros','Total'].forEach(label=>{const th=document.createElement('th');th.textContent=label;head.append(th);});
+ thead.append(head);table.append(thead);
+ const tbody=document.createElement('tbody');
+ skills.forEach(skill=>{
+  const classSkill=skillIsClass(skill),parts=skillBreakdown(skill),step=classSkill?1:0.5,max=classSkill?4:2;
+  const tr=document.createElement('tr');if(classSkill)tr.classList.add('is-class-skill');
+  const nameCell=document.createElement('td');nameCell.className='skill-name-cell';
+  const name=document.createElement('span');name.className='skill-table-name'+(classSkill?' class-skill-glow':'');name.textContent=skill.nome;
+  nameCell.append(name);
+  const marker=document.createElement('span');marker.className=classSkill?'skill-class-marker':'skill-cross-marker';marker.textContent=classSkill?'PERÍCIA DE CLASSE':'FORA DA CLASSE';nameCell.append(marker);
+  if(skill.treinada_apenas){const trained=document.createElement('span');trained.className='skill-trained-marker';trained.textContent='Exige treino';nameCell.append(trained);}
+  if(removable){const remove=document.createElement('button');remove.type='button';remove.className='skill-specialization-remove';remove.textContent='Remover';remove.addEventListener('click',()=>{const kind=skill._specializationKind;skillSpecializations[kind]=skillSpecializations[kind].filter(x=>x!==skill._specializationName);delete skillRanks[skill.id];saveDraft();renderSkills();});nameCell.append(remove);}
+  tr.append(nameCell);
+  const rankCell=document.createElement('td');rankCell.className='skill-rank-cell';
+  const controls=document.createElement('div');controls.className='skill-adjustments';
+  const minus=document.createElement('button');minus.type='button';minus.className='skill-adjust';minus.textContent='−';minus.disabled=parts.rank<=0;minus.setAttribute('aria-label','Diminuir graduações em '+skill.nome);
+  minus.addEventListener('click',()=>{skillRanks[skill.id]=Math.max(0,Math.round((parts.rank-step)*2)/2);skillsConfirmed=false;saveDraft();renderSkills();});
+  const value=document.createElement('strong');value.textContent=String(parts.rank).replace('.',',');
+  const plus=document.createElement('button');plus.type='button';plus.className='skill-adjust';plus.textContent='+';const used=skillPointsSpent();plus.disabled=parts.rank+step>max||used+step*(classSkill?1:2)>skillBudget;plus.setAttribute('aria-label','Aumentar graduações em '+skill.nome);
+  plus.addEventListener('click',()=>{skillRanks[skill.id]=Math.round((parts.rank+step)*2)/2;skillsConfirmed=false;saveDraft();renderSkills();});
+  controls.append(minus,value,plus);rankCell.append(controls);tr.append(rankCell);
+  [['attribute','attribute'],['racial','racial'],['talents','talents'],['synergy','synergy'],['equipment','equipment'],['other','other']].forEach(([key])=>{const td=document.createElement('td');td.className='skill-number-cell';td.textContent=formatSkillMod(parts[key]);if(parts[key]===0)td.classList.add('is-zero');tr.append(td);});
+  const total=document.createElement('td');total.className='skill-total-cell';total.textContent=formatSkillMod(parts.total);tr.append(total);
+  tbody.append(tr);
+ });
+ table.append(tbody);container.replaceChildren(table);
+}
+function renderSkills(){
+ if(!els.skillsStage)return;skillBudget=skillBudgetTotal();const used=skillPointsSpent();
+ document.getElementById('skill-points-used').textContent=used+' / '+skillBudget;
+ document.getElementById('skill-points-remaining').textContent=(skillBudget-used)+' pontos restantes';
+ els.budget.textContent=used+' / '+skillBudget;document.getElementById('budget-caption').textContent='PONTOS DE PERÍCIA';
+ els.fill.style.width=Math.min(100,used/Math.max(1,skillBudget)*100)+'%';els.remaining.textContent=(skillBudget-used)+' pontos restantes';
+ const grid=document.getElementById('skills-grid');renderSkillTable(visibleSkillCatalog(),grid,false);
+ ['oficio','profissao'].forEach(kind=>{const root=document.getElementById(kind==='oficio'?'craft-specializations':'profession-specializations');const skills=(skillSpecializations[kind]||[]).map(name=>{const skill=specializationSkill(kind,name);skill._specializationName=name;return skill;});renderSkillTable(skills,root,true);});
+ els.continue.disabled=used!==skillBudget;els.continue.textContent=used===skillBudget?'Confirmar perícias':'Distribua os pontos';
+}
 function addSkillSpecialization(kind){const input=document.getElementById(kind==='oficio'?'craft-specialization-input':'profession-specialization-input');const value=String(input.value||'').trim();if(!value)return;const list=skillSpecializations[kind]||[];if(list.some(x=>normalizeSkillName(x)===normalizeSkillName(value))){showError('Essa especialização já foi adicionada.');return;}skillSpecializations[kind]=list.concat(value);input.value='';clearError();saveDraft();renderSkills();}
 function showSkillsStage(){stage='skills';skillsConfirmed=false;els.identityStage.hidden=true;els.attributeStage.hidden=true;els.reviewStage.hidden=true;els.skillsStage.hidden=false;document.getElementById('budget-box').hidden=false;els.back.hidden=false;els.back.textContent='Voltar aos atributos';els.title.textContent='Perícias';els.description.textContent='Distribua os pontos de perícia do seu Mago. Todas as perícias permanecem visíveis para consulta e escolha.';setProgress('skills','Escolha as perícias do seu personagem','Distribua os pontos disponíveis entre as perícias. Atributos e bônus raciais entram no total de cada uma.');renderSkills();saveDraft();}
 function confirmSkills(){const used=skillPointsSpent();if(used!==skillBudgetTotal()){showError('Distribua todos os pontos de perícia antes de avançar.');return;}clearError();skillsConfirmed=true;saveDraft();els.continue.textContent='Próxima etapa em preparação';els.continue.disabled=true;els.draft.textContent='Perícias confirmadas e salvas neste dispositivo.';}
