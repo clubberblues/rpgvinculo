@@ -50,15 +50,23 @@ function render(){
 }
 function nextCost(key){const next=base[key]+1;return next<=18?rules.pointBuyCost(next)-rules.pointBuyCost(base[key]):Infinity;}
 function change(key,delta){if(confirmed)return;clearError();const next=base[key]+delta;if(next<8||next>18)return;const candidate={...base,[key]:next};const calc=rules.calculateAbilityDistribution(candidate,race.ajustes_atributos||{});if(!calc.valid){showError(calc.errors.join(' '));return;}base=candidate;saveDraft();render();}
-function sizeModifier(size){const s=String(size||'').toLowerCase();if(s.includes('pequeno'))return 1;if(s.includes('grande'))return -1;if(s.includes('enorme'))return -2;if(s.includes('miúdo')||s.includes('miudo'))return 2;if(s.includes('miúdo'))return 2;return 0;}
+function sizeModifier(size){return rules.sizeEffects(size).ac;}
 function renderReview(){
  const calc=result();const a=calc.abilities;const intMod=a.INT.modifier,conMod=a.CON.modifier,dexMod=a.DES.modifier,wisMod=a.SAB.modifier;
+ const size=rules.sizeEffects(race.tamanho);
  const entries=[
+  ['Tamanho racial',size.label],
+  ['Deslocamento racial',String(race.deslocamento||'—')],
   ['Pontos utilizados',calc.spent+' / 25'],
   ['Pontos restantes',String(calc.remaining)],
   ['Pontos de vida',String(Math.max(1,4+conMod))+' PV'],
   ['Iniciativa',modifierLabel(dexMod)],
-  ['Classe de Armadura',String(10+dexMod+sizeModifier(race.tamanho))],
+  ['Classe de Armadura',String(10+dexMod+size.ac)+' (tamanho '+modifierLabel(size.ac)+')'],
+  ['Ataque',modifierLabel(size.attack)+' pelo tamanho'],
+  ['Agarrar',modifierLabel(size.grapple)+' pelo tamanho'],
+  ['Esconder-se',modifierLabel(size.hide)+' pelo tamanho'],
+  ['Espaço / alcance natural',size.space+' / '+size.reach],
+  ['Multiplicador de capacidade de carga',size.carryingCapacity],
   ['Fortitude',modifierLabel(conMod)],
   ['Reflexos',modifierLabel(dexMod)],
   ['Vontade',modifierLabel(2+wisMod)],
@@ -67,7 +75,7 @@ function renderReview(){
  els.reviewGrid.replaceChildren();
  entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='review-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;item.append(l,v);els.reviewGrid.append(item);});
  const parts=keys.map(k=>names[k]+': '+a[k].final+' ('+modifierLabel(a[k].modifier)+')');
- els.reviewNote.textContent='Valores finais calculados automaticamente após os ajustes raciais. '+parts.join(' · ')+'. Estes resultados são informativos e não podem ser editados diretamente.';
+ els.reviewNote.textContent='A raça define automaticamente tamanho e deslocamento. Os modificadores de tamanho são aplicados separadamente dos atributos nos cálculos de CA, ataque, agarrar e Esconder-se; espaço, alcance e capacidade de carga também seguem a categoria racial. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
 }
 function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.reviewStage.hidden=false;els.back.hidden=false;els.back.textContent='Editar atributos';els.continue.textContent='Continuar: identidade';els.continue.disabled=false;els.title.textContent='Atributos definidos';els.description.textContent='Confira os resultados calculados automaticamente antes de seguir.';setProgress('attributes','Confira os atributos do personagem','Os valores finais já incluem os ajustes raciais. Eles são calculados pelo sistema e não podem ser editados diretamente.');saveDraft();}
 function confirmAttributes(){const calc=result();if(!calc.complete){showError('Distribua exatamente os 25 pontos para avançar.');return;}confirmed=true;showIdentity();}
