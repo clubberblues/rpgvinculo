@@ -98,7 +98,7 @@
 
   function normalizeSizeCategory(size) {
     const value = String(size || '').trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (!value) return 'medium';
+    if (!value) return null;
     if (value.includes('colossal')) return 'colossal';
     if (value.includes('gargant') || value.includes('imenso')) return 'gargantuan';
     if (value.includes('enorme') || value.includes('huge')) return 'huge';
