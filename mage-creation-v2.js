@@ -214,11 +214,10 @@ function featEligibility(feat){
  return {eligible:reasons.length===0,reasons};
 }
 function featTextSections(raw){
- const text=String(raw||'').replace(/\\r/g,'').replace(/[ \\t]+/g,' ').replace(/\\n{3,}/g,'\\n\\n').trim();
- const labels=['Pré-requisitos?','Benefício','Normal','Especial','Descrição'];
- const pattern=new RegExp('(?:^|\\\\n|\\\\s)(Pré-requisitos?|Benefício|Normal|Especial|Descrição)\\\\s*:', 'gi');
+ const text=String(raw||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ const pattern=/(?:^|\n|\s)(Pré-requisitos?|Benefício|Normal|Especial|Descrição)\s*:/gi;
  const matches=[];let match;
- while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex});
+ while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex,index:match.index});
  if(!matches.length)return [{label:'',text}];
  const sections=[];const first=text.slice(0,matches[0].index).trim();if(first)sections.push({label:'',text:first});
  matches.forEach((item,index)=>{const end=index+1<matches.length?matches[index+1].index:text.length;const value=text.slice(item.start,end).trim();if(value)sections.push({label:item.label,text:value});});
@@ -228,9 +227,9 @@ function featBenefitSummary(feat){
  const sections=featTextSections(feat.descricao_pt);
  const benefit=sections.find(section=>/^benefício$/i.test(section.label));
  const source=benefit?benefit.text:(sections.find(section=>!/^normal$|^especial$|^pré-requisitos?$/i.test(section.label))||sections[0]||{}).text||'';
- const compact=source.replace(/\\s+/g,' ').trim();
+ const compact=source.replace(/\s+/g,' ').trim();
  if(!compact)return 'Consulte os detalhes deste talento.';
- const sentence=compact.match(/^.{1,230}?(?:[.!?](?:\\s|$)|$)/);
+ const sentence=compact.match(/^.{1,230}?(?:[.!?](?:\s|$)|$)/);
  return (sentence?sentence[0]:compact.slice(0,220)+(compact.length>220?'…':'')).trim();
 }
 function featRequirementSummary(feat,eligibility){
@@ -320,7 +319,8 @@ async function init(){
 els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();});
 els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='review')editAttributes();});
 ['name','alignment','age','age-category'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(key==='age-category')updateAgeControls();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}if(stage==='attributes')render();saveDraft();});field.addEventListener('change',()=>{if(key==='age-category')updateAgeControls();readIdentity();saveDraft();});});
-els.talentsSearch.addEventListener('input',renderTalents);\ndocument.getElementById('feat-detail-close').addEventListener('click',closeFeatDetail);document.getElementById('feat-detail-modal').addEventListener('click',event=>{if(event.target.id==='feat-detail-modal')closeFeatDetail();});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeFeatDetail();});
+els.talentsSearch.addEventListener('input',renderTalents);
+document.getElementById('feat-detail-close').addEventListener('click',closeFeatDetail);document.getElementById('feat-detail-modal').addEventListener('click',event=>{if(event.target.id==='feat-detail-modal')closeFeatDetail();});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeFeatDetail();});
 document.getElementById('add-craft-specialization').addEventListener('click',()=>addSkillSpecialization('oficio'));document.getElementById('add-profession-specialization').addEventListener('click',()=>addSkillSpecialization('profissao'));['craft-specialization-input','profession-specialization-input'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById(id==='craft-specialization-input'?'add-craft-specialization':'add-profession-specialization').click();}}));
 init().catch(error=>{els.loading.textContent=error&&error.message?error.message:'Não foi possível iniciar a criação.';els.loading.setAttribute('role','alert');});
 })();
