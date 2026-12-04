@@ -1,3 +1,5 @@
+> **Diretriz substitutiva — 2026-12-03:** o modelo visual e o fluxo descritos abaixo deixaram de ser a referência do produto. A nova criação começa com raça e classe já definidas e terá um modelo específico por classe. Este arquivo fica preservado apenas como inventário técnico da implementação anterior (código, RPCs, dados e testes que podem ser auditados e eventualmente reaproveitados). Não reutilizar sua interface, sequência de telas ou decisões de produto sem nova validação. A referência vigente é [character-creation-flow-v2.md](character-creation-flow-v2.md) e [DECISIONS.md](DECISIONS.md).
+
 # Reconstrução independente da ficha do Mago
 
 ## Decisão de arquitetura
