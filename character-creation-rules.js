@@ -103,11 +103,11 @@
     if (value.includes('gargant') || value.includes('imenso')) return 'gargantuan';
     if (value.includes('enorme') || value.includes('huge')) return 'huge';
     if (value.includes('grande') || value.includes('large')) return 'large';
-    if (value.includes('pequeno') || value.includes('small')) return 'small';
+    if (value.includes('pequen') || value.includes('small')) return 'small';
     if (value.includes('medio') || value.includes('medium')) return 'medium';
-    if (value.includes('miudo') || value.includes('tiny')) return 'tiny';
+    if (value.includes('miud') || value.includes('tiny')) return 'tiny';
     if (value.includes('diminut') || value.includes('diminutive')) return 'diminutive';
-    if (value.includes('infimo') || value.includes('fine')) return 'fine';
+    if (value.includes('infimo') || value.includes('minuscul') || value.includes('fine')) return 'fine';
     return null;
   }
 
