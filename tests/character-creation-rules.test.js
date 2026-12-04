@@ -77,6 +77,8 @@ test('tamanho racial aplica os modificadores oficiais de combate e perícias', (
 
 test('categorias de tamanho extremas também são reconhecidas', () => {
   assert.equal(rules.sizeEffects('Ínfimo').ac, 8);
+  assert.equal(rules.sizeEffects('Minúsculo').ac, 8);
+  assert.equal(rules.sizeEffects('Pequena').ac, 1);
   assert.equal(rules.sizeEffects('Diminuto').grapple, -12);
   assert.equal(rules.sizeEffects('Miúdo').hide, 8);
   assert.equal(rules.sizeEffects('Colossal').grapple, 16);
