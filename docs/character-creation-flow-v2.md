@@ -212,3 +212,12 @@ Os testes automatizados estão em `tests/character-creation-rules.test.js`. A in
 ## 10. Ajuste de apresentação — atributos e navegação
 
 A etapa de atributos vem depois da identidade e da idade. Apresenta os seis atributos em uma tabela no estilo visual escuro do Vínculo. As colunas separam valor comprado (com controles de ajuste), ajuste racial, ajuste etário, valor final, modificador e custo em pontos. O botão principal chama-se **Avançar** e conduz à revisão dos valores calculados; a identidade é preenchida antes da compra de atributos.
+
+
+### Catálogo visual de divindades e imagem do personagem
+
+- A identidade apresenta as divindades em bandeiras/cards no mesmo padrão visual do catálogo de raça e classe, com destaque da escolha e informações resumidas.
+- No primeiro modelo Mago, as opções típicas por classe do Livro do Jogador 3.5 são Wee Jas, Boccob e Vecna; a seleção é exigida pelo fluxo definido para esta ficha.
+- A imagem do personagem é adicionada abaixo das informações de identidade em um quadro quadrado, proporcional à largura da ficha e sem fundo opaco próprio.
+- Aceita PNG, JPEG e GIF. O recorte é ajustado em preview por arraste e zoom; o GIF mantém a animação porque o enquadramento é salvo como transformação, sem rasterizar os quadros.
+- A imagem e o enquadramento ficam no rascunho local desta etapa. A persistência definitiva vinculada ao registro da ficha deverá ocorrer junto da etapa de salvamento da ficha completa.
