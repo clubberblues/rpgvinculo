@@ -36,7 +36,7 @@ Cada etapa deve explicar brevemente a decisão, oferecer apenas opções válida
 
 ### Etapa 1 — Identidade
 
-**Escolhas:** nome e idade do personagem; tendência, divindade e origem podem ser registradas conforme as regras e opções da classe. Não solicitar gênero, olhos, cabelos, altura ou peso corporal. A representação visual será feita por imagem do personagem em uma etapa própria da ficha.
+**Escolhas:** nome, idade, tendência e divindade. Não solicitar origem ou local de nascimento. Não solicitar gênero, olhos, cabelos, altura ou peso corporal. A representação visual será feita por imagem do personagem em uma etapa própria da ficha.
 **Automático:** jogador/proprietário autenticado, raça, classe e nível recebidos do contexto. A idade é interpretada conforme a tabela etária da raça.
 **Não repetir:** seleção de raça ou classe.
 **Validação:** exigir nome e idade válida; a idade deve alcançar a idade adulta mínima da raça. O sistema identifica a faixa etária e prepara os ajustes de atributos para a etapa seguinte.
@@ -200,7 +200,7 @@ Os testes automatizados estão em `tests/character-creation-rules.test.js`. A in
 **Implementado na main:** após a confirmação e revisão dos atributos, o jogador avança para a etapa de identidade do Mago.
 
 - Nome e idade são obrigatórios. A idade deve ser compatível com a idade adulta mínima da raça.
-- Tendência, divindade e origem são informações de identidade; a apresentação de divindades será organizada por classe.
+- Tendência e divindade são informações de identidade; a apresentação de divindades será organizada por classe. Origem ou local de nascimento não é solicitado.
 - Gênero, altura, peso corporal, olhos e cabelos não são solicitados. A imagem do personagem será o recurso de representação visual.
 - Jogador autenticado, raça, classe e nível continuam vindo automaticamente do contexto; não são solicitados novamente.
 - A etapa pode ser revisitada e editada, e seus campos são salvos junto do rascunho local da criação.
