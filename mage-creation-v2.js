@@ -531,7 +531,7 @@ function spellMetadataLabel(line){
  return match?{label:match,value:value.slice(match.length+1).trim()}:null;
 }
 function spellDescriptionParts(raw){
- const lines=String(raw||'').replace(/\\r/g,'').split('\\n').map(line=>line.trim());
+ const lines=String(raw||'').replace(/\r/g,'').split('\n').map(line=>line.trim());
  const metadata=[],body=[];let firstMeaningful=true;
  lines.forEach(line=>{
   if(!line)return;
