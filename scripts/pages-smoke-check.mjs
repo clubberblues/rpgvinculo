@@ -7,7 +7,7 @@ const pages = [
   { path: "criacao-druida.html", title: "Vínculo · Criação do Druida" },
   { path: "lobby.html", title: "Vínculo · Entrar" },
   { path: "mesa.html", title: "Vínculo · Mesa" },
-  { path: "dice.html", title: "Project-Swords RPG Dice Roller — 3D Physics Dice for D&D and Tabletop RPGs", language: "en" },
+  { path: "dice.html", title: "Project-Swords RPG Dice Roller — 3D Physics Dice for D&D and Tabletop RPGs", language: "pt-BR" },
 ];
 
 const browser = await chromium.launch({ headless: true });
