@@ -3,8 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const root = process.cwd();
-const htmlFiles = ['index.html', 'lobby.html', 'ficha.html', 'mesa.html', 'dice.html', 'criacao-mago.html'];
-const standaloneScripts = ['vinculo-ui.js', 'mage-sheet-core.js', 'mage-sheet-app.js', 'character-creation-rules.js', 'mage-creation-v2.js'];
+const htmlFiles = ['index.html', 'lobby.html', 'ficha.html', 'mesa.html', 'dice.html', 'criacao-mago.html', 'criacao-druida.html'];
+const standaloneScripts = ['vinculo-ui.js', 'mage-sheet-core.js', 'mage-sheet-app.js', 'character-creation-rules.js', 'mage-creation-v2.js', 'druid-creation-v1.js'];
 const failures = [];
 let checkedInlineScripts = 0;
 
