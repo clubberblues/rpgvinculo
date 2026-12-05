@@ -262,6 +262,23 @@ body.feat-detail-open{overflow:hidden}
 .feat-detail-table td{padding:9px 12px;border-top:1px solid #3d3c37;color:#e0d9ce;line-height:1.5;vertical-align:top}
 .feat-detail-table tbody tr:nth-child(even){background:#ffffff08}
 
+
+/* Etapa de equipamentos: inventário manual e riqueza inicial */
+.equipment-section{margin:20px 0;padding:20px;border:1px solid #403d36;border-radius:12px;background:linear-gradient(145deg,#211f1b,#191817)}
+.equipment-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.equipment-intro h3{margin:0 0 5px;color:#ead9b5;font:600 16px 'Cinzel',serif}
+.equipment-intro p{margin:0;color:#aaa397;font-size:13px;line-height:1.55}
+.equipment-gold-line{display:grid;grid-template-columns:minmax(180px,240px) 1fr;align-items:end;gap:18px}
+.equipment-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#cfc4b0;font-size:12px}
+.equipment-field input{width:100%;min-width:0;padding:10px 11px;border:1px solid #514b40;border-radius:7px;background:#111;color:#f4eee3}
+.equipment-roll-note{margin:0 0 3px;color:#c7b995;font-size:12px;line-height:1.55}
+.equipment-table-head{display:grid;grid-template-columns:minmax(150px,1.3fr) 76px 100px minmax(140px,1fr) 78px;gap:9px;padding:0 10px 8px;color:#b9a77f;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.equipment-items{display:flex;flex-direction:column;gap:8px}
+.equipment-row{display:grid;grid-template-columns:minmax(150px,1.3fr) 76px 100px minmax(140px,1fr) 78px;gap:9px;align-items:end;padding:10px;border:1px solid #393630;border-radius:8px;background:#171614}
+.equipment-remove{height:38px;border:1px solid #59433b;border-radius:7px;background:#2b211e;color:#d9b8aa;cursor:pointer}
+.equipment-weight-total{margin:12px 0 0;text-align:right;color:#c8b98f;font-size:12px}
+.equipment-status{padding:13px 15px;border-left:2px solid #b99b5b;background:#211f1a;color:#c9bea9;font-size:12px;line-height:1.5}
+@media(max-width:760px){.equipment-intro{align-items:flex-start;flex-direction:column}.equipment-gold-line{grid-template-columns:1fr}.equipment-table-head{display:none}.equipment-row{grid-template-columns:1fr 1fr}.equipment-name,.equipment-notes{grid-column:1/-1}.equipment-remove{grid-column:2;justify-self:end;width:100%}}
 </style>
 </head>
 <body>
@@ -338,6 +355,19 @@ body.feat-detail-open{overflow:hidden}
         <div id="spellbook-catalog" class="spellbook-catalog"></div>
       </section>
     </div>
+    <div id="equipment-stage" hidden>
+      <section class="equipment-section">
+        <div class="equipment-intro"><div><h3>Riqueza inicial</h3><p>Para um Mago de 1º nível, role 3d4 e multiplique o resultado por 10 peças de ouro.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 3d4 × 10 po</button></div>
+        <div class="equipment-gold-line"><label class="equipment-field"><span>Dinheiro disponível (po)</span><input id="equipment-gold" type="number" min="0" step="1" placeholder="Informe ou role o valor"></label><p id="equipment-gold-roll" class="equipment-roll-note"></p></div>
+      </section>
+      <section class="equipment-section">
+        <div class="equipment-intro"><div><h3>Inventário</h3><p>Adicione manualmente armas, armaduras, ferramentas, objetos e outros pertences. Não há itens pré-selecionados nem kit recomendado.</p></div><button id="equipment-add-item" class="secondary" type="button">Adicionar item</button></div>
+        <div class="equipment-table-head"><span>Item</span><span>Qtd.</span><span>Peso (kg)</span><span>Observações</span><span></span></div>
+        <div id="equipment-items" class="equipment-items"></div>
+        <p id="equipment-weight-total" class="equipment-weight-total">Peso total informado: 0,00 kg</p>
+      </section>
+      <p id="equipment-status" class="equipment-status" aria-live="polite">Os campos são livres: registre apenas o que seu personagem realmente possui.</p>
+    </div>
     <div id="review-stage" hidden><div id="familiar-conditions" class="familiar-conditions" hidden></div><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
     <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
@@ -347,6 +377,6 @@ body.feat-detail-open{overflow:hidden}
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>\n<div id="wizard-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="wizard-detail-title"><header class="feat-detail-head"><h2 id="wizard-detail-title"></h2><button id="wizard-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="wizard-detail-content" class="wizard-detail-content"></div><div class="wizard-detail-actions"><button id="wizard-detail-select" class="wizard-detail-select" type="button">Escolher</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=spell-description-layout-01"></script>
+<script src="mage-creation-v2.js?v=equipment-stage-01"></script>
 </body>
 </html>
