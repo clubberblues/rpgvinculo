@@ -431,8 +431,11 @@ function featEligibility(feat){
  return {eligible:reasons.length===0,reasons};
 }
 function featTextSections(raw){
- const text=String(raw||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- const pattern=/(?:^|\n|\s)(Pré-requisitos?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
+ const text=String(raw||'')
+  .replace(/\\r\\n?/g,'\n').replace(/\\n/g,'\n').replace(/\\t/g,' ')
+  .replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/[ \t]+/g,' ')
+  .replace(/\n{3,}/g,'\n\n').trim();
+ const pattern=/(?:^|\n)\s*(Pré-requisitos?|Benefícios?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
  const matches=[];let match;
  while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex,index:match.index});
  if(!matches.length)return [{label:'',text}];
@@ -442,7 +445,7 @@ function featTextSections(raw){
 }
 function featBenefitSummary(feat){
  const sections=featTextSections(feat.descricao_pt);
- const benefit=sections.find(section=>/^benefício$/i.test(section.label));
+ const benefit=sections.find(section=>/^benefícios?$/i.test(section.label));
  const source=benefit?benefit.text:(sections.find(section=>!/^normal$|^especial$|^pré-requisitos?$/i.test(section.label))||sections[0]||{}).text||'';
  const compact=source.replace(/\s+/g,' ').trim();
  if(!compact)return 'Consulte os detalhes deste talento.';
@@ -458,8 +461,22 @@ function appendFeatTable(parent,headers,rows){
  rows.forEach(values=>{const row=document.createElement('tr');values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});tbody.append(row);});
  table.append(tbody);wrap.append(table);parent.append(wrap);
 }
+function featRequirementSummary(feat,eligibility){
+ const sections=featTextSections(feat.descricao_pt);
+ const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ if(source&&source.text)return source.text;
+ if(!eligibility.eligible)return eligibility.reasons.join(' · ');
+ return 'Pré-requisitos atendidos.';
+}
+function featCategoryLabel(feat){
+ const type=String(feat&&feat.requisitos&&feat.requisitos.type||'General').trim().toLowerCase();
+ const labels={'general':'Geral','item creation':'Criação de Itens','metamagic':'Metamágica','special':'Especial'};
+ return labels[type]||'Geral';
+}
 function renderFeatFullText(root,feat){
  root.replaceChildren();
+ const category=document.createElement('span');category.className='feat-detail-category';
+ category.textContent='Categoria · '+featCategoryLabel(feat);root.append(category);
  const sections=featTextSections(feat.descricao_pt);
  sections.forEach(section=>{
   const block=document.createElement('section');block.className='feat-detail-section';
@@ -481,29 +498,6 @@ function renderFeatFullText(root,feat){
   let list=null;
   lines.forEach(line=>{
    const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
-   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
-   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
-  });
-  root.append(block);
- });
-}
-function featRequirementSummary(feat,eligibility){
- const sections=featTextSections(feat.descricao_pt);
- const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
- if(source&&source.text)return source.text;
- if(!eligibility.eligible)return eligibility.reasons.join(' · ');
- return 'Pré-requisitos atendidos.';
-}
-function renderFeatFullText(root,feat){
- root.replaceChildren();
- const sections=featTextSections(feat.descricao_pt);
- sections.forEach(section=>{
-  const block=document.createElement('section');block.className='feat-detail-section';
-  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
-  const lines=section.text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
-  let list=null;
-  lines.forEach(line=>{
-   const bullet=line.match(/^(?:[-•*]|\\d+[.)])\\s+(.+)$/);
    if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
    list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
   });
