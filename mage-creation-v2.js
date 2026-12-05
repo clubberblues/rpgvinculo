@@ -517,7 +517,7 @@ function renderSpellbook(){
    const icon=document.createElement('span');icon.className='spellbook-card-icon';icon.textContent=spellSchoolIcon(spellSchoolId(spell));
    const title=document.createElement('strong');title.textContent=spell.nome_pt;
    const meta=document.createElement('small');meta.textContent=spellSchoolName(spellSchoolId(spell))+' · '+(isCantrip?'0º círculo':'1º círculo');
-   const summary=document.createElement('span');summary.textContent=String(spell.descricao_pt).slice(0,142)+(spell.descricao_pt.length>142?'…':'');
+   const summary=document.createElement('span');summary.textContent=spellSummary(spell.descricao_pt);
    const mark=document.createElement('span');mark.className='spellbook-card-mark';mark.textContent=isCantrip?(intelligence<10?'No livro · exige INT 10':'Incluída'):isSelected?(intelligence<11?'Selecionada · INT insuficiente':'✓ Selecionada'):intelligence<11?'Exige INT 11':'Ver detalhes';
    card.append(icon,title,meta,summary,mark);card.addEventListener('click',()=>openSpellDetail(spell));grid.append(card);
   });
@@ -525,13 +525,85 @@ function renderSpellbook(){
  });
  if(!available.length)root.textContent='Não há magias disponíveis com as restrições atuais.';
 }
+function spellMetadataLabel(line){
+ const labels=['Nível','Componentes','Tempo de Execução','Tempo de Conjuração','Alcance','Alvo','Alvos','Área','Efeito','Efeitos','Duração','Teste de Resistência','Resistência à Magia','Foco','Componente Material','Componente Material Arcano','Custo em XP'];
+ const value=String(line||'').trim(),match=labels.find(label=>value.toLocaleLowerCase('pt-BR').startsWith(label.toLocaleLowerCase('pt-BR')+':'));
+ return match?{label:match,value:value.slice(match.length+1).trim()}:null;
+}
+function spellDescriptionParts(raw){
+ const lines=String(raw||'').replace(/\\r/g,'').split('\\n').map(line=>line.trim());
+ const metadata=[],body=[];let firstMeaningful=true;
+ lines.forEach(line=>{
+  if(!line)return;
+  if(firstMeaningful){firstMeaningful=false;return;}
+  const field=spellMetadataLabel(line);if(field){metadata.push(field);return;}
+  body.push(line);
+ });
+ return {metadata,body};
+}
+function spellSummary(raw){
+ const parts=spellDescriptionParts(raw),text=parts.body.filter(line=>!line.includes('|')&&!/^[-–—]{3,}$/.test(line)).join(' ');
+ return text.slice(0,142)+(text.length>142?'…':'');
+}
+function renderSpellDescription(raw,root){
+ const parts=spellDescriptionParts(raw),meta=document.createElement('div');meta.className='spell-detail-metadata';
+ const order=['Nível','Componentes','Tempo de Execução','Tempo de Conjuração','Alcance','Alvo','Alvos','Área','Efeito','Efeitos','Duração','Teste de Resistência','Resistência à Magia','Foco','Componente Material','Componente Material Arcano','Custo em XP'];
+ parts.metadata.sort((a,b)=>order.indexOf(a.label)-order.indexOf(b.label)).forEach(field=>{
+  const item=document.createElement('div');item.className='spell-detail-field';
+  const label=document.createElement('span');label.className='spell-detail-field-label';label.textContent=field.label;
+  const value=document.createElement('span');value.className='spell-detail-field-value';value.textContent=field.value;
+  item.append(label,value);meta.append(item);
+ });
+ if(meta.childElementCount)root.append(meta);
+ const body=parts.body;let paragraph=[];
+ const flush=()=>{if(!paragraph.length)return;const p=document.createElement('p');p.className='spell-detail-paragraph';p.textContent=paragraph.join(' ');root.append(p);paragraph=[];};
+ for(let i=0;i<body.length;i++){
+  const line=body[i];
+  if(line.includes('|')){
+   flush();const rows=[];
+   while(i<body.length&&body[i].includes('|')){const cells=body[i].split('|').map(cell=>cell.trim()).filter(Boolean);if(cells.length)rows.push(cells);i++;}
+   i--;
+   const table=document.createElement('table');table.className='spell-detail-table';
+   rows.forEach((cells,index)=>{if(index===1&&cells.every(cell=>/^:?-{2,}:?$/.test(cell)))return;const tr=document.createElement('tr');cells.forEach(cell=>{const td=document.createElement(index===0?'th':'td');td.textContent=cell;tr.append(td);});table.append(tr);});
+   const wrap=document.createElement('div');wrap.className='spell-detail-table-wrap';wrap.append(table);root.append(wrap);continue;
+  }
+  const heading=line.match(/^(\\d+[ªº]?\\s+Rodada|[^.]{2,65}:)\\s*(.*)$/);
+  if(heading){flush();const section=document.createElement('section');section.className='spell-detail-section';const h=document.createElement('h4');h.textContent=heading[1].replace(/:$/,'');section.append(h);if(heading[2]){const p=document.createElement('p');p.textContent=heading[2];section.append(p);}root.append(section);continue;}
+  if(/^(Nota|Observação|Especial|Aura Persistente|Intensidade da Aura|Componente Material|Foco):/i.test(line)){flush();const note=document.createElement('p');note.className='spell-detail-note';note.textContent=line;root.append(note);continue;}
+  paragraph.push(line);
+ }
+ flush();
+}
+
+function installSpellDetailStyles(){
+ if(document.getElementById('spell-detail-format-styles'))return;
+ const style=document.createElement('style');style.id='spell-detail-format-styles';style.textContent=`
+ #wizard-detail-content{display:flex;flex-direction:column;gap:14px}
+ #wizard-detail-content .spell-detail-meta{margin:0;padding:10px 13px;border-left:3px solid #b99a62;background:rgba(185,154,98,.10);font-weight:650;letter-spacing:.03em}
+ #wizard-detail-content .spell-detail-metadata{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+ #wizard-detail-content .spell-detail-field{min-width:0;padding:10px 12px;border:1px solid rgba(190,190,190,.16);border-radius:9px;background:rgba(255,255,255,.035)}
+ #wizard-detail-content .spell-detail-field-label{display:block;margin-bottom:4px;color:#c4a873;font-size:.72rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+ #wizard-detail-content .spell-detail-field-value{display:block;line-height:1.5;overflow-wrap:anywhere}
+ #wizard-detail-content .spell-detail-paragraph{margin:0;line-height:1.72;white-space:normal}
+ #wizard-detail-content .spell-detail-section{padding:12px 14px;border-left:2px solid rgba(196,168,115,.65);background:rgba(255,255,255,.025);border-radius:0 8px 8px 0}
+ #wizard-detail-content .spell-detail-section h4{margin:0 0 6px;color:#d5bc8e;font-size:.92rem}
+ #wizard-detail-content .spell-detail-section p{margin:0;line-height:1.65}
+ #wizard-detail-content .spell-detail-note{margin:0;padding:10px 12px;border-radius:8px;background:rgba(196,168,115,.08);line-height:1.6}
+ #wizard-detail-content .spell-detail-table-wrap{max-width:100%;overflow-x:auto}
+ #wizard-detail-content .spell-detail-table{width:100%;border-collapse:collapse;font-size:.88rem}
+ #wizard-detail-content .spell-detail-table th,#wizard-detail-content .spell-detail-table td{padding:9px 11px;border:1px solid rgba(190,190,190,.18);text-align:left;vertical-align:top}
+ #wizard-detail-content .spell-detail-table th{background:rgba(196,168,115,.12);color:#e0c99e}
+ @media(max-width:600px){#wizard-detail-content .spell-detail-metadata{grid-template-columns:1fr}#wizard-detail-content .spell-detail-field{padding:9px 10px}}
+ `;
+ document.head.append(style);
+}
 function openSpellDetail(spell){
  const modal=document.getElementById('wizard-detail-modal'),title=document.getElementById('wizard-detail-title'),content=document.getElementById('wizard-detail-content'),action=document.getElementById('wizard-detail-select');
  const circle=Number(spell.circulo),cantrip=circle===0,selected=selectedFirstLevelSpells().includes(spell.id),special=wizardSpecializationBenefits(),school=spellSchoolId(spell),intelligence=Number(result().abilities.INT.final||0),abilityBlocked=intelligence<(cantrip?10:11);
  title.textContent=spellSchoolIcon(school)+'  '+spell.nome_pt;content.replaceChildren();
  const meta=document.createElement('p');meta.className='spell-detail-meta';meta.textContent=spellSchoolName(school)+' · '+circle+'º círculo';content.append(meta);
- const description=document.createElement('p');description.textContent=spell.descricao_pt;content.append(description);
- if(abilityBlocked){const note=document.createElement('p');note.className='spell-specialization-note';note.textContent='Seu valor de Inteligência ainda não atende ao mínimo para aprender, preparar ou conjurar esta magia (INT '+(cantrip?10:11)+' necessária).';content.append(note);}
+ renderSpellDescription(spell.descricao_pt,content);
+ if(abilityBlocked){const note=document.createElement('p');note.className='spell-specialization-note';note.textContent='Sua Inteligência ainda não atende ao mínimo para aprender, preparar ou conjurar esta magia (INT '+(cantrip?10:11)+' necessária).';content.append(note);}
  if(special.school&&school===special.school.id){const note=document.createElement('p');note.className='spell-specialization-note';note.textContent='Sua especialização concede +2 em Identificar Magia ao aprender esta magia.'+(special.extraSlotsAtLevel1?' Ela também pode ocupar seu espaço adicional de 1º círculo.':'');content.append(note);}
  action.disabled=cantrip||(!selected&&(abilityBlocked||selectedFirstLevelSpells().length>=requiredFirstLevelSpells()));
  action.textContent=cantrip?'Incluída automaticamente':selected?'Remover do grimório':abilityBlocked?'Exige Inteligência '+(circle+10):action.disabled?'Limite de escolhas atingido':'Adicionar ao grimório';
