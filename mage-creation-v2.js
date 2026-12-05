@@ -142,7 +142,7 @@ function renderReview(){
   ['Fortitude',modifierLabel(conMod+familiarSaveBonus('fortitude'))+(familiarSaveBonus('fortitude')?' (Rato a até 1 milha)':'')],
   ['Reflexos',modifierLabel(dexMod+familiarSaveBonus('reflexos'))+(familiarSaveBonus('reflexos')?' (Doninha a até 1 milha)':'')],
   ['Vontade',modifierLabel(2+wisMod)],
-  ['CD das magias de 1º círculo',String(11+intMod)]
+  ['CD das magias de 1º círculo',a.INT.final>=11?String(11+intMod):'Exige Inteligência 11']
  ];
  els.reviewGrid.replaceChildren();
  entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='review-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;item.append(l,v);els.reviewGrid.append(item);});
@@ -200,7 +200,7 @@ function availableWizardSpells(){
   return school==='universal'||(school!==null&&!prohibited.has(school));
  });
 }
-function requiredFirstLevelSpells(){return Math.max(0,3+Number(result().abilities.INT.modifier||0));}
+function requiredFirstLevelSpells(){const intelligence=Number(result().abilities.INT.final||0);return intelligence<11?0:3+Math.max(0,Number(result().abilities.INT.modifier||0));}
 function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells().filter(spell=>Number(spell.circulo)===1).map(spell=>spell.id));spellbookSelections=spellbookSelections.filter(id=>allowed.has(id));}
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
 function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells();}
@@ -500,7 +500,8 @@ function renderSpellbook(){
  if(!root||!status||!effects)return;
  const available=availableWizardSpells(),cantrips=available.filter(x=>Number(x.circulo)===0),first=available.filter(x=>Number(x.circulo)===1),required=requiredFirstLevelSpells(),selected=selectedFirstLevelSpells();
  const query=normalizeSkillName(document.getElementById('spellbook-search')?.value||'');
- status.textContent='Magias de 0º círculo: '+cantrips.length+' incluídas automaticamente. Magias de 1º círculo: '+selected.length+' de '+required+' escolhidas.';els.continue.disabled=selected.length!==required;
+ const intelligence=Number(result().abilities.INT.final||0);const abilityNote=intelligence<10?' Inteligência 10 é necessária para aprender, preparar ou conjurar magias de 0º círculo.':intelligence<11?' Inteligência 11 é necessária para aprender, preparar ou conjurar magias de 1º círculo.':'';
+ status.textContent='Magias de 0º círculo: '+cantrips.length+' incluídas automaticamente. Magias de 1º círculo: '+selected.length+' de '+required+' escolhidas.'+abilityNote;els.continue.disabled=selected.length!==required;
  effects.replaceChildren();
  const special=wizardSpecializationBenefits(),effect=document.createElement('p');
  effect.textContent=special.school?'Especialização em '+special.school.name+': '+(special.extraSlotsAtLevel1?'+1 espaço de magia de 1º círculo, reservado para uma magia dessa escola. ':'Sem espaço adicional de 1º círculo enquanto sua Inteligência não permitir conjurá-lo. ')+'Você também recebe +2 em Identificar Magia ao aprender magias dela.':'Mago generalista: sem espaço adicional de especialização ou bônus de aprendizagem.';
@@ -517,7 +518,7 @@ function renderSpellbook(){
    const title=document.createElement('strong');title.textContent=spell.nome_pt;
    const meta=document.createElement('small');meta.textContent=spellSchoolName(spellSchoolId(spell))+' · '+(isCantrip?'0º círculo':'1º círculo');
    const summary=document.createElement('span');summary.textContent=String(spell.descricao_pt).slice(0,142)+(spell.descricao_pt.length>142?'…':'');
-   const mark=document.createElement('span');mark.className='spellbook-card-mark';mark.textContent=isCantrip?'Incluída':isSelected?'✓ Selecionada':'Ver detalhes';
+   const mark=document.createElement('span');mark.className='spellbook-card-mark';mark.textContent=isCantrip?(intelligence<10?'No livro · exige INT 10':'Incluída'):intelligence<11?'Exige INT 11':isSelected?'✓ Selecionada':'Ver detalhes';
    card.append(icon,title,meta,summary,mark);card.addEventListener('click',()=>openSpellDetail(spell));grid.append(card);
   });
   section.append(grid);root.append(section);
@@ -526,13 +527,14 @@ function renderSpellbook(){
 }
 function openSpellDetail(spell){
  const modal=document.getElementById('wizard-detail-modal'),title=document.getElementById('wizard-detail-title'),content=document.getElementById('wizard-detail-content'),action=document.getElementById('wizard-detail-select');
- const circle=Number(spell.circulo),cantrip=circle===0,selected=selectedFirstLevelSpells().includes(spell.id),special=wizardSpecializationBenefits(),school=spellSchoolId(spell);
+ const circle=Number(spell.circulo),cantrip=circle===0,selected=selectedFirstLevelSpells().includes(spell.id),special=wizardSpecializationBenefits(),school=spellSchoolId(spell),intelligence=Number(result().abilities.INT.final||0),abilityBlocked=intelligence<(cantrip?10:11);
  title.textContent=spellSchoolIcon(school)+'  '+spell.nome_pt;content.replaceChildren();
  const meta=document.createElement('p');meta.className='spell-detail-meta';meta.textContent=spellSchoolName(school)+' · '+circle+'º círculo';content.append(meta);
  const description=document.createElement('p');description.textContent=spell.descricao_pt;content.append(description);
+ if(abilityBlocked){const note=document.createElement('p');note.className='spell-specialization-note';note.textContent='Seu valor de Inteligência ainda não atende ao mínimo para aprender, preparar ou conjurar esta magia (INT '+(cantrip?10:11)+' necessária).';content.append(note);}
  if(special.school&&school===special.school.id){const note=document.createElement('p');note.className='spell-specialization-note';note.textContent='Sua especialização concede +2 em Identificar Magia ao aprender esta magia.'+(special.extraSlotsAtLevel1?' Ela também pode ocupar seu espaço adicional de 1º círculo.':'');content.append(note);}
- action.disabled=cantrip||(!selected&&selectedFirstLevelSpells().length>=requiredFirstLevelSpells());
- action.textContent=cantrip?'Incluída automaticamente':selected?'Remover do grimório':action.disabled?'Limite de escolhas atingido':'Adicionar ao grimório';
+ action.disabled=cantrip||abilityBlocked||(!selected&&selectedFirstLevelSpells().length>=requiredFirstLevelSpells());
+ action.textContent=cantrip?'Incluída automaticamente':abilityBlocked?'Exige Inteligência '+(circle+10):selected?'Remover do grimório':action.disabled?'Limite de escolhas atingido':'Adicionar ao grimório';
  action.onclick=()=>{if(cantrip)return;if(selected)spellbookSelections=spellbookSelections.filter(id=>id!==spell.id);else if(selectedFirstLevelSpells().length<requiredFirstLevelSpells())spellbookSelections.push(spell.id);renderSpellbook();closeWizardDetail();saveDraft();};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
 }
