@@ -180,14 +180,21 @@ function renderReview(){
 }
 async function saveFinalCharacter(){
  if(isSavingCharacter)return;
- if(characterSaved){showError('Esta ficha já foi salva.');return;}
- if(!equipment.goldRoll){showError('A rolagem do dinheiro inicial ainda não foi registrada.');return;}
- if(!identity.name||identity.name.trim().length<2||identity.name.trim().length>40){showError('O nome precisa ter entre 2 e 40 caracteres.');return;}
- if(!result().complete){showError('A distribuição de atributos precisa estar completa.');return;}
- if(!spellbookIsValid()||wizardChoiceErrors().length){showError('Revise as escolhas de magia e as características do Mago.');return;}if(featSelections.length!==featSlotCount()){showError('Escolha todos os talentos disponíveis antes de salvar.');return;}if(skillPointsSpent()!==skillBudgetTotal()){showError('Distribua todos os pontos de perícia antes de salvar.');return;}
+ const note=document.getElementById('save-character-status');
+ const reject=(message)=>{if(note)note.textContent=message;showError(message);return false;};
+ try{
+  if(characterSaved)return reject('Esta ficha já foi salva.');
+  if(!equipment.goldRoll)return reject('A rolagem do dinheiro inicial ainda não foi registrada.');
+  if(!identity.name||identity.name.trim().length<2||identity.name.trim().length>40)return reject('Informe um nome entre 2 e 40 caracteres.');
+  if(!result().complete)return reject('A distribuição de atributos precisa estar completa.');
+  if(!spellbookIsValid())return reject('Revise a seleção de magias do grimório.');
+  const choiceErrors=wizardChoiceErrors();if(choiceErrors.length)return reject('Revise as características do Mago: '+choiceErrors.join(' '));
+  if(featSelections.length!==featSlotCount())return reject('Escolha todos os talentos disponíveis antes de salvar.');
+  if(skillPointsSpent()!==skillBudgetTotal())return reject('Distribua todos os pontos de perícia antes de salvar.');
+ }catch(validationError){return reject(validationError&&validationError.message?validationError.message:'Não foi possível validar a ficha.');}
  const button=document.getElementById('save-character-button');
  isSavingCharacter=true;if(button){button.disabled=true;button.textContent='Salvando ficha…';}
- clearError();
+ clearError();if(note)note.textContent='Gravando os dados do personagem…';
  try{
   if(!createdCharacterId){
    const {data,error}=await client.rpc('criar_personagem_srd',{p_nome:identity.name.trim(),p_raca_id:raceId,p_classe_id:classId,p_atributos:base});
@@ -220,10 +227,14 @@ async function saveFinalCharacter(){
   if(characterError)throw characterError;
   characterSaved=true;await saveDraft();
   if(button){button.disabled=true;button.textContent='Ficha salva com sucesso';}
-  const note=document.getElementById('save-character-status');if(note)note.textContent='Ficha salva. Suas escolhas foram gravadas no personagem '+identity.name+'.';
+  const note=document.getElementById('save-character-status');if(note)note.textContent='Ficha salva! Fechando a criação…';
+  const closeButton=document.getElementById('save-character-button');if(closeButton)closeButton.hidden=true;
+  document.getElementById('review-stage').hidden=true;document.getElementById('creation-panel').hidden=true;
+  const loading=document.getElementById('loading');if(loading){loading.hidden=false;loading.textContent='PERSONAGEM SALVO · RETORNANDO À MESA…';}
+  window.setTimeout(()=>{if(window.history.length>1)window.history.back();else window.location.replace('index.html');},900);
  }catch(error){
   console.error('Falha ao salvar a ficha D&D 3.5:',error);
-  showError(error&&error.message?error.message:'Não foi possível salvar a ficha. Suas escolhas continuam no rascunho deste dispositivo.');
+  const message=error&&error.message?error.message:'Não foi possível salvar a ficha. Suas escolhas continuam no rascunho deste dispositivo.';showError(message);if(note)note.textContent='Não foi possível salvar: '+message;
   if(button){button.disabled=false;button.textContent=createdCharacterId?'Tentar concluir salvamento':'Salvar ficha e concluir';}
  }finally{isSavingCharacter=false;}
 }
