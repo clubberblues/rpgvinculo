@@ -112,7 +112,7 @@ function renderReview(){
  const deity=(DEITIES_BY_CLASS[klass&&klass.class_key]||[]).find(item=>item.id===identity.deity);
  const familiar=wizardFamiliar(wizardFeatures.familiar),specialization=wizardSpecializationBenefits(),prohibitedNames=(wizardFeatures.prohibited||[]).map(id=>wizardSchool(id)?.name||id),spellIds=[...availableWizardSpells().filter(x=>Number(x.circulo)===0).map(x=>x.id),...selectedFirstLevelSpells()];
  const hp=Math.max(1,4+conMod)+familiarHitPointBonus();
- const familiarAffectedSkills=allAllocatableSkills().filter(skill=>familiarAlertnessBonus(skill)||familiarSkillBonus(skill));
+ const familiarAffectedSkills=allAllocatableSkills().filter(skill=>alertnessSkillBonus(skill)||familiarSkillBonus(skill));
  const familiarSkillSummary=familiarAffectedSkills.map(skill=>skill.nome+' '+modifierLabel(skillTotal(skill))).join(' · ')||'Nenhuma perícia com bônus ativo';
  const entries=[
   ['Divindade',deity?deity.name:'—'],
@@ -124,7 +124,7 @@ function renderReview(){
   ['Perícias com bônus do familiar',familiarSkillSummary],
   ['Espaço adicional de 1º círculo',specialization.extraSlotsAtLevel1?' +1 para magia de '+specialization.school.name:'Nenhum'],
   ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],
-  ['Prontidão do familiar',familiar?(familiarConditions.withinArmReach?'+2 em Ouvir e Observar (ativo)':'Inativo: exige até 1,5 m'):'Sem familiar'],
+  ['Prontidão',characterHasAlertness()?'+2 em Ouvir e Observar (talento próprio)':familiar?(familiarConditions.withinArmReach?'+2 em Ouvir e Observar (familiar a até 1,5 m)':'Inativo: exige familiar a até 1,5 m'):'Não selecionado'],
   ['Bônus próprio do familiar',familiar?(familiar.bonus+(familiarSpecificBonusActive()?' (ativo)':' (inativo)')):'Nenhum'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
   ['Tamanho racial',size.label],
   ['Deslocamento racial',String(race.deslocamento||'—')],
@@ -147,7 +147,7 @@ function renderReview(){
  els.reviewGrid.replaceChildren();
  entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='review-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;item.append(l,v);els.reviewGrid.append(item);});
  const parts=keys.map(k=>names[k]+': '+a[k].final+' ('+modifierLabel(a[k].modifier)+')');
- els.reviewNote.textContent='Atributos finais consideram compra de pontos, ajustes raciais e ajustes etários de '+(age?age.category:'idade adulta')+'. A raça também define tamanho e deslocamento; os modificadores de tamanho são aplicados separadamente em CA, ataque, agarrar e Esconder-se. Os bônus próprios do familiar (perícia, resistência ou PV) exigem que ele esteja a até 1 milha; Prontidão concede +2 em Ouvir e Observar somente quando estiver a até 1,5 m. O bônus do falcão exige luz forte e o da coruja exige sombras. As condições selecionadas acima determinam quais modificadores entram nos totais. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
+ els.reviewNote.textContent='Atributos finais consideram compra de pontos, ajustes raciais e ajustes etários de '+(age?age.category:'idade adulta')+'. A raça também define tamanho e deslocamento; os modificadores de tamanho são aplicados separadamente em CA, ataque, agarrar e Esconder-se. Os bônus próprios do familiar (perícia, resistência ou PV) exigem que ele esteja a até 1 milha; Prontidão concede +2 em Ouvir e Observar somente quando o familiar estiver a até 1,5 m, a menos que o personagem já possua o talento; o benefício não se acumula. O bônus do falcão exige luz forte e o da coruja exige sombras. As condições selecionadas acima determinam quais modificadores entram nos totais. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
 }
 function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao Grimório';els.continue.textContent='Avançar';els.continue.disabled=true;els.title.textContent='Revisão das escolhas';els.description.textContent='Confira como as escolhas de escola, familiar e magias foram aplicadas à ficha.';setProgress('spellbook','Revise sua ficha','As escolhas e seus efeitos estão reunidos abaixo.');saveDraft();}
 
@@ -175,7 +175,8 @@ function familiarSkillBonus(skill){
  const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['observar',3],raven:['avaliacao',3],viper:['blefe',3]};
  const ability=abilities[id];return ability&&name===ability[0]?ability[1]:0;
 }
-function familiarAlertnessBonus(skill){const name=normalizeSkillName(skill.nome);return wizardFeatures.familiar&&familiarConditions.withinArmReach&&(['ouvir','listen','observar','spot'].includes(name))?2:0;}
+function characterHasAlertness(){return featSelections.some(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);return feat&&normalizeSkillName(feat.nome_pt)==='prontidao';});}
+function alertnessSkillBonus(skill){const name=normalizeSkillName(skill.nome);const active=characterHasAlertness()||(wizardFeatures.familiar&&familiarConditions.withinArmReach);return active&&(['ouvir','listen','observar','spot'].includes(name))?2:0;}
 function familiarSpecificBonusActive(){const id=wizardFeatures.familiar;if(!id||!familiarConditions.withinMile)return false;if(id==='hawk')return familiarConditions.lighting==='bright';if(id==='owl')return familiarConditions.lighting==='shadows';return true;}
 function familiarSaveBonus(kind){if(!familiarConditions.withinMile)return 0;return kind==='fortitude'&&wizardFeatures.familiar==='rat'?2:kind==='reflexos'&&wizardFeatures.familiar==='weasel'?2:0;}
 function familiarHitPointBonus(){return familiarConditions.withinMile&&wizardFeatures.familiar==='toad'?3:0;}
@@ -210,7 +211,7 @@ function skillBreakdown(skill){
  const racial=racialSkillBonus(skill);
  // These sources are shown separately; they remain zero until a verified
  // feat, synergy, equipment or situational rule is explicitly implemented.
- const talents=familiarAlertnessBonus(skill),synergy=0,equipment=0,other=familiarSkillBonus(skill);
+ const talents=alertnessSkillBonus(skill),synergy=0,equipment=0,other=familiarSkillBonus(skill);
  return {rank,attribute,racial,talents,synergy,equipment,other,total:rank+attribute+racial+talents+synergy+equipment+other};
 }
 function skillTotal(skill){return skillBreakdown(skill).total;}
