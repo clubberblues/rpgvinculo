@@ -9,7 +9,7 @@ const rules=window.DND35CharacterCreationRules;
 const keys=['FOR','DES','CON','INT','SAB','CAR'];
 const names={FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'};
 const els={loading:document.getElementById('loading'),panel:document.getElementById('creation-panel'),race:document.getElementById('race-context'),error:document.getElementById('error'),attributes:document.getElementById('attributes'),budget:document.getElementById('budget-value'),fill:document.getElementById('budget-fill'),remaining:document.getElementById('remaining-label'),draft:document.getElementById('draft-status'),continue:document.getElementById('continue-button'),back:document.getElementById('back-button'),attributeStage:document.getElementById('attribute-stage'),reviewStage:document.getElementById('review-stage'),identityStage:document.getElementById('identity-stage'),reviewGrid:document.getElementById('review-grid'),reviewNote:document.getElementById('review-note'),title:document.getElementById('panel-title'),description:document.getElementById('panel-description'),heroTitle:document.querySelector('.hero h1'),heroIntro:document.querySelector('.hero .intro'),progressStep:document.getElementById('progress-step'),progressPercent:document.getElementById('progress-percent'),progressFill:document.getElementById('progress-fill'),stageDotAttributes:document.getElementById('stage-dot-attributes'),stageDotIdentity:document.getElementById('stage-dot-identity'),stageDotSkills:document.getElementById('stage-dot-skills'),stageAttributes:document.getElementById('stage-attributes'),stageIdentity:document.getElementById('stage-identity'),stageSkills:document.getElementById('stage-skills'),skillsStage:document.getElementById('skills-stage'),stageDotTalents:document.getElementById('stage-dot-talents'),stageTalents:document.getElementById('stage-talents'),talentsStage:document.getElementById('talents-stage'),stageDotWizard:document.getElementById('stage-dot-wizard'),stageWizard:document.getElementById('stage-wizard'),stageDotSpellbook:document.getElementById('stage-dot-spellbook'),stageSpellbook:document.getElementById('stage-spellbook'),wizardStage:document.getElementById('wizard-features-stage'),schoolsGrid:document.getElementById('schools-grid'),prohibitedGrid:document.getElementById('prohibited-schools-grid'),familiarsGrid:document.getElementById('familiars-grid'),wizardSelectionSummary:document.getElementById('wizard-selection-summary'),spellbookStage:document.getElementById('spellbook-stage'),talentsGrid:document.getElementById('talents-grid'),talentsSearch:document.getElementById('talents-search'),talentsCount:document.getElementById('talents-count'),talentsSelected:document.getElementById('talents-selected')};
-let client,user,race,klass,base={...rules.DEFAULT_BASE_SCORES},confirmed=false,draftKey='',stage='identity',identity={},cropState=null,skillCatalog=[],skillRanks={},skillSpecializations={oficio:[],profissao:[]},skillSpecializationOrder=[],skillsConfirmed=false,skillBudget=0,featCatalog=[],featSelections=[],wizardFeatures={specialization:'',prohibited:[],familiar:''};
+let client,user,race,klass,base={...rules.DEFAULT_BASE_SCORES},confirmed=false,draftKey='',stage='identity',identity={},cropState=null,skillCatalog=[],skillRanks={},skillSpecializations={oficio:[],profissao:[]},skillSpecializationOrder=[],skillsConfirmed=false,skillBudget=0,featCatalog=[],featSelections=[],wizardFeatures={specialization:'',prohibited:[],familiar:''},spellCatalog=[],spellbookSelections=[];
 const DEITIES_BY_CLASS={wizard:[
  {id:'wee-jas',name:'Wee Jas',alignment:'Leal e neutra',domains:'Morte · Lei · Magia',portfolio:'Morte e magia',emblem:'✧',description:'Deusa da morte e da magia, associada à disciplina arcana e às leis.'},
  {id:'boccob',name:'Boccob',alignment:'Neutra',domains:'Conhecimento · Magia · Trapaça',portfolio:'Magia e conhecimento arcano',emblem:'◉',description:'Deus da magia e do conhecimento arcano; patrono tradicional de magos, feiticeiros e sábios.'},
@@ -47,7 +47,7 @@ function racial(key){return Number((race&&race.ajustes_atributos||{})[key]||0);}
 function result(){return rules.calculateAbilityDistribution(base,combinedAdjustments());}
 function readIdentity(){['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);if(field)identity[key]=field.value;});const category=document.getElementById('identity-age-category');if(category)identity.age_category=category.value;}
 function writeIdentity(){if(identity.age&&!identity.age_category){const raw=Number(identity.age),info=raceAgeThresholds();if(info){const [adult,middle,old,venerable]=info.limits;identity.age_category=raw>=venerable?'Venerável':raw>=old?'Idoso':raw>=middle?'Meia-idade':'Adulto';}}['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);if(field)field.value=identity[key]||'';});const category=document.getElementById('identity-age-category');if(category)category.value=identity.age_category||'';updateAgeControls();renderDeityCatalog();renderPortrait();}
-async function saveDraft(){if(!draftKey)return;try{if(els.identityStage&&!els.identityStage.hidden)readIdentity();const savedIdentity={...identity};if(identity.portrait){const portrait={...identity.portrait};delete portrait.dataUrl;savedIdentity.portrait=portrait;if(portraitDirty){await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));portraitDirty=false;}}else if(portraitDirty){await removeStoredPortrait();portraitDirty=false;}localStorage.setItem(draftKey,JSON.stringify({version:3,base,confirmed,stage,identity:savedIdentity,skillRanks,skillSpecializations,skillSpecializationOrder,skillsConfirmed,featSelections,wizardFeatures,updatedAt:new Date().toISOString()}));els.draft.textContent='Rascunho salvo neste dispositivo';}catch(error){els.draft.textContent='Não foi possível salvar a imagem neste navegador.';showError(error&&error.message?error.message:'Falha ao salvar a imagem no dispositivo.');}}
+async function saveDraft(){if(!draftKey)return;try{if(els.identityStage&&!els.identityStage.hidden)readIdentity();const savedIdentity={...identity};if(identity.portrait){const portrait={...identity.portrait};delete portrait.dataUrl;savedIdentity.portrait=portrait;if(portraitDirty){await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));portraitDirty=false;}}else if(portraitDirty){await removeStoredPortrait();portraitDirty=false;}localStorage.setItem(draftKey,JSON.stringify({version:3,base,confirmed,stage,identity:savedIdentity,skillRanks,skillSpecializations,skillSpecializationOrder,skillsConfirmed,featSelections,wizardFeatures,spellbookSelections,updatedAt:new Date().toISOString()}));els.draft.textContent='Rascunho salvo neste dispositivo';}catch(error){els.draft.textContent='Não foi possível salvar a imagem neste navegador.';showError(error&&error.message?error.message:'Falha ao salvar a imagem no dispositivo.');}}
 function setProgress(step,title,intro){const identityActive=step==='identity';if(els.heroTitle)els.heroTitle.textContent=title;if(els.heroIntro)els.heroIntro.textContent=intro;const skillsActive=step==='skills';const talentsActive=step==='talents';const wizardActive=step==='wizard';const spellbookActive=step==='spellbook';const attributeActive=step==='attributes';const current=identityActive?1:attributeActive?2:skillsActive?3:talentsActive?4:wizardActive?5:spellbookActive?6:3;const percent=Math.round(current/11*100);if(els.progressStep)els.progressStep.textContent='ETAPA '+current+' DE 11';if(els.progressPercent)els.progressPercent.textContent=String(percent).padStart(2,'0')+'%';if(els.progressFill)els.progressFill.style.width=percent+'%';if(els.stageDotAttributes)els.stageDotAttributes.classList.toggle('active',attributeActive);if(els.stageDotIdentity)els.stageDotIdentity.classList.toggle('active',identityActive);if(els.stageDotSkills)els.stageDotSkills.classList.toggle('active',skillsActive);if(els.stageDotTalents)els.stageDotTalents.classList.toggle('active',talentsActive);if(els.stageTalents)els.stageTalents.classList.toggle('active',talentsActive);if(els.stageDotWizard)els.stageDotWizard.classList.toggle('active',wizardActive);if(els.stageWizard)els.stageWizard.classList.toggle('active',wizardActive);if(els.stageDotSpellbook)els.stageDotSpellbook.classList.toggle('active',spellbookActive);if(els.stageSpellbook)els.stageSpellbook.classList.toggle('active',spellbookActive);if(els.stageAttributes)els.stageAttributes.classList.toggle('active',attributeActive);if(els.stageIdentity)els.stageIdentity.classList.toggle('active',identityActive);if(els.stageSkills)els.stageSkills.classList.toggle('active',skillsActive);}
 function render(){
  const calc=result();els.attributes.replaceChildren();
@@ -90,13 +90,21 @@ function renderReview(){
  const calc=result();const a=calc.abilities;const intMod=a.INT.modifier,conMod=a.CON.modifier,dexMod=a.DES.modifier,wisMod=a.SAB.modifier;
  const size=rules.sizeEffects(race.tamanho);const age=ageInfo();
  const deity=(DEITIES_BY_CLASS[klass&&klass.class_key]||[]).find(item=>item.id===identity.deity);
+ const familiar=wizardFamiliar(wizardFeatures.familiar),specialization=wizardSpecializationBenefits(),prohibitedNames=(wizardFeatures.prohibited||[]).map(id=>wizardSchool(id)?.name||id),spellIds=[...availableWizardSpells().filter(x=>Number(x.circulo)===0).map(x=>x.id),...selectedFirstLevelSpells()];
+ const hp=Math.max(1,4+conMod)+familiarHitPointBonus();
  const entries=[
-  ['Divindade',deity?deity.name:'—'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
+  ['Divindade',deity?deity.name:'—'],
+  ['Escola de magia',specialization.school?specialization.school.name:'Mago generalista'],
+  ['Escolas proibidas',prohibitedNames.length?prohibitedNames.join(', '):'Nenhuma'],
+  ['Familiar arcano',familiar?familiar.name:'—'],
+  ['Magias no grimório',spellIds.length+' ('+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+' de 0º círculo + '+selectedFirstLevelSpells().length+' de 1º círculo)'],
+  ['Espaço adicional de 1º círculo',specialization.extraSlotsAtLevel1?' +1 para magia de '+specialization.school.name:'Nenhum'],
+  ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
   ['Tamanho racial',size.label],
   ['Deslocamento racial',String(race.deslocamento||'—')],
   ['Pontos utilizados',calc.spent+' / 25'],
   ['Pontos restantes',String(calc.remaining)],
-  ['Pontos de vida',String(Math.max(1,4+conMod))+' PV'],
+  ['Pontos de vida',String(hp)+' PV'+(familiarHitPointBonus()?' (inclui +3 do Sapo)':'')],
   ['Iniciativa',modifierLabel(dexMod)],
   ['Classe de Armadura',String(10+dexMod+size.ac)+' (tamanho '+modifierLabel(size.ac)+')'],
   ['Ataque',modifierLabel(size.attack)+' pelo tamanho'],
@@ -105,8 +113,8 @@ function renderReview(){
   ['Espaço ocupado',feetToMeters(size.space)],
   ['Alcance natural',feetToMeters(size.reach)],
   ['Capacidade de carga',carryingCapacityDescription(size.category)[0]],
-  ['Fortitude',modifierLabel(conMod)],
-  ['Reflexos',modifierLabel(dexMod)],
+  ['Fortitude',modifierLabel(conMod+familiarSaveBonus('fortitude'))+(familiarSaveBonus('fortitude')?' (Rato)':'')],
+  ['Reflexos',modifierLabel(dexMod+familiarSaveBonus('reflexos'))+(familiarSaveBonus('reflexos')?' (Doninha)':'')],
   ['Vontade',modifierLabel(2+wisMod)],
   ['CD das magias de 1º círculo',String(11+intMod)]
  ];
@@ -115,7 +123,7 @@ function renderReview(){
  const parts=keys.map(k=>names[k]+': '+a[k].final+' ('+modifierLabel(a[k].modifier)+')');
  els.reviewNote.textContent='Atributos finais consideram compra de pontos, ajustes raciais e ajustes etários de '+(age?age.category:'idade adulta')+'. A raça também define tamanho e deslocamento; os modificadores de tamanho são aplicados separadamente em CA, ataque, agarrar e Esconder-se. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
 }
-function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Editar atributos';els.continue.textContent='Próxima etapa em preparação';els.continue.disabled=true;els.title.textContent='Atributos definidos';els.description.textContent='Confira os resultados calculados automaticamente antes de seguir.';setProgress('attributes','Confira os atributos do personagem','Os valores finais já incluem os ajustes raciais. Eles são calculados pelo sistema e não podem ser editados diretamente.');saveDraft();}
+function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao Grimório';els.continue.textContent='Avançar';els.continue.disabled=true;els.title.textContent='Revisão das escolhas';els.description.textContent='Confira como as escolhas de escola, familiar e magias foram aplicadas à ficha.';setProgress('spellbook','Revise sua ficha','As escolhas e seus efeitos estão reunidos abaixo.');saveDraft();}
 
 const SKILL_ATTRIBUTE_NAMES={FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'};
 function normalizeSkillName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();}
@@ -135,6 +143,39 @@ function allAllocatableSkills(){
 }
 function skillPointsSpent(){return allAllocatableSkills().reduce((sum,skill)=>sum+skillRankCost(skill,Number(skillRanks[skill.id]||0)),0);}
 function racialSkillBonus(skill){const features=race&&Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];let bonus=0;features.forEach(line=>{const text=String(line);const re=/([+-]?\d+)\s+em\s+([^.;]+)/gi;let match;while((match=re.exec(text))){const phrase=match[2];if(/relacionad|contra|para notar|quando|ao passar/i.test(phrase))continue;const parts=phrase.replace(/\s+e\s+/gi,',').split(',').map(x=>normalizeSkillName(x.trim()));if(parts.includes(normalizeSkillName(skill.nome)))bonus+=Number(match[1]);}});return bonus;}
+function familiarSkillBonus(skill){
+ const name=normalizeSkillName(skill.nome),id=wizardFeatures.familiar;
+ const listen=['ouvir','listen'].includes(name),spot=['observar','spot'].includes(name);
+ let bonus=(listen||spot)?2:0; // Prontidão enquanto o familiar estiver a até 1,5 m.
+ const abilities={bat:['ouvir',3],cat:['furtividade',3],hawk:['observar',3],lizard:['escalar',3],owl:['ouvir',3],raven:['avaliacao',3],viper:['blefar',3]};
+ const ability=abilities[id];if(ability&&name===ability[0])bonus+=ability[1];
+ return bonus;
+}
+function familiarSaveBonus(kind){return kind==='fortitude'&&wizardFeatures.familiar==='rat'?2:kind==='reflexos'&&wizardFeatures.familiar==='weasel'?2:0;}
+function familiarHitPointBonus(){return wizardFeatures.familiar==='toad'?3:0;}
+function wizardSpecializationBenefits(){
+ const id=wizardFeatures.specialization;
+ return id&&id!=='generalist'?{school:wizardSchool(id),extraSlotsAtLevel1:1,spellLearningBonus:2}:{school:null,extraSlotsAtLevel1:0,spellLearningBonus:0};
+}
+function spellSchoolId(spell){
+ const raw=normalizeSkillName(spell&&spell.escola||'');
+ if(raw.startsWith('universal'))return 'universal';
+ const mappings=[['abjuration','abjuration'],['abjuracao','abjuration'],['conjuration','conjuration'],['conjuracao','conjuration'],['divination','divination'],['adivinhacao','divination'],['enchantment','enchantment'],['encantamento','enchantment'],['evocation','evocation'],['evocacao','evocation'],['illusion','illusion'],['ilusao','illusion'],['necromancy','necromancy'],['necromancia','necromancy'],['transmutation','transmutation'],['transmutacao','transmutation']];
+ const found=mappings.find(([prefix])=>raw.startsWith(prefix));return found?found[1]:null;
+}
+function spellSchoolName(id){return id==='universal'?'Universal':(wizardSchool(id)?.name||'Escola não identificada');}
+function spellSchoolIcon(id){return id==='universal'?'✨':(wizardSchool(id)?.icon||'🔮');}
+function availableWizardSpells(){
+ const prohibited=new Set(wizardFeatures.prohibited||[]);
+ return spellCatalog.filter(spell=>{
+  const circle=Number(spell.circulo);if(!Number.isInteger(circle)||circle<0||circle>1)return false;
+  const school=spellSchoolId(spell);
+  return school==='universal'||(school!==null&&!prohibited.has(school));
+ });
+}
+function requiredFirstLevelSpells(){return Math.max(0,3+Number(result().abilities.INT.modifier||0));}
+function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
+function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells();}
 function skillBreakdown(skill){
  const ability=result().abilities[skill.atributo];
  const rank=Number(skillRanks[skill.id]||0);
@@ -142,7 +183,7 @@ function skillBreakdown(skill){
  const racial=racialSkillBonus(skill);
  // These sources are shown separately; they remain zero until a verified
  // feat, synergy, equipment or situational rule is explicitly implemented.
- const talents=0,synergy=0,equipment=0,other=0;
+ const talents=0,synergy=0,equipment=0,other=familiarSkillBonus(skill);
  return {rank,attribute,racial,talents,synergy,equipment,other,total:rank+attribute+racial+talents+synergy+equipment+other};
 }
 function skillTotal(skill){return skillBreakdown(skill).total;}
@@ -425,7 +466,55 @@ function renderWizardFeatures(){
 }
 function showWizardFeaturesStage(){stage='wizard';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=true;els.wizardStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar aos talentos';els.title.textContent='Características do Mago';els.description.textContent='Escolha sua relação com as escolas de magia e selecione um familiar arcano.';setProgress('wizard','Defina sua tradição arcana','Escolha a especialização (ou permaneça generalista), as escolas proibidas e seu familiar arcano.');renderWizardFeatures();saveDraft();}
 function advanceFromWizardFeatures(){const status=wizardChoiceStatus();if(!status.valid){showError(status.errors[0]||'Revise as escolhas do Mago antes de avançar.');return;}clearError();saveDraft();showSpellbookStage();}
-function showSpellbookStage(){stage='spellbook';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=false;els.reviewStage.hidden=true;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar às características';els.continue.textContent='Avançar';els.continue.disabled=false;els.title.textContent='Grimório';els.description.textContent='Agora vamos definir quais magias o Mago conhece e registra em seu grimório. A preparação das magias ficará para durante a campanha.';setProgress('spellbook','Monte seu grimório','Escolha as magias que seu Mago conhece. Preparar magias será uma decisão feita durante a campanha.');saveDraft();}
+function renderSpellbook(){
+ const root=document.getElementById('spellbook-catalog'),status=document.getElementById('spellbook-status'),effects=document.getElementById('spellbook-effects');
+ if(!root||!status||!effects)return;
+ const available=availableWizardSpells(),cantrips=available.filter(x=>Number(x.circulo)===0),first=available.filter(x=>Number(x.circulo)===1),required=requiredFirstLevelSpells(),selected=selectedFirstLevelSpells();
+ const query=normalizeSkillName(document.getElementById('spellbook-search')?.value||'');
+ status.textContent='Magias de 0º círculo: '+cantrips.length+' incluídas automaticamente. Magias de 1º círculo: '+selected.length+' de '+required+' escolhidas.';els.continue.disabled=selected.length!==required;
+ effects.replaceChildren();
+ const special=wizardSpecializationBenefits(),effect=document.createElement('p');
+ effect.textContent=special.school?'Especialização em '+special.school.name+': +1 espaço de magia de 1º círculo reservado para uma magia dessa escola e +2 em Identificar Magia ao aprender magias dela.':'Mago generalista: sem espaço adicional de especialização ou bônus de aprendizagem.';
+ effects.append(effect);
+ const groups=[{title:'Círculo 0 — incluídas automaticamente',items:cantrips},{title:'Círculo 1 — escolha '+required+' magias',items:first}];
+ root.replaceChildren();
+ groups.forEach(group=>{
+  const section=document.createElement('section');section.className='spellbook-level-group';
+  const heading=document.createElement('h4');heading.textContent=group.title;section.append(heading);
+  const grid=document.createElement('div');grid.className='spellbook-grid';
+  group.items.filter(spell=>!query||normalizeSkillName(spell.nome_pt).includes(query)||normalizeSkillName(spell.descricao_pt).includes(query)||normalizeSkillName(spellSchoolName(spellSchoolId(spell))).includes(query)).forEach(spell=>{
+   const isCantrip=Number(spell.circulo)===0,isSelected=isCantrip||selected.includes(spell.id),card=document.createElement('button');card.type='button';card.className='spellbook-card'+(isSelected?' is-selected':'');
+   const icon=document.createElement('span');icon.className='spellbook-card-icon';icon.textContent=spellSchoolIcon(spellSchoolId(spell));
+   const title=document.createElement('strong');title.textContent=spell.nome_pt;
+   const meta=document.createElement('small');meta.textContent=spellSchoolName(spellSchoolId(spell))+' · '+(isCantrip?'0º círculo':'1º círculo');
+   const summary=document.createElement('span');summary.textContent=String(spell.descricao_pt).slice(0,142)+(spell.descricao_pt.length>142?'…':'');
+   const mark=document.createElement('span');mark.className='spellbook-card-mark';mark.textContent=isCantrip?'Incluída':isSelected?'✓ Selecionada':'Ver detalhes';
+   card.append(icon,title,meta,summary,mark);card.addEventListener('click',()=>openSpellDetail(spell));grid.append(card);
+  });
+  section.append(grid);root.append(section);
+ });
+ if(!available.length)root.textContent='Não há magias disponíveis com as restrições atuais.';
+}
+function openSpellDetail(spell){
+ const modal=document.getElementById('wizard-detail-modal'),title=document.getElementById('wizard-detail-title'),content=document.getElementById('wizard-detail-content'),action=document.getElementById('wizard-detail-select');
+ const circle=Number(spell.circulo),cantrip=circle===0,selected=selectedFirstLevelSpells().includes(spell.id),special=wizardSpecializationBenefits(),school=spellSchoolId(spell);
+ title.textContent=spellSchoolIcon(school)+'  '+spell.nome_pt;content.replaceChildren();
+ const meta=document.createElement('p');meta.className='spell-detail-meta';meta.textContent=spellSchoolName(school)+' · '+circle+'º círculo';content.append(meta);
+ const description=document.createElement('p');description.textContent=spell.descricao_pt;content.append(description);
+ if(special.school&&school===special.school.id){const note=document.createElement('p');note.className='spell-specialization-note';note.textContent='Sua especialização concede +2 em Identificar Magia ao aprender esta magia e permite usá-la no espaço adicional de 1º círculo.';content.append(note);}
+ action.disabled=cantrip||(!selected&&selectedFirstLevelSpells().length>=requiredFirstLevelSpells());
+ action.textContent=cantrip?'Incluída automaticamente':selected?'Remover do grimório':action.disabled?'Limite de escolhas atingido':'Adicionar ao grimório';
+ action.onclick=()=>{if(cantrip)return;if(selected)spellbookSelections=spellbookSelections.filter(id=>id!==spell.id);else if(selectedFirstLevelSpells().length<requiredFirstLevelSpells())spellbookSelections.push(spell.id);renderSpellbook();closeWizardDetail();saveDraft();};
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
+}
+function showSpellbookStage(){
+ stage='spellbook';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=false;els.reviewStage.hidden=true;
+ document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar às características';els.continue.textContent='Avançar';
+ els.continue.disabled=!spellbookIsValid();els.title.textContent='Grimório';
+ els.description.textContent='As magias proibidas pela sua especialização não aparecem aqui. Os truques de 0º círculo são incluídos automaticamente; escolha as magias iniciais de 1º círculo.';
+ setProgress('spellbook','Monte seu grimório','Escolha as magias que seu Mago conhece. A preparação será definida durante a campanha.');
+ renderSpellbook();saveDraft();
+}
 function confirmAttributes(){const calc=result();if(!calc.complete){showError('Distribua exatamente os 25 pontos para avançar.');return;}confirmed=true;saveDraft();showSkillsStage();}
 function showIdentity(){stage='identity';els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.reviewStage.hidden=true;els.identityStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar aos atributos';els.continue.textContent='Avançar para atributos';els.continue.disabled=false;els.title.textContent='Identidade do personagem';els.description.textContent='Dê um nome ao personagem e registre os detalhes que quiser levar para a campanha.';setProgress('identity','Dê identidade ao seu personagem','Escolha um nome e acrescente detalhes narrativos se desejar. Raça, classe e nível já estão definidos.');writeIdentity();saveDraft();document.getElementById('identity-name').focus();}
 function backFromIdentity(){readIdentity();stage='identity';els.identityStage.hidden=false;els.attributeStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('budget-box').hidden=true;els.back.textContent='Editar atributos';els.continue.textContent='Continuar: identidade';els.continue.disabled=false;els.title.textContent='Atributos definidos';els.description.textContent='Confira os resultados calculados automaticamente antes de seguir.';setProgress('attributes','Confira os atributos do personagem','Os valores finais já incluem os ajustes raciais. Eles são calculados pelo sistema e não podem ser editados diretamente.');saveDraft();}
@@ -441,21 +530,21 @@ async function init(){
   client.from('srd_races').select('id,nome,ajustes_atributos,deslocamento,tamanho,habilidades_raciais').eq('id',raceId).maybeSingle(),
   client.from('srd_classes').select('id,nome,class_key,pericias_por_nivel,pericias_classe').eq('id',classId).maybeSingle()
  ]);
- if(raceResult.error)throw raceResult.error;if(classResult.error)throw classResult.error;const [skillsResult,featsResult]=await Promise.all([client.from('srd_skills').select('id,nome,atributo,treinada_apenas,penalidade_armadura,descricao,dados_tecnicos,source_status').eq('source_status','verified_srd').order('nome'),client.from('srd_feats').select('id,nome_pt,descricao_pt,requisitos,exige_parametro').order('nome_pt')]);if(skillsResult.error)throw skillsResult.error;if(featsResult.error)throw featsResult.error;skillCatalog=skillsResult.data||[];featCatalog=(featsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);
+ if(raceResult.error)throw raceResult.error;if(classResult.error)throw classResult.error;const [skillsResult,featsResult,spellsResult]=await Promise.all([client.from('srd_skills').select('id,nome,atributo,treinada_apenas,penalidade_armadura,descricao,dados_tecnicos,source_status').eq('source_status','verified_srd').order('nome'),client.from('srd_feats').select('id,nome_pt,descricao_pt,requisitos,exige_parametro').order('nome_pt'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').contains('classes',['wizard']).order('circulo').order('nome_pt')]);if(skillsResult.error)throw skillsResult.error;if(featsResult.error)throw featsResult.error;if(spellsResult.error)throw spellsResult.error;skillCatalog=skillsResult.data||[];featCatalog=(featsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);spellCatalog=(spellsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);
  race=raceResult.data;klass=classResult.data;
  if(!race||!klass)throw new Error('Não foi possível recuperar a raça ou classe selecionada anteriormente.');
  if(klass.class_key!=='wizard')throw new Error('Este primeiro modelo de criação está preparado para a classe Mago.');
  els.race.textContent=race.nome;document.getElementById('class-context').textContent=klass.nome+' · Nível 1';
  draftKey='vinculo:dnd35:creation:v3:'+user.id+':'+raceId+':'+classId;
  const saved=localStorage.getItem(draftKey);let savedStage='identity';
- if(saved){try{const parsed=JSON.parse(saved);if(parsed.version===3&&parsed.base){const candidate=rules.calculateAbilityDistribution(parsed.base,race.ajustes_atributos||{});if(candidate.valid){base={...parsed.base};confirmed=!!parsed.confirmed&&candidate.complete;identity=parsed.identity&&typeof parsed.identity==='object'?parsed.identity:{};skillRanks=parsed.skillRanks&&typeof parsed.skillRanks==='object'?parsed.skillRanks:{};skillSpecializations=parsed.skillSpecializations&&typeof parsed.skillSpecializations==='object'?{oficio:Array.isArray(parsed.skillSpecializations.oficio)?parsed.skillSpecializations.oficio:[],profissao:Array.isArray(parsed.skillSpecializations.profissao)?parsed.skillSpecializations.profissao:[]}: {oficio:[],profissao:[]};skillSpecializationOrder=Array.isArray(parsed.skillSpecializationOrder)?parsed.skillSpecializationOrder:[];['oficio','profissao'].forEach(kind=>(skillSpecializations[kind]||[]).forEach(name=>{const key=specializationOrderKey(kind,name);if(!skillSpecializationOrder.includes(key))skillSpecializationOrder.push(key);}));skillsConfirmed=!!parsed.skillsConfirmed;featSelections=Array.isArray(parsed.featSelections)?parsed.featSelections.filter(item=>item&&typeof item.id==='string').map(item=>({id:item.id,parameter:String(item.parameter||'')})):[];wizardFeatures=parsed.wizardFeatures&&typeof parsed.wizardFeatures==='object'?{specialization:parsed.wizardFeatures.specialization||'',prohibited:Array.isArray(parsed.wizardFeatures.prohibited)?parsed.wizardFeatures.prohibited.filter((id,index,list)=>list.indexOf(id)===index):[],familiar:parsed.wizardFeatures.familiar||''}:{specialization:'',prohibited:[],familiar:''};savedStage=parsed.stage||'attributes';if(identity.portrait&&identity.portrait.dataUrl){portraitDirty=true;await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));delete identity.portrait.dataUrl;}}}}catch(error){if(identity.portrait)throw error;localStorage.removeItem(draftKey);}}
+ if(saved){try{const parsed=JSON.parse(saved);if(parsed.version===3&&parsed.base){const candidate=rules.calculateAbilityDistribution(parsed.base,race.ajustes_atributos||{});if(candidate.valid){base={...parsed.base};confirmed=!!parsed.confirmed&&candidate.complete;identity=parsed.identity&&typeof parsed.identity==='object'?parsed.identity:{};skillRanks=parsed.skillRanks&&typeof parsed.skillRanks==='object'?parsed.skillRanks:{};skillSpecializations=parsed.skillSpecializations&&typeof parsed.skillSpecializations==='object'?{oficio:Array.isArray(parsed.skillSpecializations.oficio)?parsed.skillSpecializations.oficio:[],profissao:Array.isArray(parsed.skillSpecializations.profissao)?parsed.skillSpecializations.profissao:[]}: {oficio:[],profissao:[]};skillSpecializationOrder=Array.isArray(parsed.skillSpecializationOrder)?parsed.skillSpecializationOrder:[];['oficio','profissao'].forEach(kind=>(skillSpecializations[kind]||[]).forEach(name=>{const key=specializationOrderKey(kind,name);if(!skillSpecializationOrder.includes(key))skillSpecializationOrder.push(key);}));skillsConfirmed=!!parsed.skillsConfirmed;featSelections=Array.isArray(parsed.featSelections)?parsed.featSelections.filter(item=>item&&typeof item.id==='string').map(item=>({id:item.id,parameter:String(item.parameter||'')})):[];wizardFeatures=parsed.wizardFeatures&&typeof parsed.wizardFeatures==='object'?{specialization:parsed.wizardFeatures.specialization||'',prohibited:Array.isArray(parsed.wizardFeatures.prohibited)?parsed.wizardFeatures.prohibited.filter((id,index,list)=>list.indexOf(id)===index):[],familiar:parsed.wizardFeatures.familiar||''}:{specialization:'',prohibited:[],familiar:''};spellbookSelections=Array.isArray(parsed.spellbookSelections)?parsed.spellbookSelections.filter(id=>typeof id==='string'):[];savedStage=parsed.stage||'attributes';if(identity.portrait&&identity.portrait.dataUrl){portraitDirty=true;await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));delete identity.portrait.dataUrl;}}}}catch(error){if(identity.portrait)throw error;localStorage.removeItem(draftKey);}}
  if(identity.portrait&&!identity.portrait.dataUrl){const stored=await readStoredPortrait();if(stored)identity.portrait.dataUrl=await blobToDataUrl(stored);}els.loading.hidden=true;els.panel.hidden=false;setupPortraitTools();render();
- document.getElementById('budget-caption').textContent='PONTOS UTILIZADOS';if(savedStage==='talents')showTalentsStage();else if(savedStage==='skills')showSkillsStage();else if(savedStage==='wizard')showWizardFeaturesStage();else if(savedStage==='spellbook')showSpellbookStage();else if(savedStage==='attributes')editAttributes();else showIdentity();
+ document.getElementById('budget-caption').textContent='PONTOS UTILIZADOS';if(savedStage==='talents')showTalentsStage();else if(savedStage==='skills')showSkillsStage();else if(savedStage==='wizard')showWizardFeaturesStage();else if(savedStage==='spellbook')showSpellbookStage();else if(savedStage==='review')showReview();else if(savedStage==='attributes')editAttributes();else showIdentity();
 }
-els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();else if(stage==='wizard')advanceFromWizardFeatures();else if(stage==='spellbook'){}});
-els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='wizard')showTalentsStage();else if(stage==='spellbook')showWizardFeaturesStage();else if(stage==='review')editAttributes();});
+els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();else if(stage==='wizard')advanceFromWizardFeatures();else if(stage==='spellbook'){if(!spellbookIsValid()){showError('Escolha exatamente '+requiredFirstLevelSpells()+' magias de 1º círculo para avançar.');return;}clearError();saveDraft();showReview();}});
+els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='wizard')showTalentsStage();else if(stage==='spellbook')showWizardFeaturesStage();else if(stage==='review')showSpellbookStage();});
 ['name','alignment','age','age-category'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(key==='age-category')updateAgeControls();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}if(stage==='attributes')render();saveDraft();});field.addEventListener('change',()=>{if(key==='age-category')updateAgeControls();readIdentity();saveDraft();});});
-els.talentsSearch.addEventListener('input',renderTalents);
+els.talentsSearch.addEventListener('input',renderTalents);document.getElementById('spellbook-search').addEventListener('input',renderSpellbook);
 document.getElementById('feat-detail-close').addEventListener('click',closeFeatDetail);document.getElementById('wizard-detail-close').addEventListener('click',closeWizardDetail);document.getElementById('wizard-detail-modal').addEventListener('click',event=>{if(event.target.id==='wizard-detail-modal')closeWizardDetail();});document.getElementById('feat-detail-modal').addEventListener('click',event=>{if(event.target.id==='feat-detail-modal')closeFeatDetail();});document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeFeatDetail();closeWizardDetail();}});
 document.getElementById('add-craft-specialization').addEventListener('click',()=>addSkillSpecialization('oficio'));document.getElementById('add-profession-specialization').addEventListener('click',()=>addSkillSpecialization('profissao'));['craft-specialization-input','profession-specialization-input'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById(id==='craft-specialization-input'?'add-craft-specialization':'add-profession-specialization').click();}}));
 init().catch(error=>{els.loading.textContent=error&&error.message?error.message:'Não foi possível iniciar a criação.';els.loading.setAttribute('role','alert');});
