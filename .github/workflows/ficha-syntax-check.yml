@@ -4,6 +4,10 @@ on:
     paths:
       - "ficha.html"
       - "lobby.html"
+      - "criacao-druida.html"
+      - "druid-creation-v1.js"
+      - "criacao-druida.html"
+      - "druid-creation-v1.js"
       - ".github/workflows/ficha-syntax-check.yml"
   push:
     branches:
