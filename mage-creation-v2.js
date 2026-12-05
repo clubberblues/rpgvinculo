@@ -48,7 +48,7 @@ function result(){return rules.calculateAbilityDistribution(base,combinedAdjustm
 function readIdentity(){['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);if(field)identity[key]=field.value;});const category=document.getElementById('identity-age-category');if(category)identity.age_category=category.value;}
 function writeIdentity(){if(identity.age&&!identity.age_category){const raw=Number(identity.age),info=raceAgeThresholds();if(info){const [adult,middle,old,venerable]=info.limits;identity.age_category=raw>=venerable?'Venerável':raw>=old?'Idoso':raw>=middle?'Meia-idade':'Adulto';}}['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);if(field)field.value=identity[key]||'';});const category=document.getElementById('identity-age-category');if(category)category.value=identity.age_category||'';updateAgeControls();renderDeityCatalog();renderPortrait();}
 async function saveDraft(){if(!draftKey)return;try{if(els.identityStage&&!els.identityStage.hidden)readIdentity();const savedIdentity={...identity};if(identity.portrait){const portrait={...identity.portrait};delete portrait.dataUrl;savedIdentity.portrait=portrait;if(portraitDirty){await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));portraitDirty=false;}}else if(portraitDirty){await removeStoredPortrait();portraitDirty=false;}localStorage.setItem(draftKey,JSON.stringify({version:3,base,confirmed,stage,identity:savedIdentity,skillRanks,skillSpecializations,skillSpecializationOrder,skillsConfirmed,featSelections,wizardFeatures,spellbookSelections,familiarConditions,equipment,equipmentConfirmed,updatedAt:new Date().toISOString()}));els.draft.textContent='Rascunho salvo neste dispositivo';}catch(error){els.draft.textContent='Não foi possível salvar a imagem neste navegador.';showError(error&&error.message?error.message:'Falha ao salvar a imagem no dispositivo.');}}
-function setProgress(step,title,intro){const identityActive=step==='identity';if(els.heroTitle)els.heroTitle.textContent=title;if(els.heroIntro)els.heroIntro.textContent=intro;const skillsActive=step==='skills';const talentsActive=step==='talents';const wizardActive=step==='wizard';const spellbookActive=step==='spellbook';const attributeActive=step==='attributes';const equipmentActive=step==='equipment';const current=identityActive?1:attributeActive?2:skillsActive?3:talentsActive?4:wizardActive?5:spellbookActive?6:equipmentActive?7:3;const percent=Math.round(current/9*100);if(els.progressStep)els.progressStep.textContent='ETAPA '+current+' DE 9';if(els.progressPercent)els.progressPercent.textContent=String(percent).padStart(2,'0')+'%';if(els.progressFill)els.progressFill.style.width=percent+'%';if(els.stageDotAttributes)els.stageDotAttributes.classList.toggle('active',attributeActive);if(els.stageDotIdentity)els.stageDotIdentity.classList.toggle('active',identityActive);if(els.stageDotSkills)els.stageDotSkills.classList.toggle('active',skillsActive);if(els.stageDotTalents)els.stageDotTalents.classList.toggle('active',talentsActive);if(els.stageTalents)els.stageTalents.classList.toggle('active',talentsActive);if(els.stageDotWizard)els.stageDotWizard.classList.toggle('active',wizardActive);if(els.stageWizard)els.stageWizard.classList.toggle('active',wizardActive);if(els.stageDotSpellbook)els.stageDotSpellbook.classList.toggle('active',spellbookActive);if(els.stageSpellbook)els.stageSpellbook.classList.toggle('active',spellbookActive);if(els.stageAttributes)els.stageAttributes.classList.toggle('active',attributeActive);if(els.stageIdentity)els.stageIdentity.classList.toggle('active',identityActive);if(els.stageSkills)els.stageSkills.classList.toggle('active',skillsActive);}
+function setProgress(step,title,intro){const identityActive=step==='identity';if(els.heroTitle)els.heroTitle.textContent=title;if(els.heroIntro)els.heroIntro.textContent=intro;const skillsActive=step==='skills';const talentsActive=step==='talents';const wizardActive=step==='wizard';const spellbookActive=step==='spellbook';const attributeActive=step==='attributes';const equipmentActive=step==='equipment';const reviewActive=step==='review';const current=identityActive?1:attributeActive?2:skillsActive?3:talentsActive?4:wizardActive?5:spellbookActive?6:equipmentActive?7:reviewActive?8:3;const percent=Math.round(current/9*100);if(els.progressStep)els.progressStep.textContent='ETAPA '+current+' DE 9';if(els.progressPercent)els.progressPercent.textContent=String(percent).padStart(2,'0')+'%';if(els.progressFill)els.progressFill.style.width=percent+'%';if(els.stageDotAttributes)els.stageDotAttributes.classList.toggle('active',attributeActive);if(els.stageDotIdentity)els.stageDotIdentity.classList.toggle('active',identityActive);if(els.stageDotSkills)els.stageDotSkills.classList.toggle('active',skillsActive);if(els.stageDotTalents)els.stageDotTalents.classList.toggle('active',talentsActive);if(els.stageTalents)els.stageTalents.classList.toggle('active',talentsActive);if(els.stageDotWizard)els.stageDotWizard.classList.toggle('active',wizardActive);if(els.stageWizard)els.stageWizard.classList.toggle('active',wizardActive);if(els.stageDotSpellbook)els.stageDotSpellbook.classList.toggle('active',spellbookActive);if(els.stageSpellbook)els.stageSpellbook.classList.toggle('active',spellbookActive);if(els.stageAttributes)els.stageAttributes.classList.toggle('active',attributeActive);if(els.stageIdentity)els.stageIdentity.classList.toggle('active',identityActive);if(els.stageSkills)els.stageSkills.classList.toggle('active',skillsActive);}
 function render(){
  const calc=result();els.attributes.replaceChildren();
  const wrap=document.createElement('div');wrap.className='attribute-table-wrap';
@@ -105,50 +105,89 @@ function renderFamiliarConditions(){
  }
  const note=document.createElement('p');note.textContent='Os bônus mostrados nos totais são recalculados conforme estas condições. Falcão recebe +3 em Observar sob luz forte; coruja recebe +3 em Observar nas sombras.';root.append(note);
 }
-function renderReview(){
- const calc=result();const a=calc.abilities;const intMod=a.INT.modifier,conMod=a.CON.modifier,dexMod=a.DES.modifier,wisMod=a.SAB.modifier;
- const size=rules.sizeEffects(race.tamanho);const age=ageInfo();
- renderFamiliarConditions();
- const deity=(DEITIES_BY_CLASS[klass&&klass.class_key]||[]).find(item=>item.id===identity.deity);
- const familiar=wizardFamiliar(wizardFeatures.familiar),specialization=wizardSpecializationBenefits(),prohibitedNames=(wizardFeatures.prohibited||[]).map(id=>wizardSchool(id)?.name||id),spellIds=[...availableWizardSpells().filter(x=>Number(x.circulo)===0).map(x=>x.id),...selectedFirstLevelSpells()];
- const hp=Math.max(1,4+conMod)+familiarHitPointBonus();
- const familiarAffectedSkills=allAllocatableSkills().filter(skill=>alertnessSkillBonus(skill)||familiarSkillBonus(skill));
- const familiarSkillSummary=familiarAffectedSkills.map(skill=>skill.nome+' '+modifierLabel(skillTotal(skill))).join(' · ')||'Nenhuma perícia com bônus ativo';
- const entries=[
-  ['Divindade',deity?deity.name:'—'],
-  ['Escola de magia',specialization.school?specialization.school.name:'Mago generalista'],
-  ['Escolas proibidas',prohibitedNames.length?prohibitedNames.join(', '):'Nenhuma'],
-  ['Familiar arcano',familiar?familiar.name:'—'],
-  ['Magias no grimório',spellIds.length+' ('+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+' de 0º círculo + '+selectedFirstLevelSpells().length+' de 1º círculo)'],
-  ['Magias iniciais de 1º círculo',selectedFirstLevelSpells().map(id=>spellCatalog.find(spell=>spell.id===id)?.nome_pt||id).join(', ')||'Nenhuma'],
-  ['Perícias com bônus de Prontidão/familiar',familiarSkillSummary],
-  ['Espaço adicional de 1º círculo',specialization.extraSlotsAtLevel1?' +1 para magia de '+specialization.school.name:'Nenhum'],
-  ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],
-  ['Prontidão',characterHasAlertness()?'+2 em Ouvir e Observar (talento próprio)':familiar?(familiarConditions.withinArmReach?'+2 em Ouvir e Observar (familiar a até 1,5 m)':'Inativo: exige familiar a até 1,5 m'):'Não selecionado'],
-  ['Bônus próprio do familiar',familiar?(familiar.bonus+(familiarSpecificBonusActive()?' (ativo)':' (inativo)')):'Nenhum'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
-  ['Tamanho racial',size.label],
-  ['Deslocamento racial',String(race.deslocamento||'—')],
-  ['Pontos utilizados',calc.spent+' / 25'],
-  ['Pontos restantes',String(calc.remaining)],
-  ['Pontos de vida',String(hp)+' PV'+(familiarHitPointBonus()?' (Sapo a até 1 milha)':'')],
-  ['Iniciativa',modifierLabel(dexMod)],
-  ['Classe de Armadura',String(10+dexMod+size.ac)+' (tamanho '+modifierLabel(size.ac)+')'],
-  ['Ataque',modifierLabel(size.attack)+' pelo tamanho'],
-  ['Agarrar',modifierLabel(size.grapple)+' pelo tamanho'],
-  ['Esconder-se',modifierLabel(size.hide)+' pelo tamanho'],
-  ['Espaço ocupado',feetToMeters(size.space)],
-  ['Alcance natural',feetToMeters(size.reach)],
-  ['Capacidade de carga',carryingCapacityDescription(size.category)[0]],
-  ['Fortitude',modifierLabel(conMod+familiarSaveBonus('fortitude'))+(familiarSaveBonus('fortitude')?' (Rato a até 1 milha)':'')],
-  ['Reflexos',modifierLabel(dexMod+familiarSaveBonus('reflexos'))+(familiarSaveBonus('reflexos')?' (Doninha a até 1 milha)':'')],
-  ['Vontade',modifierLabel(2+wisMod)],
-  ['CD das magias de 1º círculo',a.INT.final>=11?String(11+intMod):'Exige Inteligência 11']
- ];
- els.reviewGrid.replaceChildren();
- entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='review-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;item.append(l,v);els.reviewGrid.append(item);});
- const parts=keys.map(k=>names[k]+': '+a[k].final+' ('+modifierLabel(a[k].modifier)+')');
- els.reviewNote.textContent='Atributos finais consideram compra de pontos, ajustes raciais e ajustes etários de '+(age?age.category:'idade adulta')+'. A raça também define tamanho e deslocamento; os modificadores de tamanho são aplicados separadamente em CA, ataque, agarrar e Esconder-se. Os bônus próprios do familiar (perícia, resistência ou PV) exigem que ele esteja a até 1 milha; Prontidão concede +2 em Ouvir e Observar somente quando o familiar estiver a até 1,5 m, a menos que o personagem já possua o talento; o benefício não se acumula. O bônus do falcão exige luz forte e o da coruja exige sombras. As condições selecionadas acima determinam quais modificadores entram nos totais. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
+function reviewNode(tag,className,text){
+ const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined&&text!==null)node.textContent=String(text);return node;
 }
+function reviewSection(title,sub){
+ const section=reviewNode('section','sheet-section');const head=reviewNode('div','sheet-section-head');head.append(reviewNode('h3','',title));if(sub)head.append(reviewNode('p','',sub));section.append(head);return section;
+}
+function renderReview(){
+ const calc=result(),a=calc.abilities,size=rules.sizeEffects(race.tamanho),age=ageInfo();
+ const root=document.getElementById('review-sheet-root');if(!root)return;root.replaceChildren();
+ const sheet=reviewNode('article','character-sheet-preview');
+ const portraitPanel=reviewNode('div','sheet-portrait');
+ const portrait=reviewNode('div','sheet-portrait-frame');
+ if(identity.portrait&&identity.portrait.dataUrl){
+  const img=reviewNode('img','');img.alt='Retrato de '+(identity.name||'personagem');img.src=identity.portrait.dataUrl;
+  portrait.append(img);
+  const p=identity.portrait;const fit=Math.max(1,1);img.style.objectPosition='center';img.style.transform='scale('+Number(p.zoom||1)+')';img.style.left=(Number(p.leftRatio||0)*100)+'%';img.style.top=(Number(p.topRatio||0)*100)+'%';img.style.width='100%';img.style.height='100%';
+ }else{portrait.classList.add('no-portrait');portrait.append(reviewNode('span','', 'Retrato não escolhido'));}
+ portraitPanel.append(portrait,reviewNode('div','sheet-portrait-caption','PERSONAGEM'));
+ const header=reviewNode('header','sheet-identity');
+ header.append(reviewNode('div','sheet-kicker','FICHA DE PERSONAGEM · D&D 3.5'),reviewNode('h2','',identity.name||'Personagem sem nome'));
+ const meta=reviewNode('div','sheet-identity-meta');
+ [[race.nome,'Raça'],[klass.nome+' · Nível 1','Classe'],[identity.alignment||'Tendência não definida','Tendência'],[identity.age?identity.age+' anos · '+(age?age.category:''): 'Idade não definida','Idade']].forEach(([v,l])=>{const b=reviewNode('div','sheet-meta-item');b.append(reviewNode('small','',l),reviewNode('strong','',v));meta.append(b);});
+ const deity=(DEITIES_BY_CLASS[klass&&klass.class_key]||[]).find(item=>item.id===identity.deity);
+ if(deity){const d=reviewNode('div','sheet-deity');d.append(reviewNode('small','','DIVINDADE'),reviewNode('strong','',deity.name));meta.append(d);}
+ header.append(meta);
+ const hero=reviewNode('div','sheet-hero');hero.append(portraitPanel,header);sheet.append(hero);
+ const sizeInfo=size.label||race.tamanho||'Médio';
+ const con=a.CON.modifier,dex=a.DES.modifier,intMod=a.INT.modifier,wis=a.SAB.modifier;
+ const hp=Math.max(1,4+con)+familiarHitPointBonus();
+ const stats=reviewSection('Combate e sobrevivência','Valores calculados para o personagem de 1º nível.');
+ const statGrid=reviewNode('div','sheet-stat-grid');
+ [['Pontos de vida',hp+' PV'],['Classe de Armadura',10+dex+size.ac],['Iniciativa',modifierLabel(dex)],['Deslocamento',String(race.deslocamento||'—')],['Fortitude',modifierLabel(con+familiarSaveBonus('fortitude'))],['Reflexos',modifierLabel(dex+familiarSaveBonus('reflexos'))],['Vontade',modifierLabel(2+wis)],['Bônus Base de Ataque','+0'],['Agarrar',modifierLabel(size.grapple)],['Tamanho',sizeInfo],['CD das magias de 1º círculo',a.INT.final>=11?11+intMod:'—'],['Pontos de perícia',skillPointsSpent()+'/'+skillBudgetTotal()]].forEach(([label,value])=>{const card=reviewNode('div','sheet-stat');card.append(reviewNode('small','',label),reviewNode('strong','',value));statGrid.append(card);});
+ stats.append(statGrid);sheet.append(stats);
+ const attr=reviewSection('Atributos','Valor final e modificador.');
+ const attrGrid=reviewNode('div','sheet-attribute-grid');
+ keys.forEach(key=>{const item=reviewNode('div','sheet-attribute');item.append(reviewNode('small','',names[key]),reviewNode('strong','',a[key].final),reviewNode('span','',modifierLabel(a[key].modifier)));attrGrid.append(item);});
+ attr.append(attrGrid);sheet.append(attr);
+ const skills=reviewSection('Perícias','Graduações, modificadores aplicáveis e total. Perícias de classe estão destacadas.');
+ const skillGrid=reviewNode('div','sheet-skill-grid');
+ allAllocatableSkills().forEach(skill=>{const parts=skillBreakdown(skill),item=reviewNode('div','sheet-skill'+(skillIsClass(skill)?' is-class':''));item.append(reviewNode('span','sheet-skill-name',skill.nome),reviewNode('strong','sheet-skill-total',modifierLabel(parts.total)));item.title='Graduações '+parts.rank+' · Atributo '+modifierLabel(parts.attribute)+' · Raça '+modifierLabel(parts.racial)+' · Talentos '+modifierLabel(parts.talents)+' · Outros '+modifierLabel(parts.other);skillGrid.append(item);});
+ skills.append(skillGrid);sheet.append(skills);
+ const feats=reviewSection('Talentos','Escolhas confirmadas para esta ficha.');
+ const featGrid=reviewNode('div','sheet-card-grid');
+ featSelections.forEach(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);if(!feat)return;const card=reviewNode('article','sheet-detail-card');card.append(reviewNode('strong','',feat.nome_pt),reviewNode('p','',feat.descricao_pt));if(selection.parameter)card.append(reviewNode('small','',selection.parameter));featGrid.append(card);});
+ if(!featGrid.children.length)featGrid.append(reviewNode('p','sheet-muted','Nenhum talento selecionado.'));
+ feats.append(featGrid);sheet.append(feats);
+ const wizard=reviewSection('Características do Mago','Especialização, escolas proibidas e familiar arcano.');
+ const special=wizardSpecializationBenefits(),familiar=wizardFamiliar(wizardFeatures.familiar);
+ const wizardGrid=reviewNode('div','sheet-card-grid');
+ const schoolCard=reviewNode('article','sheet-detail-card');schoolCard.append(reviewNode('strong','',special.school?special.school.name:'Mago generalista'),reviewNode('p','',special.school?special.school.briefing:'Sem especialização: o Mago mantém acesso às oito escolas.'));wizardGrid.append(schoolCard);
+ const prohibited=(wizardFeatures.prohibited||[]).map(id=>wizardSchool(id)?.name||id);
+ const prohibitedCard=reviewNode('article','sheet-detail-card');prohibitedCard.append(reviewNode('strong','','Escolas proibidas'),reviewNode('p','',prohibited.length?prohibited.join(' · '):'Nenhuma'));wizardGrid.append(prohibitedCard);
+ const familiarCard=reviewNode('article','sheet-detail-card');familiarCard.append(reviewNode('strong','',familiar?familiar.name:'Familiar não selecionado'),reviewNode('p','',familiar?familiar.bonus:'Nenhum benefício de familiar registrado.'));wizardGrid.append(familiarCard);
+ const alertness=characterHasAlertness()?'Prontidão concedida pelo talento':(familiar&&familiarConditions.withinArmReach?'Prontidão ativa: familiar a até 1,5 m':'Prontidão inativa');
+ wizardGrid.append(reviewNode('p','sheet-muted',alertness+(familiar&&familiarConditions.withinMile?' · Familiar a até 1 milha.':' · Familiar fora do alcance de 1 milha.')));
+ wizard.append(wizardGrid);sheet.append(wizard);
+ const spells=reviewSection('Grimório','Magias conhecidas. A preparação será definida durante a campanha.');
+ const spellGrid=reviewNode('div','sheet-spell-grid');
+ const known=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).concat(selectedFirstLevelSpells().map(id=>spellCatalog.find(spell=>spell.id===id)).filter(Boolean));
+ known.forEach(spell=>{const item=reviewNode('div','sheet-spell');item.append(reviewNode('small','',Number(spell.circulo)===0?'0º CÍRCULO':'1º CÍRCULO'),reviewNode('strong','',spell.nome_pt),reviewNode('span','',spell.escola||''));item.title=spell.descricao_pt||'';spellGrid.append(item);});
+ if(!known.length)spellGrid.append(reviewNode('p','sheet-muted','Nenhuma magia selecionada.'));
+ spells.append(spellGrid);
+ const effects=reviewNode('p','sheet-muted','Magias de 0º círculo incluídas: '+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+'. Magias de 1º círculo escolhidas: '+selectedFirstLevelSpells().length+'. '+(special.extraSlotsAtLevel1?'Especialização concede +1 espaço de 1º círculo para a escola '+special.school.name+'. ':'')+(special.spellLearningBonus?'+2 em Identificar Magia para aprender magias de '+special.school.name+'.':''));
+ spells.append(effects);sheet.append(spells);
+ const gear=reviewSection('Equipamentos iniciais','Pacote inicial, traje gratuito e dinheiro rolado.');
+ const gearGrid=reviewNode('div','sheet-equipment-grid');
+ const gearList=reviewNode('ul','sheet-equipment-list');
+ WIZARD_ELF_STARTING_GEAR.forEach(item=>gearList.append(reviewNode('li','',item.name)));
+ const goldCard=reviewNode('div','sheet-gold');goldCard.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.goldRoll?equipment.gold+' po':'Não rolado'),reviewNode('span','',equipment.goldRoll?'Rolagem 3d6: '+equipment.goldRoll.dice.join(' + '):''));
+ gearGrid.append(gearList,goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje: '+(equipment.outfit||'Traje de viajante')));sheet.append(gear);
+ const footer=reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1');sheet.append(footer);
+ root.append(sheet);
+}
+function showReview(){
+ stage='review';renderReview();
+ els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;
+ document.getElementById('equipment-stage').hidden=true;els.reviewStage.hidden=false;
+ document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar aos equipamentos';
+ els.continue.hidden=true;els.title.textContent='Ficha completa';els.description.textContent='Confira o personagem em uma única ficha visual. Volte à etapa anterior se precisar corrigir alguma escolha.';
+ setProgress('review','Ficha completa','Todas as informações do personagem reunidas em uma única composição.');
+ saveDraft();
+}
+
 const WIZARD_ELF_STARTING_GEAR=[
  {name:'Bordão',detail:'Arma simples de duas mãos'},
  {name:'Besta leve',detail:'Arma simples de ataque à distância'},
@@ -184,7 +223,7 @@ function rollWizardStartingGold(){
 }
 function confirmEquipment(){
  if(!equipment.goldRoll){showError('Role os 3d6 para registrar o dinheiro inicial.');return;}
- equipmentConfirmed=true;clearError();renderEquipment();saveDraft();
+ equipmentConfirmed=true;clearError();renderEquipment();saveDraft();showReview();
 }
 function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao Grimório';els.continue.textContent='Avançar';els.continue.disabled=true;els.title.textContent='Revisão das escolhas';els.description.textContent='Confira como as escolhas de escola, familiar e magias foram aplicadas à ficha.';setProgress('spellbook','Revise sua ficha','As escolhas e seus efeitos estão reunidos abaixo.');saveDraft();}
 
@@ -679,10 +718,10 @@ async function init(){
  const saved=localStorage.getItem(draftKey);let savedStage='identity';
  if(saved){try{const parsed=JSON.parse(saved);if(parsed.version===3&&parsed.base){const candidate=rules.calculateAbilityDistribution(parsed.base,race.ajustes_atributos||{});if(candidate.valid){base={...parsed.base};confirmed=!!parsed.confirmed&&candidate.complete;identity=parsed.identity&&typeof parsed.identity==='object'?parsed.identity:{};skillRanks=parsed.skillRanks&&typeof parsed.skillRanks==='object'?parsed.skillRanks:{};skillSpecializations=parsed.skillSpecializations&&typeof parsed.skillSpecializations==='object'?{oficio:Array.isArray(parsed.skillSpecializations.oficio)?parsed.skillSpecializations.oficio:[],profissao:Array.isArray(parsed.skillSpecializations.profissao)?parsed.skillSpecializations.profissao:[]}: {oficio:[],profissao:[]};skillSpecializationOrder=Array.isArray(parsed.skillSpecializationOrder)?parsed.skillSpecializationOrder:[];['oficio','profissao'].forEach(kind=>(skillSpecializations[kind]||[]).forEach(name=>{const key=specializationOrderKey(kind,name);if(!skillSpecializationOrder.includes(key))skillSpecializationOrder.push(key);}));skillsConfirmed=!!parsed.skillsConfirmed;featSelections=Array.isArray(parsed.featSelections)?parsed.featSelections.filter(item=>item&&typeof item.id==='string').map(item=>({id:item.id,parameter:String(item.parameter||'')})):[];wizardFeatures=parsed.wizardFeatures&&typeof parsed.wizardFeatures==='object'?{specialization:parsed.wizardFeatures.specialization||'',prohibited:Array.isArray(parsed.wizardFeatures.prohibited)?parsed.wizardFeatures.prohibited.filter((id,index,list)=>list.indexOf(id)===index):[],familiar:parsed.wizardFeatures.familiar||''}:{specialization:'',prohibited:[],familiar:''};spellbookSelections=Array.isArray(parsed.spellbookSelections)?parsed.spellbookSelections.filter(id=>typeof id==='string'):[];familiarConditions=parsed.familiarConditions&&typeof parsed.familiarConditions==='object'?{withinMile:parsed.familiarConditions.withinMile!==false,withinArmReach:parsed.familiarConditions.withinArmReach!==false,lighting:['normal','bright','shadows'].includes(parsed.familiarConditions.lighting)?parsed.familiarConditions.lighting:'normal'}:{withinMile:true,withinArmReach:true,lighting:'normal'};equipment=parsed.equipment&&parsed.equipment.packageVersion===1?{packageVersion:1,packageId:'phb35_elf_wizard',items:Array.isArray(parsed.equipment.items)?parsed.equipment.items:[],gold:parsed.equipment.gold===null||parsed.equipment.gold===undefined?null:Number(parsed.equipment.gold),goldRoll:parsed.equipment.goldRoll&&typeof parsed.equipment.goldRoll==='object'?parsed.equipment.goldRoll:null,outfit:FREE_CLOTHING_OUTFITS.includes(parsed.equipment.outfit)?parsed.equipment.outfit:'Traje de viajante'}:{packageVersion:1,packageId:'phb35_elf_wizard',items:[],gold:null,goldRoll:null,outfit:'Traje de viajante'};equipmentConfirmed=!!parsed.equipmentConfirmed&&!!equipment.goldRoll;if(familiarConditions.withinArmReach)familiarConditions.withinMile=true;savedStage=parsed.stage||'attributes';if(identity.portrait&&identity.portrait.dataUrl){portraitDirty=true;await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));delete identity.portrait.dataUrl;}}}}catch(error){if(identity.portrait)throw error;localStorage.removeItem(draftKey);}}
  if(identity.portrait&&!identity.portrait.dataUrl){const stored=await readStoredPortrait();if(stored)identity.portrait.dataUrl=await blobToDataUrl(stored);}els.loading.hidden=true;els.panel.hidden=false;setupPortraitTools();render();
- document.getElementById('budget-caption').textContent='PONTOS UTILIZADOS';if(savedStage==='talents')showTalentsStage();else if(savedStage==='skills')showSkillsStage();else if(savedStage==='wizard')showWizardFeaturesStage();else if(savedStage==='spellbook')showSpellbookStage();else if(savedStage==='equipment'||savedStage==='review')showEquipmentStage();else if(savedStage==='attributes')editAttributes();else showIdentity();
+ document.getElementById('budget-caption').textContent='PONTOS UTILIZADOS';if(savedStage==='talents')showTalentsStage();else if(savedStage==='skills')showSkillsStage();else if(savedStage==='wizard')showWizardFeaturesStage();else if(savedStage==='spellbook')showSpellbookStage();else if(savedStage==='equipment')showEquipmentStage();else if(savedStage==='review')showEquipmentStage();else if(savedStage==='attributes')editAttributes();else showIdentity();
 }
 els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();else if(stage==='wizard')advanceFromWizardFeatures();else if(stage==='spellbook'){if(!spellbookIsValid()){showError('Escolha exatamente '+requiredFirstLevelSpells()+' magias de 1º círculo para avançar.');return;}clearError();saveDraft();showEquipmentStage();}else if(stage==='equipment')confirmEquipment();});
-els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='wizard')showTalentsStage();else if(stage==='spellbook')showWizardFeaturesStage();else if(stage==='equipment')showSpellbookStage();});
+els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='wizard')showTalentsStage();else if(stage==='spellbook')showWizardFeaturesStage();else if(stage==='equipment')showSpellbookStage();else if(stage==='review')showEquipmentStage();});
 ['name','alignment','age','age-category'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(key==='age-category')updateAgeControls();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}if(stage==='attributes')render();saveDraft();});field.addEventListener('change',()=>{if(key==='age-category')updateAgeControls();readIdentity();saveDraft();});});
 els.talentsSearch.addEventListener('input',renderTalents);document.getElementById('spellbook-search').addEventListener('input',renderSpellbook);document.getElementById('equipment-roll-gold').addEventListener('click',rollWizardStartingGold);document.getElementById('equipment-outfit').addEventListener('change',event=>{equipment.outfit=event.target.value;equipmentConfirmed=false;renderEquipment();saveDraft();});
 document.getElementById('feat-detail-close').addEventListener('click',closeFeatDetail);document.getElementById('wizard-detail-close').addEventListener('click',closeWizardDetail);document.getElementById('wizard-detail-modal').addEventListener('click',event=>{if(event.target.id==='wizard-detail-modal')closeWizardDetail();});document.getElementById('feat-detail-modal').addEventListener('click',event=>{if(event.target.id==='feat-detail-modal')closeFeatDetail();});document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeFeatDetail();closeWizardDetail();}});
