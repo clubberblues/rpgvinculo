@@ -121,7 +121,7 @@ function renderReview(){
   ['Familiar arcano',familiar?familiar.name:'—'],
   ['Magias no grimório',spellIds.length+' ('+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+' de 0º círculo + '+selectedFirstLevelSpells().length+' de 1º círculo)'],
   ['Magias iniciais de 1º círculo',selectedFirstLevelSpells().map(id=>spellCatalog.find(spell=>spell.id===id)?.nome_pt||id).join(', ')||'Nenhuma'],
-  ['Perícias com bônus do familiar',familiarSkillSummary],
+  ['Perícias com bônus de Prontidão/familiar',familiarSkillSummary],
   ['Espaço adicional de 1º círculo',specialization.extraSlotsAtLevel1?' +1 para magia de '+specialization.school.name:'Nenhum'],
   ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],
   ['Prontidão',characterHasAlertness()?'+2 em Ouvir e Observar (talento próprio)':familiar?(familiarConditions.withinArmReach?'+2 em Ouvir e Observar (familiar a até 1,5 m)':'Inativo: exige familiar a até 1,5 m'):'Não selecionado'],
