@@ -142,6 +142,11 @@ function renderReview(){
  const attrGrid=reviewNode('div','sheet-attribute-grid');
  keys.forEach(key=>{const item=reviewNode('div','sheet-attribute');item.append(reviewNode('small','',names[key]),reviewNode('strong','',a[key].final),reviewNode('span','',modifierLabel(a[key].modifier)));attrGrid.append(item);});
  attr.append(attrGrid);sheet.append(attr);
+ const racial=reviewSection('Características raciais','Traços e benefícios concedidos pela raça, independentemente da classe.');
+ const racialGrid=reviewNode('div','sheet-card-grid');
+ (Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]).forEach((trait,index)=>racialGrid.append(reviewNode('article','sheet-detail-card',String(index+1).padStart(2,'0')+' · '+String(trait))));
+ if(!racialGrid.children.length)racialGrid.append(reviewNode('p','sheet-muted','Nenhuma característica racial cadastrada para esta raça.'));
+ racial.append(racialGrid);sheet.append(racial);
  const skills=reviewSection('Perícias','Graduações, modificadores aplicáveis e total. Perícias de classe estão destacadas.');
  const skillGrid=reviewNode('div','sheet-skill-grid');
  allAllocatableSkills().forEach(skill=>{const parts=skillBreakdown(skill),item=reviewNode('div','sheet-skill'+(skillIsClass(skill)?' is-class':''));item.append(reviewNode('span','sheet-skill-name',skill.nome),reviewNode('strong','sheet-skill-total',modifierLabel(parts.total)));item.title='Graduações '+parts.rank+' · Atributo '+modifierLabel(parts.attribute)+' · Raça '+modifierLabel(parts.racial)+' · Talentos '+modifierLabel(parts.talents)+' · Outros '+modifierLabel(parts.other);skillGrid.append(item);});
@@ -210,7 +215,7 @@ async function saveFinalCharacter(){
   const knownSpells=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).map(spell=>spell.id).concat(selectedFirstLevelSpells());
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
+  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:1,pacote:'phb35_wizard',itens:WIZARD_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
