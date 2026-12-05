@@ -263,22 +263,26 @@ body.feat-detail-open{overflow:hidden}
 .feat-detail-table tbody tr:nth-child(even){background:#ffffff08}
 
 
-/* Etapa de equipamentos: inventário manual e riqueza inicial */
+/* Etapa de equipamentos: pacote inicial fixo e rolagem oficial */
 .equipment-section{margin:20px 0;padding:20px;border:1px solid #403d36;border-radius:12px;background:linear-gradient(145deg,#211f1b,#191817)}
 .equipment-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .equipment-intro h3{margin:0 0 5px;color:#ead9b5;font:600 16px 'Cinzel',serif}
 .equipment-intro p{margin:0;color:#aaa397;font-size:13px;line-height:1.55}
-.equipment-gold-line{display:grid;grid-template-columns:minmax(180px,240px) 1fr;align-items:end;gap:18px}
+.equipment-package-seal{padding:7px 10px;border:1px solid #796342;border-radius:5px;color:#d9bd83;font:600 9px 'Cinzel',serif;letter-spacing:1px;white-space:nowrap}
+.equipment-package-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.equipment-package-item{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:12px;border:1px solid #393630;border-radius:8px;background:#171614}
+.equipment-package-number{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #6e5b3d;border-radius:50%;color:#d7b878;font:600 10px 'Cinzel',serif}
+.equipment-package-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.equipment-package-copy strong{color:#eee2c9;font:600 13px 'Cinzel',serif}
+.equipment-package-copy small{color:#aaa397;font-size:12px;line-height:1.4}
 .equipment-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#cfc4b0;font-size:12px}
-.equipment-field input{width:100%;min-width:0;padding:10px 11px;border:1px solid #514b40;border-radius:7px;background:#111;color:#f4eee3}
-.equipment-roll-note{margin:0 0 3px;color:#c7b995;font-size:12px;line-height:1.55}
-.equipment-table-head{display:grid;grid-template-columns:minmax(150px,1.3fr) 76px 100px minmax(140px,1fr) 78px;gap:9px;padding:0 10px 8px;color:#b9a77f;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-.equipment-items{display:flex;flex-direction:column;gap:8px}
-.equipment-row{display:grid;grid-template-columns:minmax(150px,1.3fr) 76px 100px minmax(140px,1fr) 78px;gap:9px;align-items:end;padding:10px;border:1px solid #393630;border-radius:8px;background:#171614}
-.equipment-remove{height:38px;border:1px solid #59433b;border-radius:7px;background:#2b211e;color:#d9b8aa;cursor:pointer}
-.equipment-weight-total{margin:12px 0 0;text-align:right;color:#c8b98f;font-size:12px}
+.equipment-field select{width:100%;max-width:420px;min-height:42px;padding:10px 11px;border:1px solid #514b40;border-radius:7px;background:#111;color:#f4eee3}
+.equipment-roll-note{margin:0;color:#c7b995;font-size:12px;line-height:1.55}
+.equipment-gold-result{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:13px 15px;border:1px solid #514735;border-radius:8px;background:#171614}
+.equipment-gold-result strong{color:#f0d69f;font:700 24px 'Cinzel',serif;font-variant-numeric:tabular-nums}
+.equipment-gold-result p{margin:0}
 .equipment-status{padding:13px 15px;border-left:2px solid #b99b5b;background:#211f1a;color:#c9bea9;font-size:12px;line-height:1.5}
-@media(max-width:760px){.equipment-intro{align-items:flex-start;flex-direction:column}.equipment-gold-line{grid-template-columns:1fr}.equipment-table-head{display:none}.equipment-row{grid-template-columns:1fr 1fr}.equipment-name,.equipment-notes{grid-column:1/-1}.equipment-remove{grid-column:2;justify-self:end;width:100%}}
+@media(max-width:760px){.equipment-intro{align-items:flex-start;flex-direction:column}.equipment-package-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -357,16 +361,18 @@ body.feat-detail-open{overflow:hidden}
     </div>
     <div id="equipment-stage" hidden>
       <section class="equipment-section">
-        <div class="equipment-intro"><div><h3>Riqueza inicial</h3><p>Para um Mago de 1º nível, role 3d4 e multiplique o resultado por 10 peças de ouro.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 3d4 × 10 po</button></div>
-        <div class="equipment-gold-line"><label class="equipment-field"><span>Dinheiro disponível (po)</span><input id="equipment-gold" type="number" min="0" step="1" placeholder="Informe ou role o valor"></label><p id="equipment-gold-roll" class="equipment-roll-note"></p></div>
+        <div class="equipment-intro"><div><h3>Pacote inicial · Elfo Mago</h3><p>Equipamentos predefinidos no Livro do Jogador 3.5. Os itens abaixo entram diretamente na ficha, sem montagem manual.</p></div><span class="equipment-package-seal">PACOTE OFICIAL</span></div>
+        <div id="equipment-items" class="equipment-package-list" aria-label="Equipamentos do pacote inicial"></div>
       </section>
       <section class="equipment-section">
-        <div class="equipment-intro"><div><h3>Inventário</h3><p>Adicione manualmente armas, armaduras, ferramentas, objetos e outros pertences. Não há itens pré-selecionados nem kit recomendado.</p></div><button id="equipment-add-item" class="secondary" type="button">Adicionar item</button></div>
-        <div class="equipment-table-head"><span>Item</span><span>Qtd.</span><span>Peso (lb)</span><span>Observações</span><span></span></div>
-        <div id="equipment-items" class="equipment-items"></div>
-        <p id="equipment-weight-total" class="equipment-weight-total">Peso total informado: 0,00 kg</p>
+        <div class="equipment-intro"><div><h3>Traje gratuito</h3><p>O livro garante um traje comum à escolha, sem custo.</p></div></div>
+        <label class="equipment-field equipment-outfit-field"><span>Escolha um traje</span><select id="equipment-outfit"><option>Traje de artesão</option><option>Traje de artista</option><option>Traje de explorador</option><option>Traje de monge</option><option>Traje de camponês</option><option>Traje de estudioso</option><option>Traje de viajante</option></select></label>
       </section>
-      <p id="equipment-status" class="equipment-status" aria-live="polite">Os campos são livres: registre apenas o que seu personagem realmente possui.</p>
+      <section class="equipment-section">
+        <div class="equipment-intro"><div><h3>Dinheiro inicial</h3><p>O pacote de Elfo Mago determina uma rolagem de 3d6 peças de ouro.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 3d6 po</button></div>
+        <div class="equipment-gold-result"><strong id="equipment-gold">Aguardando rolagem</strong><p id="equipment-gold-roll" class="equipment-roll-note">A rolagem será registrada na ficha.</p></div>
+      </section>
+      <p id="equipment-status" class="equipment-status" aria-live="polite">Os itens seguem o pacote inicial do Livro do Jogador 3.5.</p>
     </div>
     <div id="review-stage" hidden><div id="familiar-conditions" class="familiar-conditions" hidden></div><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
     <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
