@@ -125,6 +125,29 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 @media(max-width:760px){.wizard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.wizard-school-topic,.wizard-familiar-topic{padding:13px}.wizard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.familiar-banner{min-height:150px}.wizard-summary-split{grid-template-columns:1fr}.wizard-topic-symbol{width:36px;height:36px;flex-basis:36px}}
 
+
+/* Grimório conectado às escolhas de escola e especialização */
+.spellbook-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718)}
+.spellbook-rules-note{margin:12px 0;padding:12px 14px;border-left:3px solid #b69a66;border-radius:5px;background:#242117;color:#e0d4b7;font-size:13px;line-height:1.55}
+.spellbook-search{width:100%;min-height:44px;margin:14px 0 10px;padding:10px 13px;border:1px solid #514b3d;border-radius:7px;background:#111516;color:#f2eadc;font-size:15px}
+.spellbook-status{margin:8px 0;padding:11px 13px;border:1px solid #554a36;border-radius:7px;background:#211e18;color:#e8d7b5;font-size:14px}
+.spellbook-effects{margin:10px 0 18px;padding:11px 13px;border:1px solid #3d4b49;border-radius:7px;background:#17201f;color:#c7d8d1;font-size:13px;line-height:1.55}
+.spellbook-level-group{margin-top:22px}
+.spellbook-level-group h4{margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #5b4b31;color:#d9bf8a;font:600 12px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}
+.spellbook-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spellbook-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:175px;padding:14px;border:1px solid #514735;border-radius:9px;background:linear-gradient(155deg,#29271f,#171a1a);color:#e8e0d3;text-align:left;cursor:pointer;transition:border-color .16s,transform .16s}
+.spellbook-card:hover{border-color:#b79a63;transform:translateY(-2px)}
+.spellbook-card.is-selected{border-color:#bda16c;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
+.spellbook-card-icon{font-size:26px;line-height:1.1}
+.spellbook-card strong{font:600 13px 'Cinzel',serif;color:#f1e4c8}
+.spellbook-card small{font-size:11px;color:#c3ad83}
+.spellbook-card span:not(.spellbook-card-icon){font-size:12px;line-height:1.45}
+.spellbook-card-mark{margin-top:auto;padding-top:4px;color:#cbb47f;font-size:11px!important;font-weight:700}
+.spell-detail-meta{color:#c9ac72!important;font:600 11px 'Cinzel',serif!important;letter-spacing:.7px}
+.spell-specialization-note{margin-top:15px;padding:10px 12px;border-left:3px solid #c2a26a;background:#292418;color:#ead6a9!important}
+@media(max-width:760px){.spellbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.spellbook-topic{padding:13px}.spellbook-grid{grid-template-columns:1fr}.spellbook-card{min-height:145px}}
+
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
 .skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
 .skill-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:34px}
@@ -261,7 +284,7 @@ body.feat-detail-open{overflow:hidden}
       </div>
       <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
       <div class="skill-table-wrap"><div id="skills-grid"></div></div>
-      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos, sinergias, equipamentos e outros modificadores ficam discriminados em colunas próprias; só entram na soma quando houver uma regra correspondente cadastrada e validada.</p>
+      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. A coluna Outros já inclui os benefícios do familiar e o talento Prontidão enquanto ele estiver a até 1,5 m. Talentos, sinergias e equipamentos entram quando houver uma regra correspondente cadastrada e validada.</p>
       <section class="skill-specializations">
         <div class="skill-specialization-block">
           <div class="skill-specialization-head"><div><h3>Ofício</h3><p>Cada atividade artesanal é uma especialização independente.</p></div></div>
@@ -296,7 +319,16 @@ body.feat-detail-open{overflow:hidden}
       </section>
       <div id="wizard-selection-summary" class="wizard-selection-summary wizard-summary-split" aria-live="polite"></div>
     </div>
-    <div id="spellbook-stage" hidden><section class="wizard-section"><h3 class="wizard-section-title">Seu grimório</h3><p class="wizard-section-intro">Nesta etapa serão apresentadas as magias disponíveis para o Mago, com seus nomes e descrições em português. Você poderá escolher quais delas conhece e deseja registrar no grimório.</p><div class="wizard-selection-summary">Importante: a preparação de magias não será definida aqui. Durante a campanha, você poderá preparar ou remover magias conforme a narrativa.</div></section></div>
+    <div id="spellbook-stage" hidden>
+      <section class="wizard-section spellbook-topic">
+        <div class="wizard-topic-heading"><span class="wizard-topic-symbol" aria-hidden="true">📖</span><div><h3 class="wizard-section-title">Grimório do Mago</h3><p class="wizard-section-intro">As magias das escolas proibidas foram retiradas desta lista. Os truques de 0º círculo entram automaticamente; escolha as magias iniciais de 1º círculo.</p></div></div>
+        <div class="spellbook-rules-note">A preparação não acontece nesta etapa. Durante a campanha, você poderá preparar e remover magias livremente, conforme a narrativa.</div>
+        <input id="spellbook-search" class="spellbook-search" type="search" placeholder="Buscar magia pelo nome, escola ou descrição..." autocomplete="off">
+        <div id="spellbook-status" class="spellbook-status" aria-live="polite">Carregando magias...</div>
+        <div id="spellbook-effects" class="spellbook-effects"></div>
+        <div id="spellbook-catalog" class="spellbook-catalog"></div>
+      </section>
+    </div>
     <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
     <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
@@ -306,6 +338,6 @@ body.feat-detail-open{overflow:hidden}
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>\n<div id="wizard-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="wizard-detail-title"><header class="feat-detail-head"><h2 id="wizard-detail-title"></h2><button id="wizard-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="wizard-detail-content" class="wizard-detail-content"></div><div class="wizard-detail-actions"><button id="wizard-detail-select" class="wizard-detail-select" type="button">Escolher</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=wizard-features-rules-ui-02"></script>
+<script src="mage-creation-v2.js?v=wizard-effects-spellbook-03"></script>
 </body>
 </html>
