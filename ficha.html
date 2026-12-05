@@ -3341,7 +3341,7 @@ function dnd35LanguageNormalize(value){
       if(hasKnown)for(var kl=0;kl<=avail.max;kl++){var cap=dnd35SpellProgressionCount(state,'known_by_level',level,kl);if(cap!=null&&cap>=0&&(countBy[kl]||0)>cap){if(status)status.textContent='Limite de magias conhecidas excedido no círculo '+kl+'.';return;}}
     }
     if(avail.key!=='sorcerer'&&avail.key!=='bard'){
-      if(avail.key!=='wizard'){var perSlot={};s.preparadas.forEach(function(p){var l=Number(p.slot_level)||0;perSlot[l]=(perSlot[l]||0)+1;});
+      if(avail.key!=='wizard'&&avail.key!=='druid'){var perSlot={};s.preparadas.forEach(function(p){var l=Number(p.slot_level)||0;perSlot[l]=(perSlot[l]||0)+1;});
       for(var sl=0;sl<=avail.max;sl++)if((perSlot[sl]||0)>(avail.slots[sl]||0)){if(status)status.textContent='Espaços de círculo '+sl+' excedidos ('+perSlot[sl]+' / '+(avail.slots[sl]||0)+').';return;}}
       if(s.preparadas.some(function(p){var sp=spells.filter(function(x){return String(x.id)===String(p.spell_id);})[0];return !sp||Number(p.slot_level)<dnd35SpellLevel(sp,avail.key)||Number(p.slot_level)>avail.max;})){if(status)status.textContent='Há uma magia preparada em um círculo inválido.';return;}
       s.preparadas.forEach(function(p){var sp=spells.filter(function(x){return String(x.id)===String(p.spell_id);})[0];if(sp&&Number(p.slot_level)<dnd35SpellLevel(sp,avail.key))p.slot_level=dnd35SpellLevel(sp,avail.key);});
