@@ -19,7 +19,7 @@
 - No 1º nível, o Druida recebe um companheiro animal. A interface exige a escolha de uma criatura do conjunto básico verificado no catálogo de monstros (14 opções). O companheiro mantém as estatísticas normais da espécie e recebe Elo, Compartilhar Magias e um truque bônus.
 - Não antecipar habilidades de níveis posteriores: Caminho da Floresta (2º), Rastro Invisível (3º), Resistir à Sedução da Natureza (4º) e Forma Selvagem (5º).
 - Conjuração divina por Sabedoria. No 1º nível: 3 magias de 0º círculo e 1 de 1º círculo, mais espaços bônus de 1º círculo conforme Sabedoria. Não há espaços bônus de 0º círculo.
-- A lista de magias do Druida no banco possui 170 registros com nome e descrição em português. A criação permite consultar a lista; não cria grimório, lista de magias conhecidas nem preparação inicial. A preparação fica para a campanha, conforme a decisão de produto já aplicada ao Mago. O campo `magias_conhecidas` e a lista `magias_preparadas` começam vazios.
+- A lista de magias do Druida no banco possui 170 registros com nome e descrição em português. A criação permite consultar a lista; não cria grimório, lista de magias conhecidas nem preparação inicial. A preparação fica para a campanha, conforme a decisão de produto já aplicada ao Mago. A aplicação não limita a quantidade preparada por espaços diários e não registra consumo automático; o jogador pode adicionar ou remover ocorrências conforme a narrativa. O campo `magias_conhecidas` e a lista `magias_preparadas` começam vazios.
 - Conjuração espontânea: o Druida pode converter uma magia preparada em uma magia Invocar Aliado da Natureza de mesmo nível ou inferior.
 
 ## Correção de regra importante
