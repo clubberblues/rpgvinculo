@@ -86,3 +86,9 @@ A roupa comum gratuita continua como escolha simples do Livro do Jogador.
 - O Mago de 1º nível é o primeiro modelo para mapear e implementar esse fluxo. A interface anterior não é a referência visual nem a sequência obrigatória para a nova experiência.
 - Compra de atributos padrão: 25 pontos; os seis atributos começam em 8; custos conforme a tabela oficial do DMG 3.5; valores comprados ficam entre 8 e 18; ajustes raciais são aplicados depois da compra e não consomem pontos. A distribuição precisa usar exatamente 25 pontos para ser confirmada.
 - Nenhuma tela de raça/classe será repetida dentro da ficha. A raça e a classe selecionadas alimentam automaticamente características, restrições, perícias, proficiências e cálculos aplicáveis.
+
+
+## DEC-018 — Modelo próprio do Druida D&D 3.5
+**Status:** vigente · **Data:** 2026-12-05
+
+O Druida de 1º nível tem companheiro animal como característica de classe e escolhe a criatura básica correspondente. Não escolhe domínio em D&D 3.5; essa alternativa pertence ao Pathfinder. A criação apresenta Sentido da Natureza, Empatia Selvagem, idioma Druídico, proficiências e lista de magias divinas. O catálogo de magias fica disponível para consulta, mas não cria grimório nem preparação durante a criação; as escolhas de preparação são feitas durante a campanha. Para riqueza, usa-se o pacote oficial do Meio-Elfo Druida quando a raça corresponder; nas demais combinações sem pacote, usa-se a riqueza individual de 2d4 × 10 po. Ver `docs/DRUID_CREATION_V1.md`.
