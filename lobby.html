@@ -1590,8 +1590,10 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       definirStatusGrimorio('Selecione uma raça e uma classe antes de prosseguir.', true);
       return;
     }
-    var destino = new URL(String(classeSelecionadaGrimorio.class_key || '').toLowerCase() === 'wizard' ? 'criacao-mago.html' : 'ficha-original.html', window.location.href);
-    destino.searchParams.set('v', '20261122-f78abc29');
+    var classeKey = String(classeSelecionadaGrimorio.class_key || '').toLowerCase();
+    var paginaCriacao = classeKey === 'wizard' ? 'criacao-mago.html' : (classeKey === 'druid' ? 'criacao-druida.html' : 'ficha-original.html');
+    var destino = new URL(paginaCriacao, window.location.href);
+    destino.searchParams.set('v', classeKey === 'druid' ? '20261205-druid-v1' : '20261122-f78abc29');
     destino.searchParams.set('mode', 'criar');
     destino.searchParams.set('ruleset', 'dnd35');
     destino.searchParams.set('raca', String(racaSelecionadaGrimorio.id));
