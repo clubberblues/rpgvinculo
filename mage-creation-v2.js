@@ -112,12 +112,16 @@ function renderReview(){
  const deity=(DEITIES_BY_CLASS[klass&&klass.class_key]||[]).find(item=>item.id===identity.deity);
  const familiar=wizardFamiliar(wizardFeatures.familiar),specialization=wizardSpecializationBenefits(),prohibitedNames=(wizardFeatures.prohibited||[]).map(id=>wizardSchool(id)?.name||id),spellIds=[...availableWizardSpells().filter(x=>Number(x.circulo)===0).map(x=>x.id),...selectedFirstLevelSpells()];
  const hp=Math.max(1,4+conMod)+familiarHitPointBonus();
+ const familiarAffectedSkills=allAllocatableSkills().filter(skill=>familiarAlertnessBonus(skill)||familiarSkillBonus(skill));
+ const familiarSkillSummary=familiarAffectedSkills.map(skill=>skill.nome+' '+modifierLabel(skillTotal(skill))).join(' · ')||'Nenhuma perícia com bônus ativo';
  const entries=[
   ['Divindade',deity?deity.name:'—'],
   ['Escola de magia',specialization.school?specialization.school.name:'Mago generalista'],
   ['Escolas proibidas',prohibitedNames.length?prohibitedNames.join(', '):'Nenhuma'],
   ['Familiar arcano',familiar?familiar.name:'—'],
   ['Magias no grimório',spellIds.length+' ('+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+' de 0º círculo + '+selectedFirstLevelSpells().length+' de 1º círculo)'],
+  ['Magias iniciais de 1º círculo',selectedFirstLevelSpells().map(id=>spellCatalog.find(spell=>spell.id===id)?.nome_pt||id).join(', ')||'Nenhuma'],
+  ['Perícias com bônus do familiar',familiarSkillSummary],
   ['Espaço adicional de 1º círculo',specialization.extraSlotsAtLevel1?' +1 para magia de '+specialization.school.name:'Nenhum'],
   ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],
   ['Prontidão do familiar',familiar?(familiarConditions.withinArmReach?'+2 em Ouvir e Observar (ativo)':'Inativo: exige até 1,5 m'):'Sem familiar'],
