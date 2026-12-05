@@ -184,7 +184,7 @@ async function saveFinalCharacter(){
  if(!equipment.goldRoll){showError('A rolagem do dinheiro inicial ainda não foi registrada.');return;}
  if(!identity.name||identity.name.trim().length<2||identity.name.trim().length>40){showError('O nome precisa ter entre 2 e 40 caracteres.');return;}
  if(!result().complete){showError('A distribuição de atributos precisa estar completa.');return;}
- if(!spellbookIsValid()||wizardChoiceErrors().length){showError('Revise as escolhas de magia e as características do Mago.');return;}
+ if(!spellbookIsValid()||wizardChoiceErrors().length){showError('Revise as escolhas de magia e as características do Mago.');return;}if(featSelections.length!==featSlotCount()){showError('Escolha todos os talentos disponíveis antes de salvar.');return;}if(skillPointsSpent()!==skillBudgetTotal()){showError('Distribua todos os pontos de perícia antes de salvar.');return;}
  const button=document.getElementById('save-character-button');
  isSavingCharacter=true;if(button){button.disabled=true;button.textContent='Salvando ficha…';}
  clearError();
@@ -195,13 +195,15 @@ async function saveFinalCharacter(){
    if(!data)throw new Error('O banco não retornou o identificador da ficha.');
    createdCharacterId=String(data);await saveDraft();
   }
+  let portraitUrl=null;
+  if(identity.portrait&&identity.portrait.dataUrl){const blob=dataUrlToBlob(identity.portrait.dataUrl),mime=blob.type||'image/png',ext=mime==='image/gif'?'gif':mime==='image/jpeg'?'jpg':mime==='image/webp'?'webp':'png',path=user.id+'/'+createdCharacterId+'/portrait.'+ext;const {error:uploadError}=await client.storage.from('character-portraits').upload(path,blob,{contentType:mime,upsert:true,cacheControl:'3600'});if(uploadError)throw uploadError;portraitUrl=client.storage.from('character-portraits').getPublicUrl(path).data.publicUrl;}
   const calc=result(),abilities={};
   keys.forEach(key=>{abilities[key]={base:calc.abilities[key].base,ajuste_racial:racial(key),ajuste_etario:ageAdjustment(key),final:calc.abilities[key].final,modificador:calc.abilities[key].modifier};});
   const skillRows=allAllocatableSkills().map(skill=>{const p=skillBreakdown(skill);return {id:skill.id,nome:skill.nome,atributo:skill.atributo,graduacoes:p.rank,modificador_atributo:p.attribute,bonus_racial:p.racial,bonus_talentos:p.talents,sinergia:p.synergy,equipamento:p.equipment,outros:p.other,total:p.total,pericia_de_classe:skillIsClass(skill)};});
   const knownSpells=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).map(spell=>spell.id).concat(selectedFirstLevelSpells());
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
+  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:1,pacote:'phb35_wizard',itens:WIZARD_ELF_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
@@ -214,7 +216,7 @@ async function saveFinalCharacter(){
    magias_preparadas:prepared,equipamento_inicial:initialEquipment,identidade:identityData
   }).eq('character_id',createdCharacterId).select('character_id').maybeSingle();
   if(sheetError)throw sheetError;if(!sheetData)throw new Error('A ficha foi criada, mas não foi possível confirmar a gravação dos seus dados.');
-  const {error:characterError}=await client.from('characters').update({nome:identity.name.trim(),ouro:gold,idade:Number(identity.age),cultura:race.nome}).eq('id',createdCharacterId).eq('user_id',user.id);
+  const {error:characterError}=await client.from('characters').update({nome:identity.name.trim(),ouro:gold,idade:Number(identity.age),cultura:race.nome,retrato_url:portraitUrl}).eq('id',createdCharacterId).eq('user_id',user.id);
   if(characterError)throw characterError;
   characterSaved=true;await saveDraft();
   if(button){button.disabled=true;button.textContent='Ficha salva com sucesso';}
