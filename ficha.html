@@ -3030,9 +3030,9 @@ function dnd35LanguageNormalize(value){
   }
   function dnd35AnimalStatText(value){
     var s=String(value==null?'':value);
-    var words=[[/Weapon Focus \\(bite\\)/gi,'Foco em Arma (mordida)'],[/TrackB/gi,'Rastrear (bônus)'],[/Weapon FinesseB/gi,'Acuidade com Arma (bônus)'],[/Weapon Finesse/gi,'Acuidade com Arma'],[/Alertness/gi,'Prontidão'],[/Endurance/gi,'Tolerância'],[/Run/gi,'Corrida'],[/Hide/gi,'Esconder-se'],[/Listen/gi,'Ouvir'],[/Move Silently/gi,'Mover-se em Silêncio'],[/Spot/gi,'Observar'],[/Survival/gi,'Sobrevivência'],[/Climb/gi,'Escalar'],[/Jump/gi,'Saltar'],[/Swim/gi,'Natação'],[/Balance/gi,'Equilíbrio'],[/Escape Artist/gi,'Arte da Fuga'],[/Bite/gi,'Mordida'],[/Claw/gi,'Garra'],[/Talons/gi,'Garras'],[/Talon/gi,'Garra'],[/Hooves/gi,'Cascos'],[/Hoof/gi,'Casco'],[/melee/gi,'corpo a corpo'],[/flat-footed/gi,'desprevenido'],[/touch/gi,'toque'],[/Dex/gi,'DES'],[/hp/gi,'PV'],[/plus/gi,'mais'],[/disease/gi,'doença'],[/poison/gi,'veneno']];
+    var words=[[/Weapon Focus \(bite\)/gi,'Foco em Arma (mordida)'],[/TrackB/gi,'Rastrear (bônus)'],[/Weapon FinesseB/gi,'Acuidade com Arma (bônus)'],[/Weapon Finesse/gi,'Acuidade com Arma'],[/Alertness/gi,'Prontidão'],[/Endurance/gi,'Tolerância'],[/Run/gi,'Corrida'],[/Hide/gi,'Esconder-se'],[/Listen/gi,'Ouvir'],[/Move Silently/gi,'Mover-se em Silêncio'],[/Spot/gi,'Observar'],[/Survival/gi,'Sobrevivência'],[/Climb/gi,'Escalar'],[/Jump/gi,'Saltar'],[/Swim/gi,'Natação'],[/Balance/gi,'Equilíbrio'],[/Escape Artist/gi,'Arte da Fuga'],[/Bite/gi,'Mordida'],[/Claw/gi,'Garra'],[/Talons/gi,'Garras'],[/Talon/gi,'Garra'],[/Hooves/gi,'Cascos'],[/Hoof/gi,'Casco'],[/melee/gi,'corpo a corpo'],[/flat-footed/gi,'desprevenido'],[/touch/gi,'toque'],[/Dex/gi,'DES'],[/hp/gi,'PV'],[/plus/gi,'mais'],[/disease/gi,'doença'],[/poison/gi,'veneno']];
     words.forEach(function(pair){s=s.replace(pair[0],pair[1]);});
-    return s.replace(/(\\d+(?:\\.\\d+)?)\\s*ft\\./gi,function(_,n){return String(Math.round(Number(n)*0.3*10)/10)+' m';}).replace(/\\((\\d+)\\s+squares\\)/gi,'($1 quadrados)');
+    return s.replace(/(\d+(?:\.\d+)?)\s*ft\./gi,function(_,n){return String(Math.round(Number(n)*0.3*10)/10)+' m';}).replace(/\((\d+)\s+squares\)/gi,'($1 quadrados)');
   }
   function dnd35DruidNatureBondMarkup(state){
     if(String(state.classe&&state.classe.id)!=='druida')return '';
