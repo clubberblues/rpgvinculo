@@ -4,6 +4,7 @@ const baseUrl = process.env.PAGES_BASE_URL || "https://clubberblues.github.io/rp
 const pages = [
   { path: "index.html", title: "Vínculo · Entrar" },
   { path: "ficha.html", title: "Vinculo - Ficha" },
+  { path: "criacao-druida.html", title: "Vínculo · Criação do Druida" },
   { path: "lobby.html", title: "Vínculo · Entrar" },
   { path: "mesa.html", title: "Vínculo · Mesa" },
   { path: "dice.html", title: "Project-Swords RPG Dice Roller — 3D Physics Dice for D&D and Tabletop RPGs", language: "en" },
