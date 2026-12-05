@@ -3065,8 +3065,8 @@ function dnd35LanguageNormalize(value){
     parts.push('</section>');return parts.join('');
   }
   function dnd35DomainPanel(state,avail,s) {
-    if(avail.key!=='cleric'&&avail.key!=='druid')return '';
-    var isDruid=avail.key==='druid',slotCount=isDruid?1:2,domains=state.srdDomains||[],rows=state.srdDomainSpells||[],choices=Array.isArray(state.domainChoices)?state.domainChoices:[],selected=choices.map(function(x){return String(x.domain_id||'');}),identity=state.identidade||{},deity=!isDruid&&identity.cleric_source==='deity'?(state.deities||[]).find(function(d){return String(d.deity_id)===String(identity.cleric_deity_id||'');}):null;
+    if(avail.key!=='cleric')return '';
+    var isDruid=false,slotCount=2,domains=state.srdDomains||[],rows=state.srdDomainSpells||[],choices=Array.isArray(state.domainChoices)?state.domainChoices:[],selected=choices.map(function(x){return String(x.domain_id||'');}),identity=state.identidade||{},deity=!isDruid&&identity.cleric_source==='deity'?(state.deities||[]).find(function(d){return String(d.deity_id)===String(identity.cleric_deity_id||'');}):null;
     if(isDruid)domains=domains.filter(function(d){return ['air','animal','earth','fire','plant','water'].indexOf(String(d.domain_id))>=0;});
     else if(identity.cleric_source==='deity'){
       if(!deity)return '<section class="dnd35-spell-card"><h3>Domínios do Clérigo</h3><p class="dnd35-note">Escolha uma divindade para liberar os domínios correspondentes.</p></section>';
