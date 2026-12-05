@@ -3728,7 +3728,7 @@ function dnd35LanguageNormalize(value){
       sb.from('srd_domain_spells').select('domain_id,spell_level,spell_id,source_id,verification_status').order('domain_id').order('spell_level'),
       sb.from('srd_languages').select('id,nome,is_secret,source_status').eq('source_status','official').order('nome'),
       sb.from('srd_deities').select('deity_id,name,alignment,domains,favored_weapon,racial_races,verification_status').eq('verification_status','verified_book').order('name'),
-      sb.from('srd_monsters').select('id,nome,nome_original,tamanho,nd,tipo,descricao_pt,source_status').in('id',['badger','camel','dire_rat','dog','dog_riding','eagle','hawk','horse_light','owl','pony','snake_small_viper','snake_medium_viper','wolf']).eq('source_status','verified_srd').order('nome')
+      sb.from('srd_monsters').select('id,nome,nome_original,tamanho,nd,tipo,descricao_pt,source_status').in('id',['badger','camel','dire_rat','dog','dog_riding','eagle','hawk','horse_light','horse_heavy','owl','pony','snake_small_viper','snake_medium_viper','wolf']).eq('source_status','verified_srd').order('nome')
     ]);
     var error=results.slice(0,2).filter(function(r){return r.error;})[0];
     if(error) throw new Error('Migração SRD pendente: não foi possível carregar perícias/talentos. Detalhe: '+error.error.message);
