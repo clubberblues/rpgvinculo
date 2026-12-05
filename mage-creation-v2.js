@@ -118,9 +118,9 @@ function renderReview(){
  const portraitPanel=reviewNode('div','sheet-portrait');
  const portrait=reviewNode('div','sheet-portrait-frame');
  if(identity.portrait&&identity.portrait.dataUrl){
-  const img=reviewNode('img','');img.alt='Retrato de '+(identity.name||'personagem');img.src=identity.portrait.dataUrl;
+  const img=reviewNode('img','');img.alt='Retrato de '+(identity.name||'personagem');
   portrait.append(img);
-  const p=identity.portrait;img.onload=()=>applyPortraitGeometry(img,portrait,p);if(img.complete)applyPortraitGeometry(img,portrait,p);
+  const p=identity.portrait;img.onload=()=>applyPortraitGeometry(img,portrait,p);img.src=p.dataUrl;if(img.complete)applyPortraitGeometry(img,portrait,p);
  }else{portrait.classList.add('no-portrait');portrait.append(reviewNode('span','', 'Retrato não escolhido'));}
  portraitPanel.append(portrait,reviewNode('div','sheet-portrait-caption','PERSONAGEM'));
  const header=reviewNode('header','sheet-identity');
