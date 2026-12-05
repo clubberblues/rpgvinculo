@@ -567,7 +567,7 @@ function renderSpellDescription(raw,root){
    rows.forEach((cells,index)=>{if(index===1&&cells.every(cell=>/^:?-{2,}:?$/.test(cell)))return;const tr=document.createElement('tr');cells.forEach(cell=>{const td=document.createElement(index===0?'th':'td');td.textContent=cell;tr.append(td);});table.append(tr);});
    const wrap=document.createElement('div');wrap.className='spell-detail-table-wrap';wrap.append(table);root.append(wrap);continue;
   }
-  const heading=line.match(/^(\\d+[ªº]?\\s+Rodada|[^.]{2,65}:)\\s*(.*)$/);
+  const heading=line.match(/^(\d+[ªº]?\s+Rodada|[^.]{2,65}:)\s*(.*)$/);
   if(heading){flush();const section=document.createElement('section');section.className='spell-detail-section';const h=document.createElement('h4');h.textContent=heading[1].replace(/:$/,'');section.append(h);if(heading[2]){const p=document.createElement('p');p.textContent=heading[2];section.append(p);}root.append(section);continue;}
   if(/^(Nota|Observação|Especial|Aura Persistente|Intensidade da Aura|Componente Material|Foco):/i.test(line)){flush();const note=document.createElement('p');note.className='spell-detail-note';note.textContent=line;root.append(note);continue;}
   paragraph.push(line);
