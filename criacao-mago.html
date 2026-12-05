@@ -148,6 +148,15 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 @media(max-width:760px){.spellbook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.spellbook-topic{padding:13px}.spellbook-grid{grid-template-columns:1fr}.spellbook-card{min-height:145px}}
 
+
+.familiar-conditions{margin:0 0 18px;padding:15px 17px;border:1px solid #4b5a53;border-radius:9px;background:linear-gradient(145deg,#1b2521,#151a19);color:#d8e1d8}
+.familiar-conditions h3{margin:0 0 10px;color:#d5c08e;font:600 12px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}
+.familiar-condition-toggle{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px;line-height:1.4}
+.familiar-condition-toggle input{accent-color:#b99a63;width:17px;height:17px}
+.familiar-condition-light{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.familiar-condition-light select{min-height:36px;padding:6px 10px;border:1px solid #5d5b4b;border-radius:6px;background:#101615;color:#eee4d2}
+.familiar-conditions p{margin:10px 0 0;color:#aaa99d;font-size:12px;line-height:1.5}
+
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
 .skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
 .skill-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:34px}
@@ -329,7 +338,7 @@ body.feat-detail-open{overflow:hidden}
         <div id="spellbook-catalog" class="spellbook-catalog"></div>
       </section>
     </div>
-    <div id="review-stage" hidden><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
+    <div id="review-stage" hidden><div id="familiar-conditions" class="familiar-conditions" hidden></div><div id="review-grid" class="review-grid"></div><div class="review-note" id="review-note"></div></div>
     <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
   </section>
 </main>
@@ -338,6 +347,6 @@ body.feat-detail-open{overflow:hidden}
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>\n<div id="wizard-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="wizard-detail-title"><header class="feat-detail-head"><h2 id="wizard-detail-title"></h2><button id="wizard-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="wizard-detail-content" class="wizard-detail-content"></div><div class="wizard-detail-actions"><button id="wizard-detail-select" class="wizard-detail-select" type="button">Escolher</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="mage-creation-v2.js?v=wizard-effects-spellbook-03"></script>
+<script src="mage-creation-v2.js?v=wizard-conditions-04"></script>
 </body>
 </html>
