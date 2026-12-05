@@ -82,3 +82,5 @@ jobs:
               total += checked
           print(f"Syntax OK: {total} inline script block(s) across both pages.")
           PY
+      - name: Check standalone Druid creation script
+        run: node --check druid-creation-v1.js
