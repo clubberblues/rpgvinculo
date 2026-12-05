@@ -3030,11 +3030,11 @@ function dnd35LanguageNormalize(value){
   }
   function dnd35DruidNatureBondMarkup(state){
     if(String(state.classe&&state.classe.id)!=='druida')return '';
-    var identity=state.identidade||{},choice=identity.druid_nature_bond||'companion',animals=state.animalCompanions||[],selected=animals.find(function(a){return String(a.id)===String(identity.druid_animal_companion_id||'');});
-    var labels={badger:'Texugo',camel:'Camelo',dire_rat:'Rato atroz',dog:'Cão',dog_riding:'Cão de montaria',eagle:'Águia',hawk:'Falcão',horse_light:'Cavalo leve',owl:'Coruja',pony:'Pônei',snake_small_viper:'Víbora pequena',snake_medium_viper:'Víbora média',wolf:'Lobo'};
+    var identity=state.identidade||{},animals=state.animalCompanions||[],selected=animals.find(function(a){return String(a.id)===String(identity.druid_animal_companion_id||'');});
+    var labels={badger:'Texugo',camel:'Camelo',dire_rat:'Rato atroz',dog:'Cão',dog_riding:'Cão de montaria',eagle:'Águia',hawk:'Falcão',horse_light:'Cavalo leve',horse_heavy:'Cavalo pesado',owl:'Coruja',pony:'Pônei',snake_small_viper:'Víbora pequena',snake_medium_viper:'Víbora média',wolf:'Lobo'};
     var options='<option value="">Selecione um companheiro animal</option>'+animals.map(function(a){return '<option value="'+esc(a.id)+'"'+(String(identity.druid_animal_companion_id||'')===String(a.id)?' selected':'')+'>'+esc(labels[a.id]||a.nome)+'</option>';}).join('');
-    var detail=selected?'<div class="dnd35-cleric-deity-detail dnd35-animal-companion-detail"><b>'+esc(labels[selected.id]||selected.nome)+'</b><span>Animal · Tamanho: '+esc(selected.tamanho||'—')+' · ND: '+esc(selected.nd||'—')+'</span><p class="dnd35-animal-description">'+esc(selected.descricao_pt||'Descrição ainda não cadastrada.')+'</p><small>O companheiro recebe os benefícios da habilidade Companheiro Animal conforme o nível efetivo do Druida. Os valores de jogo ficam separados nesta ficha.</small></div>':'';
-    return '<section class="dnd35-class-choice"><h3>Vínculo com a Natureza · Druida</h3><p class="dnd35-note">No 1º nível, escolha uma das duas formas de vínculo: um companheiro animal ou um domínio druídico. Esta escolha substitui a outra.</p><label>Forma de vínculo<select data-druid-nature-bond><option value="companion"'+(choice==='companion'?' selected':'')+'>Companheiro animal</option><option value="domain"'+(choice==='domain'?' selected':'')+'>Domínio da natureza</option></select></label>'+(choice==='companion'?'<label>Companheiro animal<select data-druid-animal-companion>'+options+'</select></label>'+detail+'<p class="dnd35-note">Opções de companheiro animal básico do 1º nível, conforme a lista do Livro do Jogador. Companheiros alternativos ou criaturas não listadas dependem da aprovação do Mestre.</p>':'<p class="dnd35-note">Escolha um domínio entre Ar, Animal, Terra, Fogo, Plantas e Água. O domínio concede seu poder e um espaço adicional por círculo para preparar uma magia do domínio.</p>')+'</section>';
+    var detail=selected?'<div class="dnd35-cleric-deity-detail dnd35-animal-companion-detail"><b>'+esc(labels[selected.id]||selected.nome)+'</b><span>Animal · Tamanho: '+esc(selected.tamanho||'—')+' · ND: '+esc(selected.nd||'—')+'</span><p class="dnd35-animal-description">'+esc(selected.descricao_pt||'Descrição ainda não cadastrada.')+'</p><small>O companheiro recebe Elo, Compartilhar Magias e um truque bônus; seus valores evoluem conforme o nível efetivo do Druida.</small></div>':'';
+    return '<section class="dnd35-class-choice"><h3>Companheiro Animal · Druida</h3><p class="dnd35-note">Em D&D 3.5, o companheiro animal é uma característica de classe do Druida desde o 1º nível. Escolha uma criatura básica permitida.</p><label>Companheiro animal<select data-druid-animal-companion>'+options+'</select></label>'+detail+'<p class="dnd35-note">O Elo concede +4 em Adestrar Animais e Empatia Selvagem em testes relativos ao próprio companheiro.</p></section>';
   }
   function dnd35FamiliarChoiceMarkup(state){
     var key=String(state.classe&&state.classe.id||'');if(key!=='mago'&&key!=='feiticeiro')return '';
@@ -3059,7 +3059,7 @@ function dnd35LanguageNormalize(value){
     if(key==='mago')parts.push(dnd35WizardSpecializationMarkup(state));
     if(key==='mago'||key==='feiticeiro')parts.push(dnd35FamiliarChoiceMarkup(state));
     if(key==='clerigo'){parts.push(dnd35ClericDeityMarkup(state));var avail=dnd35GrimoireAvailability(state,attrs,charLevel||1),spellState=state.grimoireState||dnd35SpellState(state);parts.push(dnd35DomainPanel(state,avail,spellState));}
-    if(key==='druida'){parts.push(dnd35DruidNatureBondMarkup(state));if(String((state.identidade||{}).druid_nature_bond||'companion')==='domain'){var druidAvail=dnd35GrimoireAvailability(state,attrs,charLevel||1),druidSpellState=state.grimoireState||dnd35SpellState(state);parts.push(dnd35DomainPanel(state,druidAvail,druidSpellState));}}
+    if(key==='druida')parts.push(dnd35DruidNatureBondMarkup(state));
     if(key==='ranger')parts.push(dnd35RangerFavoredEnemyMarkup(state));
     if(key!=='mago'&&key!=='feiticeiro'&&key!=='clerigo'&&key!=='druida'&&key!=='ranger')parts.push('<p class="dnd35-note">As características automáticas desta classe estão descritas acima. As escolhas específicas adicionais serão exibidas aqui quando aplicáveis.</p>');
     parts.push('</section>');return parts.join('');
@@ -3349,7 +3349,7 @@ function dnd35LanguageNormalize(value){
       if(avail.key==='sorcerer'||avail.key==='bard'){
       for(var ul=0;ul<=avail.max;ul++)if(Number(s.usos[String(ul)]||0)>(avail.slots[ul]||0)){if(status)status.textContent='Espaços diários de círculo '+ul+' esgotados.';return;}
     }
-    if(avail.key==='cleric'||(avail.key==='druid'&&String((state.identidade||{}).druid_nature_bond)==='domain')){
+    if(avail.key==='cleric'){
       var domainIds=(state.domainChoices||[]).map(function(x){return String(x.domain_id||'');}).filter(Boolean),expectedDomains=avail.key==='cleric'?2:1;
       if(domainIds.length!==expectedDomains||(expectedDomains===2&&domainIds[0]===domainIds[1])){if(status)status.textContent=avail.key==='cleric'?'Escolha dois domínios diferentes antes de salvar.':'Escolha um domínio druídico antes de salvar.';return;}
       var validDomainRows=state.srdDomainSpells||[];
@@ -3360,7 +3360,7 @@ function dnd35LanguageNormalize(value){
     }
     var payload=dnd35GrimoireSaveState({sheet:{magias_preparadas:s}});
     if(status)status.textContent='Salvando Grimório…';
-    try{if(avail.key==='cleric'||(avail.key==='druid'&&String((state.identidade||{}).druid_nature_bond)==='domain')){var domainSave=await sb.rpc('salvar_dominios_personagem_srd',{p_character_id:String(CHAR_ID),p_domain_ids:(state.domainChoices||[]).map(function(x){return String(x.domain_id);})});if(domainSave.error)throw domainSave.error;}var result=await sb.rpc('salvar_grimorio_srd',{p_character_id:String(CHAR_ID),p_estado:payload});if(result.error)throw result.error;var saved=result.data||payload;state.sheet.magias_preparadas=saved;state.grimoireState=dnd35SpellState({sheet:saved});state.grimoireOpen=false;renderizarFichaSRD35();var newStatus=document.querySelector('[data-grimoire-status]');if(newStatus)newStatus.textContent='Grimório salvo.';}catch(e){if(status)status.textContent='Não foi possível salvar o Grimório: '+(e.message||e);}
+    try{if(avail.key==='cleric'){var domainSave=await sb.rpc('salvar_dominios_personagem_srd',{p_character_id:String(CHAR_ID),p_domain_ids:(state.domainChoices||[]).map(function(x){return String(x.domain_id);})});if(domainSave.error)throw domainSave.error;}var result=await sb.rpc('salvar_grimorio_srd',{p_character_id:String(CHAR_ID),p_estado:payload});if(result.error)throw result.error;var saved=result.data||payload;state.sheet.magias_preparadas=saved;state.grimoireState=dnd35SpellState({sheet:saved});state.grimoireOpen=false;renderizarFichaSRD35();var newStatus=document.querySelector('[data-grimoire-status]');if(newStatus)newStatus.textContent='Grimório salvo.';}catch(e){if(status)status.textContent='Não foi possível salvar o Grimório: '+(e.message||e);}
   }
   // Riqueza inicial oficial do Livro do Jogador 3.5, Tabela 7-1.
   // O segundo valor é o multiplicador em peças de ouro; o Monge não multiplica por 10.
@@ -3593,7 +3593,7 @@ function dnd35LanguageNormalize(value){
         if(String(state.classe&&state.classe.id)==='clerigo'&&identity.cleric_source==='deity'&&!identity.cleric_deity_id)return 'Escolha a divindade do Clérigo.';
         if(String(state.classe&&state.classe.id)==='clerigo'&&identity.cleric_source==='cause'&&!String(identity.cleric_cause||'').trim())return 'Descreva a causa ou ideal do Clérigo.';
         if(String(state.classe&&state.classe.id)==='ranger'&&!String(identity.ranger_favored_enemy||''))return 'Escolha o inimigo predileto do Patrulheiro.';
-        if(String(state.classe&&state.classe.id)==='druida'){var bond=String(identity.druid_nature_bond||'companion');if(bond==='companion'&&!(state.animalCompanions||[]).some(function(a){return String(a.id)===String(identity.druid_animal_companion_id||'');}))return 'Escolha o companheiro animal do Druida.';if(bond==='domain'&&!(state.domainChoices||[]).some(function(x){return ['air','animal','earth','fire','plant','water'].indexOf(String(x.domain_id))>=0;}))return 'Escolha um domínio druídico válido.';}
+        if(String(state.classe&&state.classe.id)==='druida'&&!(state.animalCompanions||[]).some(function(a){return String(a.id)===String(identity.druid_animal_companion_id||'');}))return 'Escolha o companheiro animal do Druida.';
       }
       if(step==='attributes'&&points!==25)return 'Distribua exatamente 25 pontos entre os atributos antes de avançar. Atualmente: '+points+' / 25.';
       if(step==='training'){
@@ -3896,14 +3896,11 @@ function dnd35LanguageNormalize(value){
     }
     if(String(state.classe&&state.classe.id)==='ranger'&&!String((state.identidade||{}).ranger_favored_enemy||'')){mostrarErro('Escolha o inimigo predileto do Patrulheiro.','class');return;}
     if(String(state.classe&&state.classe.id)==='druida'){
-      var druidIdentity=state.identidade||{},bond=String(druidIdentity.druid_nature_bond||'companion'),druidDomains=(state.domainChoices||[]).map(function(x){return String(x.domain_id||'');}).filter(Boolean);
-      if(bond==='companion'){
-        if(!(state.animalCompanions||[]).some(function(a){return String(a.id)===String(druidIdentity.druid_animal_companion_id||'');})){mostrarErro('Escolha um companheiro animal disponível para o Druida.','class');return;}
-      }else if(bond==='domain'){
-        if(druidDomains.length!==1||['air','animal','earth','fire','plant','water'].indexOf(druidDomains[0])<0){mostrarErro('Escolha um domínio druídico válido.','class');return;}
-      }else{mostrarErro('Escolha companheiro animal ou domínio para o vínculo com a natureza.','class');return;}
-    }
-    if(String(state.classe&&state.classe.id)==='clerigo'){
+       var druidIdentity=state.identidade||{};
+       if(!(state.animalCompanions||[]).some(function(a){return String(a.id)===String(druidIdentity.druid_animal_companion_id||'');})){mostrarErro('Escolha um companheiro animal disponível para o Druida.','class');return;}
+       druidIdentity.druid_nature_bond='companion';druidIdentity.druid_domain_ids=[];
+     }
+     if(String(state.classe&&state.classe.id)==='clerigo'){
       var clericIdentity=state.identidade||{},clericDomains=(state.domainChoices||[]).map(function(x){return String(x.domain_id||'');}).filter(Boolean),selectedDeity=(state.deities||[]).find(function(d){return String(d.deity_id)===String(clericIdentity.cleric_deity_id||'');});
       if(clericIdentity.cleric_source==='deity'&&!selectedDeity){mostrarErro('Escolha uma divindade para o Clérigo.','class');return;}
       if(clericIdentity.cleric_source==='cause'&&!String(clericIdentity.cleric_cause||'').trim()){mostrarErro('Descreva a causa ou ideal do Clérigo.','class');return;}
