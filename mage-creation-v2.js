@@ -518,7 +518,7 @@ function renderSpellbook(){
    const title=document.createElement('strong');title.textContent=spell.nome_pt;
    const meta=document.createElement('small');meta.textContent=spellSchoolName(spellSchoolId(spell))+' · '+(isCantrip?'0º círculo':'1º círculo');
    const summary=document.createElement('span');summary.textContent=String(spell.descricao_pt).slice(0,142)+(spell.descricao_pt.length>142?'…':'');
-   const mark=document.createElement('span');mark.className='spellbook-card-mark';mark.textContent=isCantrip?(intelligence<10?'No livro · exige INT 10':'Incluída'):intelligence<11?'Exige INT 11':isSelected?'✓ Selecionada':'Ver detalhes';
+   const mark=document.createElement('span');mark.className='spellbook-card-mark';mark.textContent=isCantrip?(intelligence<10?'No livro · exige INT 10':'Incluída'):isSelected?(intelligence<11?'Selecionada · INT insuficiente':'✓ Selecionada'):intelligence<11?'Exige INT 11':'Ver detalhes';
    card.append(icon,title,meta,summary,mark);card.addEventListener('click',()=>openSpellDetail(spell));grid.append(card);
   });
   section.append(grid);root.append(section);
