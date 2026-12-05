@@ -99,12 +99,14 @@ function renderReview(){
   ['Familiar arcano',familiar?familiar.name:'—'],
   ['Magias no grimório',spellIds.length+' ('+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+' de 0º círculo + '+selectedFirstLevelSpells().length+' de 1º círculo)'],
   ['Espaço adicional de 1º círculo',specialization.extraSlotsAtLevel1?' +1 para magia de '+specialization.school.name:'Nenhum'],
-  ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
+  ['Bônus ao aprender magia',specialization.spellLearningBonus?'+2 em Identificar Magia para magias de '+specialization.school.name:'Nenhum'],
+  ['Prontidão do familiar',familiar?'+2 em Ouvir e Observar quando estiver a até 1,5 m':'Sem familiar'],
+  ['Bônus de perícia do familiar',familiar?familiar.bonus:'Nenhum'],['Idade',String(identity.age||'—')+' anos'],['Faixa etária',age?age.category:'Não identificada'],
   ['Tamanho racial',size.label],
   ['Deslocamento racial',String(race.deslocamento||'—')],
   ['Pontos utilizados',calc.spent+' / 25'],
   ['Pontos restantes',String(calc.remaining)],
-  ['Pontos de vida',String(hp)+' PV'+(familiarHitPointBonus()?' (Sapo a até 1,5 m)':'')],
+  ['Pontos de vida',String(hp)+' PV'+(familiarHitPointBonus()?' (Sapo a até 1 milha)':'')],
   ['Iniciativa',modifierLabel(dexMod)],
   ['Classe de Armadura',String(10+dexMod+size.ac)+' (tamanho '+modifierLabel(size.ac)+')'],
   ['Ataque',modifierLabel(size.attack)+' pelo tamanho'],
@@ -113,15 +115,15 @@ function renderReview(){
   ['Espaço ocupado',feetToMeters(size.space)],
   ['Alcance natural',feetToMeters(size.reach)],
   ['Capacidade de carga',carryingCapacityDescription(size.category)[0]],
-  ['Fortitude',modifierLabel(conMod+familiarSaveBonus('fortitude'))+(familiarSaveBonus('fortitude')?' (Rato a até 1,5 m)':'')],
-  ['Reflexos',modifierLabel(dexMod+familiarSaveBonus('reflexos'))+(familiarSaveBonus('reflexos')?' (Doninha a até 1,5 m)':'')],
+  ['Fortitude',modifierLabel(conMod+familiarSaveBonus('fortitude'))+(familiarSaveBonus('fortitude')?' (Rato a até 1 milha)':'')],
+  ['Reflexos',modifierLabel(dexMod+familiarSaveBonus('reflexos'))+(familiarSaveBonus('reflexos')?' (Doninha a até 1 milha)':'')],
   ['Vontade',modifierLabel(2+wisMod)],
   ['CD das magias de 1º círculo',String(11+intMod)]
  ];
  els.reviewGrid.replaceChildren();
  entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='review-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;item.append(l,v);els.reviewGrid.append(item);});
  const parts=keys.map(k=>names[k]+': '+a[k].final+' ('+modifierLabel(a[k].modifier)+')');
- els.reviewNote.textContent='Atributos finais consideram compra de pontos, ajustes raciais e ajustes etários de '+(age?age.category:'idade adulta')+'. A raça também define tamanho e deslocamento; os modificadores de tamanho são aplicados separadamente em CA, ataque, agarrar e Esconder-se. Os benefícios do familiar — incluindo Prontidão, bônus de perícia, resistência ou pontos de vida — só se aplicam enquanto ele estiver a até 1,5 m. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
+ els.reviewNote.textContent='Atributos finais consideram compra de pontos, ajustes raciais e ajustes etários de '+(age?age.category:'idade adulta')+'. A raça também define tamanho e deslocamento; os modificadores de tamanho são aplicados separadamente em CA, ataque, agarrar e Esconder-se. Os bônus próprios do familiar (perícia, resistência ou PV) exigem que ele esteja a até 1 milha; Prontidão concede +2 em Ouvir e Observar somente quando estiver a até 1,5 m. O bônus do falcão exige luz forte e o da coruja exige sombras. Atributos finais: '+parts.join(' · ')+'. Os resultados são calculados pelo sistema.';
 }
 function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao Grimório';els.continue.textContent='Avançar';els.continue.disabled=true;els.title.textContent='Revisão das escolhas';els.description.textContent='Confira como as escolhas de escola, familiar e magias foram aplicadas à ficha.';setProgress('spellbook','Revise sua ficha','As escolhas e seus efeitos estão reunidos abaixo.');saveDraft();}
 
@@ -145,12 +147,11 @@ function skillPointsSpent(){return allAllocatableSkills().reduce((sum,skill)=>su
 function racialSkillBonus(skill){const features=race&&Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];let bonus=0;features.forEach(line=>{const text=String(line);const re=/([+-]?\d+)\s+em\s+([^.;]+)/gi;let match;while((match=re.exec(text))){const phrase=match[2];if(/relacionad|contra|para notar|quando|ao passar/i.test(phrase))continue;const parts=phrase.replace(/\s+e\s+/gi,',').split(',').map(x=>normalizeSkillName(x.trim()));if(parts.includes(normalizeSkillName(skill.nome)))bonus+=Number(match[1]);}});return bonus;}
 function familiarSkillBonus(skill){
  const name=normalizeSkillName(skill.nome),id=wizardFeatures.familiar;
- const listen=['ouvir','listen'].includes(name),spot=['observar','spot'].includes(name);
- let bonus=(listen||spot)?2:0; // Prontidão enquanto o familiar estiver a até 1,5 m.
- const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['ouvir',3],raven:['avaliacao',3],viper:['blefar',3]};
+ const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['observar',3],raven:['avaliacao',3],viper:['blefar',3]};
  const ability=abilities[id];if(ability&&name===ability[0])bonus+=ability[1];
  return bonus;
 }
+function familiarAlertnessBonus(skill){const name=normalizeSkillName(skill.nome);return wizardFeatures.familiar&&(['ouvir','listen','observar','spot'].includes(name))?2:0;}
 function familiarSaveBonus(kind){return kind==='fortitude'&&wizardFeatures.familiar==='rat'?2:kind==='reflexos'&&wizardFeatures.familiar==='weasel'?2:0;}
 function familiarHitPointBonus(){return wizardFeatures.familiar==='toad'?3:0;}
 function wizardSpecializationBenefits(){
@@ -184,7 +185,7 @@ function skillBreakdown(skill){
  const racial=racialSkillBonus(skill);
  // These sources are shown separately; they remain zero until a verified
  // feat, synergy, equipment or situational rule is explicitly implemented.
- const talents=0,synergy=0,equipment=0,other=familiarSkillBonus(skill);
+ const talents=familiarAlertnessBonus(skill),synergy=0,equipment=0,other=familiarSkillBonus(skill);
  return {rank,attribute,racial,talents,synergy,equipment,other,total:rank+attribute+racial+talents+synergy+equipment+other};
 }
 function skillTotal(skill){return skillBreakdown(skill).total;}
@@ -383,16 +384,16 @@ const WIZARD_SCHOOLS=[
 {id:'transmutation',name:'Transmutação',icon:'🔄',summary:'Magias que transformam propriedades, formas e capacidades de criaturas e objetos.',briefing:'A Transmutação altera as propriedades físicas de criaturas, objetos e matéria. Pode modificar tamanho, forma, movimento, resistência e capacidades, além de transformar substâncias. É uma escola versátil, capaz de aprimorar aliados ou mudar as condições do ambiente.',examples:'Aumentar pessoa, patas de aranha, voo e velocidade.'}
 ];
 const WIZARD_FAMILIARS=[
-{id:'bat',name:'Morcego',icon:'🦇',bonus:'+3 em testes de Ouvir',briefing:'O morcego é um familiar ágil, com sentidos auditivos excepcionais. Concede ao mestre +3 em testes de Ouvir enquanto estiver ao alcance de seu familiar.'},
-{id:'cat',name:'Gato',icon:'🐈',bonus:'+3 em testes de Mover-se Silenciosamente',briefing:'Discreto e silencioso, o gato favorece movimentos furtivos. Concede ao mestre +3 em testes de Mover-se Silenciosamente.'},
-{id:'hawk',name:'Falcão',icon:'🦅',bonus:'+3 em testes de Observar',briefing:'O falcão é atento e possui excelente visão. Concede ao mestre +3 em testes de Observar.'},
-{id:'lizard',name:'Lagarto',icon:'🦎',bonus:'+3 em testes de Escalar',briefing:'Pequeno e adaptado a superfícies difíceis, o lagarto auxilia em escaladas. Concede ao mestre +3 em testes de Escalar.'},
-{id:'owl',name:'Coruja',icon:'🦉',bonus:'+3 em testes de Ouvir',briefing:'A coruja é silenciosa e possui audição aguçada. Concede ao mestre +3 em testes de Ouvir.'},
-{id:'rat',name:'Rato',icon:'🐀',bonus:'+2 em testes de Fortitude',briefing:'Resistente e adaptável, o rato favorece a resistência física. Concede ao mestre +2 em testes de resistência de Fortitude.'},
-{id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em testes de Avaliação',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade extraordinária.'},
-{id:'viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em testes de Blefar',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar.'},
-{id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 pontos de vida',briefing:'O sapo compartilha sua resistência com o mestre. Enquanto estiver ao alcance do familiar, concede +3 pontos de vida ao total do mestre.'},
-{id:'weasel',name:'Doninha',icon:'🐾',bonus:'+2 em testes de Reflexos',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos.'}
+{id:'bat',name:'Morcego',icon:'🦇',bonus:'+3 em testes de Ouvir',briefing:'O morcego é um familiar ágil, com sentidos auditivos excepcionais. Concede ao mestre +3 em testes de Ouvir enquanto estiver a até 1 milha do familiar.'},
+{id:'cat',name:'Gato',icon:'🐈',bonus:'+3 em Mover-se Silenciosamente',briefing:'Discreto e silencioso, o gato favorece movimentos furtivos. Concede ao mestre +3 em testes de Mover-se Silenciosamente enquanto estiver a até 1 milha do familiar.'},
+{id:'hawk',name:'Falcão',icon:'🦅',bonus:'+3 em Observar sob luz forte',briefing:'O falcão é atento e possui excelente visão. Concede ao mestre +3 em testes de Observar quando estiver sob luz forte e a até 1 milha do familiar.'},
+{id:'lizard',name:'Lagarto',icon:'🦎',bonus:'+3 em testes de Escalar',briefing:'Pequeno e adaptado a superfícies difíceis, o lagarto auxilia em escaladas. Concede ao mestre +3 em testes de Escalar enquanto estiver a até 1 milha do familiar.'},
+{id:'owl',name:'Coruja',icon:'🦉',bonus:'+3 em Observar nas sombras',briefing:'A coruja é silenciosa e possui visão aguçada em ambientes escuros. Concede ao mestre +3 em testes de Observar quando estiver nas sombras e a até 1 milha do familiar.'},
+{id:'rat',name:'Rato',icon:'🐀',bonus:'+2 em testes de Fortitude',briefing:'Resistente e adaptável, o rato favorece a resistência física. Concede ao mestre +2 em testes de resistência de Fortitude enquanto estiver a até 1 milha do familiar.'},
+{id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em testes de Avaliação',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação enquanto estiver a até 1 milha. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade extraordinária.'},
+{id:'viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em testes de Blefar',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1 milha do familiar.'},
+{id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 pontos de vida',briefing:'O sapo compartilha sua resistência com o mestre. Concede +3 pontos de vida ao total do mestre enquanto estiver a até 1 milha do familiar.'},
+{id:'weasel',name:'Doninha',icon:'🐾',bonus:'+2 em testes de Reflexos',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos enquanto estiver a até 1 milha do familiar.'}
 ];
 function wizardSchool(id){return WIZARD_SCHOOLS.find(item=>item.id===id);}
 function wizardFamiliar(id){return WIZARD_FAMILIARS.find(item=>item.id===id);}
