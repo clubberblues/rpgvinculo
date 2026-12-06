@@ -98,17 +98,17 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 
 
 
-/* Características do Bardo: familiar arcano e regras condicionais */
-.bard-school-topic,.bard-familiar-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718);box-shadow:inset 0 1px #d2b47712,0 12px 28px #0003}
-.bard-familiar-topic{margin-top:24px;border-color:#3c4a4b;background:linear-gradient(145deg,#182020,#131819)}
+/* Características do Bardo: Música de Bardo e regras condicionais */
+.bard-school-topic,.bard-features-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718);box-shadow:inset 0 1px #d2b47712,0 12px 28px #0003}
+.bard-features-topic{margin-top:24px;border-color:#3c4a4b;background:linear-gradient(145deg,#182020,#131819)}
 .bard-topic-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
 .bard-topic-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #a88b5b88;border-radius:10px;background:#282319;color:#e3c78e;font-size:23px}
-.bard-familiar-topic .bard-topic-symbol{border-color:#6b929088;background:#1b2929}
+.bard-features-topic .bard-topic-symbol{border-color:#6b929088;background:#1b2929}
 .bard-topic-heading .bard-section-title{margin:0 0 5px;font-size:13px}
 .bard-topic-heading .bard-section-intro{margin:0}
 .bard-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.school-banner,.familiar-banner{min-height:172px}
-.school-banner .bard-icon,.familiar-banner .bard-icon{height:72px;font-family:inherit;font-size:43px;line-height:1}
+.school-banner,.bard-music-banner{min-height:172px}
+.school-banner .bard-icon,.bard-music-banner .bard-icon{height:72px;font-family:inherit;font-size:43px;line-height:1}
 .bard-prohibited-topic{margin-top:20px;padding:16px;border:1px solid #704e45;border-radius:9px;background:linear-gradient(145deg,#261b19,#1b1716)}
 .bard-prohibited-topic h4{margin:0 0 5px;color:#e2b19f;font:600 11px 'Cinzel',serif;letter-spacing:1.1px;text-transform:uppercase}
 .bard-prohibited-topic .bard-selection-summary{margin:10px 0;background:#241c19;border-color:#694b3e}
@@ -124,7 +124,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .bard-validation.is-valid{color:#b7d1a9;background:#1b291d}
 .bard-validation.is-pending{color:#dfb4a5;background:#2a1c19}
 @media(max-width:760px){.bard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.bard-school-topic,.bard-familiar-topic{padding:13px}.bard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.familiar-banner{min-height:150px}.bard-summary-split{grid-template-columns:1fr}.bard-topic-symbol{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:480px){.bard-school-topic,.bard-features-topic{padding:13px}.bard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.bard-music-banner{min-height:150px}.bard-summary-split{grid-template-columns:1fr}.bard-topic-symbol{width:36px;height:36px;flex-basis:36px}}
 
 
 /* Magias conhecidas do Bardo: seleção espontânea sem preparação */
@@ -386,7 +386,7 @@ body.feat-detail-open{overflow:hidden}
       </div>
       <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
       <div class="skill-table-wrap"><div id="skills-grid"></div></div>
-      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos inclui Prontidão (+2 em Ouvir e Observar), concedida pelo familiar a até 1,5 m ou pelo talento escolhido; o bônus não se acumula. Outros inclui o bônus próprio do familiar (a até 1 milha). Falcão exige luz forte e coruja exige sombras.</p>
+      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos inclui os bônus dos talentos selecionados. Sinergia, tamanho e equipamento são discriminados separadamente; outros reúne apenas bônus adicionais registrados.</p>
       <section class="skill-specializations">
         <div class="skill-specialization-block">
           <div class="skill-specialization-head"><div><h3>Ofício</h3><p>Cada atividade artesanal é uma especialização independente.</p></div></div>
@@ -407,12 +407,12 @@ body.feat-detail-open{overflow:hidden}
       <p class="talents-note">Os talentos bloqueados continuam visíveis para consulta. A seleção respeita os pré-requisitos identificados no catálogo; requisitos que ainda não podem ser verificados automaticamente permanecem bloqueados.</p>
     </div>
     <div id="bard-features-stage" hidden>
-      <section class="bard-section bard-familiar-topic" aria-labelledby="bard-music-title">
+      <section class="bard-section bard-features-topic" aria-labelledby="bard-music-title">
         <div class="bard-topic-heading"><span class="bard-topic-symbol" aria-hidden="true">🎼</span><div><h3 class="bard-section-title" id="bard-music-title">Música de Bardo</h3><p class="bard-section-intro">No 1º nível, o Bardo pode usar música ou poesia para produzir efeitos mágicos. Cantar, recitar, declamar, assobiar ou tocar um instrumento são formas válidas de atuação.</p></div></div>
         <div id="bard-music-grid" class="bard-grid"></div>
       </section>
       <div id="bard-music-summary" class="bard-selection-summary" aria-live="polite"></div>
-      <p class="sorcerer-section-intro">Conhecimento de Bardo também é concedido no 1º nível: teste com bônus igual ao nível de Bardo + modificador de Inteligência; 5 graduações em Conhecimento (História) concedem +2 adicionais.</p>
+      <p class="bard-section-intro">Conhecimento de Bardo também é concedido no 1º nível: teste com bônus igual ao nível de Bardo + modificador de Inteligência; 5 graduações em Conhecimento (História) concedem +2 adicionais.</p>
     </div>
     <div id="known-spells-stage" hidden>
       <section class="bard-section known-spells-topic">
