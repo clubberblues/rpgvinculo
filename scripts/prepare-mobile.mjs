@@ -9,6 +9,8 @@ const files = [
   'ficha.html',
   'criacao-mago.html',
   'mage-creation-v2.js',
+  'criacao-feiticeiro.html',
+  'sorcerer-creation-v1.js',
   'criacao-druida.html',
   'druid-creation-v1.js',
   'character-creation-rules.js',
