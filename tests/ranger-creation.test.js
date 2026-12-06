@@ -37,6 +37,7 @@ const functions = [
   "normalizeSkillName",
   "featParameterKey",
   "rangerWeaponProficient",
+  "rangerSpellLevel",
   "featEligibility",
 ].map(extractFunction).join("\n");
 
@@ -110,4 +111,13 @@ test("requisito de Força condicionado à arma só se aplica às armas indicadas
   });
   assert.equal(lowStrength.eligible, false);
   assert.equal(ordinaryWeapon.eligible, true);
+});
+
+test("catálogo usa o círculo específico do Patrulheiro, não o menor círculo de outra classe", () => {
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(`${functions}\\nglobalThis.getRangerSpellLevel = rangerSpellLevel;`, sandbox);
+  assert.equal(sandbox.getRangerSpellLevel({ nivel: "Clr 0, Drd 0, Pal 1, Rgr 1, Sor/Wiz 0", circulo: 0 }), 1);
+  assert.equal(sandbox.getRangerSpellLevel({ nivel: "Brd 2, Clr 2, Drd 2, Pal 2, Rgr 3", circulo: 2 }), 3);
+  assert.equal(sandbox.getRangerSpellLevel({ nivel: null, circulo: 1 }), null);
 });
