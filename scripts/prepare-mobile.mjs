@@ -13,6 +13,8 @@ const files = [
   'sorcerer-creation-v1.js',
   'criacao-druida.html',
   'druid-creation-v1.js',
+  'criacao-patrulheiro.html',
+  'ranger-creation-v1.js',
   'character-creation-rules.js',
   'race-rules.js',
   'mesa.html',
