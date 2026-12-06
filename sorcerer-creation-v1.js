@@ -159,7 +159,11 @@ function renderReview(){
  known.forEach(spell=>{const item=reviewNode('div','sheet-spell');item.append(reviewNode('small','',Number(spell.circulo)===0?'0º CÍRCULO':'1º CÍRCULO'),reviewNode('strong','',spell.nome_pt),reviewNode('span','',spell.escola||''));item.title=spell.descricao_pt||'';spellGrid.append(item);});
  if(!known.length)spellGrid.append(reviewNode('p','sheet-muted','Nenhuma magia selecionada.'));
  spells.append(spellGrid);spells.append(reviewNode('p','sheet-muted','Conhecidas: '+known.filter(x=>Number(x.circulo)===0).length+' magias de 0º círculo e '+known.filter(x=>Number(x.circulo)===1).length+' magias de 1º círculo. Não há preparação de magias.'));sheet.append(spells);
- const prof=reviewSection('Proficiências do Feiticeiro','Treinamento concedido pela classe.');\n const profGrid=reviewNode('div','sheet-card-grid');\n profGrid.append(reviewNode('article','sheet-detail-card','Armas: todas as armas simples.'),reviewNode('article','sheet-detail-card','Armaduras: nenhuma.'),reviewNode('article','sheet-detail-card','Escudos: nenhum. Armaduras podem causar falha de magia arcana quando a magia exige componente gestual.'));\n prof.append(profGrid);sheet.append(prof);\n const gear=reviewSection('Equipamentos iniciais','Pacote inicial do Feiticeiro, traje gratuito e dinheiro inicial.');
+ const prof=reviewSection('Proficiências do Feiticeiro','Treinamento concedido pela classe.');
+ const profGrid=reviewNode('div','sheet-card-grid');
+ profGrid.append(reviewNode('article','sheet-detail-card','Armas: todas as armas simples.'),reviewNode('article','sheet-detail-card','Armaduras: nenhuma.'),reviewNode('article','sheet-detail-card','Escudos: nenhum. Armaduras podem causar falha de magia arcana quando a magia exige componente gestual.'));
+ prof.append(profGrid);sheet.append(prof);
+ const gear=reviewSection('Equipamentos iniciais','Pacote inicial do Feiticeiro, traje gratuito e dinheiro inicial.');
  const gearGrid=reviewNode('div','sheet-equipment-grid');
  const gearList=reviewNode('ul','sheet-equipment-list');
  SORCERER_STARTING_GEAR.forEach(item=>gearList.append(reviewNode('li','',item.name+' — '+item.detail)));
