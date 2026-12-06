@@ -1593,7 +1593,7 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
     var classeKey = String(classeSelecionadaGrimorio.class_key || '').toLowerCase();
     var paginaCriacao = classeKey === 'wizard' ? 'criacao-mago.html' : (classeKey === 'druid' ? 'criacao-druida.html' : 'ficha.html');
     var destino = new URL(paginaCriacao, window.location.href);
-    destino.searchParams.set('v', classeKey === 'druid' ? '20261205-druid-v10' : (classeKey === 'wizard' ? '20261205-mage-racial-02' : '20261205-racial-sheet-02'));
+    destino.searchParams.set('v', classeKey === 'druid' ? '20261205-druid-v10' : (classeKey === 'wizard' ? '20261205-mage-racial-03' : '20261205-racial-sheet-03'));
     destino.searchParams.set('mode', 'criar');
     destino.searchParams.set('ruleset', 'dnd35');
     destino.searchParams.set('raca', String(racaSelecionadaGrimorio.id));
