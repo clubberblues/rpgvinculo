@@ -144,10 +144,7 @@ test("todos os seletores estáticos do Patrulheiro existem no HTML", () => {
 });
 
 test("talento de proficiência exótica aceita apenas armas exóticas do SRD", () => {
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(`${functions}\nglobalThis.checkEligibility = featEligibility;`, sandbox);
   const feat = { requisitos: { bab_min: 1, parameter_type: "weapon_exotic", raw: "BBA +1; arma exótica" } };
-  assert.equal(sandbox.checkEligibility(feat, "Espada bastarda").eligible, true);
-  assert.equal(sandbox.checkEligibility(feat, "Kukri").eligible, false);
+  assert.equal(eligibility(feat, "Espada bastarda").eligible, true);
+  assert.equal(eligibility(feat, "Kukri").eligible, false);
 });
