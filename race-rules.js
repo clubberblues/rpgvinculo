@@ -10,7 +10,7 @@ humano:{skills:{},saves:{},attacks:{},ac:{},conditional:{bonusFeat:1,bonusSkillF
 'meio-orc':{skills:{},saves:{},attacks:{},ac:{},conditional:{orcBlood:true},senses:{darkvision:18},immunities:[],proficiencies:[]}
 };
 function norm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
-function id(r){return norm(r&&(r.id||r.nome)).replace(/ /g,'-');}
+function id(r){return norm(r&&(r.nome||r.id)).replace(/ /g,'-');}
 function get(r){return DATA[id(r)]||{skills:{},saves:{},attacks:{},ac:{},conditional:{},senses:{},immunities:[],proficiencies:[]};}
 function skill(r,n){const d=get(r),key=norm(n);return Number(d.skills[key])||0;}
 function save(r,kind,context){const s=get(r).saves,c=norm(context);let v=Number(s.all)||0;if(kind==='fortitude'&&/poison|veneno/.test(c))v+=Number(s.poison)||0;if(/magic|magia|spell/.test(c))v+=Number(s.magic)||0;if(/enchantment|encantamento/.test(c))v+=Number(s.enchantment)||0;if(/illusion|ilusao/.test(c))v+=Number(s.illusion)||0;if(/fear|medo/.test(c))v+=Number(s.fear)||0;return v;}
