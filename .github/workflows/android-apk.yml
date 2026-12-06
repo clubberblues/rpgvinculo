@@ -8,6 +8,7 @@ on:
       - 'lobby.html'
       - 'ficha.html'
       - 'criacao-druida.html'
+      - 'criacao-patrulheiro.html'
       - 'criacao-mago.html'
       - 'criacao-feiticeiro.html'
       - 'mesa.html'
