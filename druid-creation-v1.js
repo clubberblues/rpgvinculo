@@ -257,17 +257,7 @@ function showReview(){
  saveDraft();
 }
 
-const WIZARD_STARTING_GEAR=[
- {name:'Bordão',detail:'Arma simples de duas mãos'},
- {name:'Besta leve com 20 virotes',detail:'Arma simples de ataque à distância e sua munição inicial'},
- {name:'Mochila',detail:'Contém cantil, rações para um dia, saco de dormir, saco e pederneira'},
- {name:'Dez velas',detail:'Iluminação'},
- {name:'Estojo para mapas',detail:'Armazenamento de mapas e documentos'},
- {name:'Três folhas de pergaminho',detail:'Material de escrita'},
- {name:'Tinta e pena',detail:'Material de escrita'},
- {name:'Bolsa de componentes de magia',detail:'Foco para componentes materiais e pequenas peças de conjuração'},
- {name:'Grimório',detail:'Livro de magias do Mago'}
-];
+const WIZARD_STARTING_GEAR=[];
 const FREE_CLOTHING_OUTFITS=['Traje de artesão','Traje de artista','Traje de explorador','Traje de monge','Traje de camponês','Traje de estudioso','Traje de viajante'];
 function renderEquipment(){
  if(isDruid){renderDruidEquipment();return;}
@@ -794,7 +784,6 @@ async function init(){
 
 function druidAutomaticLanguages(){const racial={humano:['Comum'],anao:['Anão','Comum'],elfo:['Élfico','Comum'],gnomo:['Gnômico','Comum'],'meio-elfo':['Comum','Élfico'],'meio-orc':['Comum','Orc'],halfling:['Halfling','Comum']};const key=normalizeSkillName(race&&race.nome).replace(/\s+/g,'-');return [...new Set([...(racial[key]||['Comum']),'Druídico'])];}
 const DRUID_ANIMAL_NAMES={badger:'Texugo',camel:'Camelo',dire_rat:'Rato atroz',dog:'Cão',dog_riding:'Cão de montaria',eagle:'Águia',hawk:'Falcão',horse_light:'Cavalo leve',horse_heavy:'Cavalo pesado',owl:'Coruja',pony:'Pônei',snake_small_viper:'Víbora Pequena',snake_medium_viper:'Víbora Média',wolf:'Lobo'};
-const DRUID_HALF_ELF_GEAR=[];
 function druidBondIsValid(){return !!druidBond.animal&&druidAnimals.some(a=>a.id===druidBond.animal);}
 function druidSizePt(value){const map={Fine:'Minúsculo',Diminutive:'Diminuto',Tiny:'Miúdo',Small:'Pequeno',Medium:'Médio',Large:'Grande',Huge:'Enorme',Gargantuan:'Descomunal',Colossal:'Colossal'};return map[String(value||'')]||value||'—';}
 function druidTranslateMonsterText(value){let s=String(value||'');const words=[[/Weapon Focus \(bite\)/gi,'Foco em Arma (mordida)'],[/TrackB/gi,'Rastrear (bônus)'],[/Weapon Focus/gi,'Foco em Arma'],[/Weapon FinesseB/gi,'Acuidade com Arma (bônus)'],[/Weapon Finesse/gi,'Acuidade com Arma'],[/Alertness/gi,'Prontidão'],[/Endurance/gi,'Tolerância'],[/Run/gi,'Corrida'],[/Improved Initiative/gi,'Iniciativa Aprimorada'],[/Great Fortitude/gi,'Fortitude Maior'],[/Iron Will/gi,'Vontade de Ferro'],[/Lightning Reflexes/gi,'Reflexos Rápidos'],[/Multiattack/gi,'Ataques Múltiplos'],[/Improved Natural Attack/gi,'Ataque Natural Aprimorado'],[/Hide/gi,'Esconder-se'],[/Listen/gi,'Ouvir'],[/Move Silently/gi,'Mover-se em Silêncio'],[/Spot/gi,'Observar'],[/Survival/gi,'Sobrevivência'],[/Handle Animal/gi,'Adestrar Animais'],[/Climb/gi,'Escalar'],[/Jump/gi,'Saltar'],[/Swim/gi,'Natação'],[/Balance/gi,'Equilíbrio'],[/Escape Artist/gi,'Arte da Fuga'],[/Tumble/gi,'Acrobacia'],[/Bite/gi,'Mordida'],[/Claw/gi,'Garra'],[/Talons/gi,'Garras'],[/Talon/gi,'Garra'],[/Hooves/gi,'Cascos'],[/Hoof/gi,'Casco'],[/melee/gi,'corpo a corpo'],[/flat-footed/gi,'desprevenido'],[/touch/gi,'toque'],[/Dex/gi,'DES'],[/hp/gi,'PV'],[/plus/gi,'mais'],[/disease/gi,'doença'],[/poison/gi,'veneno']];for(const [pattern,replacement] of words)s=s.replace(pattern,replacement);s=s.replace(/(\d+(?:\.\d+)?)\s*ft\./gi,(_,n)=>String(Math.round(Number(n)*0.3*10)/10)+' m').replace(/\((\d+)\s+squares\)/gi,'($1 quadrados)');return s;}
@@ -822,7 +811,6 @@ function openDruidSpellDetail(spell){
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
 }
 function showDruidSpellStage(){stage='spellbook';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=false;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=true;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao vínculo';els.continue.hidden=false;els.continue.textContent='Avançar para equipamentos';els.continue.disabled=false;els.title.textContent='Magias divinas';els.description.textContent='Consulte a lista completa de magias do Druida. Não há grimório nem seleção permanente; a preparação ocorre durante a campanha.';setProgress('spellbook','Conheça suas magias divinas','A lista da classe fica disponível para consulta.');renderDruidSpellbook();saveDraft();}
-function isHalfElfRace(){return String(race&&race.nome||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()==='meio-elfo';}
 function druidStartingGear(){return [];}
 function renderDruidEquipment(){
  const gold=document.getElementById('equipment-gold'),roll=document.getElementById('equipment-gold-roll'),button=document.getElementById('equipment-roll-gold'),list=document.getElementById('equipment-items');
