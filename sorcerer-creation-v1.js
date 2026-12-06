@@ -166,7 +166,7 @@ function renderReview(){
  const gear=reviewSection('Equipamentos iniciais','Pacote inicial do Feiticeiro, traje gratuito e dinheiro inicial.');
  const gearGrid=reviewNode('div','sheet-equipment-grid');
  const gearList=reviewNode('ul','sheet-equipment-list');
- SORCERER_STARTING_GEAR.forEach(item=>gearList.append(reviewNode('li','',item.name+' — '+item.detail)));
+ sorcererStartingGear().forEach(item=>gearList.append(reviewNode('li','',item.name+' — '+item.detail)));
  const goldCard=reviewNode('div','sheet-gold');goldCard.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.goldRoll?equipment.gold+' po':'Não rolado'),reviewNode('span','',equipment.goldRoll?'Rolagem 3d4 × 10: '+equipment.goldRoll.dice.join(' + '):''));
  gearGrid.append(gearList,goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje: '+(equipment.outfit||'Traje de viajante')));sheet.append(gear);
  const footer=reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1');sheet.append(footer);
@@ -205,7 +205,7 @@ async function saveFinalCharacter(){
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
   const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),tipo_conjuracao:'espontanea',magias_conhecidas:knownSpells,familiar:sorcererFeatures.familiar,familiar_id:sorcererFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
-  const initialEquipment={versao:1,pacote:'phb35_sorcerer',itens:SORCERER_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
+  const initialEquipment={versao:1,pacote:'phb35_sorcerer',itens:sorcererStartingGear().map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{},tipo_conjuracao:'espontanea'};
   const hp=Math.max(1,4+calc.abilities.CON.modifier)+familiarHitPointBonus();
   const {error:sheetError,data:sheetData}=await client.from('srd_character_sheets').update({
@@ -250,18 +250,24 @@ const SORCERER_STARTING_GEAR=[
  {name:'5 frascos de óleo',detail:'Combustível para a lanterna.'},
  {name:'Bolsa de componentes de magia',detail:'Guarda os componentes materiais usados nas conjurações.'}
 ];
+function sorcererStartingGear(){
+ const smallRace=['gnomo','halfling'].includes(normalizeSkillName(race&&race.nome));
+ return SORCERER_STARTING_GEAR.map((item,index)=>index===0&&smallRace
+  ?{...item,name:'Maça-estrela',detail:'Arma simples de uma mão usada na variante de pacote para Gnomo e Halfling; tamanho adequado ao personagem.'}
+  :{...item});
+}
 const FREE_CLOTHING_OUTFITS=['Traje de artesão','Traje de artista','Traje de explorador','Traje de monge','Traje de camponês','Traje de estudioso','Traje de viajante'];
 function renderEquipment(){
  const gold=document.getElementById('equipment-gold');if(gold)gold.textContent=equipment.goldRoll?equipment.gold+' po':'Aguardando rolagem';
  const roll=document.getElementById('equipment-gold-roll');if(roll)roll.textContent=equipment.goldRoll?'Dados: '+equipment.goldRoll.dice.join(' + ')+' = '+equipment.goldRoll.total+' × 10 = '+equipment.gold+' po':'A rolagem inicial do Feiticeiro é 3d4 × 10 peças de ouro.';
  const button=document.getElementById('equipment-roll-gold');if(button)button.disabled=!!equipment.goldRoll;
- const list=document.getElementById('equipment-items');if(list){list.replaceChildren();SORCERER_STARTING_GEAR.forEach((item,index)=>{const row=document.createElement('article');row.className='equipment-package-item';const number=document.createElement('span');number.className='equipment-package-number';number.textContent=String(index+1).padStart(2,'0');const copy=document.createElement('div');copy.className='equipment-package-copy';const name=document.createElement('strong');name.textContent=item.name;const detail=document.createElement('small');detail.textContent=item.detail;copy.append(name,detail);row.append(number,copy);list.append(row);});}
+ const list=document.getElementById('equipment-items');if(list){list.replaceChildren();sorcererStartingGear().forEach((item,index)=>{const row=document.createElement('article');row.className='equipment-package-item';const number=document.createElement('span');number.className='equipment-package-number';number.textContent=String(index+1).padStart(2,'0');const copy=document.createElement('div');copy.className='equipment-package-copy';const name=document.createElement('strong');name.textContent=item.name;const detail=document.createElement('small');detail.textContent=item.detail;copy.append(name,detail);row.append(number,copy);list.append(row);});}
  const outfit=document.getElementById('equipment-outfit');if(outfit)outfit.value=equipment.outfit||'Traje de viajante';
  const status=document.getElementById('equipment-status');if(status)status.textContent=equipmentConfirmed?'Pacote inicial e dinheiro registrados no rascunho deste dispositivo.':'O pacote inicial já está preenchido; o traje comum é gratuito.';
  els.continue.disabled=!equipment.goldRoll;els.continue.textContent=equipmentConfirmed?'Voltar à ficha completa':'Confirmar dinheiro inicial';
 }
 
-function showEquipmentStage(){stage='equipment';equipment.packageVersion=1;equipment.packageId='phb35_sorcerer';equipment.items=SORCERER_STARTING_GEAR.map(item=>({name:item.name,detail:item.detail,quantity:1,source:'pacote_inicial'}));els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.sorcererStage.hidden=true;els.knownSpellsStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.continue.hidden=false;els.back.textContent='Voltar às magias conhecidas';els.title.textContent='Equipamentos iniciais';els.description.textContent='O pacote inicial do Feiticeiro já vem preenchido. Role o dinheiro e escolha o traje gratuito.';setProgress('equipment','Receba seu equipamento inicial','Os itens seguem o pacote inicial de Feiticeiro do Livro do Jogador 3.5. O dinheiro segue a rolagem definida para esta criação: 3d4 × 10 po.');renderEquipment();saveDraft();}
+function showEquipmentStage(){stage='equipment';equipment.packageVersion=1;equipment.packageId='phb35_sorcerer';equipment.items=sorcererStartingGear().map(item=>({name:item.name,detail:item.detail,quantity:1,source:'pacote_inicial'}));els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.sorcererStage.hidden=true;els.knownSpellsStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.continue.hidden=false;els.back.textContent='Voltar às magias conhecidas';els.title.textContent='Equipamentos iniciais';els.description.textContent='O pacote inicial do Feiticeiro já vem preenchido. Role o dinheiro e escolha o traje gratuito.';setProgress('equipment','Receba seu equipamento inicial','Os itens seguem o pacote inicial de Feiticeiro do Livro do Jogador 3.5. O dinheiro segue a rolagem definida para esta criação: 3d4 × 10 po.');renderEquipment();saveDraft();}
 
 function rollSorcererStartingGold(){if(equipment.goldRoll)return;const dice=Array.from({length:3},()=>1+Math.floor(Math.random()*4)),total=dice.reduce((a,b)=>a+b,0),gold=total*10;equipment.gold=gold;equipment.goldRoll={dice,total,multiplier:10,gold};equipmentConfirmed=false;renderEquipment();saveDraft();}
 
