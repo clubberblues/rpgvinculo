@@ -16,6 +16,8 @@ on:
     paths:
       - '*.html'
       - '*.js'
+      - 'ranger-creation-v1.js'
+      - 'criacao-patrulheiro.html'
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/validate-static.yml'
