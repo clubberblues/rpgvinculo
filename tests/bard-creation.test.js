@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('../criacao-bardo.html', import.meta.url), 'utf8');
+const script = readFileSync(new URL('../bard-creation-v1.js', import.meta.url), 'utf8');
+const lobby = readFileSync(new URL('../lobby.html', import.meta.url), 'utf8');
+const mobile = readFileSync(new URL('../scripts/prepare-mobile.mjs', import.meta.url), 'utf8');
+
+test('Bard creation page is linked from the class selection flow', () => {
+  assert.match(html, /bard-creation-v1\.js\?v=/);
+  assert.match(lobby, /classeKey === 'bard' \? 'criacao-bardo\.html'/);
+  assert.match(mobile, /'criacao-bardo\.html'/);
+  assert.match(mobile, /'bard-creation-v1\.js'/);
+});
+
+test('Bard class is validated and loads Bard-specific spell records', () => {
+  assert.match(script, /klass\.class_key!=='bard'/);
+  assert.match(script, /contains\('classes',\['bard'\]\)/);
+  assert.match(script, /function bardSpellLevel\(spell\)/);
+  assert.match(script, /Brd\\s\*/);
+  assert.match(script, /availableBardSpells\(\)\{return spellCatalog\.filter\(spell=>bardSpellLevel\(spell\)===0\)/);
+});
+
+test('Bard level-one spell choices are four cantrips and require Charisma 10', () => {
+  assert.match(script, /knownSpellsAreValid\(\)\{return Number\(result\(\)\.abilities\.CAR\.final\|\|0\)>=10&&availableBardSpells\(\)\.filter\(spell=>knownSpellSelections\.includes\(spell\.id\)\)\.length===4/);
+  assert.match(script, /Escolha 4 magias de 0º círculo/);
+  assert.doesNotMatch(script, /Escolha exatamente 4 magias de 0º círculo e 2 magias de 1º círculo/);
+});
+
+test('Bard level-one combat values use d6, BAB +0, Fort +0, Reflex +2 and Will +2', () => {
+  assert.match(script, /Math\.max\(1,6\+calc\.abilities\.CON\.modifier\)/);
+  assert.match(script, /Math\.max\(1,6\+a\.CON\.modifier\)/);
+  assert.match(script, /modifierLabel\(2\+a\.DES\.modifier\+racialSaveBonus\('reflexos'\)\)/);
+  assert.match(script, /modifierLabel\(2\+wis\+racialSaveBonus\('vontade'\)\)/);
+  assert.match(script, /\['Bônus Base de Ataque','\+0'\]/);
+});
+
+test('Bard music and Bardic Knowledge are class features, not familiar choices', () => {
+  assert.match(script, /name:'Contracanto'/);
+  assert.match(script, /name:'Fascinar'/);
+  assert.match(script, /name:'Inspirar Coragem \+1'/);
+  assert.match(script, /function bardMusicSkill\(\).*>=3/);
+  assert.match(script, /function bardKnowledgeBonus\(\)/);
+  assert.match(script, /musica_de_bardo:\{usos_diarios:1,usos_restantes:1/);
+  assert.doesNotMatch(html, /Familiar arcano/);
+});
+
+test('Bard has the correct initial wealth and non-lawful alignment restriction', () => {
+  assert.match(script, /function rollBardStartingGold\(\).*length:3.*Math\.floor\(Math\.random\(\)\*4\).*gold=total\*10/);
+  assert.match(script, /O Bardo deve ter qualquer tendência que não seja Leal/);
+  assert.match(html, /Rolar 3d4 × 10 po/);
+});
