@@ -9,6 +9,7 @@ on:
       - 'ficha.html'
       - 'criacao-druida.html'
       - 'criacao-mago.html'
+      - 'criacao-feiticeiro.html'
       - 'mesa.html'
       - 'dice.html'
       - '*.js'
