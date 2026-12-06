@@ -208,10 +208,10 @@ async function saveFinalCharacter(){
   const knownSpells=availableWizardSpells().filter(spell=>spellbookSelections.includes(spell.id)).map(spell=>spell.id);
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),tipo_conjuracao:'espontanea',magias_conhecidas:knownSpells,escolas_proibidas:[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
+  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),tipo_conjuracao:'espontanea',magias_conhecidas:knownSpells,escolas_proibidas:[],familiar:wizardFeatures.familiar,familiar_id:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
-  const initialEquipment={versao:1,pacote:'phb35_wizard',itens:WIZARD_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
-  const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
+  const initialEquipment={versao:1,pacote:'manual',itens:WIZARD_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
+  const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{},tipo_conjuracao:'espontanea'};
   const hp=Math.max(1,4+calc.abilities.CON.modifier)+familiarHitPointBonus();
   const {error:sheetError,data:sheetData}=await client.from('srd_character_sheets').update({
    atributos:Object.fromEntries(keys.map(key=>[key,calc.abilities[key].final])),
@@ -297,7 +297,7 @@ function racialSkillBonus(skill){if(window.DND35RaceRules)return window.DND35Rac
 function familiarSkillBonus(skill){
  const name=normalizeSkillName(skill.nome),id=wizardFeatures.familiar;if(!id||!familiarConditions.withinMile)return 0;
  if(id==='hawk'&&familiarConditions.lighting!=='bright')return 0;if(id==='owl'&&familiarConditions.lighting!=='shadows')return 0;
- const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['observar',3],raven:['avaliacao',3],viper:['blefe',3]};
+ const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['observar',3],raven:['avaliacao',3],snake_small_viper:['blefe',3]};
  const ability=abilities[id];return ability&&name===ability[0]?ability[1]:0;
 }
 function characterHasAlertness(){return featSelections.some(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);return feat&&normalizeSkillName(feat.nome_pt)==='prontidao';});}
@@ -325,7 +325,7 @@ function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells(
 
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
 
-function spellbookIsValid(){const available=availableWizardSpells(),selected=available.filter(spell=>spellbookSelections.includes(spell.id));return selected.filter(spell=>Number(spell.circulo)===0).length===4&&selected.filter(spell=>Number(spell.circulo)===1).length===2&&selected.length===6;}
+function spellbookIsValid(){const available=availableWizardSpells(),selected=available.filter(spell=>spellbookSelections.includes(spell.id)),cha=Number(result().abilities.CAR.final||0);return cha>=11&&selected.filter(spell=>Number(spell.circulo)===0).length===4&&selected.filter(spell=>Number(spell.circulo)===1).length===2&&selected.length===6;}
 
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
 function skillBreakdown(skill){
@@ -542,7 +542,7 @@ const WIZARD_FAMILIARS=[
 {id:'owl',name:'Coruja',icon:'🦉',bonus:'+3 em Observar nas sombras (até 1 milha)',briefing:'A coruja é silenciosa e possui visão aguçada em ambientes escuros. Concede ao mestre +3 em testes de Observar quando estiver nas sombras e a até 1 milha do familiar.'},
 {id:'rat',name:'Rato',icon:'🐀',bonus:'+2 em Fortitude (até 1 milha)',briefing:'Resistente e adaptável, o rato favorece a resistência física. Concede ao mestre +2 em testes de resistência de Fortitude enquanto estiver a até 1 milha do familiar.'},
 {id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em Avaliação (até 1 milha)',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação enquanto estiver a até 1 milha. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade sobrenatural.'},
-{id:'viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em Blefar (até 1 milha)',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1 milha do familiar.'},
+{id:'snake_small_viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em Blefar (até 1 milha)',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1 milha do familiar.'},
 {id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 PV (até 1 milha)',briefing:'O sapo compartilha sua resistência com o mestre. Concede +3 pontos de vida ao total do mestre enquanto estiver a até 1 milha do familiar.'},
 {id:'weasel',name:'Doninha',icon:'🦡',bonus:'+2 em testes de Reflexos (até 1 milha)',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos enquanto estiver a até 1 milha do familiar.'}
 ];
@@ -671,7 +671,7 @@ function openSpellDetail(spell){
  title.textContent='✨  '+spell.nome_pt;content.replaceChildren();const meta=document.createElement('p');meta.className='spell-detail-meta';meta.textContent=(spell.escola||'Magia arcana')+' · '+circle+'º círculo';content.append(meta);renderSpellDescription(spell.descricao_pt,content);
  if(blocked){const warning=document.createElement('p');warning.className='spell-specialization-note';warning.textContent='Carisma '+(circle===0?10:11)+' é necessário para conhecer e conjurar esta magia.';content.append(warning);}
  const sameCircle=availableWizardSpells().filter(item=>Number(item.circulo)===circle&&spellbookSelections.includes(item.id)).length,limit=circle===0?4:2;
- action.disabled=blocked||(!selected&&sameCircle>=limit);action.textContent=selected?'Remover das magias conhecidas':action.disabled?'Limite de escolhas atingido':'Conhecer esta magia';
+ action.disabled=!selected&&(blocked||sameCircle>=limit);action.textContent=selected?'Remover das magias conhecidas':action.disabled?'Limite de escolhas atingido':'Conhecer esta magia';
  action.onclick=()=>{if(selected)spellbookSelections=spellbookSelections.filter(id=>id!==spell.id);else if(!blocked&&sameCircle<limit)spellbookSelections.push(spell.id);renderSpellbook();closeWizardDetail();saveDraft();};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
 }
