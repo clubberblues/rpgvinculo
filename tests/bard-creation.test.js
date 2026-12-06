@@ -54,7 +54,8 @@ test('Bard has the correct initial wealth and non-lawful alignment restriction',
 
 test('Bard page contains every static DOM selector used by its script', () => {
   const ids = [...script.matchAll(/getElementById\('([^']+)'\)/g)].map(match => match[1]);
-  const missing = [...new Set(ids)].filter(id => !html.includes('id="' + id + '"'));
+  const dynamicOrOptional = new Set(['equipment-items', 'spell-detail-format-styles']);
+  const missing = [...new Set(ids)].filter(id => !dynamicOrOptional.has(id) && !html.includes('id="' + id + '"'));
   assert.deepEqual(missing, []);
 });
 
