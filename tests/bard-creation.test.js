@@ -71,3 +71,8 @@ test('Bard page has no inherited familiar choice or familiar skill bonuses', () 
   assert.doesNotMatch(html, /Familiar arcano|bônus próprio do familiar|concedida pelo familiar/i);
   assert.doesNotMatch(script, /familiarHitPointBonus|familiarSaveBonus|familiarSkillBonus|bardFeatures\.familiar/);
 });
+
+test('Bard initial gold roll survives draft reloads after entering equipment stage', () => {
+  assert.match(script, /\[1,2\]\.includes\(parsed\.equipment\.packageVersion\)/);
+  assert.match(script, /equipmentConfirmed=!!parsed\.equipmentConfirmed&&!!equipment\.goldRoll/);
+});
