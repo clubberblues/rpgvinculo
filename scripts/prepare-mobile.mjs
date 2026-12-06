@@ -15,6 +15,8 @@ const files = [
   'druid-creation-v1.js',
   'criacao-patrulheiro.html',
   'ranger-creation-v1.js',
+  'criacao-bardo.html',
+  'bard-creation-v1.js',
   'character-creation-rules.js',
   'race-rules.js',
   'mesa.html',
