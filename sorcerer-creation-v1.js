@@ -286,25 +286,16 @@ function alertnessSkillBonus(skill){const name=normalizeSkillName(skill.nome);co
 function familiarSpecificBonusActive(){const id=sorcererFeatures.familiar;if(!id||!familiarConditions.withinMile)return false;if(id==='hawk')return familiarConditions.lighting==='bright';if(id==='owl')return familiarConditions.lighting==='shadows';return true;}
 function familiarSaveBonus(kind){if(!familiarConditions.withinMile)return 0;return kind==='fortitude'&&sorcererFeatures.familiar==='rat'?2:kind==='reflexos'&&sorcererFeatures.familiar==='weasel'?2:0;}
 function familiarHitPointBonus(){return familiarConditions.withinMile&&sorcererFeatures.familiar==='toad'?3:0;}
-function sorcererSpecializationBenefits(){
- const id=sorcererFeatures.specialization;
- return id&&id!=='generalist'?{school:sorcererSchool(id),extraSlotsAtLevel1:Number(result().abilities.INT.final)>=11?1:0,spellLearningBonus:2}:{school:null,extraSlotsAtLevel1:0,spellLearningBonus:0};
-}
 function spellSchoolId(spell){
  const raw=normalizeSkillName(spell&&spell.escola||'');
  if(raw.startsWith('universal'))return 'universal';
  const mappings=[['abjuration','abjuration'],['abjuracao','abjuration'],['conjuration','conjuration'],['conjuracao','conjuration'],['divination','divination'],['adivinhacao','divination'],['enchantment','enchantment'],['encantamento','enchantment'],['evocation','evocation'],['evocacao','evocation'],['illusion','illusion'],['ilusao','illusion'],['necromancy','necromancy'],['necromancia','necromancy'],['transmutation','transmutation'],['transmutacao','transmutation']];
  const found=mappings.find(([prefix])=>raw.startsWith(prefix));return found?found[1]:null;
 }
-function spellSchoolName(id){return id==='universal'?'Universal':(sorcererSchool(id)?.name||'Escola não identificada');}
 function spellSchoolIcon(id){return id==='universal'?'✨':(sorcererSchool(id)?.icon||'🔮');}
 function availableSorcererSpells(){return spellCatalog.filter(spell=>{const circle=Number(spell.circulo);return Number.isInteger(circle)&&(circle===0||circle===1);});}
 
-function requiredFirstLevelSpells(){return 2;}
-
 function pruneKnownSpellSelections(){const allowed=new Set(availableSorcererSpells().map(spell=>spell.id));knownSpellSelections=knownSpellSelections.filter(id=>allowed.has(id));}
-
-function selectedFirstLevelSpells(){const allowed=new Set(availableSorcererSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return knownSpellSelections.filter(id=>allowed.has(id));}
 
 function knownSpellsAreValid(){const available=availableSorcererSpells(),selected=available.filter(spell=>knownSpellSelections.includes(spell.id)),cha=Number(result().abilities.CAR.final||0);return cha>=11&&selected.filter(spell=>Number(spell.circulo)===0).length===4&&selected.filter(spell=>Number(spell.circulo)===1).length===2&&selected.length===6;}
 
@@ -529,8 +520,6 @@ const SORCERER_FAMILIARS=[
 ];
 function sorcererSchool(id){return SORCERER_SCHOOLS.find(item=>item.id===id);}
 function sorcererFamiliar(id){return SORCERER_FAMILIARS.find(item=>item.id===id);}
-function sorcererProhibitedCount(){return 0;}
-
 function sorcererChoiceErrors(){return sorcererFamiliar(sorcererFeatures.familiar)?[]:['Escolha um familiar arcano.'];}
 
 function sorcererChoiceStatus(){const familiar=sorcererFamiliar(sorcererFeatures.familiar);const errors=sorcererChoiceErrors();return {valid:errors.length===0,errors,count:0,school:'Não se aplica ao Feiticeiro',familiar:familiar?familiar.name:'Pendente',banned:[]};}
