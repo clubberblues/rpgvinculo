@@ -425,15 +425,14 @@ body.feat-detail-open{overflow:hidden}
     </div>
     <div id="equipment-stage" hidden>
       <section class="equipment-section">
-        <div class="equipment-intro"><div><h3>Inventário inicial</h3><p>Nenhum pacote de equipamento será imposto. Os itens poderão ser registrados manualmente na ficha.</p></div></div>
-        <div id="equipment-items" class="equipment-package-list" aria-label="Equipamentos do pacote inicial"></div>
+        <div class="equipment-intro"><div><h3>Inventário</h3><p>O inventário começa vazio. Você poderá registrar os equipamentos escolhidos depois.</p></div></div>
       </section>
       <section class="equipment-section">
         <div class="equipment-intro"><div><h3>Traje gratuito</h3><p>O livro garante um traje comum à escolha, sem custo.</p></div></div>
         <label class="equipment-field equipment-outfit-field"><span>Escolha um traje</span><select id="equipment-outfit"><option>Traje de artesão</option><option>Traje de artista</option><option>Traje de explorador</option><option>Traje de monge</option><option>Traje de camponês</option><option>Traje de estudioso</option><option>Traje de viajante</option></select></label>
       </section>
       <section class="equipment-section">
-        <div class="equipment-intro"><div><h3>Dinheiro inicial</h3><p>A riqueza inicial do Feiticeiro é determinada por 3d4 × 10 peças de ouro.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 3d4 × 10 po</button></div>
+        <div class="equipment-intro"><div><h3>Dinheiro inicial</h3><p>A riqueza inicial do Feiticeiro é determinada por 3d4 × 10 peças de ouro; não há kit inicial.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 3d4 × 10 po</button></div>
         <div class="equipment-gold-result"><strong id="equipment-gold">Aguardando rolagem</strong><p id="equipment-gold-roll" class="equipment-roll-note">A rolagem será registrada na ficha.</p></div>
       </section>
       <p id="equipment-status" class="equipment-status" aria-live="polite">O inventário é manual; a riqueza inicial segue a regra do Feiticeiro no Livro do Jogador 3.5.</p>
@@ -449,6 +448,6 @@ body.feat-detail-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="sorcerer-creation-v1.js?v=20261206-13" defer></script>
+<script src="sorcerer-creation-v1.js?v=20261206-14" defer></script>
 </body>
 </html>
