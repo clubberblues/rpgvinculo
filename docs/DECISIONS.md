@@ -92,3 +92,13 @@ A roupa comum gratuita continua como escolha simples do Livro do Jogador.
 **Status:** vigente · **Data:** 2026-12-05
 
 O Druida de 1º nível tem companheiro animal como característica de classe e escolhe a criatura básica correspondente. Não escolhe domínio em D&D 3.5; essa alternativa pertence ao Pathfinder. A criação apresenta Sentido da Natureza, Empatia Selvagem, idioma Druídico, proficiências e lista de magias divinas. O catálogo de magias fica disponível para consulta, mas não cria grimório nem preparação durante a criação; as escolhas de preparação são feitas durante a campanha. Durante a campanha, a lista de preparadas pode ser editada livremente: não aplicar limite diário de quantidade, consumo automático ou bloqueio por descanso; o jogador remove a magia usada conforme a narrativa. Para riqueza, usa-se o pacote oficial do Meio-Elfo Druida quando a raça corresponder; nas demais combinações sem pacote, usa-se a riqueza individual de 2d4 × 10 po. Ver `docs/DRUID_CREATION_V1.md`.
+
+## DEC-019 — Raça e classe são escolhas independentes
+**Status:** vigente · **Data:** 2026-12-06
+
+- A raça é escolhida na primeira etapa e a classe é escolhida depois, em etapa própria. A ordem organiza a experiência; não cria dependência entre as escolhas.
+- Todas as sete raças básicas podem combinar com qualquer uma das onze classes básicas do Livro do Jogador. Não há bloqueio de classe por raça nem bloqueio de raça por classe.
+- A ficha final resulta da composição das regras raciais com as regras da classe escolhida: atributos, tamanho, deslocamento, idiomas, sentidos, resistências, bônus, proficiências, perícias, talentos, progressões, habilidades, magias e demais características aplicáveis.
+- Uma condição expressa de uma regra oficial continua sendo aplicada à característica correspondente, mas nunca deve ser convertida em uma restrição geral de combinação raça/classe.
+- Pacotes iniciais de equipamento e riqueza seguem a fonte D&D 3.5 e sua aplicabilidade real. A liberdade de combinar raça e classe não autoriza copiar um pacote específico de uma raça para todas as outras. Quando não houver pacote aplicável, usar a regra geral de riqueza da classe, sem inventar itens.
+- Componentes comuns de ficha e regras raciais devem ser compartilhados entre os modelos de classe, mas cada classe conserva seu próprio fluxo, progressão e opções oficiais.
