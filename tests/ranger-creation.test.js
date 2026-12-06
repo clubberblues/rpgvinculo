@@ -121,3 +121,9 @@ test("catálogo usa o círculo específico do Patrulheiro, não o menor círculo
   assert.equal(sandbox.getRangerSpellLevel({ nivel: "Brd 2, Clr 2, Drd 2, Pal 2, Rgr 3", circulo: 2 }), 3);
   assert.equal(sandbox.getRangerSpellLevel({ nivel: null, circulo: 1 }), null);
 });
+
+test("salvamento mantém o detalhamento dos bônus de perícia", () => {
+  assert.match(source, /bonus_tamanho:p\.sizeBonus/);
+  assert.match(source, /bonus_sinergia:p\.synergy/);
+  assert.match(source, /bonus_equipamento:p\.equipment/);
+});
