@@ -11,6 +11,8 @@ on:
       - "druid-creation-v1.js"
       - "criacao-patrulheiro.html"
       - "ranger-creation-v1.js"
+      - "criacao-bardo.html"
+      - "bard-creation-v1.js"
       - "criacao-mago.html"
       - "criacao-feiticeiro.html"
       - "sorcerer-creation-v1.js"
