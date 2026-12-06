@@ -10,6 +10,8 @@ on:
       - "criacao-druida.html"
       - "druid-creation-v1.js"
       - "criacao-mago.html"
+      - "criacao-feiticeiro.html"
+      - "sorcerer-creation-v1.js"
       - "mage-creation-v2.js"
       - "race-rules.js"
       - "mesa.html"
