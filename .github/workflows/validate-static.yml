@@ -6,6 +6,8 @@ on:
     paths:
       - '*.html'
       - '*.js'
+      - 'ranger-creation-v1.js'
+      - 'criacao-patrulheiro.html'
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/validate-static.yml'
@@ -36,5 +38,7 @@ jobs:
           node-version: 22
       - name: Validate active pages and manual Dice flow
         run: node scripts/check-static.mjs
+      - name: Check Ranger creation script syntax
+        run: node --check ranger-creation-v1.js
       - name: Test D&D 3.5 character creation rules
-        run: node --test tests/character-creation-rules.test.js
+        run: node --test tests/character-creation-rules.test.js tests/ranger-creation.test.js
