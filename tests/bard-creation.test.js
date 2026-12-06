@@ -24,7 +24,7 @@ test('Bard class is validated and loads Bard-specific spell records', () => {
 
 test('Bard level-one spell choices are four cantrips and require Charisma 10', () => {
   assert.match(script, /knownSpellsAreValid\(\)\{return Number\(result\(\)\.abilities\.CAR\.final\|\|0\)>=10&&availableBardSpells\(\)\.filter\(spell=>knownSpellSelections\.includes\(spell\.id\)\)\.length===4/);
-  assert.match(script, /Escolha 4 magias de 0º círculo/);
+  assert.match(html, /Escolha 4 magias de 0º círculo/);
   assert.doesNotMatch(script, /Escolha exatamente 4 magias de 0º círculo e 2 magias de 1º círculo/);
 });
 
