@@ -355,6 +355,15 @@ body.feat-detail-open{overflow:hidden}
 .ranger-spell-card .magic-card-mark{font-size:10px!important}
 .ranger-spell-card.is-selected{border-color:#d5b979;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
 @media(max-width:460px){.ranger-spell-card{min-height:140px;padding:11px}}
+
+.ranger-enemy-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ranger-enemy-grid .ranger-banner{min-height:118px;padding:10px 8px 16px;gap:6px}
+.ranger-enemy-grid .deity-banner-art{height:38px;font-size:27px}
+.ranger-enemy-grid .deity-banner-name{font-size:11px}
+.ranger-enemy-grid .deity-banner-meta{font-size:10px;line-height:1.25}
+@media(max-width:760px){.ranger-enemy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.ranger-enemy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
