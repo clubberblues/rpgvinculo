@@ -55,7 +55,7 @@ function eligibility(feat, parameter = "", state = {}) {
     ...state,
   };
   vm.createContext(sandbox);
-  vm.runInContext(`${functions}\\nglobalThis.checkEligibility = featEligibility;`, sandbox);
+  vm.runInContext(`${functions}\nglobalThis.checkEligibility = featEligibility;`, sandbox);
   return sandbox.checkEligibility(feat, parameter);
 }
 
