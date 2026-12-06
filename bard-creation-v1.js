@@ -215,16 +215,16 @@ function allAllocatableSkills(){
 }
 function skillPointsSpent(){return allAllocatableSkills().reduce((sum,skill)=>sum+skillRankCost(skill,Number(skillRanks[skill.id]||0)),0);}
 function racialSkillBonus(skill){if(window.DND35RaceRules)return window.DND35RaceRules.skill(race,skill.nome);const features=race&&Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];let bonus=0;features.forEach(line=>{const text=String(line);const re=/([+-]?\d+)\s+em\s+([^.;]+)/gi;let match;while((match=re.exec(text))){const phrase=match[2];if(/relacionad|contra|para notar|quando|ao passar/i.test(phrase))continue;const parts=phrase.replace(/\s+e\s+/gi,',').split(',').map(x=>normalizeSkillName(x.trim()));if(parts.includes(normalizeSkillName(skill.nome)))bonus+=Number(match[1]);}});return bonus;}
-function 0{return 0;}
+
 
 function characterHasAlertness(){return featSelections.some(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);return feat&&normalizeSkillName(feat.nome_pt)==='prontidao';});}
 function alertnessSkillBonus(skill){const name=normalizeSkillName(skill.nome);return characterHasAlertness()&&(['ouvir','listen','observar','spot'].includes(name))?2:0;}
 
-function false{return false;}
+
 
 function familiarSaveBonus(kind){return 0;}
 
-function 0{return 0;}
+
 
 function spellSchoolId(spell){
  const raw=normalizeSkillName(spell&&spell.escola||'');
