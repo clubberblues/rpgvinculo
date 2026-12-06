@@ -8,12 +8,16 @@ on:
       - "character-creation-rules.js"
       - "mage-creation-v2.js"
       - "criacao-mago.html"
+      - "criacao-feiticeiro.html"
+      - "sorcerer-creation-v1.js"
       - "criacao-druida.html"
       - "druid-creation-v1.js"
       - "criacao-druida.html"
       - "druid-creation-v1.js"
       - "criacao-druida.html"
       - "druid-creation-v1.js"
+      - "criacao-feiticeiro.html"
+      - "sorcerer-creation-v1.js"
       - ".github/workflows/ficha-syntax-check.yml"
   push:
     branches:
@@ -100,3 +104,4 @@ jobs:
           node --check character-creation-rules.js
           node --check mage-creation-v2.js
           node --check druid-creation-v1.js
+          node --check sorcerer-creation-v1.js
