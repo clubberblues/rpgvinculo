@@ -77,6 +77,7 @@ test("Patrulheiro de 1º nível não atende requisito de nível de conjurador 1"
 
 test("proficiência do Patrulheiro aceita armas simples/marciais e rejeita armas exóticas", () => {
   assert.equal(eligibility({ requisitos: { bab_min: 1, weapon_proficiency_required: true, parameter_type: "weapon" } }, "Espada longa").eligible, true);
+  assert.equal(eligibility({ requisitos: { bab_min: 1, weapon_proficiency_required: true, parameter_type: "weapon" } }, "Gadanho").eligible, true);
   assert.equal(eligibility({ requisitos: { bab_min: 1, weapon_proficiency_required: true, parameter_type: "weapon" } }, "Katana").eligible, false);
   assert.equal(eligibility({ requisitos: { weapon_proficiency_required: true, parameter_type: "crossbow" } }, "Besta leve").eligible, true);
   assert.equal(eligibility({ requisitos: { weapon_proficiency_required: true, parameter_type: "crossbow" } }, "Besta de mão").eligible, false);
@@ -146,5 +147,6 @@ test("todos os seletores estáticos do Patrulheiro existem no HTML", () => {
 test("talento de proficiência exótica aceita apenas armas exóticas do SRD", () => {
   const feat = { requisitos: { bab_min: 1, parameter_type: "weapon_exotic", raw: "BBA +1; arma exótica" } };
   assert.equal(eligibility(feat, "Espada bastarda").eligible, true);
+  assert.equal(eligibility(feat, "Martelo-gancho gnomo").eligible, true);
   assert.equal(eligibility(feat, "Kukri").eligible, false);
 });
