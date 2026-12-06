@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const source = readFileSync(new URL("../ranger-creation-v1.js", import.meta.url), "utf8");
+const htmlSource = readFileSync(new URL("../criacao-patrulheiro.html", import.meta.url), "utf8");
 const mobilePrepSource = readFileSync(new URL("../scripts/prepare-mobile.mjs", import.meta.url), "utf8");
 
 function extractFunction(name) {
@@ -132,4 +133,11 @@ test("salvamento mantém o detalhamento dos bônus de perícia", () => {
 test("pacote Android inclui a página e o script de criação do Patrulheiro", () => {
   assert.match(mobilePrepSource, /'criacao-patrulheiro\.html'/);
   assert.match(mobilePrepSource, /'ranger-creation-v1\.js'/);
+});
+
+test("todos os seletores estáticos do Patrulheiro existem no HTML", () => {
+  const ids = new Set([...htmlSource.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  const references = new Set([...source.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]));
+  const missing = [...references].filter(id => !ids.has(id));
+  assert.deepEqual(missing, []);
 });
