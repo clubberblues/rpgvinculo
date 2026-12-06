@@ -280,7 +280,7 @@ function renderFeatFullText(root,feat){
   const lines=section.text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
   let list=null;
   lines.forEach(line=>{
-   const bullet=line.match(/^(?:[-•*]|\\d+[.)])\\s+(.+)$/);
+   const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
    if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
    list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
   });
@@ -338,7 +338,7 @@ function renderRangerFeatures(){const root=els.favoredEnemiesGrid;if(!root)retur
 function showRangerFeaturesStage(){stage='ranger';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.rangerStage.hidden=false;els.magicStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=true;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar aos talentos';els.title.textContent='Inimigo predileto';els.description.textContent='Escolha o tipo de criatura contra o qual seu Patrulheiro desenvolveu conhecimento e técnicas especiais.';setProgress('ranger','Escolha seu inimigo predileto','No 1º nível, o Patrulheiro escolhe um inimigo predileto e recebe +2 nos testes e no dano aplicáveis contra ele.');renderRangerFeatures();saveDraft();}
 function advanceFromRangerFeatures(){if(!rangerChoiceStatus().valid){showError('Escolha um inimigo predileto para avançar.');return;}clearError();saveDraft();showMagicStage();}
 
-function rangerSpellLevel(spell){const match=String(spell&&spell.nivel||'').match(/(?:^|[,\\s])Rgr\\s*(\\d+)(?:[,\\s]|$)/i);return match?Number(match[1]):null;}
+function rangerSpellLevel(spell){const match=String(spell&&spell.nivel||'').match(/(?:^|[,\s])Rgr\s*(\d+)(?:[,\s]|$)/i);return match?Number(match[1]):null;}
 function rangerSpellCircleLabel(spell){const n=rangerSpellLevel(spell);return n!==null?n+'º círculo':'Círculo não informado';}
 function openRangerSpellDetail(spell){
  const modal=document.getElementById('ranger-spell-detail-modal'),title=document.getElementById('ranger-spell-detail-title'),content=document.getElementById('ranger-spell-detail-content');
