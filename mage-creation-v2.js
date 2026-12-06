@@ -235,7 +235,7 @@ async function saveFinalCharacter(){
   const note=document.getElementById('save-character-status');if(note)note.textContent='Ficha salva! Fechando a criação…';
   const closeButton=document.getElementById('save-character-button');if(closeButton)closeButton.hidden=true;
   document.getElementById('review-stage').hidden=true;document.getElementById('creation-panel').hidden=true;
-  const loading=document.getElementById('loading');if(loading){loading.hidden=false;loading.textContent='PERSONAGEM SALVO · RETORNANDO À MESA…';}
+  const loading=document.getElementById('loading');if(loading){loading.hidden=false;loading.setAttribute('aria-label','Personagem salvo. Retornando à mesa.');}
   window.setTimeout(()=>{if(window.history.length>1)window.history.back();else window.location.replace('index.html');},900);
  }catch(error){
   console.error('Falha ao salvar a ficha D&D 3.5:',error);
@@ -790,5 +790,5 @@ els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();el
 els.talentsSearch.addEventListener('input',renderTalents);document.getElementById('spellbook-search').addEventListener('input',renderSpellbook);document.getElementById('equipment-roll-gold').addEventListener('click',rollWizardStartingGold);document.getElementById('equipment-outfit').addEventListener('change',event=>{equipment.outfit=event.target.value;equipmentConfirmed=false;renderEquipment();saveDraft();});
 document.getElementById('save-character-button').addEventListener('click',saveFinalCharacter);document.getElementById('feat-detail-close').addEventListener('click',closeFeatDetail);document.getElementById('wizard-detail-close').addEventListener('click',closeWizardDetail);document.getElementById('wizard-detail-modal').addEventListener('click',event=>{if(event.target.id==='wizard-detail-modal')closeWizardDetail();});document.getElementById('feat-detail-modal').addEventListener('click',event=>{if(event.target.id==='feat-detail-modal')closeFeatDetail();});document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeFeatDetail();closeWizardDetail();}});
 document.getElementById('add-craft-specialization').addEventListener('click',()=>addSkillSpecialization('oficio'));document.getElementById('add-profession-specialization').addEventListener('click',()=>addSkillSpecialization('profissao'));['craft-specialization-input','profession-specialization-input'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById(id==='craft-specialization-input'?'add-craft-specialization':'add-profession-specialization').click();}}));
-init().catch(error=>{els.loading.textContent=error&&error.message?error.message:'Não foi possível iniciar a criação.';els.loading.setAttribute('role','alert');});
+init().catch(error=>{els.loading.setAttribute('role','alert');els.loading.setAttribute('aria-label',error&&error.message?error.message:'Não foi possível iniciar a criação.');});
 })();
