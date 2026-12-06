@@ -80,7 +80,7 @@ function renderDerivedResults(calc){const root=document.getElementById('derived-
 function nextCost(key){const next=base[key]+1;return next<=18?rules.pointBuyCost(next)-rules.pointBuyCost(base[key]):Infinity;}
 function change(key,delta){confirmed=false;clearError();const next=base[key]+delta;if(next<8||next>18)return;const candidate={...base,[key]:next};const calc=rules.calculateAbilityDistribution(candidate,race.ajustes_atributos||{});if(!calc.valid){showError(calc.errors.join(' '));return;}base=candidate;saveDraft();render();}
 function sizeModifier(size){return rules.sizeEffects(size).ac;}
-function renderFamiliarConditions(){}
+
 
 function reviewNode(tag,className,text){
  const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined&&text!==null)node.textContent=String(text);return node;
@@ -222,7 +222,7 @@ function alertnessSkillBonus(skill){const name=normalizeSkillName(skill.nome);re
 
 
 
-function familiarSaveBonus(kind){return 0;}
+
 
 
 
