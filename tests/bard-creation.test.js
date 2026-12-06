@@ -66,3 +66,8 @@ test('Bard spell-level parser reads Brd level rather than another class circle',
   const values = vm.runInNewContext(declaration + '; ({zero:bardSpellLevel({nivel:"Brd 0, Sor/Wiz 0"}), first:bardSpellLevel({nivel:"Brd 1, Sor/Wiz 2"}), missing:bardSpellLevel({nivel:"Sor/Wiz 1"})})');
   assert.deepEqual({ ...values }, { zero: 0, first: 1, missing: null });
 });
+
+test('Bard page has no inherited familiar choice or familiar skill bonuses', () => {
+  assert.doesNotMatch(html, /Familiar arcano|bônus próprio do familiar|concedida pelo familiar/i);
+  assert.doesNotMatch(script, /familiarHitPointBonus|familiarSaveBonus|familiarSkillBonus|bardFeatures\.familiar/);
+});
