@@ -174,12 +174,10 @@ function renderReview(){
  spells.append(spellGrid);
  const effects=reviewNode('p','sheet-muted','Magias de 0º círculo incluídas: '+availableWizardSpells().filter(x=>Number(x.circulo)===0).length+'. Magias de 1º círculo escolhidas: '+selectedFirstLevelSpells().length+'. '+(special.extraSlotsAtLevel1?'Especialização concede +1 espaço de 1º círculo para a escola '+special.school.name+'. ':'')+(special.spellLearningBonus?'+2 em Identificar Magia para aprender magias de '+special.school.name+'.':''));
  spells.append(effects);sheet.append(spells);
- const gear=reviewSection('Equipamentos iniciais','Pacote inicial, traje gratuito e dinheiro rolado.');
+ const gear=reviewSection('Riqueza inicial','O inventário começa vazio. O personagem recebe apenas o ouro determinado pela rolagem da classe.');
  const gearGrid=reviewNode('div','sheet-equipment-grid');
- const gearList=reviewNode('ul','sheet-equipment-list');
- WIZARD_STARTING_GEAR.forEach(item=>gearList.append(reviewNode('li','',item.name)));
- const goldCard=reviewNode('div','sheet-gold');goldCard.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.goldRoll?equipment.gold+' po':'Não rolado'),reviewNode('span','',equipment.goldRoll?'Rolagem 3d6: '+equipment.goldRoll.dice.join(' + '):''));
- gearGrid.append(gearList,goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje: '+(equipment.outfit||'Traje de viajante')));sheet.append(gear);
+ const goldCard=reviewNode('div','sheet-gold');goldCard.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.goldRoll?equipment.gold+' po':'Não rolado'),reviewNode('span','',equipment.goldRoll?'Rolagem 3d4 × 10: '+equipment.goldRoll.dice.join(' + '):''));
+ gearGrid.append(goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje comum gratuito: '+(equipment.outfit||'Traje de viajante')+'. Nenhum kit inicial foi adicionado.'));sheet.append(gear);
  const footer=reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1');sheet.append(footer);
  root.append(sheet);
 }
@@ -217,7 +215,7 @@ async function saveFinalCharacter(){
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
   const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
-  const initialEquipment={versao:1,pacote:'phb35_wizard',itens:WIZARD_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
+  const initialEquipment={versao:2,pacote:null,itens:[],ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,formula:'3d4 × 10',traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
   const hp=Math.max(1,4+calc.abilities.CON.modifier)+familiarHitPointBonus();
   const {error:sheetError,data:sheetData}=await client.from('srd_character_sheets').update({
@@ -253,42 +251,31 @@ function showReview(){
  saveDraft();
 }
 
-const WIZARD_STARTING_GEAR=[
- {name:'Bordão',detail:'Arma simples de duas mãos'},
- {name:'Besta leve com 20 virotes',detail:'Arma simples de ataque à distância e sua munição inicial'},
- {name:'Mochila',detail:'Contém cantil, rações para um dia, saco de dormir, saco e pederneira'},
- {name:'Dez velas',detail:'Iluminação'},
- {name:'Estojo para mapas',detail:'Armazenamento de mapas e documentos'},
- {name:'Três folhas de pergaminho',detail:'Material de escrita'},
- {name:'Tinta e pena',detail:'Material de escrita'},
- {name:'Bolsa de componentes de magia',detail:'Foco para componentes materiais e pequenas peças de conjuração'},
- {name:'Grimório',detail:'Livro de magias do Mago'}
-];
 const FREE_CLOTHING_OUTFITS=['Traje de artesão','Traje de artista','Traje de explorador','Traje de monge','Traje de camponês','Traje de estudioso','Traje de viajante'];
 function renderEquipment(){
  const gold=document.getElementById('equipment-gold');if(gold)gold.textContent=equipment.goldRoll?equipment.gold+' po':'Aguardando rolagem';
- const roll=document.getElementById('equipment-gold-roll');
- if(roll)roll.textContent=equipment.goldRoll?'Dados: '+equipment.goldRoll.dice.join(' + ')+' = '+equipment.goldRoll.total+' po':'O pacote inicial do Mago usa 3d6 peças de ouro. A rolagem é feita uma única vez.';
+ const roll=document.getElementById('equipment-gold-roll');if(roll)roll.textContent=equipment.goldRoll?'Dados: '+equipment.goldRoll.dice.join(' + ')+' = '+equipment.goldRoll.total+' × 10 = '+equipment.gold+' po':'Role 3d4 e multiplique o total por 10 para obter as PO iniciais do Mago.';
  const button=document.getElementById('equipment-roll-gold');if(button)button.disabled=!!equipment.goldRoll;
- const list=document.getElementById('equipment-items');if(list){list.replaceChildren();WIZARD_STARTING_GEAR.forEach((item,index)=>{const row=document.createElement('article');row.className='equipment-package-item';const number=document.createElement('span');number.className='equipment-package-number';number.textContent=String(index+1).padStart(2,'0');const copy=document.createElement('div');copy.className='equipment-package-copy';const name=document.createElement('strong');name.textContent=item.name;const detail=document.createElement('small');detail.textContent=item.detail;copy.append(name,detail);row.append(number,copy);list.append(row);});}
- const outfit=document.getElementById('equipment-outfit');if(outfit){outfit.value=equipment.outfit||'Traje de viajante';}
- const status=document.getElementById('equipment-status');if(status)status.textContent=equipmentConfirmed?'Pacote inicial conferido e rolagem registrada no rascunho deste dispositivo.':'Os itens do pacote são apresentados conforme o Livro do Jogador 3.5. O traje comum é gratuito; escolha uma opção.';
- els.continue.disabled=!equipment.goldRoll;els.continue.textContent=equipmentConfirmed?'Voltar à ficha completa':'Confirmar equipamentos';
+ const list=document.getElementById('equipment-items');if(list)list.replaceChildren();
+ const outfit=document.getElementById('equipment-outfit');if(outfit)outfit.value=equipment.outfit||'Traje de viajante';
+ const status=document.getElementById('equipment-status');if(status)status.textContent=equipmentConfirmed?'Riqueza inicial registrada. O inventário permanece vazio para escolha posterior.':'Nenhum kit inicial será fornecido. Role o ouro da classe; o traje comum é gratuito.';
+ els.continue.disabled=!equipment.goldRoll;els.continue.textContent=equipmentConfirmed?'Voltar à ficha completa':'Confirmar riqueza inicial';
 }
 function showEquipmentStage(){
- stage='equipment';equipment.packageVersion=1;equipment.packageId='phb35_wizard';equipment.items=WIZARD_STARTING_GEAR.map(item=>({name:item.name,detail:item.detail,quantity:1,source:'pacote_inicial'}));els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=false;
- document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.continue.hidden=false;els.back.textContent='Voltar ao grimório';els.title.textContent='Equipamentos iniciais';els.description.textContent='O pacote inicial do Mago já vem preenchido. Role o ouro e escolha o traje gratuito.';
- setProgress('equipment','Receba seu equipamento inicial','Os itens seguem o pacote de Mago do Livro do Jogador 3.5; a quantia inicial é determinada por 3d6 peças de ouro.');renderEquipment();saveDraft();
+ stage='equipment';equipment.packageVersion=2;equipment.packageId=null;equipment.items=[];els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=false;
+ document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.continue.hidden=false;els.back.textContent='Voltar ao grimório';els.title.textContent='Riqueza inicial';els.description.textContent='Role o ouro inicial previsto para o Mago. O inventário ficará vazio para você escolher os itens depois.';
+ setProgress('equipment','Defina sua riqueza inicial','O Mago rola 3d4 × 10 PO. Não há pacote de equipamentos nesta etapa.');renderEquipment();saveDraft();
 }
 function rollWizardStartingGold(){
  if(equipment.goldRoll)return;
- const dice=Array.from({length:3},()=>1+Math.floor(Math.random()*6)),total=dice.reduce((a,b)=>a+b,0),gold=total;
- equipment.gold=gold;equipment.goldRoll={dice,total,gold};equipmentConfirmed=false;renderEquipment();saveDraft();
+ const dice=Array.from({length:3},()=>1+Math.floor(Math.random()*4)),total=dice.reduce((a,b)=>a+b,0),gold=total*10;
+ equipment.gold=gold;equipment.goldRoll={dice,total,multiplier:10,gold,formula:'3d4 × 10'};equipmentConfirmed=false;renderEquipment();saveDraft();
 }
 function confirmEquipment(){
- if(!equipment.goldRoll){showError('Role os 3d6 para registrar o dinheiro inicial.');return;}
+ if(!equipment.goldRoll){showError('Role 3d4 × 10 para registrar o dinheiro inicial.');return;}
  equipmentConfirmed=true;clearError();renderEquipment();saveDraft();showReview();
 }
+
 function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.wizardStage.hidden=true;els.spellbookStage.hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao Grimório';els.continue.textContent='Avançar';els.continue.disabled=true;els.title.textContent='Revisão das escolhas';els.description.textContent='Confira como as escolhas de escola, familiar e magias foram aplicadas à ficha.';setProgress('spellbook','Revise sua ficha','As escolhas e seus efeitos estão reunidos abaixo.');saveDraft();}
 
 const SKILL_ATTRIBUTE_NAMES={FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'};
