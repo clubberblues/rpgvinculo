@@ -38,7 +38,7 @@ const functions = [
   "featParameterKey",
   "rangerWeaponProficient",
   "featEligibility",
-].map(extractFunction).join("\\n");
+].map(extractFunction).join("\n");
 
 function eligibility(feat, parameter = "", state = {}) {
   const sandbox = {
