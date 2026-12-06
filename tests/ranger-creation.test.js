@@ -39,6 +39,7 @@ const functions = [
   "normalizeSkillName",
   "featParameterKey",
   "rangerWeaponProficient",
+  "rangerExoticWeapon",
   "rangerSpellLevel",
   "featEligibility",
 ].map(extractFunction).join("\n");
@@ -140,4 +141,13 @@ test("todos os seletores estáticos do Patrulheiro existem no HTML", () => {
   const references = new Set([...source.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(match => match[1]));
   const missing = [...references].filter(id => !ids.has(id));
   assert.deepEqual(missing, []);
+});
+
+test("talento de proficiência exótica aceita apenas armas exóticas do SRD", () => {
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(`${functions}\\nglobalThis.checkEligibility = featEligibility;`, sandbox);
+  const feat = { requisitos: { bab_min: 1, parameter_type: "weapon_exotic", raw: "BBA +1; arma exótica" } };
+  assert.equal(sandbox.checkEligibility(feat, "Espada bastarda").eligible, true);
+  assert.equal(sandbox.checkEligibility(feat, "Kukri").eligible, false);
 });
