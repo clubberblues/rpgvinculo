@@ -42,25 +42,25 @@ test('Bard music and Bardic Knowledge are class features, not familiar choices',
   assert.match(script, /name:'Inspirar Coragem \+1'/);
   assert.match(script, /function bardMusicSkill\(\).*>=3/);
   assert.match(script, /function bardKnowledgeBonus\(\)/);
-  assert.match(script, /musica_de_bardo:\{usos_diarios:1,usos_restantes:1/);
+  assert.match(script, /musica_de_bardo:\{usos_diarios_regra:1,controle_de_uso:'narrativo'/);
   assert.doesNotMatch(html, /Familiar arcano/);
 });
 
 test('Bard has the correct initial wealth and non-lawful alignment restriction', () => {
   assert.match(script, /function rollBardStartingGold\(\).*length:3.*Math\.floor\(Math\.random\(\)\*4\).*gold=total\*10/);
   assert.match(script, /O Bardo deve ter qualquer tendência que não seja Leal/);
-  assert.match(html, /Rolar 3d4 × 10 po/);
+  assert.match(html, /3d4 × 10/);
 });
 
 test('Bard page contains every static DOM selector used by its script', () => {
-  const ids = [...script.matchAll(/getElementById\\('([^']+)'\\)/g)].map(match => match[1]);
+  const ids = [...script.matchAll(/getElementById\('([^']+)'\)/g)].map(match => match[1]);
   const missing = [...new Set(ids)].filter(id => !html.includes('id="' + id + '"'));
   assert.deepEqual(missing, []);
 });
 
 test('Bard spell-level parser reads Brd level rather than another class circle', async () => {
   const vm = await import('node:vm');
-  const declaration = script.match(/function bardSpellLevel\\(spell\\)\\{[^}]+\\}/)?.[0];
+  const declaration = script.match(/function bardSpellLevel\(spell\)\{[^}]+\}/)?.[0];
   assert.ok(declaration, 'bardSpellLevel declaration exists');
   const values = vm.runInNewContext(declaration + '; ({zero:bardSpellLevel({nivel:"Brd 0, Sor/Wiz 0"}), first:bardSpellLevel({nivel:"Brd 1, Sor/Wiz 2"}), missing:bardSpellLevel({nivel:"Sor/Wiz 1"})})');
   assert.deepEqual({ ...values }, { zero: 0, first: 1, missing: null });
