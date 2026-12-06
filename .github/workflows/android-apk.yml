@@ -8,6 +8,7 @@ on:
       - 'lobby.html'
       - 'ficha.html'
       - 'criacao-druida.html'
+      - 'criacao-mago.html'
       - 'mesa.html'
       - 'dice.html'
       - '*.js'
