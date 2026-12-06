@@ -41,7 +41,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .secondary{border:1px solid #55534b;background:#202324;color:#d9d2c5}.secondary:hover{border-color:var(--gold);color:#fff}
 .error{display:none;margin:0 0 15px;padding:11px 13px;border:1px solid #70443e;background:#291a18;color:#e6a49a;border-radius:7px;font-size:15px}.error.show{display:block}
 .review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.review-item{padding:13px;border:1px solid #383d3d;border-radius:8px;background:#191d1e}.review-item span{display:block;color:#9c9b92;font-size:12px}.review-item strong{display:block;margin-top:5px;color:#e8ddc7;font:600 20px 'Cinzel',serif}.review-note{margin-top:16px;padding:13px;border-left:2px solid var(--gold);background:#1c1c19;color:#bcb6a8;font-size:15px;line-height:1.4}
-.loading{min-height:240px;display:grid;place-items:center;color:#b7a47f;font:12px 'Cinzel',serif;letter-spacing:1px}
+.loading{min-height:240px;padding:10px;display:grid;place-items:center;overflow:hidden}.loading img{display:block;width:100%;height:220px;max-width:100%;object-fit:contain;object-position:center}
 .identity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .identity-field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .identity-field.wide{grid-column:1/-1}
@@ -351,7 +351,7 @@ body.feat-detail-open{overflow:hidden}
   <header class="topline"><div class="brand">VÍNCULO · D&D 3.5</div><div class="context"><span id="race-context">Carregando raça…</span><span id="class-context">Druida · Nível 1</span></div></header>
   <section class="hero"><div><div class="eyebrow">Jornada de criação · Druida</div><h1>Dê identidade ao seu personagem</h1><p class="intro">Defina o nome e a idade. A idade será considerada automaticamente quando você distribuir os atributos.</p></div><div class="progress-wrap"><div class="progress-label"><span id="progress-step">ETAPA 1 DE 11</span><span id="progress-percent">09%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:9%"></div></div></div></section>
   <nav class="stage-line" aria-label="Progresso da criação"><span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span><span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span><span class="dot" id="stage-dot-skills"></span><span id="stage-skills">Perícias</span><span>›</span><span class="dot" id="stage-dot-talents"></span><span id="stage-talents">Talentos</span><span>›</span><span class="dot" id="stage-dot-wizard"></span><span id="stage-wizard">Características</span><span>›</span><span class="dot" id="stage-dot-spellbook"></span><span id="stage-spellbook">Magias</span></nav>
-  <div id="loading" class="panel loading">PREPARANDO SUA JORNADA…</div>
+  <div id="loading" class="panel loading"><img src="https://i.imgur.com/gqhUvsf.jpeg" alt="" aria-hidden="true" loading="eager" decoding="async"></div>
   <section id="creation-panel" class="panel" hidden>
     <div class="panel-head"><div><h2 id="panel-title">Identidade do personagem</h2><p id="panel-description">Dê um nome ao personagem e informe sua idade.</p></div><div class="budget" id="budget-box" hidden><strong id="budget-value">0 / 25</strong><span id="budget-caption">PONTOS UTILIZADOS</span><div class="budget-meter"><span id="budget-fill"></span></div></div></div>
     <div id="error" class="error" role="alert"></div>
