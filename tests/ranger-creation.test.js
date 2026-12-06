@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const source = readFileSync(new URL("../ranger-creation-v1.js", import.meta.url), "utf8");
+
+function extractFunction(name) {
+  const start = source.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `Missing function ${name}`);
+  const open = source.indexOf("{", start);
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  for (let i = open; i < source.length; i += 1) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === "\\\\") escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === "`") {
+      quote = char;
+      continue;
+    }
+    if (char === "{") depth += 1;
+    if (char === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  throw new Error(`Unclosed function ${name}`);
+}
+
+const functions = [
+  "normalizeSkillName",
+  "featParameterKey",
+  "rangerWeaponProficient",
+  "featEligibility",
+].map(extractFunction).join("\\n");
+
+function eligibility(feat, parameter = "", state = {}) {
+  const sandbox = {
+    result: () => ({
+      abilities: {
+        FOR: { final: 14 }, DES: { final: 14 }, CON: { final: 12 },
+        INT: { final: 12 }, SAB: { final: 12 }, CAR: { final: 10 },
+      },
+    }),
+    klass: { class_key: "ranger" },
+    featSelections: [],
+    featCatalog: [],
+    skillRankForRequirement: () => 0,
+    ...state,
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(`${functions}\\nglobalThis.checkEligibility = featEligibility;`, sandbox);
+  return sandbox.checkEligibility(feat, parameter);
+}
+
+test("Patrulheiro de 1º nível atende BBA +1, mas não BBA +4", () => {
+  assert.equal(eligibility({ requisitos: { bab_min: 1, raw: "BBA +1" } }).eligible, true);
+  const result = eligibility({ requisitos: { bab_min: 4, raw: "BBA +4" } });
+  assert.equal(result.eligible, false);
+  assert.match(result.reasons.join(" "), /Bônus Base de Ataque \+4/);
+});
+
+test("Patrulheiro de 1º nível não atende requisito de nível de conjurador 1", () => {
+  const result = eligibility({ requisitos: { caster_level_min: 1, raw: "Nível de conjurador 1" } });
+  assert.equal(result.eligible, false);
+});
+
+test("proficiência do Patrulheiro aceita armas simples/marciais e rejeita armas exóticas", () => {
+  assert.equal(eligibility({ requisitos: { bab_min: 1, weapon_proficiency_required: true, parameter_type: "weapon" } }, "Espada longa").eligible, true);
+  assert.equal(eligibility({ requisitos: { bab_min: 1, weapon_proficiency_required: true, parameter_type: "weapon" } }, "Katana").eligible, false);
+  assert.equal(eligibility({ requisitos: { weapon_proficiency_required: true, parameter_type: "crossbow" } }, "Besta leve").eligible, true);
+  assert.equal(eligibility({ requisitos: { weapon_proficiency_required: true, parameter_type: "crossbow" } }, "Besta de mão").eligible, false);
+});
+
+test("parâmetro exigido por talento anterior precisa coincidir", () => {
+  const feat = { requisitos: {
+    feat_ids: ["srd35_feat_spell_focus"],
+    feat_parameters: { srd35_feat_spell_focus: "conjuration" },
+    raw: "Spell Focus (conjuration)",
+  } };
+  const good = eligibility(feat, "", {
+    featSelections: [{ id: "srd35_feat_spell_focus", parameter: "Conjuração" }],
+    featCatalog: [{ id: "srd35_feat_spell_focus", nome_pt: "Foco em Magia" }],
+  });
+  const bad = eligibility(feat, "", {
+    featSelections: [{ id: "srd35_feat_spell_focus", parameter: "Evocação" }],
+    featCatalog: [{ id: "srd35_feat_spell_focus", nome_pt: "Foco em Magia" }],
+  });
+  assert.equal(good.eligible, true);
+  assert.equal(bad.eligible, false);
+});
+
+test("requisito de Força condicionado à arma só se aplica às armas indicadas", () => {
+  const feat = { requisitos: {
+    bab_min: 1,
+    conditional_ability_min: { FOR: { minimum: 13, parameters: ["bastard sword", "dwarven waraxe"] } },
+    raw: "BBA +1; Força 13 apenas para espada bastarda ou machado de guerra anão",
+  } };
+  const lowStrength = eligibility(feat, "Espada bastarda", {
+    result: () => ({ abilities: { FOR: { final: 12 } } }),
+  });
+  const ordinaryWeapon = eligibility(feat, "Kukri", {
+    result: () => ({ abilities: { FOR: { final: 12 } } }),
+  });
+  assert.equal(lowStrength.eligible, false);
+  assert.equal(ordinaryWeapon.eligible, true);
+});
