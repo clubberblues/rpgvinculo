@@ -12,6 +12,7 @@ const files = [
   'criacao-druida.html',
   'druid-creation-v1.js',
   'character-creation-rules.js',
+  'race-rules.js',
   'mesa.html',
   'dice.html',
   'vinculo-ui.css',
