@@ -2704,6 +2704,7 @@ function dnd35TranslateCatalogText(value){
     return (state.equipment||[]).find(function(item){var category=dnd35Norm(item.categoria||item.tipo||''),details=dnd35Objeto(item.detalhes),isWeapon=category==='arma'||category==='weapon'||category.indexOf('weapon')>=0||String(details.tipo_origem||'').toLowerCase()==='weapon'||!!details.weapon_group;return isWeapon&&dnd35FeatParamNorm(item.nome)===normalized;})||null;
   }
   function dnd35WeaponProficient(state,weaponName){
+    if(window.DND35RaceRules&&window.DND35RaceRules.weaponProficient(state.raca,weaponName))return true;
     var normalized=dnd35FeatParamNorm(weaponName),weapon=dnd35FindWeapon(state,weaponName);
     if(!weapon)return false;
     var category=dnd35WeaponProficiencyType(weapon,state),proficiencies=dnd35Objeto(state.classe&&state.classe.dados_tecnicos).proficiencias||{},weapons=Array.isArray(proficiencies.armas)?proficiencies.armas:[proficiencies.armas].filter(Boolean);
