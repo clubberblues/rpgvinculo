@@ -2778,6 +2778,19 @@ function dnd35TranslateCatalogText(value){
 function dnd35LanguageNormalize(value){
     return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   }
+  function dnd35RaceMechanicsMarkup(state){
+    if(!window.DND35RaceRules)return '';
+    var r=window.DND35RaceRules.get(state.raca),id=window.DND35RaceRules.id(state.raca),rows=[];
+    if(id==='anao')rows=['+2 em Fortitude contra venenos e +2 em testes de resistência contra magias e efeitos similares a magia.','+1 nas jogadas de ataque contra orcs e goblinoides.','+4 de esquiva na CA contra criaturas do tipo gigante; perde o bônus quando perde o bônus de Destreza na CA.','+4 contra encontrão e rasteira enquanto estiver firmemente no chão.','+2 em Procurar para construções incomuns de pedra a até 3 m; +2 em Avaliação e Ofício somente para itens de pedra ou metal.','O deslocamento não é reduzido por armadura média/pesada nem por carga média/pesada.'];
+    if(id==='elfo')rows=['Imunidade a efeitos mágicos de sono e +2 contra encantamentos.','Pode notar portas secretas ou escondidas ao passar a até 1,5 m.','Proficiência racial com espada longa, rapieira, arco longo e arco curto, inclusive compostos.'];
+    if(id==='gnomo')rows=['+2 contra ilusões; +1 na CD das ilusões conjuradas.','+1 nos ataques contra kobolds e goblinoides; +4 de esquiva na CA contra gigantes, sujeito à perda do bônus de Destreza.','Pode falar com mamíferos escavadores; com CAR 10 ou mais, 1/dia cada: luzes dançantes, som fantasma e prestidigitação (NC 1; CD 10 + modificador de CAR + círculo).','Martelo-gancho gnomo tratado como arma marcial.'];
+    if(id==='halfling')rows=['+1 em todos os testes de resistência; +2 adicional contra medo (bônus moral).','+1 nos ataques com armas arremessadas e fundas.','Tamanho Pequeno: +1 CA e ataques, +4 Esconder-se e capacidade de carga de 3/4.'];
+    if(id==='humano')rows=['1 talento adicional no 1º nível; +4 pontos de perícia no 1º nível e +1 por nível adicional.'];
+    if(id==='meio-elfo')rows=['Imunidade a efeitos mágicos de sono e +2 contra encantamentos.','Sangue élfico: conta como elfo para efeitos relacionados à raça.'];
+    if(id==='meio-orc')rows=['Visão no escuro 18 m em preto e branco.','Sangue orc: conta como orc para efeitos relacionados à raça.'];
+    if(!rows.length)return '';
+    return '<section class="dnd35-panel"><h2>Condições de aplicação racial</h2><ul class="dnd35-list">'+rows.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><p class="dnd35-note">Os bônus condicionais devem ser considerados somente quando o gatilho descrito ocorrer; não são bônus permanentes.</p></section>';
+  }
   function dnd35LanguageRules(state,attrs){
     var race=state.raca||{},lines=Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];
     var line=lines.find(function(x){return /idioma.*autom[aá]tico/i.test(String(x));})||'';
@@ -3649,7 +3662,7 @@ function dnd35LanguageNormalize(value){
       {title:'Dados pessoais',html:identitySummaryHtml},
       {title:'Combate',html:combatSummaryHtml},
       {title:'Habilidades de classe',html:initialClassFeaturesHtml||'<section class="dnd35-panel"><h2>Habilidades de classe</h2><p class="dnd35-note">Não há habilidades adicionais registradas para esta classe neste nível.</p></section>'},
-      {title:'Características raciais',html:'<section class="dnd35-panel"><h2>Características raciais</h2><ul class="dnd35-list">'+dnd35Lista(state.raca.habilidades_raciais)+'</ul></section>'},
+      {title:'Características raciais',html:'<section class="dnd35-panel"><h2>Características raciais</h2><ul class="dnd35-list">'+dnd35Lista(state.raca.habilidades_raciais)+'</ul></section>'+dnd35RaceMechanicsMarkup(state)},
       {title:'Proficiências',html:'<section class="dnd35-panel"><h2>Proficiências</h2><p class="dnd35-note">Armas</p><ul class="dnd35-list">'+dnd35Lista(profs.armas)+'</ul><p class="dnd35-note">Armaduras</p><ul class="dnd35-list">'+dnd35Lista(profs.armaduras)+'</ul><p class="dnd35-note">Escudos</p><ul class="dnd35-list">'+dnd35Lista(profs.escudos)+'</ul></section>'},
       {title:'Treino de perícias',html:'<section class="dnd35-panel"><h2>Treino · Perícias</h2><p class="dnd35-budget">'+reviewSkillView.spent+' / '+reviewSkillView.budget+' pontos de perícia</p><div class="dnd35-skill-list">'+reviewSkillView.html+'</div></section>'},
       {title:'Treino de talentos',html:'<section class="dnd35-panel"><h2>Treino · Talentos</h2><div class="dnd35-review-feats">'+(reviewFeatCards||'<p class="dnd35-note">Nenhum talento selecionado.</p>')+'</div></section>'}
