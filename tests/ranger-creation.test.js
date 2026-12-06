@@ -136,8 +136,8 @@ test("pacote Android inclui a página e o script de criação do Patrulheiro", (
 });
 
 test("todos os seletores estáticos do Patrulheiro existem no HTML", () => {
-  const ids = new Set([...htmlSource.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]));
-  const references = new Set([...source.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]));
+  const ids = new Set([...htmlSource.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  const references = new Set([...source.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(match => match[1]));
   const missing = [...references].filter(id => !ids.has(id));
   assert.deepEqual(missing, []);
 });
