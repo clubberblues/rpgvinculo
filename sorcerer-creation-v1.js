@@ -163,12 +163,10 @@ function renderReview(){
  const profGrid=reviewNode('div','sheet-card-grid');
  profGrid.append(reviewNode('article','sheet-detail-card','Armas: todas as armas simples.'),reviewNode('article','sheet-detail-card','Armaduras: nenhuma.'),reviewNode('article','sheet-detail-card','Escudos: nenhum. Armaduras podem causar falha de magia arcana quando a magia exige componente gestual.'));
  prof.append(profGrid);sheet.append(prof);
- const gear=reviewSection('Equipamentos iniciais','Pacote inicial do Feiticeiro, traje gratuito e dinheiro inicial.');
+ const gear=reviewSection('Riqueza inicial','O inventário começa vazio. O personagem recebe apenas o ouro determinado pela rolagem da classe.');
  const gearGrid=reviewNode('div','sheet-equipment-grid');
- const gearList=reviewNode('ul','sheet-equipment-list');
- sorcererStartingGear().forEach(item=>gearList.append(reviewNode('li','',item.name+' — '+item.detail)));
  const goldCard=reviewNode('div','sheet-gold');goldCard.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.goldRoll?equipment.gold+' po':'Não rolado'),reviewNode('span','',equipment.goldRoll?'Rolagem 3d4 × 10: '+equipment.goldRoll.dice.join(' + '):''));
- gearGrid.append(gearList,goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje: '+(equipment.outfit||'Traje de viajante')));sheet.append(gear);
+ gearGrid.append(goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje comum gratuito: '+(equipment.outfit||'Traje de viajante')+'. Nenhum kit inicial foi adicionado.'));sheet.append(gear);
  const footer=reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1');sheet.append(footer);
  root.append(sheet);
 }
