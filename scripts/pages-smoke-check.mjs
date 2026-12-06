@@ -8,6 +8,7 @@ const pages = [
   { path: "criacao-mago.html", title: "Vínculo · Criação do Mago" },
   { path: "criacao-feiticeiro.html", title: "Vínculo · Criação do Feiticeiro" },
   { path: "criacao-patrulheiro.html", title: "Vínculo · Criação do Patrulheiro" },
+  { path: "criacao-bardo.html", title: "Vínculo · Criação do Bardo" },
   { path: "lobby.html", title: "Vínculo · Entrar" },
   { path: "mesa.html", title: "Vínculo · Mesa" },
   { path: "dice.html", title: "Project-Swords RPG Dice Roller — 3D Physics Dice for D&D and Tabletop RPGs", language: "pt-BR" },
