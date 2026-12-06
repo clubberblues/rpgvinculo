@@ -4,6 +4,12 @@ on:
     paths:
       - "ficha.html"
       - "lobby.html"
+      - "race-rules.js"
+      - "character-creation-rules.js"
+      - "mage-creation-v2.js"
+      - "criacao-mago.html"
+      - "criacao-druida.html"
+      - "druid-creation-v1.js"
       - "criacao-druida.html"
       - "druid-creation-v1.js"
       - "criacao-druida.html"
@@ -15,6 +21,12 @@ on:
     paths:
       - "ficha.html"
       - "lobby.html"
+      - "race-rules.js"
+      - "character-creation-rules.js"
+      - "mage-creation-v2.js"
+      - "criacao-mago.html"
+      - "criacao-druida.html"
+      - "druid-creation-v1.js"
       - ".github/workflows/ficha-syntax-check.yml"
 
 jobs:
@@ -82,5 +94,9 @@ jobs:
               total += checked
           print(f"Syntax OK: {total} inline script block(s) across both pages.")
           PY
-      - name: Check standalone Druid creation script
-        run: node --check druid-creation-v1.js
+      - name: Check standalone creation and racial rules scripts
+        run: |
+          node --check race-rules.js
+          node --check character-creation-rules.js
+          node --check mage-creation-v2.js
+          node --check druid-creation-v1.js
