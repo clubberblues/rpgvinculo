@@ -364,6 +364,23 @@ body.feat-detail-open{overflow:hidden}
 @media(max-width:760px){.ranger-enemy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.ranger-enemy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.ranger-spell-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.ranger-spell-status{color:#c9b991;font-size:12px}
+.ranger-spell-toolbar input{width:min(360px,100%);padding:11px 13px;border:1px solid #555044;border-radius:8px;background:#202220;color:#eee5d4}
+.ranger-spell-catalog{display:flex;flex-direction:column;gap:18px}
+.ranger-spell-level h4{margin:0 0 9px;color:#d8c397;font:600 14px 'Cinzel',serif}
+.ranger-spell-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ranger-spell-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:145px;padding:13px;text-align:left;border:1px solid #4b493f;border-radius:9px;background:#222522;color:#e9e0d1;cursor:pointer}
+.ranger-spell-card:hover,.ranger-spell-card:focus-visible{border-color:#c5a66c;outline:none}
+.ranger-spell-card small{color:#c5a66c;font-size:10px}
+.ranger-spell-card strong{font:600 13px 'Cinzel',serif;color:#f0e3c8}
+.ranger-spell-card span{font-size:11px;line-height:1.45;color:#c8c3b8}
+.ranger-spell-card em{margin-top:auto;color:#d4bd8b;font-size:10px;font-style:normal}
+.ranger-spell-detail-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:#e0d9ce;font-size:14px}
+@media(max-width:760px){.ranger-spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ranger-spell-toolbar{align-items:stretch;flex-direction:column}.ranger-spell-toolbar input{width:100%}.ranger-spell-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -424,9 +441,11 @@ body.feat-detail-open{overflow:hidden}
 </div>
     <div id="magic-stage" hidden>
       <section class="ranger-section">
-       <div class="ranger-topic-heading"><span class="ranger-topic-symbol">📖</span><div><h3 class="ranger-section-title">Conjuração do Patrulheiro</h3><p class="ranger-section-intro">O Patrulheiro começa a conjurar magias divinas preparadas a partir do 4º nível.</p></div></div>
-       <div class="known-spells-rules-note">No 1º nível, você ainda não possui espaços de magia e não escolhe nem prepara magias. Quando alcançar o 4º nível, poderá preparar magias da lista de Patrulheiro, usando Sabedoria. O nível de conjurador é metade do nível de Patrulheiro.</div>
+       <div class="ranger-topic-heading"><span class="ranger-topic-symbol">📖</span><div><h3 class="ranger-section-title">Magias do Patrulheiro</h3><p class="ranger-section-intro">Consulte o catálogo completo de magias da classe, com descrições e detalhes. A visualização é informativa e não libera o uso antecipado.</p></div></div>
+       <div class="known-spells-rules-note">No 1º nível, o Patrulheiro ainda não possui espaços de magia e não pode selecionar, preparar ou conjurar magias. A conjuração divina preparada começa no 4º nível, usa Sabedoria e tem nível de conjurador igual à metade do nível de Patrulheiro. Durante a campanha, a preparação será conduzida pela narrativa.</div>
       </section>
+      <div class="ranger-spell-toolbar"><div id="ranger-spell-status" class="ranger-spell-status">Carregando catálogo de magias…</div><input id="ranger-spell-search" type="search" placeholder="Buscar magia, escola ou descrição" aria-label="Buscar magias do Patrulheiro"></div>
+      <div id="ranger-spell-catalog" class="ranger-spell-catalog"></div>
     </div>
     <div id="equipment-stage" hidden>
       <section class="equipment-section">
@@ -448,11 +467,12 @@ body.feat-detail-open{overflow:hidden}
 </main>
 <div id="crop-modal" class="crop-modal" aria-hidden="true"><section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title"><h3 id="crop-title">Ajustar imagem do personagem</h3><p>Arraste a imagem para posicioná-la no quadrado e use o controle para aproximar ou afastar. O GIF mantém sua animação.</p><div id="crop-viewport" class="crop-viewport"><img id="crop-image" alt="Prévia do recorte"></div><label class="crop-zoom">Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label><div class="crop-actions"><button id="crop-cancel" type="button">Cancelar</button><button id="crop-save" class="crop-save" type="button">Salvar imagem</button></div></section></div>
 
+<div id="ranger-spell-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="ranger-spell-detail-title"><header class="feat-detail-head"><h2 id="ranger-spell-detail-title">Detalhes da magia</h2><button id="ranger-spell-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="ranger-spell-detail-content" class="feat-detail-content"></div></section></div>
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="ranger-creation-v1.js?v=20261206-04" defer></script>
+<script src="ranger-creation-v1.js?v=20261206-05" defer></script>
 </body>
 </html>
