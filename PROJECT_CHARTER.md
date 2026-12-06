@@ -54,3 +54,7 @@ Nenhuma mudança de escopo ou princípio desta Constituição será silenciosa. 
 ## Critério de sucesso
 
 Um jogador consegue criar um personagem completo conforme as regras de criação D&D 3.5, entender as escolhas, salvar, sair, retornar, consultar e editar a ficha inteira; registrar manualmente vários itens, armas e munições em espaços apropriados; e o Mestre consegue abrir a ficha certa ao clicar no token. Não é necessário automatizar a execução da sessão.
+
+## Independência entre raça e classe
+
+A raça é escolhida na primeira etapa e a classe em seguida, mas são escolhas independentes. Todas as sete raças básicas podem ser combinadas com qualquer uma das onze classes básicas do Livro do Jogador. A ficha deve compor as regras raciais com as regras da classe sem criar bloqueios de combinação. Requisitos e condições específicos de uma característica oficial continuam válidos para essa característica, mas não restringem a escolha geral de classe. Equipamentos e riqueza inicial continuam obedecendo aos pacotes e às regras de riqueza efetivamente aplicáveis no D&D 3.5; não se deve copiar um pacote específico de uma combinação para todas as demais.
