@@ -51,3 +51,17 @@ test('Bard has the correct initial wealth and non-lawful alignment restriction',
   assert.match(script, /O Bardo deve ter qualquer tendência que não seja Leal/);
   assert.match(html, /Rolar 3d4 × 10 po/);
 });
+
+test('Bard page contains every static DOM selector used by its script', () => {
+  const ids = [...script.matchAll(/getElementById\\('([^']+)'\\)/g)].map(match => match[1]);
+  const missing = [...new Set(ids)].filter(id => !html.includes('id="' + id + '"'));
+  assert.deepEqual(missing, []);
+});
+
+test('Bard spell-level parser reads Brd level rather than another class circle', async () => {
+  const vm = await import('node:vm');
+  const declaration = script.match(/function bardSpellLevel\\(spell\\)\\{[^}]+\\}/)?.[0];
+  assert.ok(declaration, 'bardSpellLevel declaration exists');
+  const values = vm.runInNewContext(declaration + '; ({zero:bardSpellLevel({nivel:"Brd 0, Sor/Wiz 0"}), first:bardSpellLevel({nivel:"Brd 1, Sor/Wiz 2"}), missing:bardSpellLevel({nivel:"Sor/Wiz 1"})})');
+  assert.deepEqual({ ...values }, { zero: 0, first: 1, missing: null });
+});
