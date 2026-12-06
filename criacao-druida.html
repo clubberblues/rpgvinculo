@@ -399,15 +399,14 @@ body.feat-detail-open{overflow:hidden}
     <div id="spellbook-stage" hidden><section class="wizard-section spellbook-topic"><div class="wizard-topic-heading"><span class="wizard-topic-symbol">🌿</span><div><h3 class="wizard-section-title">Magias divinas do Druida</h3><p class="wizard-section-intro">A lista completa da classe fica disponível para consulta. Druidas não usam grimório nem escolhem magias conhecidas permanentemente.</p></div></div><div class="spellbook-rules-note">A preparação acontece durante a campanha, conforme a narrativa. Esta etapa não consome espaços nem impõe limites de uso.</div><input id="spellbook-search" class="spellbook-search" type="search" placeholder="Buscar magia pelo nome ou descrição..." autocomplete="off"><div id="spellbook-status" class="spellbook-status" aria-live="polite">Carregando magias...</div><div id="spellbook-effects" class="spellbook-effects"></div><div id="spellbook-catalog" class="spellbook-catalog"></div></section></div>
     <div id="equipment-stage" hidden>
       <section class="equipment-section">
-        <div class="equipment-intro"><div><h3>Equipamentos iniciais do Druida</h3><p>Pacote oficial quando aplicável à raça; nos demais casos, riqueza inicial da classe.</p></div><span class="equipment-package-seal">PACOTE OFICIAL</span></div>
-        <div id="equipment-items" class="equipment-package-list" aria-label="Equipamentos do pacote inicial"></div>
+        <div class="equipment-intro"><div><h3>Inventário</h3><p>O inventário começa vazio. Você poderá registrar os equipamentos escolhidos depois.</p></div></div>
       </section>
       <section class="equipment-section">
         <div class="equipment-intro"><div><h3>Traje gratuito</h3><p>O livro garante um traje comum à escolha, sem custo.</p></div></div>
         <label class="equipment-field equipment-outfit-field"><span>Escolha um traje</span><select id="equipment-outfit"><option>Traje de artesão</option><option>Traje de artista</option><option>Traje de explorador</option><option>Traje de monge</option><option>Traje de camponês</option><option>Traje de estudioso</option><option>Traje de viajante</option></select></label>
       </section>
       <section class="equipment-section">
-        <div class="equipment-intro"><div><h3>Dinheiro inicial</h3><p>A riqueza inicial do Druida segue a regra oficial de pacote ou rolagem individual.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 3d6 po</button></div>
+        <div class="equipment-intro"><div><h3>Dinheiro inicial</h3><p>A riqueza inicial do Druida é determinada por 2d4 × 10 peças de ouro, independentemente da raça.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 2d4 × 10 PO</button></div>
         <div class="equipment-gold-result"><strong id="equipment-gold">Aguardando rolagem</strong><p id="equipment-gold-roll" class="equipment-roll-note">A rolagem será registrada na ficha.</p></div>
       </section>
       <p id="equipment-status" class="equipment-status" aria-live="polite">Os itens seguem o pacote inicial do Livro do Jogador 3.5.</p>
@@ -422,6 +421,6 @@ body.feat-detail-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="druid-creation-v1.js?v=19" defer></script>
+<script src="druid-creation-v1.js?v=wealth-roll-01" defer></script>
 </body>
 </html>
