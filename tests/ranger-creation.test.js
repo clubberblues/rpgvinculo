@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const source = readFileSync(new URL("../ranger-creation-v1.js", import.meta.url), "utf8");
+const mobilePrepSource = readFileSync(new URL("../scripts/prepare-mobile.mjs", import.meta.url), "utf8");
 
 function extractFunction(name) {
   const start = source.indexOf(`function ${name}(`);
@@ -126,4 +127,9 @@ test("salvamento mantém o detalhamento dos bônus de perícia", () => {
   assert.match(source, /bonus_tamanho:p\.sizeBonus/);
   assert.match(source, /bonus_sinergia:p\.synergy/);
   assert.match(source, /bonus_equipamento:p\.equipment/);
+});
+
+test("pacote Android inclui a página e o script de criação do Patrulheiro", () => {
+  assert.match(mobilePrepSource, /'criacao-patrulheiro\.html'/);
+  assert.match(mobilePrepSource, /'ranger-creation-v1\.js'/);
 });
