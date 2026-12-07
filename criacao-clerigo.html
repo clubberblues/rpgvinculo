@@ -378,7 +378,9 @@ body.feat-detail-open{overflow:hidden}
 .cleric-domain-spell-block{padding:14px 0;border-top:1px solid #333630}
 .cleric-domain-spell-block h4{margin:0 0 10px;color:#e9dfcb;font:600 14px 'Cinzel',serif}
 .cleric-domain-spell-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cleric-domain-spell-item{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;border:1px solid #303632;border-radius:7px;background:#1a1f1e;color:#e3e0d8;font-size:14px}
+.cleric-domain-spell-item{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;border:1px solid #303632;border-radius:7px;background:#1a1f1e;color:#e3e0d8;font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.cleric-domain-spell-item:hover,.cleric-domain-spell-item:focus-visible{border-color:var(--gold);background:#24251f;outline:none}
+.cleric-detail-actions{display:none!important}
 .cleric-domain-spell-item strong{font-weight:600}
 .cleric-domain-spell-level{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#302a1e;color:var(--gold2);font:700 10px 'Cinzel',serif}
 .cleric-domain-spells-note{margin:12px 0 0;padding-top:12px;border-top:1px solid #333630}
@@ -487,6 +489,6 @@ body.feat-detail-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="cleric-creation-v1.js?v=20261207-domains-ui3" defer></script>
+<script src="cleric-creation-v1.js?v=20261207-domains-ui4" defer></script>
 </body>
 </html>
