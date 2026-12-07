@@ -108,7 +108,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .monk-topic-heading .monk-section-intro{margin:0}
 .monk-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .school-banner,.monk-enemy-card{min-height:172px}
-.school-banner .monk-icon,.familiar-banner .monk-icon{height:72px;font-family:inherit;font-size:43px;line-height:1}
+.school-banner .monk-icon,
 .monk-prohibited-topic{margin-top:20px;padding:16px;border:1px solid #704e45;border-radius:9px;background:linear-gradient(145deg,#261b19,#1b1716)}
 .monk-prohibited-topic h4{margin:0 0 5px;color:#e2b19f;font:600 11px 'Cinzel',serif;letter-spacing:1.1px;text-transform:uppercase}
 .monk-prohibited-topic .monk-selection-summary{margin:10px 0;background:#241c19;border-color:#694b3e}
@@ -124,7 +124,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .monk-validation.is-valid{color:#b7d1a9;background:#1b291d}
 .monk-validation.is-pending{color:#dfb4a5;background:#2a1c19}
 @media(max-width:760px){.monk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.monk-school-topic,.monk-familiar-topic{padding:13px}.monk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.familiar-banner{min-height:150px}.monk-summary-split{grid-template-columns:1fr}.monk-topic-symbol{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:480px){.monk-school-topic,.monk-familiar-topic{padding:13px}.monk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.monk-summary-split{grid-template-columns:1fr}.monk-topic-symbol{width:36px;height:36px;flex-basis:36px}}
 
 
 
@@ -144,25 +144,25 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .magic-card small{font-size:11px;color:#c3ad83}
 .magic-card span:not(.magic-card-icon){font-size:12px;line-height:1.45}
 .magic-card-mark{margin-top:auto;padding-top:4px;color:#cbb47f;font-size:11px!important;font-weight:700}
-.monk-spell-card{min-height:148px;gap:6px;padding:12px}
-.monk-spell-card .magic-card-icon{font-size:21px}
-.monk-spell-card .magic-card-summary{display:-webkit-box;max-height:3.9em;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:11px;line-height:1.3;color:#d2cabb}
-.monk-spell-card .magic-card-mark{font-size:10px!important}
-.monk-spell-card.is-locked{opacity:.76}
-@media(max-width:460px){.monk-spell-card{min-height:136px;padding:11px}}
-.spell-detail-meta{color:#c9ac72!important;font:600 11px 'Cinzel',serif!important;letter-spacing:.7px}
-.spell-specialization-note{margin-top:15px;padding:10px 12px;border-left:3px solid #c2a26a;background:#292418;color:#ead6a9!important}
+
+
+
+
+
+@media(max-width:460px){}
+
+
 @media(max-width:760px){.magic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.magic-topic{padding:13px}.magic-grid{grid-template-columns:1fr}.magic-card{min-height:145px}}
 
 
-.familiar-conditions{margin:0 0 18px;padding:15px 17px;border:1px solid #4b5a53;border-radius:9px;background:linear-gradient(145deg,#1b2521,#151a19);color:#d8e1d8}
-.familiar-conditions h3{margin:0 0 10px;color:#d5c08e;font:600 12px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}
-.familiar-condition-toggle{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px;line-height:1.4}
-.familiar-condition-toggle input{accent-color:#b99a63;width:17px;height:17px}
-.familiar-condition-light{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
-.familiar-condition-light select{min-height:36px;padding:6px 10px;border:1px solid #5d5b4b;border-radius:6px;background:#101615;color:#eee4d2}
-.familiar-conditions p{margin:10px 0 0;color:#aaa99d;font-size:12px;line-height:1.5}
+
+
+
+
+
+
+
 
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
 .skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
@@ -332,11 +332,11 @@ body.feat-detail-open{overflow:hidden}
 .sheet-detail-card p{font-size:10px;line-height:1.45;color:#c1bdb3;margin:5px 0 0}
 .sheet-detail-card small{display:block;color:#d3b778;margin-top:5px}
 .sheet-muted{font-size:10px;line-height:1.5;color:var(--sheet-muted);margin:8px 0 0}
-.sheet-spell-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.sheet-spell{display:flex;flex-direction:column;gap:3px;padding:7px;background:#252622;border:1px solid #48443a;border-radius:6px;min-width:0}
-.sheet-spell small{font-size:8px;letter-spacing:.1em;color:#c7a96c}
-.sheet-spell strong{font:600 11px 'Cinzel',serif;color:#eee4d1;overflow-wrap:anywhere}
-.sheet-spell span{font-size:9px;color:#a9a69e}
+
+
+
+
+
 .sheet-equipment-grid{display:grid;grid-template-columns:1fr minmax(130px,22%);gap:12px}
 .sheet-equipment-list{columns:2;margin:0;padding-left:17px;color:#d7d1c5;font-size:10px;line-height:1.8}
 .sheet-gold{display:flex;flex-direction:column;justify-content:center;padding:10px;border:1px solid #5a513e;background:#29271f;border-radius:7px}
@@ -344,42 +344,42 @@ body.feat-detail-open{overflow:hidden}
 .sheet-gold strong{font:700 25px 'Cinzel',serif;color:#f1d99e}
 .sheet-gold span{font-size:9px;color:#b8b0a1}
 .sheet-footer{text-align:right;color:#88867f;font-size:8px;letter-spacing:.14em;padding-top:3px}
-@media(max-width:760px){.sheet-hero{grid-template-columns:110px 1fr;min-height:160px}.sheet-portrait-frame{min-height:0}.sheet-identity-meta{grid-template-columns:1fr}.sheet-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet-attribute-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-card-grid{grid-template-columns:1fr}.sheet-spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-equipment-grid{grid-template-columns:1fr}.sheet-equipment-list{columns:2}}
+@media(max-width:760px){.sheet-hero{grid-template-columns:110px 1fr;min-height:160px}.sheet-portrait-frame{min-height:0}.sheet-identity-meta{grid-template-columns:1fr}.sheet-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet-attribute-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-card-grid{grid-template-columns:1fr}.sheet-equipment-grid{grid-template-columns:1fr}.sheet-equipment-list{columns:2}}
 @media(max-width:420px){.sheet-hero{grid-template-columns:88px 1fr}.sheet-portrait-frame{min-height:0}.sheet-identity h2{font-size:23px}.sheet-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-skill-grid{grid-template-columns:1fr}.sheet-equipment-list{columns:1}}
 .sheet-save-area{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1240px;margin:14px auto 0;padding:12px 2px}.sheet-save-area p{font-size:12px;color:#d2c7b2;margin:0;line-height:1.5;flex:1}.sheet-save-button{border:1px solid #b99b5b;border-radius:7px;background:linear-gradient(135deg,#9b804d,#6d5732);color:#fff4dd;font:600 13px 'Cinzel',serif;padding:12px 20px;cursor:pointer}.sheet-save-button:disabled{opacity:.65;cursor:wait}.sheet-save-button{min-width:190px;min-height:44px;position:relative;z-index:2}.sheet-save-area{position:relative;z-index:2}@media(max-width:600px){.sheet-save-area{align-items:stretch;flex-direction:column}.sheet-save-button{width:100%}}
 
 
-.monk-spell-card{min-height:155px;gap:7px;padding:13px}
-.monk-spell-card .magic-card-icon{font-size:22px}
-.monk-spell-card .magic-card-summary{display:-webkit-box;max-height:4.2em;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:12px;line-height:1.4;color:#d2cabb}
-.monk-spell-card .magic-card-mark{font-size:10px!important}
-.monk-spell-card.is-selected{border-color:#d5b979;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
-@media(max-width:460px){.monk-spell-card{min-height:140px;padding:11px}}
-
-.monk-enemy-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.monk-enemy-grid .monk-banner{min-height:118px;padding:10px 8px 16px;gap:6px}
-.monk-enemy-grid .deity-banner-art{height:38px;font-size:27px}
-.monk-enemy-grid .deity-banner-name{font-size:11px}
-.monk-enemy-grid .deity-banner-meta{font-size:10px;line-height:1.25}
-@media(max-width:760px){.monk-enemy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.monk-enemy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
-.monk-spell-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
-.monk-spell-status{color:#c9b991;font-size:12px}
 
-.monk-spell-catalog{display:flex;flex-direction:column;gap:18px}
-.monk-spell-level h4{margin:0 0 9px;color:#d8c397;font:600 14px 'Cinzel',serif}
-.monk-spell-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.monk-spell-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:145px;padding:13px;text-align:left;border:1px solid #4b493f;border-radius:9px;background:#222522;color:#e9e0d1;cursor:pointer}
-.monk-spell-card:hover,.monk-spell-card:focus-visible{border-color:#c5a66c;outline:none}
-.monk-spell-card small{color:#c5a66c;font-size:10px}
-.monk-spell-card strong{font:600 13px 'Cinzel',serif;color:#f0e3c8}
-.monk-spell-card span{font-size:11px;line-height:1.45;color:#c8c3b8}
-.monk-spell-card em{margin-top:auto;color:#d4bd8b;font-size:10px;font-style:normal}
-.monk-spell-detail-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:#e0d9ce;font-size:14px}
-@media(max-width:760px){.monk-spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.monk-spell-toolbar{align-items:stretch;flex-direction:column}.monk-spell-toolbar input{width:100%}.monk-spell-grid{grid-template-columns:1fr}}
+
+
+@media(max-width:460px){}
+
+
+
+
+
+
+@media(max-width:760px){}
+@media(max-width:480px){}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:760px){}
+@media(max-width:480px){}
 
 .monk-bonus-search{display:grid;gap:7px;margin:14px 0 18px}.monk-bonus-search label{font-size:12px;color:#c7bda9;letter-spacing:.04em}.monk-bonus-search input{width:min(420px,100%);padding:11px 13px;border:1px solid #555044;border-radius:8px;background:#202220;color:#eee5d4}.monk-selection-summary{margin:14px 0;padding:12px 14px;border:1px solid #514735;border-radius:8px;color:#e7d7b8;background:#171614;font-size:13px}
 </style>
@@ -419,7 +419,7 @@ body.feat-detail-open{overflow:hidden}
       </div>
       <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
       <div class="skill-table-wrap"><div id="skills-grid"></div></div>
-      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos inclui apenas bônus de talentos selecionados. Bônus de Inimigo Predileto são situacionais e só se aplicam contra o tipo de criatura escolhido; eles não são somados permanentemente às perícias. (a até 1 milha). Falcão exige luz forte e coruja exige sombras.</p>
+      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos inclui apenas bônus de talentos selecionados.</p>
       <section class="skill-specializations">
         <div class="skill-specialization-block">
           <div class="skill-specialization-head"><div><h3>Ofício</h3><p>Cada atividade artesanal é uma especialização independente.</p></div></div>
@@ -468,7 +468,7 @@ body.feat-detail-open{overflow:hidden}
 </main>
 <div id="crop-modal" class="crop-modal" aria-hidden="true"><section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title"><h3 id="crop-title">Ajustar imagem do personagem</h3><p>Arraste a imagem para posicioná-la no quadrado e use o controle para aproximar ou afastar. O GIF mantém sua animação.</p><div id="crop-viewport" class="crop-viewport"><img id="crop-image" alt="Prévia do recorte"></div><label class="crop-zoom">Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label><div class="crop-actions"><button id="crop-cancel" type="button">Cancelar</button><button id="crop-save" class="crop-save" type="button">Salvar imagem</button></div></section></div>
 
-<div id="monk-spell-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="monk-spell-detail-title"><header class="feat-detail-head"><h2 id="monk-spell-detail-title">Detalhes da magia</h2><button id="monk-spell-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="monk-spell-detail-content" class="feat-detail-content"></div></section></div>
+
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
