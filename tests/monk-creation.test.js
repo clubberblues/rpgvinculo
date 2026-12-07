@@ -31,7 +31,7 @@ test('Monge recebe Ataque Desarmado Aprimorado e escolhe apenas um talento adici
  assert.match(script,/MONK_BONUS_FEAT_IDS=\['srd35_feat_improved_grapple','srd35_feat_stunning_fist'\]/);
  assert.match(script,/dispensa_pre_requisitos:true/);
  assert.match(html,/monk-bonus-feats-grid/);
- assert.match(html,/Escolha permitida ao Monge/);
+ assert.match(script,/Escolha permitida ao Monge no 1º nível/);
  assert.match(script,/monkBonusFeat\.id/);
 });
 
