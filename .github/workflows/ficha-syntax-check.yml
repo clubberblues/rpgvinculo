@@ -10,6 +10,8 @@ on:
       - "criacao-mago.html"
       - "criacao-feiticeiro.html"
       - "sorcerer-creation-v1.js"
+      - "criacao-clerigo.html"
+      - "cleric-creation-v1.js"
       - "criacao-druida.html"
       - "druid-creation-v1.js"
       - "criacao-druida.html"
@@ -105,3 +107,4 @@ jobs:
           node --check mage-creation-v2.js
           node --check druid-creation-v1.js
           node --check sorcerer-creation-v1.js
+          node --check cleric-creation-v1.js
