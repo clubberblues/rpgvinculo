@@ -235,6 +235,7 @@ function specialAbilityRequirementLabel(key){
 }
 function featEligibility(feat,parameterValue,selectionType){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
+ if(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===feat.id))reasons.push('Este talento é concedido automaticamente pela classe e não precisa ser escolhido.');
  const parameter=String(parameterValue||'').trim(),parameterKey=featParameterKey(parameter),abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
  Object.entries(abilityFields).forEach(([field,entry])=>{const [key,label]=entry;if(Number(req[field]||0)>Number(abilities[key]&&abilities[key].final||0))reasons.push(label+' '+req[field]);});
  const currentBab=klass&&klass.class_key==='monk'?0:0,currentCasterLevel=0;const repeatable=req.repeatable===true||String(req.repeatable||'').toLowerCase()==='true';if(feat.id===MONK_AUTO_FEAT_ID)reasons.push('Ataque Desarmado Aprimorado já é recebido automaticamente pela classe.');if(monkBonusFeat.id===feat.id&&(!repeatable||(parameter&&featParameterKey(monkBonusFeat.parameter)===parameterKey)))reasons.push('Este talento já foi escolhido como talento adicional de Monge.');
