@@ -414,6 +414,13 @@ body.feat-detail-open{overflow:hidden}
 .paladin-spell-card span,.ranger-spell-card span{line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:640px){.sheet-stat-grid,.sheet-card-grid,.paladin-spell-grid,.ranger-spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.sheet-detail-card{padding:11px!important}}
 </style>
+<style id="paladin-spell-detail-layout">
+.paladin-spell-detail-body{display:flex;flex-direction:column;gap:14px;line-height:1.65}
+.paladin-spell-detail-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.paladin-spell-detail-field{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid rgba(190,180,155,.2);border-radius:8px;background:rgba(255,255,255,.025)}
+.paladin-spell-detail-field small{opacity:.72}.paladin-spell-detail-field strong{line-height:1.45}
+.paladin-spell-detail-prose{display:flex;flex-direction:column;gap:10px}.paladin-spell-detail-prose p{margin:0;line-height:1.7}.paladin-spell-detail-prose ul{margin:0;padding-left:22px}
+</style>
 </head>
 <body>
 <main class="creation-shell">
@@ -505,6 +512,6 @@ body.feat-detail-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=34bb631"></script>
-<script src="paladin-creation-v1.js?v=20261207-ficha-texto-scroll-talentos-04" defer></script>
+<script src="paladin-creation-v1.js?v=20261207-layout-feat-scroll-05" defer></script>
 </body>
 </html>
