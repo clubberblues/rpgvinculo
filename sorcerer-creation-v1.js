@@ -295,7 +295,16 @@ function spellSchoolId(spell){
  const found=mappings.find(([prefix])=>raw.startsWith(prefix));return found?found[1]:null;
 }
 function spellSchoolIcon(id){return id==='universal'?'✨':(sorcererSchool(id)?.icon||'🔮');}
-function availableSorcererSpells(){return spellCatalog.filter(spell=>{const circle=Number(spell.circulo);return Number.isInteger(circle)&&(circle===0||circle===1);});}
+function uniqueSpellCatalog(list){
+ const map=new Map();
+ (Array.isArray(list)?list:[]).forEach(spell=>{
+  const name=normalizeSkillName(spell.nome_pt||spell.nome||''),circle=Number.isFinite(Number(spell.circulo))?Number(spell.circulo):String(spell.nivel||'');
+  const key=name+'|'+circle,old=map.get(key),score=item=>(String(item.descricao_pt||'').length)+(item.nivel?10000:0)+(item.escola?100:0);
+  if(!old||score(spell)>score(old))map.set(key,spell);
+ });
+ return [...map.values()].sort((a,b)=>(Number(a.circulo)||0)-(Number(b.circulo)||0)||String(a.nome_pt||'').localeCompare(String(b.nome_pt||''),'pt-BR'));
+}
+function availableSorcererSpells(){spellCatalog=uniqueSpellCatalog(spellCatalog);return spellCatalog.filter(spell=>{const circle=Number(spell.circulo);return Number.isInteger(circle)&&(circle===0||circle===1);});}
 
 function pruneKnownSpellSelections(){const allowed=new Set(availableSorcererSpells().map(spell=>spell.id));knownSpellSelections=knownSpellSelections.filter(id=>allowed.has(id));}
 
