@@ -79,7 +79,34 @@ function render(){
 }
 function feetToMeters(value){const match=String(value||'').match(/([\d½¼¾]+)\s*p[eé]/i);if(!match)return String(value||'—');const token=match[1];const fractions={'½':0.5,'¼':0.25,'¾':0.75};let feet=0;if(token.includes('½'))feet=Number(token.replace('½',''))+0.5;else if(token.includes('¼'))feet=Number(token.replace('¼',''))+0.25;else if(token.includes('¾'))feet=Number(token.replace('¾',''))+0.75;else feet=Number(token);const meters=feet*0.3048;return meters.toLocaleString('pt-BR',{maximumFractionDigits:2})+' m';}
 function carryingCapacityDescription(category){const descriptions={fine:['Muito reduzida','1/8 da capacidade padrão para a mesma Força'],diminutive:['Bastante reduzida','1/4 da capacidade padrão para a mesma Força'],tiny:['Reduzida','Metade da capacidade padrão para a mesma Força'],small:['Ligeiramente reduzida','3/4 da capacidade padrão para a mesma Força'],medium:['Padrão','Segue a tabela normal de carga conforme a Força'],large:['Ampliada','O dobro da capacidade padrão para a mesma Força'],huge:['Muito ampliada','4 vezes a capacidade padrão para a mesma Força'],gargantuan:['Extremamente ampliada','8 vezes a capacidade padrão para a mesma Força'],colossal:['Extremamente ampliada','16 vezes a capacidade padrão para a mesma Força']};return descriptions[category]||['Padrão','Segue a tabela normal de carga conforme a Força'];}
-function renderDerivedResults(calc){const root=document.getElementById('derived-results');if(!root)return;root.replaceChildren();const a=calc.abilities,size=rules.sizeEffects(race.tamanho),age=ageInfo(),hp=Math.max(1,6+a.CON.modifier),ca=10+a.DES.modifier+size.ac;const groups=[['Defesa e combate',[['Pontos de vida',hp+' PV','Dado de Vida d6'],['Classe de Armadura',ca,'10 + Destreza + porte (armadura é registrada à parte)'],['Iniciativa',modifierLabel(a.DES.modifier),'Destreza'],['Ataque base','+0','Progressão média'],['Agarrar',modifierLabel(a.FOR.modifier+size.grapple),'Força + porte'],['Ataque Furtivo','+1d6','Dano adicional situacional, não somado a todo ataque']]],['Resistências',[['Fortitude',modifierLabel(a.CON.modifier+racialSaveBonus('fortitude')),'Bônus base +0'],['Reflexos',modifierLabel(2+a.DES.modifier+racialSaveBonus('reflexos')),'Bônus base +2'],['Vontade',modifierLabel(a.SAB.modifier+racialSaveBonus('vontade')),'Bônus base +0']],['Classe',[['Ataque Furtivo','+1d6','Alvo sem bônus de Destreza na CA ou flanqueado'],['Encontrar Armadilhas','Habilidade de classe','Armadilhas com CD acima de 20 e armadilhas mágicas']]],['Características raciais',[['Faixa etária',age?age.category:'—',age?age.age+' anos':''],['Porte',size.label,''],['Deslocamento',String(race.deslocamento||'—')+' m','']]]];groups.forEach(([title,items])=>{const section=reviewSection(title,''),grid=reviewNode('div','derived-grid');items.forEach(([label,value,detail])=>{const card=reviewNode('article','derived-card');card.append(reviewNode('small','',label),reviewNode('strong','',value),reviewNode('span','',detail));grid.append(card);});section.append(grid);root.append(section);});}
+function renderDerivedResults(calc){
+ const root=document.getElementById('derived-results');if(!root)return;root.replaceChildren();const a=calc.abilities,size=rules.sizeEffects(race.tamanho),age=ageInfo(),hp=Math.max(1,6+a.CON.modifier),ca=10+a.DES.modifier+size.ac;
+ const groups=[
+  ['Defesa e combate',[
+   ['Pontos de vida',hp+' PV','Dado de Vida d6'],
+   ['Classe de Armadura',ca,'10 + Destreza + porte; armadura é registrada à parte'],
+   ['Iniciativa',modifierLabel(a.DES.modifier),'Destreza'],
+   ['Ataque base','+0','Progressão média'],
+   ['Agarrar',modifierLabel(a.FOR.modifier+size.grapple),'Força + porte'],
+   ['Ataque Furtivo','+1d6','Dano adicional situacional; não se soma a todo ataque']
+  ]],
+  ['Resistências',[
+   ['Fortitude',modifierLabel(a.CON.modifier+racialSaveBonus('fortitude')),'Bônus base +0'],
+   ['Reflexos',modifierLabel(2+a.DES.modifier+racialSaveBonus('reflexos')),'Bônus base +2'],
+   ['Vontade',modifierLabel(a.SAB.modifier+racialSaveBonus('vontade')),'Bônus base +0']
+  ]],
+  ['Características de classe',[
+   ['Ataque Furtivo','+1d6','Alvo sem bônus de Destreza na CA ou flanqueado'],
+   ['Encontrar Armadilhas','Habilidade de classe','Armadilhas com CD acima de 20 e armadilhas mágicas']
+  ]],
+  ['Características raciais',[
+   ['Faixa etária',age?age.category:'—',age?age.age+' anos':''],
+   ['Porte',size.label,''],
+   ['Deslocamento',String(race.deslocamento||'—')+' m','']
+  ]]
+ ];
+ groups.forEach(([title,items])=>{const section=reviewSection(title,''),grid=reviewNode('div','derived-grid');items.forEach(([label,value,detail])=>{const card=reviewNode('article','derived-card');card.append(reviewNode('small','',label),reviewNode('strong','',value),reviewNode('span','',detail));grid.append(card);});section.append(grid);root.append(section);});
+}
 
 function nextCost(key){const next=base[key]+1;return next<=18?rules.pointBuyCost(next)-rules.pointBuyCost(base[key]):Infinity;}
 function change(key,delta){confirmed=false;clearError();const next=base[key]+delta;if(next<8||next>18)return;const candidate={...base,[key]:next};const calc=rules.calculateAbilityDistribution(candidate,race.ajustes_atributos||{});if(!calc.valid){showError(calc.errors.join(' '));return;}base=candidate;saveDraft();render();}
