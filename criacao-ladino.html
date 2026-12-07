@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<title>Vínculo · Criação do Ladino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0e;--panel:#151719;--panel2:#1b1e20;--line:#34383a;--gold:#c4a46a;--gold2:#e1c58d;--text:#eee9df;--muted:#a7a39a;--good:#a8c39b;--bad:#d78b7f}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#242321 0,#111315 45%,var(--bg) 82%);color:var(--text);font-family:'EB Garamond',Georgia,serif}
+body{min-height:100vh;padding:clamp(16px,3vw,38px)}button{font:inherit}
+.creation-shell{width:min(1080px,100%);margin:0 auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px;color:var(--muted);font:600 10px 'Cinzel',serif;letter-spacing:1.8px;text-transform:uppercase}
+.brand{color:var(--gold2);font-size:12px}.context{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.context span{border:1px solid #484238;background:#171716;padding:6px 10px;border-radius:999px;color:#d8c9a8;letter-spacing:.7px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:end;margin-bottom:25px}
+.eyebrow{font:600 10px 'Cinzel',serif;letter-spacing:2.2px;color:var(--gold);text-transform:uppercase;margin-bottom:9px}
+h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:1.12;margin:0;color:#f3eee4}
+.intro{font-size:18px;line-height:1.35;color:#bdb8ad;max-width:680px;margin:12px 0 0}
+.progress-wrap{align-self:center}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font:10px 'Cinzel',serif;letter-spacing:1px;margin-bottom:9px}.progress-track{height:3px;background:#333638;border-radius:8px;overflow:hidden}.progress-fill{height:100%;width:18%;background:linear-gradient(90deg,#9d7e49,var(--gold2));transition:width .25s}
+.stage-line{display:flex;gap:8px;align-items:center;margin:0 0 22px;color:#8f8c84;font:10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}.stage-line .active{color:var(--gold2)}.stage-line .dot{width:5px;height:5px;border-radius:50%;background:#5e5b54}.stage-line .dot.active{background:var(--gold2);box-shadow:0 0 10px #c4a46a88}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(27,30,32,.97),rgba(17,19,20,.98));box-shadow:0 20px 55px #0006;border-radius:12px;padding:clamp(18px,3vw,30px)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.panel-head h2{font:600 19px 'Cinzel',serif;margin:0 0 5px;color:#eee8dc}.panel-head p{margin:0;color:var(--muted);font-size:16px;line-height:1.3}
+.budget{min-width:150px;padding:10px 13px;border:1px solid #554a36;background:#201d17;border-radius:8px;text-align:right}.budget strong{display:block;font:700 22px 'Cinzel',serif;color:var(--gold2);font-variant-numeric:tabular-nums}.budget span{font:9px 'Cinzel',serif;color:#b9aa8b;letter-spacing:1px}
+.budget-meter{height:4px;margin-top:9px;background:#3a352b;border-radius:8px;overflow:hidden}.budget-meter span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.attribute-table-wrap{overflow-x:auto;border:1px solid #3a3d3e;border-radius:9px;background:#171a1b}
+.attribute-table{width:100%;border-collapse:collapse;min-width:610px;font-variant-numeric:tabular-nums}
+.attribute-table th{padding:13px 14px;text-align:left;background:#202426;color:#bca77d;font:600 10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #454238;white-space:nowrap}
+.attribute-table td{padding:11px 14px;border-bottom:1px solid #303536;color:#ddd7cb;font-size:16px;vertical-align:middle}
+.attribute-table tr:last-child td{border-bottom:0}.attribute-table tbody tr:hover{background:#1d2223}
+.attribute-table .attribute-name{font:600 12px 'Cinzel',serif;letter-spacing:.8px;color:#e5ddcf;text-transform:uppercase}
+.attribute-table .racial{color:#c9b17f;font-size:14px;white-space:nowrap}.attribute-table .final-value{font:700 19px 'Cinzel',serif;color:#f2eee5}.attribute-table .modifier{font:700 17px 'Cinzel',serif;color:var(--gold2)}
+.attribute-control{display:flex;align-items:center;gap:9px}.adjust{width:29px;height:29px;flex:0 0 29px;border:1px solid #55534b;border-radius:6px;background:#292b2b;color:#e9dfca;font:500 19px Georgia;cursor:pointer;transition:.15s}.adjust:hover:not(:disabled){border-color:var(--gold);background:#39352c;color:#fff}.adjust:disabled{opacity:.3;cursor:not-allowed}
+.base-value{min-width:24px;text-align:center;font:700 18px 'Cinzel',serif;color:#f2eee5}.cost{color:#aaa69c;font:13px 'Cinzel',serif;white-space:nowrap}
+.helper{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:17px;padding:12px 14px;border:1px solid #34383a;border-radius:8px;background:#131617;color:#aaa69d;font-size:15px;line-height:1.3}.helper strong{color:#e2d6bd;font-weight:600}
+.panel-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.draft-status{font-size:13px;color:#85877f}.primary,.secondary{min-height:43px;padding:10px 17px;border-radius:7px;cursor:pointer;font:600 10px 'Cinzel',serif;letter-spacing:1.1px;text-transform:uppercase;transition:.16s}
+.primary{border:1px solid #b18e55;background:linear-gradient(180deg,#d0b277,#a98952);color:#171512}.primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.primary:disabled{opacity:.35;cursor:not-allowed}
+.secondary{border:1px solid #55534b;background:#202324;color:#d9d2c5}.secondary:hover{border-color:var(--gold);color:#fff}
+.error{display:none;margin:0 0 15px;padding:11px 13px;border:1px solid #70443e;background:#291a18;color:#e6a49a;border-radius:7px;font-size:15px}.error.show{display:block}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.review-item{padding:13px;border:1px solid #383d3d;border-radius:8px;background:#191d1e}.review-item span{display:block;color:#9c9b92;font-size:12px}.review-item strong{display:block;margin-top:5px;color:#e8ddc7;font:600 20px 'Cinzel',serif}.review-note{margin-top:16px;padding:13px;border-left:2px solid var(--gold);background:#1c1c19;color:#bcb6a8;font-size:15px;line-height:1.4}
+.journey-art{width:min(100%,1180px);height:clamp(130px,18vw,220px);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;overflow:visible;pointer-events:none;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}.journey-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);mask-composite:intersect;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.loading{display:none}.loading:not([hidden]){display:block;margin:0 auto 15px;padding:14px 16px;max-width:1080px;border:1px solid #70443e;border-radius:8px;background:#291a18;color:#f0b2a7;font:16px 'EB Garamond',Georgia,serif;line-height:1.45;white-space:pre-wrap}
+.identity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.identity-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.identity-field.wide{grid-column:1/-1}
+.identity-field label{font:600 10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase;color:#c9b98f}
+.identity-field input,.identity-field select,.identity-field textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #45494a;border-radius:7px;background:#111516;color:#eee9df;font:17px 'EB Garamond',Georgia,serif;outline:none}
+.identity-field textarea{min-height:82px;resize:vertical}
+.identity-field input:focus,.identity-field select:focus,.identity-field textarea:focus{border-color:#b18e55;box-shadow:0 0 0 2px #b18e5522}
+.identity-field input::placeholder,.identity-field textarea::placeholder{color:#777970}
+.identity-helper{margin-top:16px;padding:12px 14px;border:1px solid #34383a;border-radius:8px;background:#131617;color:#aaa69d;font-size:15px;line-height:1.4}
+.identity-helper strong{color:#e2d6bd}
+@media(max-width:560px){.identity-grid{grid-template-columns:1fr}.identity-field.wide{grid-column:auto}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.progress-wrap{max-width:240px}.attribute-table{min-width:570px}.panel-head{flex-direction:column}.budget{width:100%;text-align:left}.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){body{padding:14px}.topline{align-items:flex-start;flex-direction:column}.context{justify-content:flex-start}.attribute-table th,.attribute-table td{padding:10px 9px}.attribute-table{min-width:540px}.adjust{width:27px;height:27px;flex-basis:27px}.panel-actions{align-items:stretch;flex-direction:column-reverse}.panel-actions button{width:100%}.draft-status{text-align:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Catálogo de divindades no mesmo padrão de bandeiras do compêndio */
+.deity-section{margin-top:20px}
+.deity-section-title{font:600 10px 'Cinzel',serif;letter-spacing:1.4px;text-transform:uppercase;color:#c9b98f;margin-bottom:10px}
+.deity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.deity-banner{position:relative;min-width:0;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 9px 19px;border:1px solid #c2a66b99;border-radius:2px;overflow:hidden;cursor:pointer;color:#e9dcc0;background:linear-gradient(155deg,#30291f66,#11151955 72%);box-shadow:0 8px 22px #0003;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);transition:transform .2s,border-color .2s,box-shadow .2s}
+.deity-banner:before{content:"";position:absolute;inset:5px;border:1px solid #d5b97955;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);pointer-events:none}
+.deity-banner:hover{transform:translateY(-3px);border-color:#dfc17d}
+.deity-banner.is-selected{border-color:#f0d28e;box-shadow:0 0 0 1px #f1d18c55,0 0 18px #e7c06c66,0 10px 20px #0006}
+.deity-banner-art{width:100%;height:78px;display:grid;place-items:center;border-bottom:1px solid #c3a66b55;color:#d5b979;font:38px 'Cinzel',serif;text-shadow:0 0 18px #d5b97955}
+.deity-banner-name{font:700 12px 'Cinzel',serif;color:#f3e5c8;text-align:center;line-height:1.25}
+.deity-banner-meta{font-size:13px;color:#c9b98f;text-align:center}
+.deity-banner-mark{position:absolute;bottom:10px;color:#c9a969;font-size:11px;opacity:.55}
+.deity-banner.is-selected .deity-banner-mark{opacity:1}
+.deity-note{margin-top:10px;color:#aaa69d;font-size:14px;line-height:1.4}
+.portrait-section{margin:22px auto 0;width:min(100%,520px)}
+.portrait-heading{font:600 10px 'Cinzel',serif;letter-spacing:1.4px;text-transform:uppercase;color:#c9b98f;margin-bottom:10px;text-align:center}
+.portrait-tools{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.portrait-frame{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:transparent;border:1px dashed #8a744d;border-radius:4px;isolation:isolate}
+.portrait-frame.empty:before{content:"✧";position:absolute;inset:0;display:grid;place-items:center;color:#9a8358;font:64px 'Cinzel',serif;opacity:.55}
+.portrait-frame img{position:absolute;max-width:none;max-height:none;user-select:none;pointer-events:none}
+.portrait-empty-label{position:absolute;inset:auto 10px 18px;text-align:center;color:#aaa69d;font-size:14px;pointer-events:none}
+.portrait-frame:not(.empty) .portrait-empty-label{display:none}
+.portrait-help{text-align:center;color:#8f918b;font-size:13px;margin-top:8px}
+.crop-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:18px}
+.crop-modal.open{display:flex}
+.crop-dialog{width:min(100%,620px);max-height:94vh;overflow:auto;background:#15191a;border:1px solid #9a7b49;border-radius:8px;padding:18px;box-shadow:0 24px 70px #000b}
+.crop-dialog h3{font:700 17px 'Cinzel',serif;color:#e9dcc0;margin-bottom:8px}
+.crop-dialog p{color:#aaa69d;font-size:14px;margin-bottom:14px}
+.crop-viewport{position:relative;width:min(100%,480px);aspect-ratio:1/1;margin:0 auto 14px;overflow:hidden;background:transparent;border:1px solid #9a7b49;touch-action:none;cursor:grab}
+.crop-viewport:active{cursor:grabbing}
+.crop-viewport img{position:absolute;max-width:none;max-height:none;user-select:none;pointer-events:none}
+.crop-zoom{display:flex;align-items:center;gap:12px;max-width:480px;margin:0 auto 16px;color:#c9b98f;font-size:13px}
+.crop-zoom input{flex:1;accent-color:#c9a050}
+.crop-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.crop-actions button{min-height:40px;padding:8px 16px;border:1px solid #8a744d;border-radius:4px;background:#202526;color:#e9dcc0;cursor:pointer;font:600 11px 'Cinzel',serif}
+.crop-actions .crop-save{background:linear-gradient(180deg,#d4ad5a,#b89050);color:#111;border-color:#b89050}
+@media(max-width:620px){.deity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deity-banner{min-height:150px}.deity-banner-art{height:65px}.crop-dialog{padding:12px}}
+.rogue-section{margin-top:22px}.rogue-section-title{margin:0 0 7px;color:#d5c29b;font:600 11px 'Cinzel',serif;letter-spacing:1.3px;text-transform:uppercase}.rogue-section-intro{margin:0 0 13px;color:#aaa69d;font-size:14px;line-height:1.45}.rogue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rogue-banner{min-height:175px}.rogue-banner .deity-banner-meta{font-size:12px;line-height:1.35}.prohibited-banner{min-height:140px}.rogue-selection-summary{margin-top:18px;padding:13px 15px;border:1px solid #554a36;border-radius:8px;background:#201d17;color:#e1d1ae;font-size:14px;line-height:1.5}.rogue-detail-content h3{margin:18px 0 6px;color:#d6b978;font:600 12px 'Cinzel',serif}.rogue-detail-content p{margin:0 0 10px;color:#e0d9ce;font-size:16px;line-height:1.7}.rogue-detail-select{margin-top:18px;min-height:42px;padding:10px 18px;border:1px solid #b18e55;border-radius:7px;background:linear-gradient(180deg,#d0b277,#a98952);color:#171512;cursor:pointer;font:600 10px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}.rogue-detail-actions{display:flex;justify-content:flex-end;margin-top:12px}@media(max-width:760px){.rogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.rogue-grid{grid-template-columns:1fr}.rogue-banner{min-height:145px}}
+
+
+
+/* Características do Ladino: inimigo predileto e regras da classe */
+.rogue-school-topic,.rogue-enemy-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718);box-shadow:inset 0 1px #d2b47712,0 12px 28px #0003}
+.rogue-familiar-topic{margin-top:24px;border-color:#3c4a4b;background:linear-gradient(145deg,#182020,#131819)}
+.rogue-topic-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
+.rogue-topic-symbol{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #a88b5b88;border-radius:10px;background:#282319;color:#e3c78e;font-size:23px}
+.rogue-familiar-topic .rogue-topic-symbol{border-color:#6b929088;background:#1b2929}
+.rogue-topic-heading .rogue-section-title{margin:0 0 5px;font-size:13px}
+.rogue-topic-heading .rogue-section-intro{margin:0}
+.rogue-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.school-banner,.rogue-enemy-card{min-height:172px}
+.school-banner .rogue-icon,.familiar-banner .rogue-icon{height:72px;font-family:inherit;font-size:43px;line-height:1}
+.rogue-prohibited-topic{margin-top:20px;padding:16px;border:1px solid #704e45;border-radius:9px;background:linear-gradient(145deg,#261b19,#1b1716)}
+.rogue-prohibited-topic h4{margin:0 0 5px;color:#e2b19f;font:600 11px 'Cinzel',serif;letter-spacing:1.1px;text-transform:uppercase}
+.rogue-prohibited-topic .rogue-selection-summary{margin:10px 0;background:#241c19;border-color:#694b3e}
+.prohibited-banner{min-height:130px;border-color:#78554a;background:linear-gradient(155deg,#3a272355,#17181988 72%)}
+.prohibited-banner .rogue-icon{height:54px;font-size:32px}
+.prohibited-banner.is-unavailable{opacity:.35;filter:grayscale(1);cursor:not-allowed}
+.rogue-summary-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;padding:12px;background:#111516;border-color:#414747}
+.rogue-summary-part{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #514735;border-radius:8px;background:#1b1d1b}
+.rogue-summary-part strong{color:#c9b98f;font:600 9px 'Cinzel',serif;letter-spacing:1px}
+.rogue-summary-part span{color:#f0e5d0;font:600 15px 'Cinzel',serif}
+.rogue-summary-part small{color:#aaa69d;font-size:13px;line-height:1.4}
+.rogue-validation{grid-column:1/-1;margin:0;padding:8px 10px;border-radius:6px;font-size:13px}
+.rogue-validation.is-valid{color:#b7d1a9;background:#1b291d}
+.rogue-validation.is-pending{color:#dfb4a5;background:#2a1c19}
+@media(max-width:760px){.rogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rogue-school-topic,.rogue-familiar-topic{padding:13px}.rogue-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.school-banner,.familiar-banner{min-height:150px}.rogue-summary-split{grid-template-columns:1fr}.rogue-topic-symbol{width:36px;height:36px;flex-basis:36px}}
+
+
+/* Magias futuras do Ladino: conjuração a partir do 4º nível */
+.magic-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718)}
+.magic-rules-note{margin:12px 0;padding:12px 14px;border-left:3px solid #b69a66;border-radius:5px;background:#242117;color:#e0d4b7;font-size:13px;line-height:1.55}
+.magic-search{width:100%;min-height:44px;margin:14px 0 10px;padding:10px 13px;border:1px solid #514b3d;border-radius:7px;background:#111516;color:#f2eadc;font-size:15px}
+.magic-status{margin:8px 0;padding:11px 13px;border:1px solid #554a36;border-radius:7px;background:#211e18;color:#e8d7b5;font-size:14px}
+.magic-rules{margin:10px 0 18px;padding:11px 13px;border:1px solid #3d4b49;border-radius:7px;background:#17201f;color:#c7d8d1;font-size:13px;line-height:1.55}
+.magic-level-group{margin-top:22px}
+.magic-level-group h4{margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #5b4b31;color:#d9bf8a;font:600 12px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}
+.magic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.magic-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:175px;padding:14px;border:1px solid #514735;border-radius:9px;background:linear-gradient(155deg,#29271f,#171a1a);color:#e8e0d3;text-align:left;cursor:pointer;transition:border-color .16s,transform .16s}
+.magic-card:hover{border-color:#b79a63;transform:translateY(-2px)}
+.magic-card.is-selected{border-color:#bda16c;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
+.magic-card-icon{font-size:26px;line-height:1.1}
+.magic-card strong{font:600 13px 'Cinzel',serif;color:#f1e4c8}
+.magic-card small{font-size:11px;color:#c3ad83}
+.magic-card span:not(.magic-card-icon){font-size:12px;line-height:1.45}
+.magic-card-mark{margin-top:auto;padding-top:4px;color:#cbb47f;font-size:11px!important;font-weight:700}
+.rogue-spell-card{min-height:148px;gap:6px;padding:12px}
+.rogue-spell-card .magic-card-icon{font-size:21px}
+.rogue-spell-card .magic-card-summary{display:-webkit-box;max-height:3.9em;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:11px;line-height:1.3;color:#d2cabb}
+.rogue-spell-card .magic-card-mark{font-size:10px!important}
+.rogue-spell-card.is-locked{opacity:.76}
+@media(max-width:460px){.rogue-spell-card{min-height:136px;padding:11px}}
+.spell-detail-meta{color:#c9ac72!important;font:600 11px 'Cinzel',serif!important;letter-spacing:.7px}
+.spell-specialization-note{margin-top:15px;padding:10px 12px;border-left:3px solid #c2a26a;background:#292418;color:#ead6a9!important}
+@media(max-width:760px){.magic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.magic-topic{padding:13px}.magic-grid{grid-template-columns:1fr}.magic-card{min-height:145px}}
+
+
+.familiar-conditions{margin:0 0 18px;padding:15px 17px;border:1px solid #4b5a53;border-radius:9px;background:linear-gradient(145deg,#1b2521,#151a19);color:#d8e1d8}
+.familiar-conditions h3{margin:0 0 10px;color:#d5c08e;font:600 12px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}
+.familiar-condition-toggle{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:13px;line-height:1.4}
+.familiar-condition-toggle input{accent-color:#b99a63;width:17px;height:17px}
+.familiar-condition-light{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
+.familiar-condition-light select{min-height:36px;padding:6px 10px;border:1px solid #5d5b4b;border-radius:6px;background:#101615;color:#eee4d2}
+.familiar-conditions p{margin:10px 0 0;color:#aaa99d;font-size:12px;line-height:1.5}
+
+.skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
+.skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
+.skill-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:34px}
+.skill-card-name{color:#e8dfce;font:600 11px 'Cinzel',serif;line-height:1.35;overflow-wrap:anywhere}
+.skill-card-attribute{flex:0 0 auto;color:#bda675;font:600 9px 'Cinzel',serif}
+.skill-card-meta{display:flex;gap:5px;flex-wrap:wrap;color:#92938b;font-size:10px}
+.skill-tag{padding:2px 5px;border:1px solid #45443d;border-radius:4px}
+.skill-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:auto}
+.skill-card-total{color:#eee4d0;font:600 17px 'Cinzel',serif}
+.skill-card-ranks{color:#aaa69d;font-size:11px}
+.skill-adjustments{display:flex;align-items:center;gap:5px}
+.skill-adjust{width:25px;height:25px;border:1px solid #55534b;border-radius:5px;background:#292b2b;color:#e9dfca;font:17px Georgia;cursor:pointer}
+.skill-adjust:disabled{opacity:.28;cursor:not-allowed}
+.skill-budget-line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px solid #554a36;background:#201d17;border-radius:8px;color:#b9aa8b;font-size:13px}
+.skill-budget-line strong{color:#e1c58d;font:700 18px 'Cinzel',serif}
+.skill-instruction{margin:12px 0;color:#aaa69d;font-size:14px;line-height:1.4}
+.skill-specializations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.skill-specialization-block{min-width:0;padding:14px;border:1px solid #383d3d;border-radius:8px;background:#171a1b}
+.skill-specialization-head h3{margin:0;color:#e5d7b9;font:600 13px 'Cinzel',serif}
+.skill-specialization-head p{margin:4px 0 10px;color:#999990;font-size:13px}
+.skill-specialization-add{display:flex;gap:7px}
+.skill-specialization-add input{min-width:0;flex:1;padding:9px 10px;border:1px solid #45494a;border-radius:6px;background:#111516;color:#eee9df;font:15px 'EB Garamond',Georgia,serif}
+.skill-specialization-add button{padding:8px 10px;min-height:36px}
+.specialization-list{display:grid;gap:8px;margin-top:10px}
+.specialization-list:empty{display:none}
+.skill-specialization-card{padding:9px;border:1px solid #34383a;border-radius:6px;background:#1c2020}
+.skill-specialization-card .skill-card-top{min-height:0}
+.skill-specialization-remove{border:0;background:transparent;color:#a98c7d;font-size:11px;cursor:pointer}
+.skill-footnote{margin-top:18px}
+@media(max-width:900px){.skills-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-specializations{grid-template-columns:1fr}}
+@media(max-width:360px){.skills-grid{grid-template-columns:1fr}}
+.derived-results{margin-top:26px;padding-top:22px;border-top:1px solid #41403a}.derived-heading{font:600 15px 'Cinzel',serif;color:#e9dfca;margin:0 0 5px}.derived-intro{margin:0 0 18px;color:#aaa69d;font-size:14px}.derived-group{margin-top:18px}.derived-group h3{margin:0 0 9px;color:#c9b98f;font:600 10px 'Cinzel',serif;letter-spacing:1.3px;text-transform:uppercase}.derived-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.derived-item{min-width:0;padding:12px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819)}.derived-item span{display:block;color:#9c9b92;font-size:12px;line-height:1.25}.derived-item strong{display:block;margin-top:5px;color:#eee4d0;font:600 19px 'Cinzel',serif;font-variant-numeric:tabular-nums}.derived-item small{display:block;margin-top:4px;color:#8f918b;font-size:11px;line-height:1.25}@media(max-width:760px){.derived-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.derived-grid{grid-template-columns:1fr 1fr}.derived-item{padding:10px}.derived-item strong{font-size:17px}}
+
+/* Perícias em tabela com decomposição transparente dos modificadores */
+.skill-table-wrap{width:100%;overflow-x:auto;margin-top:15px;border:1px solid #454238;border-radius:8px;background:#131718}
+.skill-breakdown-table{width:100%;min-width:900px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.skill-breakdown-table th{padding:11px 10px;text-align:center;white-space:nowrap;background:#222523;border-bottom:1px solid #62543b;color:#c9b98f;font:600 9px 'Cinzel',serif;letter-spacing:.7px;text-transform:uppercase}
+.skill-breakdown-table th:first-child{text-align:left;min-width:190px}
+.skill-breakdown-table td{padding:9px 10px;text-align:center;border-bottom:1px solid #303638;color:#d9d3c7;font-size:14px;white-space:nowrap}
+.skill-breakdown-table tbody tr:last-child td{border-bottom:0}
+.skill-breakdown-table tbody tr:hover{background:#202323}
+.skill-breakdown-table .skill-name-cell{text-align:left;white-space:normal;min-width:190px}
+.skill-table-name{display:block;color:#e8dfce;font:600 11px 'Cinzel',serif;line-height:1.35}
+.skill-table-name.class-skill-glow{color:#f3d99b;text-shadow:0 0 4px #e5bd69,0 0 10px #d6a94b99,0 0 18px #c58e3c66}
+.skill-class-marker,.skill-cross-marker,.skill-trained-marker{display:inline-block;margin:5px 5px 0 0;padding:2px 5px;border-radius:3px;font:600 8px 'Cinzel',serif;letter-spacing:.45px}
+.skill-class-marker{color:#f0d18e;border:1px solid #b9955266;background:#6f542522;box-shadow:0 0 8px #d6ad5540}
+.skill-cross-marker{color:#92938b;border:1px solid #45494a}
+.skill-trained-marker{color:#d4b88a;border:1px solid #806c4a}
+.skill-rank-cell .skill-adjustments{justify-content:center;gap:6px}
+.skill-rank-cell .skill-adjust{width:23px;height:23px;flex:0 0 23px}
+.skill-rank-cell strong{min-width:22px;color:#f0e6d2;font:600 14px 'Cinzel',serif}
+.skill-number-cell{color:#d6d0c5!important}
+.skill-number-cell.is-zero{color:#777d7b!important}
+.skill-breakdown-table .skill-total-cell{color:#f2d69a;font:700 16px 'Cinzel',serif;background:#30291d66}
+.skill-table-legend{margin:9px 0 0;color:#aaa69d;font-size:13px;line-height:1.4}
+.specialization-table-wrap{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.skill-table-name.class-skill-glow{animation:classSkillShimmer 3.8s ease-in-out infinite alternate}@keyframes classSkillShimmer{from{text-shadow:0 0 3px #d5b05d66,0 0 7px #d5b05d33}to{text-shadow:0 0 5px #f0d18e,0 0 12px #d5a94caa,0 0 19px #c58e3c66}}}
+
+
+.talents-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 0 18px;padding:14px 16px;border:1px solid #393733;border-radius:12px;background:#1b1a18}
+.talents-summary>div{display:flex;flex-direction:column;gap:4px}.talents-summary strong{color:#f2e7d2}.talents-summary span{font-size:12px;color:#aaa397}
+.talents-summary input{width:min(360px,48%);padding:11px 13px;border:1px solid #514b40;border-radius:8px;background:#111;color:#f4eee3}
+.talents-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.feat-card{display:flex;flex-direction:column;gap:11px;min-width:0;padding:16px;border:1px solid #464138;border-radius:12px;background:linear-gradient(145deg,#24221e,#191817);transition:border-color .18s,background .18s}
+.feat-card.is-selected{border-color:#c8a45c;box-shadow:0 0 0 1px #c8a45c33 inset}.feat-card.is-locked{background:#191817}
+.feat-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.feat-card h3{margin:0;color:#f1e5cc;font-size:16px;line-height:1.3}
+.feat-status{flex:none;border-radius:20px;padding:4px 8px;font-size:10px;letter-spacing:.04em;text-transform:uppercase}.feat-status.available{color:#c7d4bc;background:#29352b}.feat-status.locked{color:#b4aca0;background:#302e2a}.feat-status.selected{color:#f1d99e;background:#4a3b20}
+.feat-description{margin:0;color:#d2ccc1;font-size:13px;line-height:1.55;white-space:pre-line;flex:1}
+.feat-requirements{margin:0;color:#aaa397;font-size:11px;line-height:1.45}
+.feat-parameter-label{display:flex;flex-direction:column;gap:6px;color:#cfc4b0;font-size:12px}.feat-parameter-input{width:100%;padding:9px 10px;border:1px solid #514b40;border-radius:7px;background:#111;color:#f4eee3}
+.feat-select-button{align-self:flex-start;padding:8px 13px;border:1px solid #9e8148;border-radius:7px;background:#3b301d;color:#f1dfb7;font-weight:600;cursor:pointer}.feat-select-button:disabled{opacity:.4;cursor:not-allowed}
+.talents-note{margin:16px 0 0;color:#aaa397;font-size:12px;line-height:1.5}
+@media(max-width:1050px){.talents-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.talents-grid{grid-template-columns:1fr}.talents-summary{align-items:stretch;flex-direction:column}.talents-summary input{width:100%}}
+
+
+/* Cartões de talentos compactos e leitura completa em sobreposição */
+.feat-card{cursor:pointer;min-height:245px;position:relative;outline:none}
+.feat-card:focus-visible{border-color:#d3b36e;box-shadow:0 0 0 2px #d3b36e55}
+.feat-card-prereq,.feat-card-benefit{margin:0;color:#aaa99f;font-size:12px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.feat-card-prereq strong,.feat-card-benefit strong{display:block;margin-bottom:4px;color:#d7c49d;font:600 10px 'Cinzel',serif;letter-spacing:.06em;text-transform:uppercase}
+.feat-card-benefit{color:#e0d8c9;-webkit-line-clamp:4}
+.feat-detail-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,7,8,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.feat-detail-modal.open{opacity:1;visibility:visible}
+.feat-detail-dialog{position:relative;width:min(760px,100%);max-height:min(82vh,900px);overflow:auto;padding:clamp(22px,4vw,38px);border:1px solid rgba(207,179,121,.38);border-radius:16px;background:rgba(24,26,26,.91);box-shadow:0 24px 90px #0009;color:#e8e0d2;transform:translateY(12px);transition:transform .2s}
+.feat-detail-modal.open .feat-detail-dialog{transform:translateY(0)}
+.feat-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:17px;border-bottom:1px solid #62543b}
+.feat-detail-head h2{margin:0;color:#f1dfba;font:600 clamp(21px,3vw,29px) 'Cinzel',serif;line-height:1.25}
+.feat-detail-close{flex:0 0 36px;width:36px;height:36px;border:1px solid #66583e;border-radius:50%;background:#282725;color:#eadfc9;font-size:22px;cursor:pointer}
+.feat-detail-content{padding-top:18px}
+.feat-detail-category{display:inline-flex;align-items:center;margin:0 0 18px;padding:6px 10px;border:1px solid #766342;border-radius:999px;background:#302b22;color:#e4c98e;font:600 10px 'Cinzel',serif;letter-spacing:.07em;text-transform:uppercase}
+.feat-detail-section{margin:0 0 20px}
+.feat-detail-section h3{margin:0 0 8px;color:#d6b978;font:600 13px 'Cinzel',serif;letter-spacing:.04em}
+.feat-detail-section p{margin:0 0 10px;color:#e0d9ce;font-size:16px;line-height:1.72;white-space:normal}
+.feat-detail-section ul{margin:7px 0 12px;padding-left:22px;color:#e0d9ce}
+.feat-detail-section li{padding:0 0 7px;font-size:15px;line-height:1.65}
+body.feat-detail-open{overflow:hidden}
+@media(max-width:650px){.feat-detail-modal{padding:12px}.feat-detail-dialog{max-height:88vh;padding:20px;border-radius:12px}.feat-detail-section p{font-size:15px}}
+
+
+.feat-detail-table-wrap{width:100%;overflow-x:auto;margin:12px 0 16px;border:1px solid #5a503d;border-radius:8px}
+.feat-detail-table{width:100%;border-collapse:collapse;min-width:420px;font-size:13px}
+.feat-detail-table th{padding:10px 12px;text-align:left;background:#302b22;color:#e4c98e;font:600 10px 'Cinzel',serif;letter-spacing:.04em}
+.feat-detail-table td{padding:9px 12px;border-top:1px solid #3d3c37;color:#e0d9ce;line-height:1.5;vertical-align:top}
+.feat-detail-table tbody tr:nth-child(even){background:#ffffff08}
+
+
+/* Etapa de equipamentos: pacote inicial fixo e rolagem oficial */
+.equipment-section{margin:20px 0;padding:20px;border:1px solid #403d36;border-radius:12px;background:linear-gradient(145deg,#211f1b,#191817)}
+.equipment-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.equipment-intro h3{margin:0 0 5px;color:#ead9b5;font:600 16px 'Cinzel',serif}
+.equipment-intro p{margin:0;color:#aaa397;font-size:13px;line-height:1.55}
+.equipment-package-seal{padding:7px 10px;border:1px solid #796342;border-radius:5px;color:#d9bd83;font:600 9px 'Cinzel',serif;letter-spacing:1px;white-space:nowrap}
+.equipment-package-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.equipment-package-item{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:12px;border:1px solid #393630;border-radius:8px;background:#171614}
+.equipment-package-number{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #6e5b3d;border-radius:50%;color:#d7b878;font:600 10px 'Cinzel',serif}
+.equipment-package-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.equipment-package-copy strong{color:#eee2c9;font:600 13px 'Cinzel',serif}
+.equipment-package-copy small{color:#aaa397;font-size:12px;line-height:1.4}
+.equipment-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#cfc4b0;font-size:12px}
+.equipment-field select{width:100%;max-width:420px;min-height:42px;padding:10px 11px;border:1px solid #514b40;border-radius:7px;background:#111;color:#f4eee3}
+.equipment-roll-note{margin:0;color:#c7b995;font-size:12px;line-height:1.55}
+.equipment-gold-result{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:13px 15px;border:1px solid #514735;border-radius:8px;background:#171614}
+.equipment-gold-result strong{color:#f0d69f;font:700 24px 'Cinzel',serif;font-variant-numeric:tabular-nums}
+.equipment-gold-result p{margin:0}
+.equipment-status{padding:13px 15px;border-left:2px solid #b99b5b;background:#211f1a;color:#c9bea9;font-size:12px;line-height:1.5}
+@media(max-width:760px){.equipment-intro{align-items:flex-start;flex-direction:column}.equipment-package-list{grid-template-columns:1fr}}
+
+/* Ficha final: composição única e compacta */
+.review-sheet-root{width:100%;max-width:1240px;margin:0 auto}
+.character-sheet-preview{--sheet-ink:#e9e4d9;--sheet-muted:#aaa79f;--sheet-line:#57534a;background:linear-gradient(145deg,#20211f,#151614 72%);border:1px solid #6b6558;border-radius:14px;padding:clamp(12px,2vw,24px);color:var(--sheet-ink);box-shadow:0 18px 50px #0007;display:grid;gap:13px}
+.sheet-hero{display:grid;grid-template-columns:minmax(150px,26%) 1fr;gap:14px;min-height:210px}
+.sheet-portrait{min-width:0;display:flex;flex-direction:column;gap:6px}
+.sheet-portrait-frame{height:auto;aspect-ratio:1/1;min-height:0;max-height:300px;position:relative;overflow:hidden;border:1px solid #716b5d;border-radius:9px;background:radial-gradient(ellipse at 50% 30%,#4a4b47,#191a18 75%);display:grid;place-items:center}
+.sheet-portrait-frame img{position:absolute;object-fit:cover;object-position:center;width:100%;height:100%}
+.sheet-portrait-frame.no-portrait{color:#bcb5a6;font:12px 'Cinzel',serif;letter-spacing:.08em;text-align:center;padding:12px}
+.sheet-portrait-caption,.sheet-kicker{font-size:9px;letter-spacing:.18em;color:#c5ae7d}
+.sheet-identity{min-width:0;border-bottom:1px solid var(--sheet-line);padding:6px 4px 14px;display:flex;flex-direction:column;justify-content:center}
+.sheet-identity h2{font:700 clamp(25px,4vw,42px) 'Cinzel',serif;margin:0 0 12px;color:#f0e8d8;overflow-wrap:anywhere}
+.sheet-identity-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sheet-meta-item,.sheet-deity{border-top:1px solid #46453f;padding:7px 2px;min-width:0}
+.sheet-meta-item small,.sheet-deity small{display:block;color:var(--sheet-muted);font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+.sheet-meta-item strong,.sheet-deity strong{font:600 13px 'Cinzel',serif;color:#eee6d7;overflow-wrap:anywhere}
+.sheet-section{border:1px solid #4e4b43;border-radius:9px;padding:11px;background:#1a1b19;min-width:0}
+.sheet-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px;border-bottom:1px solid #46433b;padding-bottom:7px}
+.sheet-section-head h3{margin:0;color:#e5d7b8;font:600 15px 'Cinzel',serif}
+.sheet-section-head p{margin:0;color:var(--sheet-muted);font-size:10px;text-align:right}
+.sheet-stat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sheet-stat{background:#252622;border:1px solid #414139;border-radius:6px;padding:8px 7px;min-width:0}
+.sheet-stat small{display:block;color:#b9b2a4;font-size:9px;line-height:1.25;min-height:23px}
+.sheet-stat strong{display:block;color:#f2e7d1;font:700 18px 'Cinzel',serif;overflow-wrap:anywhere}
+.sheet-attribute-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.sheet-attribute{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 5px;padding:8px;background:#252622;border:1px solid #514c41;border-radius:6px}
+.sheet-attribute small{grid-column:1/-1;color:#c5b99f;font-size:10px}
+.sheet-attribute strong{font:700 22px 'Cinzel',serif;color:#f3ead8}
+.sheet-attribute span{color:#d3b778;font-size:12px;font-weight:700}
+.sheet-skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 7px}
+.sheet-skill{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 6px;border-bottom:1px solid #34352f;min-width:0}
+.sheet-skill.is-class{background:#27271f;border-left:2px solid #b59a60}
+.sheet-skill-name{font-size:10px;color:#d7d2c8;overflow-wrap:anywhere}
+.sheet-skill-total{font-size:11px;color:#e6c98c;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sheet-detail-card{padding:8px;background:#252622;border:1px solid #44443d;border-radius:6px;min-width:0}
+.sheet-detail-card strong{font:600 12px 'Cinzel',serif;color:#e8d9b8}
+.sheet-detail-card p{font-size:10px;line-height:1.45;color:#c1bdb3;margin:5px 0 0}
+.sheet-detail-card small{display:block;color:#d3b778;margin-top:5px}
+.sheet-muted{font-size:10px;line-height:1.5;color:var(--sheet-muted);margin:8px 0 0}
+.sheet-spell-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sheet-spell{display:flex;flex-direction:column;gap:3px;padding:7px;background:#252622;border:1px solid #48443a;border-radius:6px;min-width:0}
+.sheet-spell small{font-size:8px;letter-spacing:.1em;color:#c7a96c}
+.sheet-spell strong{font:600 11px 'Cinzel',serif;color:#eee4d1;overflow-wrap:anywhere}
+.sheet-spell span{font-size:9px;color:#a9a69e}
+.sheet-equipment-grid{display:grid;grid-template-columns:1fr minmax(130px,22%);gap:12px}
+.sheet-equipment-list{columns:2;margin:0;padding-left:17px;color:#d7d1c5;font-size:10px;line-height:1.8}
+.sheet-gold{display:flex;flex-direction:column;justify-content:center;padding:10px;border:1px solid #5a513e;background:#29271f;border-radius:7px}
+.sheet-gold small{font-size:8px;letter-spacing:.15em;color:#c6ae7d}
+.sheet-gold strong{font:700 25px 'Cinzel',serif;color:#f1d99e}
+.sheet-gold span{font-size:9px;color:#b8b0a1}
+.sheet-footer{text-align:right;color:#88867f;font-size:8px;letter-spacing:.14em;padding-top:3px}
+@media(max-width:760px){.sheet-hero{grid-template-columns:110px 1fr;min-height:160px}.sheet-portrait-frame{min-height:0}.sheet-identity-meta{grid-template-columns:1fr}.sheet-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet-attribute-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-card-grid{grid-template-columns:1fr}.sheet-spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-equipment-grid{grid-template-columns:1fr}.sheet-equipment-list{columns:2}}
+@media(max-width:420px){.sheet-hero{grid-template-columns:88px 1fr}.sheet-portrait-frame{min-height:0}.sheet-identity h2{font-size:23px}.sheet-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet-skill-grid{grid-template-columns:1fr}.sheet-equipment-list{columns:1}}
+.sheet-save-area{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1240px;margin:14px auto 0;padding:12px 2px}.sheet-save-area p{font-size:12px;color:#d2c7b2;margin:0;line-height:1.5;flex:1}.sheet-save-button{border:1px solid #b99b5b;border-radius:7px;background:linear-gradient(135deg,#9b804d,#6d5732);color:#fff4dd;font:600 13px 'Cinzel',serif;padding:12px 20px;cursor:pointer}.sheet-save-button:disabled{opacity:.65;cursor:wait}.sheet-save-button{min-width:190px;min-height:44px;position:relative;z-index:2}.sheet-save-area{position:relative;z-index:2}@media(max-width:600px){.sheet-save-area{align-items:stretch;flex-direction:column}.sheet-save-button{width:100%}}
+
+/* Aviso de progressão de magias do Ladino */
+.rogue-spell-card{min-height:155px;gap:7px;padding:13px}
+.rogue-spell-card .magic-card-icon{font-size:22px}
+.rogue-spell-card .magic-card-summary{display:-webkit-box;max-height:4.2em;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:12px;line-height:1.4;color:#d2cabb}
+.rogue-spell-card .magic-card-mark{font-size:10px!important}
+.rogue-spell-card.is-selected{border-color:#d5b979;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
+@media(max-width:460px){.rogue-spell-card{min-height:140px;padding:11px}}
+
+.rogue-enemy-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rogue-enemy-grid .rogue-banner{min-height:118px;padding:10px 8px 16px;gap:6px}
+.rogue-enemy-grid .deity-banner-art{height:38px;font-size:27px}
+.rogue-enemy-grid .deity-banner-name{font-size:11px}
+.rogue-enemy-grid .deity-banner-meta{font-size:10px;line-height:1.25}
+@media(max-width:760px){.rogue-enemy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.rogue-enemy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.rogue-spell-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.rogue-spell-status{color:#c9b991;font-size:12px}
+.rogue-spell-toolbar input{width:min(360px,100%);padding:11px 13px;border:1px solid #555044;border-radius:8px;background:#202220;color:#eee5d4}
+.rogue-spell-catalog{display:flex;flex-direction:column;gap:18px}
+.rogue-spell-level h4{margin:0 0 9px;color:#d8c397;font:600 14px 'Cinzel',serif}
+.rogue-spell-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rogue-spell-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:145px;padding:13px;text-align:left;border:1px solid #4b493f;border-radius:9px;background:#222522;color:#e9e0d1;cursor:pointer}
+.rogue-spell-card:hover,.rogue-spell-card:focus-visible{border-color:#c5a66c;outline:none}
+.rogue-spell-card small{color:#c5a66c;font-size:10px}
+.rogue-spell-card strong{font:600 13px 'Cinzel',serif;color:#f0e3c8}
+.rogue-spell-card span{font-size:11px;line-height:1.45;color:#c8c3b8}
+.rogue-spell-card em{margin-top:auto;color:#d4bd8b;font-size:10px;font-style:normal}
+.rogue-spell-detail-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:#e0d9ce;font-size:14px}
+@media(max-width:760px){.rogue-spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rogue-spell-toolbar{align-items:stretch;flex-direction:column}.rogue-spell-toolbar input{width:100%}.rogue-spell-grid{grid-template-columns:1fr}}
+
+.rogue-topic-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}.rogue-topic-symbol{display:grid;place-items:center;width:38px;height:38px;border:1px solid #68583c;border-radius:10px;color:#d6b779;font-size:22px;flex:none}.rogue-section-title{margin:0 0 6px;color:#ead9b8;font-size:18px}.rogue-section-intro{margin:0;color:#bcb29f;font-size:13px;line-height:1.55}.rogue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.rogue-feature-card{padding:16px;border:1px solid #4a4234;border-radius:10px;background:#1b1a17}.rogue-feature-card h4{margin:0 0 9px;color:#e7d5b3;font-size:15px}.rogue-feature-card p{margin:0;color:#c7bdac;font-size:13px;line-height:1.55}.rogue-selection-summary{margin:14px 0;padding:12px 14px;border:1px solid #514735;border-radius:8px;color:#e7d7b8;background:#171614;font-size:13px}
+</style>
+</head>
+<body>
+<main class="creation-shell">
+  <header class="topline"><div class="brand">VÍNCULO · D&D 3.5</div><div class="context"><span id="race-context">Carregando raça…</span><span id="class-context">Ladino · Nível 1</span></div></header>
+  <section class="hero"><div><div class="eyebrow">Jornada de criação · Ladino</div><h1>Dê identidade ao seu personagem</h1><p class="intro">Defina o nome e a idade. A idade será considerada automaticamente quando você distribuir os atributos.</p></div><div class="progress-wrap"><div class="progress-label"><span id="progress-step">ETAPA 1 DE 6</span><span id="progress-percent">17%</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:13%"></div></div></div></section>
+  <nav class="stage-line" aria-label="Progresso da criação">
+<span class="dot active" id="stage-dot-identity"></span><span class="active" id="stage-identity">Identidade</span><span>›</span>
+<span class="dot" id="stage-dot-attributes"></span><span id="stage-attributes">Atributos</span><span>›</span>
+<span class="dot" id="stage-dot-skills"></span><span id="stage-skills">Perícias</span><span>›</span>
+<span class="dot" id="stage-dot-rogue"></span><span id="stage-rogue">Características do Ladino</span><span>›</span>
+<span class="dot" id="stage-dot-talents"></span><span id="stage-talents">Talentos</span><span>›</span>
+<span class="dot" id="stage-dot-magic"></span><span id="stage-magic">Equipamento</span></nav>
+  <div class="journey-art" aria-hidden="true"><img src="https://i.imgur.com/gqhUvsf.jpeg" alt="" loading="eager" decoding="async"></div><div id="loading" class="loading" hidden></div>
+  <section id="creation-panel" class="panel" hidden>
+    <div class="panel-head"><div><h2 id="panel-title">Identidade do personagem</h2><p id="panel-description">Dê um nome ao personagem e informe sua idade.</p></div><div class="budget" id="budget-box" hidden><strong id="budget-value">0 / 25</strong><span id="budget-caption">PONTOS UTILIZADOS</span><div class="budget-meter"><span id="budget-fill"></span></div></div></div>
+    <div id="error" class="error" role="alert"></div>
+    <div id="identity-stage">
+      <div class="identity-grid">
+        <div class="identity-field wide"><label for="identity-name">Nome do personagem *</label><input id="identity-name" name="character_name" maxlength="40" autocomplete="off" placeholder="Como seu personagem será conhecido" required></div>
+        <div class="identity-field"><label for="identity-alignment">Tendência</label><select id="identity-alignment" name="alignment"><option value="">Escolher depois</option><option>Leal e bom</option><option>Neutro e bom</option><option>Caótico e bom</option><option>Leal e neutro</option><option>Neutro</option><option>Caótico e neutro</option><option>Leal e mau</option><option>Neutro e mau</option><option>Caótico e mau</option></select></div>
+        
+        <div class="identity-field"><label for="identity-age-category">Faixa etária *</label><select id="identity-age-category" name="age_category" required><option value="">Escolha a categoria</option><option value="Adulto">Adulto</option><option value="Meia-idade">Meia-idade</option><option value="Idoso">Idoso</option><option value="Venerável">Venerável</option></select></div><div class="identity-field"><label for="identity-age">Idade (anos) *</label><input id="identity-age" name="age" type="number" min="1" max="10000" step="1" placeholder="Escolha primeiro a faixa etária" disabled required><small id="age-range" style="color:#aaa69d;font-size:13px">Os limites de idade serão exibidos após escolher a faixa etária.</small></div>
+      </div>
+      
+      <div class="identity-helper"><strong>Já preenchido automaticamente:</strong> jogador autenticado, raça, classe e nível. A idade será usada na próxima etapa para determinar a faixa etária e aplicar os ajustes de atributos previstos nas regras da raça.</div>
+      <section class="portrait-section" aria-label="Imagem do personagem"><div class="portrait-heading">Representação visual do personagem</div><div class="portrait-tools"><button id="portrait-choose" class="secondary" type="button">Adicionar imagem</button><button id="portrait-edit" class="secondary" type="button" hidden>Ajustar recorte</button><button id="portrait-remove" class="secondary" type="button" hidden>Remover imagem</button><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/gif" hidden></div><div id="portrait-frame" class="portrait-frame empty"><img id="portrait-render" alt="Prévia da imagem do personagem" hidden><span class="portrait-empty-label">A imagem do personagem aparecerá aqui</span></div><p class="portrait-help">PNG, JPEG ou GIF · enquadramento quadrado · arraste e ajuste o zoom antes de salvar.</p></section>
+    </div>
+    <div id="attribute-stage" hidden><div id="attributes" class="attributes"></div><div class="helper"><span><strong>Como funciona:</strong> os valores 8 a 13 custam 0 a 5 pontos; a partir de 14, o custo aumenta progressivamente. Ajustes raciais e etários são aplicados depois da compra.</span><span id="remaining-label">25 disponíveis</span></div><section id="derived-results" class="derived-results" aria-live="polite"></section></div>
+    
+    <div id="skills-stage" hidden>
+      <div class="skill-budget-line">
+        <div><strong id="skill-points-used">0 / 0</strong><span> pontos distribuídos</span></div>
+        <div id="skill-points-remaining">0 pontos restantes</div>
+      </div>
+      <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
+      <div class="skill-table-wrap"><div id="skills-grid"></div></div>
+      <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos inclui apenas bônus de talentos selecionados. Bônus de Inimigo Predileto são situacionais e só se aplicam contra o tipo de criatura escolhido; eles não são somados permanentemente às perícias. (a até 1 milha). Falcão exige luz forte e coruja exige sombras.</p>
+      <section class="skill-specializations">
+        <div class="skill-specialization-block">
+          <div class="skill-specialization-head"><div><h3>Ofício</h3><p>Cada atividade artesanal é uma especialização independente.</p></div></div>
+          <div class="skill-specialization-add"><input id="craft-specialization-input" maxlength="60" placeholder="Ex.: Alquimia, Armeiro, Ferreiro"><button id="add-craft-specialization" class="secondary" type="button">Adicionar</button></div>
+          
+        </div>
+        <div class="skill-specialization-block">
+          <div class="skill-specialization-head"><div><h3>Profissão</h3><p>Cada vocação escolhida possui suas próprias graduações.</p></div></div>
+          <div class="skill-specialization-add"><input id="profession-specialization-input" maxlength="60" placeholder="Ex.: Escriba, Marinheiro, Herbalista"><button id="add-profession-specialization" class="secondary" type="button">Adicionar</button></div>
+          
+        </div>
+      </section>
+      <div class="helper skill-footnote"><span><strong>Limite no 1º nível:</strong> até 4 graduações em perícias de classe e até 2 nas demais. Perícias que exigem treinamento estão identificadas nos cartões.</span></div>
+    </div>
+    <div id="talents-stage" hidden>
+      <div class="talents-summary"><div><strong id="talents-selected">0 de 1 talento escolhido</strong><span id="talents-count">Carregando catálogo…</span></div><input id="talents-search" type="search" placeholder="Buscar talento pelo nome ou descrição" aria-label="Buscar talento"></div>
+      <div id="talents-grid" class="talents-grid"></div>
+      <p class="talents-note">O Ladino não recebe talentos adicionais de classe no 1º nível. Aqui escolha apenas o talento normal do personagem e o talento adicional racial, se for humano.</p>
+    </div>
+    <div id="rogue-features-stage" hidden>
+ <section class="rogue-section">
+  <div class="rogue-topic-heading"><span class="rogue-topic-symbol">⌁</span><div><h3 class="rogue-section-title">Características do Ladino · 1º nível</h3><p class="rogue-section-intro">Estas características são recebidas automaticamente. Elas não são talentos escolhidos e não consomem pontos ou usos diários.</p></div></div>
+  <div id="rogue-features-grid" class="rogue-grid"></div>
+ </section>
+ <div id="rogue-selection-summary" class="rogue-selection-summary" aria-live="polite">Confira Ataque Furtivo e Encontrar Armadilhas para avançar.</div>
+</div>
+    <div id="magic-stage" hidden></div>
+    <div id="equipment-stage" hidden>
+      <section class="equipment-section">
+        <div class="equipment-intro"><div><h3>Inventário</h3><p>O inventário começa vazio. Você poderá registrar os equipamentos escolhidos depois.</p></div></div>
+      </section>
+      <section class="equipment-section">
+        <div class="equipment-intro"><div><h3>Traje gratuito</h3><p>O livro garante um traje comum à escolha, sem custo.</p></div></div>
+        <label class="equipment-field equipment-outfit-field"><span>Escolha um traje</span><select id="equipment-outfit"><option>Traje de artesão</option><option>Traje de artista</option><option>Traje de explorador</option><option>Traje de monge</option><option>Traje de camponês</option><option>Traje de estudioso</option><option>Traje de viajante</option></select></label>
+      </section>
+      <section class="equipment-section">
+        <div class="equipment-intro"><div><h3>Dinheiro inicial</h3><p>A riqueza inicial do Ladino é determinada por 4d4 × 10 peças de ouro; o inventário permanece livre para registro manual.</p></div><button id="equipment-roll-gold" class="secondary" type="button">Rolar 4d4 × 10 PO</button></div>
+        <div class="equipment-gold-result"><strong id="equipment-gold">Aguardando rolagem</strong><p id="equipment-gold-roll" class="equipment-roll-note">A rolagem será registrada na ficha.</p></div>
+      </section>
+      <p id="equipment-status" class="equipment-status" aria-live="polite">O inventário começa vazio; a riqueza inicial segue a regra do Ladino no Livro do Jogador 3.5.</p>
+    </div>
+    <div id="review-stage" hidden><div id="review-sheet-root" class="review-sheet-root"></div><div class="sheet-save-area"><p id="save-character-status" role="status">Ao confirmar, o personagem será gravado na sua conta.</p><button id="save-character-button" type="button" class="sheet-save-button">Salvar ficha e concluir</button></div></div>
+    <div class="panel-actions"><span class="draft-status" id="draft-status" aria-live="polite">Seu progresso é salvo automaticamente neste dispositivo.</span><div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end"><button id="back-button" class="secondary" type="button" hidden>Voltar à identidade</button><button id="continue-button" class="primary" type="button" disabled>Avançar</button></div></div>
+  </section>
+</main>
+<div id="crop-modal" class="crop-modal" aria-hidden="true"><section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title"><h3 id="crop-title">Ajustar imagem do personagem</h3><p>Arraste a imagem para posicioná-la no quadrado e use o controle para aproximar ou afastar. O GIF mantém sua animação.</p><div id="crop-viewport" class="crop-viewport"><img id="crop-image" alt="Prévia do recorte"></div><label class="crop-zoom">Zoom <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1"></label><div class="crop-actions"><button id="crop-cancel" type="button">Cancelar</button><button id="crop-save" class="crop-save" type="button">Salvar imagem</button></div></section></div>
+
+<div id="rogue-spell-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="rogue-spell-detail-title"><header class="feat-detail-head"><h2 id="rogue-spell-detail-title">Detalhes da magia</h2><button id="rogue-spell-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="rogue-spell-detail-content" class="feat-detail-content"></div></section></div>
+<div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="race-rules.js?v=5"></script>
+<script src="character-creation-rules.js?v=34bb631"></script>
+<script src="rogue-creation-v1.js?v=20261207-rogue-v1" defer></script>
+</body>
+</html>
