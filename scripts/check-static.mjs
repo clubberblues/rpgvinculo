@@ -3,8 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const root = process.cwd();
-const htmlFiles = ['index.html', 'lobby.html', 'ficha.html', 'mesa.html', 'dice.html', 'criacao-mago.html', 'criacao-druida.html', 'criacao-feiticeiro.html', 'criacao-bardo.html'];
-const standaloneScripts = ['vinculo-ui.js', 'mage-sheet-core.js', 'mage-sheet-app.js', 'character-creation-rules.js', 'race-rules.js', 'mage-creation-v2.js', 'druid-creation-v1.js', 'sorcerer-creation-v1.js', 'bard-creation-v1.js'];
+const htmlFiles = ['index.html', 'lobby.html', 'ficha.html', 'mesa.html', 'dice.html', 'criacao-mago.html', 'criacao-druida.html', 'criacao-feiticeiro.html', 'criacao-bardo.html', 'criacao-clerigo.html', 'criacao-feiticeiro.html', 'criacao-patrulheiro.html', 'criacao-paladino.html', 'criacao-barbaro.html', 'criacao-guerreiro.html', 'criacao-monge.html'];
+const standaloneScripts = ['vinculo-ui.js', 'mage-sheet-core.js', 'mage-sheet-app.js', 'character-creation-rules.js', 'race-rules.js', 'mage-creation-v2.js', 'druid-creation-v1.js', 'sorcerer-creation-v1.js', 'bard-creation-v1.js', 'cleric-creation-v1.js', 'sorcerer-creation-v1.js', 'ranger-creation-v1.js', 'paladin-creation-v1.js', 'barbarian-creation-v1.js', 'fighter-creation-v1.js', 'monk-creation-v1.js'];
 const failures = [];
 let checkedInlineScripts = 0;
 
