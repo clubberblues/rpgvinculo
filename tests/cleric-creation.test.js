@@ -46,3 +46,20 @@ test('Cleric initial wealth is exactly 5d4 x 10 gp', () => {
   assert.match(script, /formula:'5d4 × 10'/);
   assert.match(html, /5d4 × 10/);
 });
+
+test('Cleric has no Bard music, Bard knowledge, known-spell selection or spontaneous casting', () => {
+  assert.doesNotMatch(html, /Música de Clérigo|Conhecimento de Clérigo|cleric-music-grid/);
+  assert.doesNotMatch(script, /Música de Clérigo|Contracanto|Inspirar Coragem/);
+  assert.match(script, /tipo_conjuracao:'divina_preparada'/);
+  assert.match(script, /magias_conhecidas:\[\]/);
+  assert.match(script, /preparação será registrada na ficha durante a campanha/);
+  assert.doesNotMatch(script, /O Clérigo conjura espontaneamente/);
+});
+
+test('Cleric casting panel explains Wisdom, divine preparation, domain slots and no automatic daily lock', () => {
+  assert.match(script, /Atributo-chave: Sabedoria/);
+  assert.match(script, /3 espaços de 0º círculo e 1 espaço de 1º círculo/);
+  assert.match(script, /1 espaço de domínio de 1º círculo/);
+  assert.match(script, /não bloqueia usos diários/);
+  assert.match(script, /function clericSpellLevel\(spell\).*Clr/);
+});
