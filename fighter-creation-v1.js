@@ -205,6 +205,169 @@ function renderSkills(){
 function addSkillSpecialization(kind){const input=document.getElementById(kind==='oficio'?'craft-specialization-input':'profession-specialization-input');const value=String(input.value||'').trim();if(!value)return;const list=skillSpecializations[kind]||[];if(list.some(x=>normalizeSkillName(x)===normalizeSkillName(value))){showError('Essa especialização já foi adicionada.');return;}skillSpecializations[kind]=list.concat(value);skillSpecializationOrder.push(specializationOrderKey(kind,value));input.value='';clearError();saveDraft();renderSkills();}
 function showSkillsStage(){stage='skills';skillsConfirmed=false;els.identityStage.hidden=true;els.attributeStage.hidden=true;els.reviewStage.hidden=true;els.fighterStage.hidden=true;els.magicStage.hidden=true;els.talentsStage.hidden=true;els.skillsStage.hidden=false;document.getElementById('budget-box').hidden=false;els.back.hidden=false;els.back.textContent='Voltar aos atributos';els.title.textContent='Perícias';els.description.textContent='Distribua os pontos de perícia do seu Guerreiro. Todas as perícias permanecem visíveis para consulta e escolha.';setProgress('skills','Escolha as perícias do seu personagem','Distribua os pontos disponíveis entre as perícias. Atributos e bônus raciais entram no total de cada uma.');renderSkills();saveDraft();}
 function confirmSkills(){const used=skillPointsSpent();if(used!==skillBudgetTotal()){showError('Distribua todos os pontos de perícia antes de avançar.');return;}clearError();skillsConfirmed=true;saveDraft();showFighterFeaturesStage();}
+function featSlotCount(){const raceName=normalizeSkillName(race&&race.nome);return raceName==='humano'||raceName==='human'?2:1;}
+function featParameterLabel(type){return ({school:'escola de magia',weapon:'arma',weapon_martial:'arma marcial',weapon_exotic:'arma exótica',crossbow:'tipo de besta'})[type]||'opção exigida pelo talento';}
+function skillRankForRequirement(key){const names={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração',furtividade:'Furtividade',hide:'Esconder-se',acrobacia:'Acrobacia',tumble:'Acrobacia',saltar:'Saltar',jump:'Saltar'};const wanted=normalizeSkillName(names[key]||key);const skill=allAllocatableSkills().find(item=>normalizeSkillName(item.nome).replace(/^.*\((.*)\)$/,'$1')===wanted||normalizeSkillName(item.nome)===wanted);return skill?Number(skillRanks[skill.id]||0):0;}
+function featParameterKey(value){
+ const key=normalizeSkillName(value);
+ const aliases={conjuracao:'conjuration',abjuracao:'abjuration',adivinhacao:'divination',encantamento:'enchantment',evocacao:'evocation',ilusao:'illusion',necromancia:'necromancy',transmutacao:'transmutation','bastard sword':'espada bastarda','dwarven waraxe':'machado de guerra anao'};
+ return aliases[key]||key;
+}
+function fighterWeaponProficient(parameter,type){
+ const key=featParameterKey(parameter);
+ const crossbows=new Set(['besta leve','besta pesada']);
+ if(type==='crossbow')return crossbows.has(key)||crossbows.has(({ 'light crossbow':'besta leve','heavy crossbow':'besta pesada'})[key]||'');
+ const simple=['ataque desarmado','manopla','adaga','adaga de soco','manopla com cravos','maça leve','foice','clava','maça pesada','estrela da manhã','lança curta','lança longa','bastão','lança','besta pesada','besta leve','dardo','azagaia','funda'];
+ const martial=['machado de arremesso','martelo leve','machadinha','kukri','picareta leve','porrete','escudo leve','armadura com cravos','escudo leve com cravos','espada curta','machado de batalha','mangual','espada longa','picareta pesada','rapieira','cimitarra','escudo pesado','escudo pesado com cravos','tridente','martelo de guerra','falchion','glaive','machado grande','clava grande','mangual pesado','espadão','guisarme','alabarda','lance','ranseur','gadanho','arco longo','arco longo composto','arco curto','arco curto composto'];
+ const english=['unarmed strike','gauntlet','dagger','punching dagger','spiked gauntlet','light mace','sickle','club','heavy mace','morningstar','shortspear','longspear','quarterstaff','spear','heavy crossbow','light crossbow','dart','javelin','sling','throwing axe','light hammer','handaxe','kukri','light pick','sap','light shield','spiked armor','light spiked shield','short sword','battleaxe','flail','longsword','heavy pick','rapier','scimitar','heavy shield','heavy spiked shield','trident','warhammer','falchion','glaive','greataxe','greatclub','heavy flail','greatsword','guisarme','halberd','lance','ranseur','scythe','longbow','composite longbow','shortbow','composite shortbow'];
+ return simple.includes(key)||martial.includes(key)||english.includes(key);
+}
+function fighterExoticWeapon(parameter){
+ const key=featParameterKey(parameter);
+ const exotic=['kama','nunchaku','sai','siangham','espada bastarda','machado de guerra anao','chicote','machado duplo orc','corrente com cravos','mangual dire','martelo gancho gnomo','martelo-gancho gnomo','mangual atroz','espada de duas laminas','urgrosh anao','bolas','besta de mao','besta repetidora pesada','besta repetidora leve','rede','shuriken','bastard sword','dwarven waraxe','whip','orc double axe','spiked chain','dire flail','gnome hooked hammer','two-bladed sword','dwarven urgrosh','hand crossbow','repeating heavy crossbow','repeating light crossbow','net'];
+ return exotic.includes(key);
+}
+function featEligibility(feat,parameterValue){
+ const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
+ const parameter=String(parameterValue||'').trim(),parameterKey=featParameterKey(parameter),abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
+ Object.entries(abilityFields).forEach(([field,entry])=>{const [key,label]=entry;if(Number(req[field]||0)>Number(abilities[key]&&abilities[key].final||0))reasons.push(label+' '+req[field]);});
+ const currentBab=klass&&klass.class_key==='fighter'?1:0,currentCasterLevel=0;
+ if(Number(req.bab_min||0)>currentBab)reasons.push('Bônus Base de Ataque +'+req.bab_min);
+ if(Number(req.caster_level_min||0)>currentCasterLevel)reasons.push('Nível de conjurador '+req.caster_level_min);
+ if(Number(req.character_level_min||0)>1)reasons.push('Nível de personagem '+req.character_level_min);
+ if(req.class_key_required&&req.class_key_required!==klass.class_key)reasons.push('Classe exigida: '+req.class_key_required);
+ if(Number(req.class_level_min||0)>1)reasons.push('Nível de classe '+req.class_level_min);
+ if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{if(!featSelections.some(item=>item.id===id)&&fighterBonusFeat.id!==id){const dependency=featCatalog.find(item=>item.id===id);reasons.push(dependency?dependency.nome_pt:'outro talento obrigatório');}});
+ if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,requiredParameter])=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===featParameterKey(requiredParameter))&&!(fighterBonusFeat.id===id&&featParameterKey(fighterBonusFeat.parameter)===featParameterKey(requiredParameter))){const dependency=featCatalog.find(item=>item.id===id);reasons.push((dependency?dependency.nome_pt:'Talento obrigatório')+' ('+requiredParameter+')');}});
+ if(Array.isArray(req.feat_parameter_matches)&&parameter)req.feat_parameter_matches.forEach(id=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===parameterKey)&&!(fighterBonusFeat.id===id&&featParameterKey(fighterBonusFeat.parameter)===parameterKey)){const dependency=featCatalog.find(item=>item.id===id);reasons.push('A mesma escolha de '+(dependency?dependency.nome_pt:'talento exigido'));}});
+ if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
+ if(req.special_ability_required)reasons.push('Habilidade especial exigida: '+String(req.special_ability_required).replace(/_/g,' '));
+ if(req.weapon_proficiency_required&&parameter&&!fighterWeaponProficient(parameter,req.parameter_type))reasons.push('O Guerreiro não possui proficiência com '+parameter+'.');
+ if(req.parameter_type==='weapon_exotic'&&parameter&&!fighterExoticWeapon(parameter))reasons.push('Escolha uma arma exótica válida do catálogo D&D 3.5.');
+ if(req.conditional_ability_min&&parameter){Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameter);});}
+ if(req.dynamic_prerequisites)reasons.push('Pré-requisito especial que precisa de conferência');
+ const supported=new Set(['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','bab_min','caster_level_min','character_level_min','class_key_required','class_level_min','for_min','des_min','con_min','int_min','sab_min','car_min','feat_ids','skill_ranks','special_ability_required','weapon_proficiency_required','feat_parameters','feat_parameter_matches','dynamic_prerequisites','parameter_type','repeatable','repeatable_mode','conditional_ability_min']);
+ if(Object.keys(req).some(key=>!supported.has(key)))reasons.push('Pré-requisito não interpretado automaticamente');
+ const knownConstraint=Object.keys(req).some(key=>!['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','parameter_type','repeatable','repeatable_mode'].includes(key));
+ if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
+ return {eligible:reasons.length===0,reasons};
+}
+function featTextSections(raw){
+ const text=String(raw||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ const pattern=/(?:^|\n|\s)(Pré-requisitos?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
+ const matches=[];let match;
+ while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex,index:match.index});
+ if(!matches.length)return [{label:'',text}];
+ const sections=[];const first=text.slice(0,matches[0].index).trim();if(first)sections.push({label:'',text:first});
+ matches.forEach((item,index)=>{const end=index+1<matches.length?matches[index+1].index:text.length;const value=text.slice(item.start,end).trim();if(value)sections.push({label:item.label,text:value});});
+ return sections;
+}
+function featBenefitSummary(feat){
+ const sections=featTextSections(feat.descricao_pt);
+ const benefit=sections.find(section=>/^benefício$/i.test(section.label));
+ const source=benefit?benefit.text:(sections.find(section=>!/^normal$|^especial$|^pré-requisitos?$/i.test(section.label))||sections[0]||{}).text||'';
+ const compact=source.replace(/\s+/g,' ').trim();
+ if(!compact)return 'Consulte os detalhes deste talento.';
+ const sentence=compact.match(/^.{1,230}?(?:[.!?](?:\s|$)|$)/);
+ return (sentence?sentence[0]:compact.slice(0,220)+(compact.length>220?'…':'')).trim();
+}
+function appendFeatTable(parent,headers,rows){
+ const wrap=document.createElement('div');wrap.className='feat-detail-table-wrap';
+ const table=document.createElement('table');table.className='feat-detail-table';
+ const thead=document.createElement('thead'),headRow=document.createElement('tr');
+ headers.forEach(value=>{const th=document.createElement('th');th.textContent=value;headRow.append(th);});thead.append(headRow);table.append(thead);
+ const tbody=document.createElement('tbody');
+ rows.forEach(values=>{const row=document.createElement('tr');values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});tbody.append(row);});
+ table.append(tbody);wrap.append(table);parent.append(wrap);
+}
+function renderFeatFullText(root,feat){
+ root.replaceChildren();
+ const sections=featTextSections(feat.descricao_pt);
+ sections.forEach(section=>{
+  const block=document.createElement('section');block.className='feat-detail-section';
+  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
+  const lines=section.text.split(/\n+/).map(line=>line.trim()).filter(Boolean);
+  const pipeRows=lines.filter(line=>line.includes('|')).map(line=>line.split('|').map(cell=>cell.trim()));
+  if(pipeRows.length>=2){
+   const headers=pipeRows[0],rows=pipeRows.slice(1).filter(row=>row.length===headers.length);
+   if(rows.length){appendFeatTable(block,headers,rows);root.append(block);return;}
+  }
+  const modifierItems=section.text.split(';').map(item=>item.trim()).filter(item=>item.includes('—'));
+  if(modifierItems.length>=2){
+   const rows=modifierItems.map(item=>{const parts=item.split('—');return [parts[0].trim(),parts.slice(1).join('—').trim()];});
+   appendFeatTable(block,['Fator','Modificador'],rows);
+   const remaining=section.text.split(';').map(item=>item.trim()).filter(item=>item&&!item.includes('—'));
+   remaining.forEach(line=>{const p=document.createElement('p');p.textContent=line;block.append(p);});
+   root.append(block);return;
+  }
+  let list=null;
+  lines.forEach(line=>{
+   const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
+   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
+  });
+  root.append(block);
+ });
+}
+function featRequirementSummary(feat,eligibility){
+ const sections=featTextSections(feat.descricao_pt);
+ const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ if(source&&source.text)return source.text;
+ if(!eligibility.eligible)return eligibility.reasons.join(' · ');
+ return 'Pré-requisitos atendidos.';
+}
+function renderFeatFullText(root,feat){
+ root.replaceChildren();
+ const sections=featTextSections(feat.descricao_pt);
+ sections.forEach(section=>{
+  const block=document.createElement('section');block.className='feat-detail-section';
+  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
+  const lines=section.text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
+  let list=null;
+  lines.forEach(line=>{
+   const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
+   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
+  });
+  root.append(block);
+ });
+}
+function openFeatDetail(feat){
+ const modal=document.getElementById('feat-detail-modal');
+ document.getElementById('feat-detail-title').textContent=feat.nome_pt;
+ renderFeatFullText(document.getElementById('feat-detail-content'),feat);
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
+ document.getElementById('feat-detail-close').focus();
+}
+function closeFeatDetail(){
+ const modal=document.getElementById('feat-detail-modal');if(!modal)return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('feat-detail-open');
+}
+function renderTalents(){
+ const slots=featSlotCount(),selectedIds=featSelections.map(item=>item.id),search=normalizeSkillName(els.talentsSearch&&els.talentsSearch.value||'');
+ const sorted=featCatalog.slice().sort((a,b)=>Number(featEligibility(b).eligible)-Number(featEligibility(a).eligible)||String(a.nome_pt).localeCompare(String(b.nome_pt),'pt-BR'));
+ const visible=sorted.filter(feat=>!search||normalizeSkillName(feat.nome_pt).includes(search)||normalizeSkillName(feat.descricao_pt).includes(search));
+ const available=featCatalog.filter(feat=>featEligibility(feat).eligible).length;
+ if(els.talentsCount)els.talentsCount.textContent=available+' disponíveis · '+featCatalog.length+' talentos no catálogo';
+ if(els.talentsSelected){const names=featSelections.map(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return feat?feat.nome_pt+(item.parameter?' ('+item.parameter+')':''):item.id;});els.talentsSelected.textContent=featSelections.length+' de '+slots+' talentos escolhidos'+(slots>1?' (inclui o talento adicional humano)':'')+(names.length?': '+names.join(' · '):'');}
+ els.talentsGrid.replaceChildren();
+ visible.forEach(feat=>{
+  const eligibility=featEligibility(feat),chosen=selectedIds.includes(feat.id),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible?' is-locked':'');card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label','Ver detalhes de '+feat.nome_pt);
+  const head=document.createElement('div');head.className='feat-card-head';const title=document.createElement('h3');title.textContent=feat.nome_pt;const status=document.createElement('span');status.className='feat-status '+(chosen?'selected':eligibility.eligible?'available':'locked');status.textContent=chosen?'Escolhido':eligibility.eligible?'Disponível':'Bloqueado';head.append(title,status);card.append(head);
+  const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(featRequirementSummary(feat,eligibility)));card.append(req);
+  const benefit=document.createElement('p');benefit.className='feat-card-benefit';const benefitLabel=document.createElement('strong');benefitLabel.textContent='Benefício';benefit.append(benefitLabel,document.createTextNode(featBenefitSummary(feat)));card.append(benefit);
+  const parameterExisting=featSelections.find(item=>item.id===feat.id);
+  let parameterInput=null;
+  if(feat.exige_parametro){const label=document.createElement('label');label.className='feat-parameter-label';label.textContent='Escolha '+featParameterLabel(feat.requisitos&&feat.requisitos.parameter_type)+':';parameterInput=document.createElement('input');parameterInput.type='text';parameterInput.maxLength=60;parameterInput.className='feat-parameter-input';parameterInput.placeholder='Informe sua escolha';parameterInput.value=parameterExisting?parameterExisting.parameter:'';parameterInput.addEventListener('click',event=>event.stopPropagation());parameterInput.addEventListener('keydown',event=>event.stopPropagation());label.append(parameterInput);card.append(label);}
+  const action=document.createElement('button');action.type='button';action.className='feat-select-button';action.textContent=chosen?'Remover seleção':eligibility.eligible?'Escolher talento':'Indisponível';action.disabled=!chosen&&(!eligibility.eligible||featSelections.length>=slots);action.addEventListener('click',event=>{event.stopPropagation();if(chosen){featSelections=featSelections.filter(item=>item.id!==feat.id);}else{if(featSelections.length>=slots){showError('Você já escolheu todos os talentos disponíveis.');return;}const parameter=parameterInput?parameterInput.value.trim():'';if(feat.exige_parametro&&!parameter){showError('Informe a opção exigida por este talento.');return;}const currentEligibility=featEligibility(feat,parameter);if(!currentEligibility.eligible){showError(currentEligibility.reasons.join(' · '));return;}featSelections.push({id:feat.id,parameter});}clearError();saveDraft();renderTalents();});card.append(action);
+  card.addEventListener('click',()=>openFeatDetail(feat));card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFeatDetail(feat);}});
+  els.talentsGrid.append(card);
+ });
+ els.continue.disabled=featSelections.length!==slots;
+ els.continue.textContent=featSelections.length===slots?'Confirmar talentos':'Escolha '+(slots-featSelections.length)+' talento(s)';
+}
+function showTalentsStage(){stage='talents';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.fighterStage.hidden=true;els.magicStage.hidden=true;els.reviewStage.hidden=true;els.talentsStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar ao talento de classe';els.title.textContent='Talentos';els.description.textContent='Escolha os talentos permitidos pelas regras para seu personagem de 1º nível.';setProgress('talents','Escolha os talentos do seu personagem','Os talentos disponíveis são verificados pelos atributos, nível, perícias e pré-requisitos já preenchidos.');renderTalents();saveDraft();}
+
 function confirmTalents(){if(featSelections.length!==featSlotCount()){showError('Escolha todos os talentos normais disponíveis antes de avançar.');return;}const invalid=featSelections.filter(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return !feat||!featEligibility(feat,item.parameter).eligible;});if(invalid.length){showError('Um talento normal selecionado perdeu um pré-requisito. Revise as escolhas destacadas.');renderTalents();return;}const bonus=fighterBonusCatalog().find(x=>x.id===fighterBonusFeat.id);if(!bonus||!featEligibility(bonus,fighterBonusFeat.parameter).eligible){showError('O talento adicional de Guerreiro ainda não cumpre todos os pré-requisitos. Escolha um pré-requisito na lista normal ou selecione outro talento adicional.');showFighterFeaturesStage();return;}clearError();saveDraft();showEquipmentStage();}
 const FIGHTER_FAVORED_ENEMIES=[
 ['aberracoes','Aberrações','🧬','Criaturas aberrantes'],['animais','Animais','🐾','Criaturas do tipo animal'],['construtos','Construtos','⚙️','Criaturas artificiais animadas'],['dragoes','Dragões','🐉','Criaturas do tipo dragão'],['elementais','Elementais','🌪️','Criaturas elementais'],['fadas','Fadas','🧚','Criaturas do tipo fada'],['gigantes','Gigantes','🗿','Criaturas do tipo gigante'],
