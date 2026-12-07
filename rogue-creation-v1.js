@@ -207,7 +207,7 @@ function featParameterKey(value){
  const aliases={conjuracao:'conjuration',abjuracao:'abjuration',adivinhacao:'divination',encantamento:'enchantment',evocacao:'evocation',ilusao:'illusion',necromancia:'necromancy',transmutacao:'transmutation','bastard sword':'espada bastarda','dwarven waraxe':'machado de guerra anao'};
  return aliases[key]||key;
 }
-function rogueWeaponProficient(weapon){const value=normalizeSkillName(weapon);return ['todas as armas simples','arma simples','manopla','ataque desarmado','adaga','adaga de soco','maça leve','maça pesada','maça estrela','lança curta','lança longa','bordao','foice','besta leve','besta pesada','dardo','azagaia','funda','clava','besta de mao','rapieira','porrete','arco curto','espada curta'].includes(value);}
+function rogueWeaponProficient(weapon){const value=normalizeSkillName(weapon);return ['todas as armas simples','arma simples','simple weapon','simple weapons','manopla','manopla com cravos','ataque desarmado','adaga','adaga de soco','maça leve','maça pesada','maça estrela','lança','lança curta','lança longa','bordao','foice','besta leve','besta pesada','dardo','azagaia','funda','clava','besta de mao','rapieira','porrete','arco curto','espada curta'].includes(value);}
 
 function rogueExoticWeapon(){return false;}
 
