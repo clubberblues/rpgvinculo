@@ -348,7 +348,7 @@ function featRequirementSummary(feat,eligibility){
   if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
   requirement=parts.join('; ');
  }
- requirement=String(requirement||'Nenhum pré-requisito adicional.').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bCon\b/gi,'Constituição').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bBAB\b/gi,'BBA').replace(/\s+/g,' ').trim();
+ requirement=String(requirement||'Nenhum pré-requisito adicional.').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bCon\b/gi,'Constituição').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bBAB\b/gi,'BBA').replace(/Spell Focus for the selected school/gi,'Foco em Magia na escola escolhida').replace(/Proficiency with selected weapon/gi,'Proficiência com a arma escolhida').replace(/Proficient with selected weapon/gi,'Proficiência com a arma escolhida').replace(/Weapon Proficiency with the selected crossbow type/gi,'Proficiência com o tipo de besta escolhido').replace(/Caster level/gi,'Nível de conjurador').replace(/Wizard level/gi,'Nível de Mago').replace(/\s+/g,' ').trim();
  const notes=[];
  if(req.dynamic_prerequisites)notes.push(String(req.dynamic_prerequisites));
  const missing=eligibility&&Array.isArray(eligibility.reasons)?eligibility.reasons:[];
