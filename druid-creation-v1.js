@@ -425,26 +425,26 @@ function specialAbilityRequirementMissing(key){
  if(key==='familiar'&&(classKey==='wizard'||classKey==='sorcerer'))return '';
  return specialAbilityRequirementLabel(key);
 }
-function featEligibility(feat){
+function featEligibility(feat,parameterValue){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
  if(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===feat.id))reasons.push('Este talento é concedido automaticamente pela classe e não precisa ser escolhido.');
  const abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
  Object.entries(abilityFields).forEach(([field,entry])=>{const [key,label]=entry;if(Number(req[field]||0)>Number(abilities[key]&&abilities[key].final||0))reasons.push(label+' '+req[field]);});
- if(Number(req.bab_min||0)>0)reasons.push('Bônus Base de Ataque +'+req.bab_min);
- if(Number(req.caster_level_min||0)>1)reasons.push('Nível de conjurador '+req.caster_level_min);
+ const currentBab=['barbarian','fighter','paladin','ranger'].includes(klass&&klass.class_key)?1:0;if(Number(req.bab_min||0)>currentBab)reasons.push('Bônus Base de Ataque +'+req.bab_min);
+ const currentCasterLevel=['bard','cleric','druid','sorcerer','wizard'].includes(klass&&klass.class_key)?1:0;if(Number(req.caster_level_min||0)>currentCasterLevel)reasons.push('Nível de conjurador '+req.caster_level_min);
  if(Number(req.character_level_min||0)>1)reasons.push('Nível de personagem '+req.character_level_min);
  if(req.class_key_required&&req.class_key_required!==klass.class_key)reasons.push('Classe exigida: '+req.class_key_required);
  if(Number(req.class_level_min||0)>1)reasons.push('Nível de classe '+req.class_level_min);
  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{if(!featSelections.some(item=>item.id===id)&&!(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===id))){const dependency=featCatalog.find(item=>item.id===id);reasons.push(dependency?dependency.nome_pt:'outro talento obrigatório');}});
  if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
- if(req.special_ability_required)reasons.push('Habilidade especial exigida');
- if(req.weapon_proficiency_required)reasons.push('Proficiência com a arma exigida');
- if(req.feat_parameters||req.feat_parameter_matches||req.dynamic_prerequisites)reasons.push('Pré-requisito especial que precisa de conferência');
+ if(req.special_ability_required){const missingAbility=specialAbilityRequirementMissing(req.special_ability_required);if(missingAbility)reasons.push(missingAbility);}
+ 
+ if(req.dynamic_prerequisites)reasons.push(String(req.dynamic_prerequisites));
  const supported=new Set(['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','bab_min','caster_level_min','character_level_min','class_key_required','class_level_min','for_min','des_min','con_min','int_min','sab_min','car_min','feat_ids','skill_ranks','special_ability_required','weapon_proficiency_required','feat_parameters','feat_parameter_matches','dynamic_prerequisites','parameter_type','repeatable','repeatable_mode','conditional_ability_min']);
  if(Object.keys(req).some(key=>!supported.has(key)))reasons.push('Pré-requisito não interpretado automaticamente');
  const knownConstraint=Object.keys(req).some(key=>!['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','parameter_type','repeatable','repeatable_mode'].includes(key));
  if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
- if(req.conditional_ability_min)reasons.push('Requisito de atributo condicionado à escolha precisa de conferência');
+ if(req.conditional_ability_min&&parameterValue){const parameterKey=featParameterKey(parameterValue);Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameterValue);});}
  return {eligible:reasons.length===0,reasons};
 }
 function automaticClassFeatRecords(){
