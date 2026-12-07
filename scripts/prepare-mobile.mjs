@@ -27,6 +27,8 @@ const files = [
   'fighter-creation-v1.js',
   'criacao-monge.html',
   'monk-creation-v1.js',
+  'criacao-ladino.html',
+  'rogue-creation-v1.js',
   'character-creation-rules.js',
   'race-rules.js',
   'mesa.html',
