@@ -77,5 +77,6 @@ test('Cleric domain selection is separate from spell preparation and clearly sho
   assert.match(script, /Escolher domínio/);
   assert.match(script, /Remover domínio/);
   assert.match(script, /domainAllowed\(domain\)/);
-  assert.doesNotMatch(script, /known-spells-search/);
+  assert.doesNotMatch(script, /known-spells-search|openKnownSpellDetail|availableClericSpells/);
+  assert.match(script, /openClericDomainSpellDetail/);
 });
