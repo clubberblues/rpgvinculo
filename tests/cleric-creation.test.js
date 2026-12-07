@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const html = readFileSync(new URL('../criacao-clerigo.html', import.meta.url), 'utf8');
+const script = readFileSync(new URL('../cleric-creation-v1.js', import.meta.url), 'utf8');
+const lobby = readFileSync(new URL('../lobby.html', import.meta.url), 'utf8');
+const mobile = readFileSync(new URL('../scripts/prepare-mobile.mjs', import.meta.url), 'utf8');
+
+test('Cleric creation script parses and is routed from class selection', () => {
+  assert.doesNotThrow(() => new vm.Script(script));
+  assert.match(html, /cleric-creation-v1\.js\?v=/);
+  assert.match(lobby, /classeKey === 'cleric' \? 'criacao-clerigo\.html'/);
+  assert.match(mobile, /'criacao-clerigo\.html'/);
+  assert.match(mobile, /'cleric-creation-v1\.js'/);
+  assert.match(script, /klass\.class_key!=='cleric'/);
+});
+
+test('Cleric uses the D&D 3.5 divine spell list and deity/domain catalogues', () => {
+  assert.match(script, /contains\('classes',\['cleric'\]\)/);
+  assert.match(script, /from\('srd_deities'\)/);
+  assert.match(script, /from\('srd_domains'\)/);
+  assert.match(script, /function clericDomainsAreValid\(\)/);
+  assert.match(html, /id="cleric-deity-select"/);
+});
+
+test('Cleric creation defers spell preparation to campaign play', () => {
+  assert.match(script, /tipo_conjuracao:'divina_preparada'/);
+  assert.match(script, /preparacao:'durante a campanha'/);
+  assert.match(script, /dominios:selectedDomainIds\.slice\(\)/);
+  assert.match(script, /Não escolha magias preparadas agora/);
+});
+
+test('Cleric level-one values use d8, Fortitude +2, Reflexes +0, Will +2 and Wisdom casting', () => {
+  assert.match(script, /Math\.max\(1,8\+calc\.abilities\.CON\.modifier\)/);
+  assert.match(script, /modifierLabel\(2\+con\+racialSaveBonus\('fortitude'\)\)/);
+  assert.match(script, /modifierLabel\(dex\+racialSaveBonus\('reflexos'\)\)/);
+  assert.match(script, /modifierLabel\(2\+wis\+racialSaveBonus\('vontade'\)\)/);
+  assert.match(script, /a\.SAB\.final>=10\?10\+a\.SAB\.modifier/);
+});
+
+test('Cleric initial wealth is exactly 5d4 x 10 gp', () => {
+  assert.match(script, /dice\.length!==5/);
+  assert.match(script, /Array\.from\(\{length:5\}/);
+  assert.match(script, /formula:'5d4 × 10'/);
+  assert.match(html, /5d4 × 10/);
+});
