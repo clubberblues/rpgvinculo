@@ -130,7 +130,7 @@ async function saveFinalCharacter(){
   const hp=Math.max(1,8+calc.abilities.CON.modifier);
   const {error:sheetError,data:sheetData}=await client.from('srd_character_sheets').update({
    atributos:Object.fromEntries(keys.map(key=>[key,calc.abilities[key].final])),
-   pv_atual:hp,pv_max:hp,ouro:gold,talentos:featSelections.map(item=>item.id),
+   pv_atual:hp,pv_max:hp,ouro:gold,talentos:[...featSelections.map(item=>item.id),...automaticClassFeatRecords().map(item=>item.id)],
    magias_conhecidas:[],pericias_treinadas:skillRows.filter(item=>item.graduacoes>0).map(item=>item.id),
    pericias:{versao:1,pontos_gastos:skillPointsSpent(),pontos_disponiveis:skillBudgetTotal(),lista:skillRows},
    magias_preparadas:prepared,equipamento_inicial:initialEquipment,identidade:identityData
