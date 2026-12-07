@@ -354,7 +354,16 @@ function openRangerSpellDetail(spell){
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
 }
 function closeRangerSpellDetail(){const modal=document.getElementById('ranger-spell-detail-modal');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('feat-detail-open');}
-function renderRangerSpellCatalog(){
+function uniqueSpellCatalog(list){
+ const map=new Map();
+ (Array.isArray(list)?list:[]).forEach(spell=>{
+  const name=normalizeSkillName(spell.nome_pt||spell.nome||''),circle=Number.isFinite(Number(spell.circulo))?Number(spell.circulo):String(spell.nivel||'');
+  const key=name+'|'+circle,old=map.get(key),score=item=>(String(item.descricao_pt||'').length)+(item.nivel?10000:0)+(item.escola?100:0);
+  if(!old||score(spell)>score(old))map.set(key,spell);
+ });
+ return [...map.values()].sort((a,b)=>(Number(a.circulo)||0)-(Number(b.circulo)||0)||String(a.nome_pt||'').localeCompare(String(b.nome_pt||''),'pt-BR'));
+}
+function renderRangerSpellCatalog(){spellCatalog=uniqueSpellCatalog(spellCatalog);
  const root=els.spellCatalog;if(!root)return;const q=normalizeSkillName(els.spellSearch?.value||'');
  const spells=spellCatalog.filter(spell=>!q||normalizeSkillName([spell.nome_pt,spell.descricao_pt,spell.escola].join(' ')).includes(q));
  if(els.spellStatus)els.spellStatus.textContent=spells.length+' de '+spellCatalog.length+' magias do Patrulheiro · catálogo completo para consulta';
