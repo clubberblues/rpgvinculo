@@ -43,6 +43,8 @@ function modifierLabel(value){return value>0?'+'+value:String(value);}
 function racial(key){return Number((race&&race.ajustes_atributos||{})[key]||0);}
 function racialSaveBonus(kind){if(window.DND35RaceRules&&typeof window.DND35RaceRules.save==='function')return Number(window.DND35RaceRules.save(race,kind,''))||0;const traits=race&&Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];let bonus=0;traits.forEach(line=>{const text=String(line);const match=text.match(/([+]?\d+)\s+(?:de\s+)?b[oô]nus\s+(?:em\s+)?todos\s+os\s+testes\s+de\s+resist[eê]ncia/i)||text.match(/([+]?\d+)\s+em\s+todos\s+os\s+testes\s+de\s+resist[eê]ncia/i);if(match)bonus+=Number(match[1]);});return bonus;}
 function result(){return rules.calculateAbilityDistribution(base,combinedAdjustments());}
+function isLawfulAlignment(value){return ['leal e bom','leal e neutro','leal e mau'].includes(String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());}
+function updateMonkAlignmentOptions(){const field=document.getElementById('identity-alignment');if(!field)return;Array.from(field.options).forEach(option=>{option.disabled=!isLawfulAlignment(option.textContent)&&!!option.value;});if(identity.alignment&&!isLawfulAlignment(identity.alignment)){identity.alignment='';field.value='';}}
 function readIdentity(){['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);if(field)identity[key]=field.value;});const category=document.getElementById('identity-age-category');if(category)identity.age_category=category.value;}
 function writeIdentity(){if(identity.age&&!identity.age_category){const raw=Number(identity.age),info=raceAgeThresholds();if(info){const [adult,middle,old,venerable]=info.limits;identity.age_category=raw>=venerable?'Venerável':raw>=old?'Idoso':raw>=middle?'Meia-idade':'Adulto';}}['name','alignment','age'].forEach(key=>{const field=document.getElementById('identity-'+key);if(field)field.value=identity[key]||'';});const category=document.getElementById('identity-age-category');if(category)category.value=identity.age_category||'';updateAgeControls();renderPortrait();}
 async function saveDraft(){if(!draftKey)return;try{if(els.identityStage&&!els.identityStage.hidden)readIdentity();const savedIdentity={...identity};if(identity.portrait){const portrait={...identity.portrait};delete portrait.dataUrl;savedIdentity.portrait=portrait;if(portraitDirty){await storePortrait(dataUrlToBlob(identity.portrait.dataUrl));portraitDirty=false;}}else if(portraitDirty){await removeStoredPortrait();portraitDirty=false;}localStorage.setItem(draftKey,JSON.stringify({version:3,base,confirmed,stage,identity:savedIdentity,skillRanks,skillSpecializations,skillSpecializationOrder,skillsConfirmed,featSelections,monkBonusFeat,equipment,equipmentConfirmed,createdCharacterId,characterSaved,updatedAt:new Date().toISOString()}));els.draft.textContent='Rascunho salvo neste dispositivo';}catch(error){els.draft.textContent='Não foi possível salvar a imagem neste navegador.';showError(error&&error.message?error.message:'Falha ao salvar a imagem no dispositivo.');}}
@@ -132,11 +134,258 @@ async function saveFinalCharacter(){
  }catch(e){const detail=[e?.message,e?.details,e?.hint,e?.code?'Código '+e.code:null].filter(Boolean).join(' · ')||'Não foi possível salvar a ficha.';showError(detail);if(note)note.textContent=detail;if(button){button.disabled=false;button.textContent='Tentar salvar novamente';}}finally{isSavingCharacter=false;}
 }
 undefined
+function monkBonusCatalog(){return featCatalog.filter(feat=>MONK_BONUS_FEAT_IDS.includes(feat.id));}
+function monkBonusFeatEligibility(feat){return {eligible:MONK_BONUS_FEAT_IDS.includes(feat.id),reasons:[]};}
+function renderMonkFeatures(){const root=els.monkBonusGrid;if(!root)return;root.replaceChildren();const catalog=monkBonusCatalog(),search=normalizeSkillName(document.getElementById('monk-bonus-search')?.value||'');catalog.filter(feat=>!search||normalizeSkillName([feat.nome_pt,feat.descricao_pt].join(' ')).includes(search)).forEach(feat=>{const chosen=monkBonusFeat.id===feat.id,card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'');const head=document.createElement('div');head.className='feat-card-head';const title=document.createElement('h3');title.textContent=feat.nome_pt;const status=document.createElement('span');status.className='feat-status '+(chosen?'selected':'available');status.textContent=chosen?'Escolhido':'Disponível';head.append(title,status);card.append(head);const benefit=document.createElement('p');benefit.className='feat-card-benefit';benefit.textContent=feat.descricao_pt;card.append(benefit);const note=document.createElement('p');note.className='feat-card-prereq';note.textContent='Escolha permitida ao Monge no 1º nível mesmo que os pré-requisitos normais do talento não sejam atendidos.';card.append(note);const action=document.createElement('button');action.type='button';action.className='feat-select-button';action.textContent=chosen?'Remover seleção':'Escolher talento';action.addEventListener('click',event=>{event.stopPropagation();monkBonusFeat=chosen?{id:'',parameter:''}:{id:feat.id,parameter:''};clearError();saveDraft();renderMonkFeatures();});card.append(action);card.addEventListener('click',()=>openFeatDetail(feat));root.append(card);});const automatic=featCatalog.find(x=>x.id===MONK_AUTO_FEAT_ID),summary=document.getElementById('monk-selection-summary');if(summary)summary.textContent=(automatic?'Recebido automaticamente: '+automatic.nome_pt+'. ':'')+(monkBonusFeat.id?'Talento adicional escolhido: '+(catalog.find(x=>x.id===monkBonusFeat.id)?.nome_pt||'')+'.':'Escolha 1 talento adicional entre Agarrar Aprimorado e Punho Atordoante.');els.continue.disabled=!monkBonusFeat.id;els.continue.textContent=monkBonusFeat.id?'Confirmar características':'Escolha o talento adicional';}
+function showMonkFeaturesStage(){stage='monk';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.monkStage.hidden=false;els.magicStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=true;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar às perícias';els.title.textContent='Características do Monge';els.description.textContent='Escolha o talento adicional do Monge e confira Ataque Desarmado Aprimorado, recebido automaticamente.';setProgress('monk','Características do Monge','Ataque Desarmado Aprimorado é automático; escolha Agarrar Aprimorado ou Punho Atordoante.');renderMonkFeatures();saveDraft();}
+function advanceFromMonkFeatures(){if(!MONK_BONUS_FEAT_IDS.includes(monkBonusFeat.id)){showError('Escolha Agarrar Aprimorado ou Punho Atordoante.');return;}clearError();saveDraft();showTalentsStage();}
+function normalizeSkillName(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();}
+function skillIsClass(skill){const list=Array.isArray(klass&&klass.pericias_classe)?klass.pericias_classe:[];const name=normalizeSkillName(skill.nome);const specialBase=skill._specializationKind==='oficio'?'oficio':skill._specializationKind==='profissao'?'profissao':null;return list.some(entry=>{const normalized=normalizeSkillName(entry);return normalized==='conhecimento (qualquer)'?name.startsWith('conhecimento ('):specialBase?normalized===specialBase:name===normalized;});}
+function visibleSkillCatalog(){return skillCatalog.filter(skill=>!['srd35_skill_knowledge','srd35_skill_perform','oficio','profissao','srd35_skill_speak_language'].includes(skill.id));}
+function skillBudgetTotal(){const intMod=result().abilities.INT.modifier;const perLevel=Number(klass&&klass.pericias_por_nivel||2);const basePoints=Math.max(1,perLevel+intMod)*4;const racial=window.DND35RaceRules?window.DND35RaceRules.skillPoints(race,1):(race&&Array.isArray(race.habilidades_raciais)&&race.habilidades_raciais.some(x=>/4 pontos de perícia adicionais no 1º nível/i.test(x))?4:0);return basePoints+racial;}
+function skillRankCost(skill,ranks){return ranks*(skillIsClass(skill)?1:2);}
+function specializationSkill(kind,name){const baseSkill=skillCatalog.find(x=>x.id===(kind==='oficio'?'oficio':'profissao'));return {...(baseSkill||{}),id:'special:'+kind+':'+normalizeSkillName(name).replace(/[^a-z0-9]+/g,'-'),nome:(kind==='oficio'?'Ofício':'Profissão')+' ('+name+')',atributo:kind==='oficio'?'INT':'SAB',treinada_apenas:true,_specializationKind:kind};}
+function specializationOrderKey(kind,name){return kind+'|'+normalizeSkillName(name);}
+function allAllocatableSkills(){
+ const regular=visibleSkillCatalog();
+ const available=[];['oficio','profissao'].forEach(kind=>{(skillSpecializations[kind]||[]).forEach(name=>available.push({kind,name,key:specializationOrderKey(kind,name)}));});
+ const byKey=new Map(available.map(item=>[item.key,item]));
+ const ordered=[];skillSpecializationOrder.forEach(key=>{const item=byKey.get(key);if(item){const skill=specializationSkill(item.kind,item.name);skill._specializationName=item.name;ordered.push(skill);byKey.delete(key);}});
+ byKey.forEach(item=>{const skill=specializationSkill(item.kind,item.name);skill._specializationName=item.name;ordered.push(skill);});
+ return regular.concat(ordered);
+}
+function skillPointsSpent(){return allAllocatableSkills().reduce((sum,skill)=>sum+skillRankCost(skill,Number(skillRanks[skill.id]||0)),0);}
+function racialSkillBonus(skill){if(window.DND35RaceRules)return window.DND35RaceRules.skill(race,skill.nome);const features=race&&Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[];let bonus=0;features.forEach(line=>{const text=String(line);const re=/([+-]?\d+)\s+em\s+([^.;]+)/gi;let match;while((match=re.exec(text))){const phrase=match[2];if(/relacionad|contra|para notar|quando|ao passar/i.test(phrase))continue;const parts=phrase.replace(/\s+e\s+/gi,',').split(',').map(x=>normalizeSkillName(x.trim()));if(parts.includes(normalizeSkillName(skill.nome)))bonus+=Number(match[1]);}});return bonus;}
+function characterHasAlertness(){return featSelections.some(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);return feat&&normalizeSkillName(feat.nome_pt)==='prontidao';});}
+function alertnessSkillBonus(skill){const n=normalizeSkillName(skill.nome);return characterHasAlertness()&&(['ouvir','listen','observar','spot'].includes(n))?2:0;}
+function monkSituationalSkillBonus(){return 0;}
+function skillBreakdown(skill){
+ const ability=result().abilities[skill.atributo];
+ const rank=Number(skillRanks[skill.id]||0);
+ const attribute=ability?ability.modifier:0;
+ const racial=racialSkillBonus(skill);
+ const sizeBonus=normalizeSkillName(skill.nome)==='esconder-se'?rules.sizeEffects(race.tamanho).hide:0;
+ // These sources are shown separately; they remain zero until a verified
+ // feat, synergy, equipment or situational rule is explicitly implemented.
+ const talents=alertnessSkillBonus(skill),synergy=0,equipment=0,other=monkSituationalSkillBonus(skill);
+ return {rank,attribute,racial,sizeBonus,talents,synergy,equipment,other,total:rank+attribute+racial+sizeBonus+talents+synergy+equipment+other};
+}
+function skillTotal(skill){return skillBreakdown(skill).total;}
+function formatSkillMod(value){return value>0?'+'+value:String(value);}
+function renderSkillTable(skills,container,removable){
+ const table=document.createElement('table');table.className='skill-breakdown-table';
+ const thead=document.createElement('thead'),head=document.createElement('tr');
+ ['Perícia','Graduações','Atributo','Raça','Tamanho','Talentos','Sinergia','Equip./itens','Outros','Total'].forEach(label=>{const th=document.createElement('th');th.textContent=label;head.append(th);});
+ thead.append(head);table.append(thead);
+ const tbody=document.createElement('tbody');
+ skills.forEach(skill=>{
+  const classSkill=skillIsClass(skill),parts=skillBreakdown(skill),step=classSkill?1:0.5,max=classSkill?4:2;
+  const tr=document.createElement('tr');if(classSkill)tr.classList.add('is-class-skill');
+  const nameCell=document.createElement('td');nameCell.className='skill-name-cell';
+  const name=document.createElement('span');name.className='skill-table-name'+(classSkill?' class-skill-glow':'');name.textContent=skill.nome;
+  nameCell.append(name);
+  const marker=document.createElement('span');marker.className=classSkill?'skill-class-marker':'skill-cross-marker';marker.textContent=classSkill?'PERÍCIA DE CLASSE':'FORA DA CLASSE';nameCell.append(marker);
+  if(skill.treinada_apenas){const trained=document.createElement('span');trained.className='skill-trained-marker';trained.textContent='Exige treino';nameCell.append(trained);}
+  if(removable&&['oficio','profissao'].includes(skill._specializationKind)){const remove=document.createElement('button');remove.type='button';remove.className='skill-specialization-remove';remove.textContent='Remover';remove.setAttribute('aria-label','Remover especialização '+skill.nome);remove.addEventListener('click',()=>{const kind=skill._specializationKind;skillSpecializations[kind]=skillSpecializations[kind].filter(x=>x!==skill._specializationName);skillSpecializationOrder=skillSpecializationOrder.filter(key=>key!==specializationOrderKey(kind,skill._specializationName));delete skillRanks[skill.id];saveDraft();renderSkills();});nameCell.append(remove);}
+  tr.append(nameCell);
+  const rankCell=document.createElement('td');rankCell.className='skill-rank-cell';
+  const controls=document.createElement('div');controls.className='skill-adjustments';
+  const minus=document.createElement('button');minus.type='button';minus.className='skill-adjust';minus.textContent='−';minus.disabled=parts.rank<=0;minus.setAttribute('aria-label','Diminuir graduações em '+skill.nome);
+  minus.addEventListener('click',()=>{skillRanks[skill.id]=Math.max(0,Math.round((parts.rank-step)*2)/2);skillsConfirmed=false;saveDraft();renderSkills();});
+  const value=document.createElement('strong');value.textContent=String(parts.rank).replace('.',',');
+  const plus=document.createElement('button');plus.type='button';plus.className='skill-adjust';plus.textContent='+';const used=skillPointsSpent();plus.disabled=parts.rank+step>max||used+step*(classSkill?1:2)>skillBudget;plus.setAttribute('aria-label','Aumentar graduações em '+skill.nome);
+  plus.addEventListener('click',()=>{skillRanks[skill.id]=Math.round((parts.rank+step)*2)/2;skillsConfirmed=false;saveDraft();renderSkills();});
+  controls.append(minus,value,plus);rankCell.append(controls);tr.append(rankCell);
+  [['attribute','attribute'],['racial','racial'],['sizeBonus','sizeBonus'],['talents','talents'],['synergy','synergy'],['equipment','equipment'],['other','other']].forEach(([key])=>{const td=document.createElement('td');td.className='skill-number-cell';td.textContent=formatSkillMod(parts[key]);if(parts[key]===0)td.classList.add('is-zero');tr.append(td);});
+  const total=document.createElement('td');total.className='skill-total-cell';total.textContent=formatSkillMod(parts.total);tr.append(total);
+  tbody.append(tr);
+ });
+ table.append(tbody);container.replaceChildren(table);
+}
+function renderSkills(){
+ if(!els.skillsStage)return;skillBudget=skillBudgetTotal();const used=skillPointsSpent();
+ document.getElementById('skill-points-used').textContent=used+' / '+skillBudget;
+ document.getElementById('skill-points-remaining').textContent=(skillBudget-used)+' pontos restantes';
+ els.budget.textContent=used+' / '+skillBudget;document.getElementById('budget-caption').textContent='PONTOS DE PERÍCIA';
+ els.fill.style.width=Math.min(100,used/Math.max(1,skillBudget)*100)+'%';els.remaining.textContent=(skillBudget-used)+' pontos restantes';
+ const grid=document.getElementById('skills-grid');renderSkillTable(allAllocatableSkills(),grid,true);
+ els.continue.disabled=used!==skillBudget;els.continue.textContent=used===skillBudget?'Confirmar perícias':'Distribua os pontos';
+}
+function addSkillSpecialization(kind){const input=document.getElementById(kind==='oficio'?'craft-specialization-input':'profession-specialization-input');const value=String(input.value||'').trim();if(!value)return;const list=skillSpecializations[kind]||[];if(list.some(x=>normalizeSkillName(x)===normalizeSkillName(value))){showError('Essa especialização já foi adicionada.');return;}skillSpecializations[kind]=list.concat(value);skillSpecializationOrder.push(specializationOrderKey(kind,value));input.value='';clearError();saveDraft();renderSkills();}
+function showSkillsStage(){stage='skills';skillsConfirmed=false;els.identityStage.hidden=true;els.attributeStage.hidden=true;els.reviewStage.hidden=true;els.monkStage.hidden=true;els.magicStage.hidden=true;els.talentsStage.hidden=true;els.skillsStage.hidden=false;document.getElementById('budget-box').hidden=false;els.back.hidden=false;els.back.textContent='Voltar aos atributos';els.continue.hidden=false;els.continue.textContent='Confirmar perícias';els.title.textContent='Perícias';els.description.textContent='Distribua os pontos de perícia do Monge. Todas as perícias estão disponíveis para escolha.';setProgress('skills','Distribua as perícias','Orçamento: 4 + modificador de Inteligência, multiplicado por 4 no 1º nível.');renderSkills();saveDraft();}
+
+function confirmSkills(){const used=skillPointsSpent();if(used!==skillBudgetTotal()){showError('Distribua todos os pontos de perícia antes de avançar.');return;}clearError();skillsConfirmed=true;saveDraft();showMonkFeaturesStage();}
+
+function featSlotCount(){const raceName=normalizeSkillName(race&&race.nome);return raceName==='humano'||raceName==='human'?2:1;}
+function featParameterLabel(type){return ({school:'escola de magia',weapon:'arma',weapon_martial:'arma marcial',weapon_exotic:'arma exótica',crossbow:'tipo de besta'})[type]||'opção exigida pelo talento';}
+function skillRankForRequirement(key){const names={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração',furtividade:'Furtividade',hide:'Esconder-se',acrobacia:'Acrobacia',tumble:'Acrobacia',saltar:'Saltar',jump:'Saltar'};const wanted=normalizeSkillName(names[key]||key);const skill=allAllocatableSkills().find(item=>normalizeSkillName(item.nome).replace(/^.*\((.*)\)$/,'$1')===wanted||normalizeSkillName(item.nome)===wanted);return skill?Number(skillRanks[skill.id]||0):0;}
+function featParameterKey(value){
+ const key=normalizeSkillName(value);
+ const aliases={conjuracao:'conjuration',abjuracao:'abjuration',adivinhacao:'divination',encantamento:'enchantment',evocacao:'evocation',ilusao:'illusion',necromancia:'necromancy',transmutacao:'transmutation','bastard sword':'espada bastarda','dwarven waraxe':'machado de guerra anao'};
+ return aliases[key]||key;
+}
+function monkWeaponProficient(weapon){return ['clube','besta leve','besta pesada','adaga','machadinha','azagaia','kama','nunchaku','bordao','sai','shuriken','siangham','funda','ataque desarmado','golpe desarmado'].includes(normalizeSkillName(weapon));}
+
+function monkExoticWeapon(weapon){return ['kama','nunchaku','sai','shuriken','siangham'].includes(normalizeSkillName(weapon));}
+
+function featEligibility(feat,parameterValue,selectionType){
+ const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
+ const parameter=String(parameterValue||'').trim(),parameterKey=featParameterKey(parameter),abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
+ Object.entries(abilityFields).forEach(([field,entry])=>{const [key,label]=entry;if(Number(req[field]||0)>Number(abilities[key]&&abilities[key].final||0))reasons.push(label+' '+req[field]);});
+ const currentBab=klass&&klass.class_key==='monk'?0:0,currentCasterLevel=0;const repeatable=req.repeatable===true||String(req.repeatable||'').toLowerCase()==='true';if(feat.id===MONK_AUTO_FEAT_ID)reasons.push('Ataque Desarmado Aprimorado já é recebido automaticamente pela classe.');if(monkBonusFeat.id===feat.id&&(!repeatable||(parameter&&featParameterKey(monkBonusFeat.parameter)===parameterKey)))reasons.push('Este talento já foi escolhido como talento adicional de Monge.');
+ if(Number(req.bab_min||0)>currentBab)reasons.push('Bônus Base de Ataque +'+req.bab_min);
+ if(Number(req.caster_level_min||0)>currentCasterLevel)reasons.push('Nível de conjurador '+req.caster_level_min);
+ if(Number(req.character_level_min||0)>1)reasons.push('Nível de personagem '+req.character_level_min);
+ if(req.class_key_required&&req.class_key_required!==klass.class_key)reasons.push('Classe exigida: '+req.class_key_required);
+ if(Number(req.class_level_min||0)>1)reasons.push('Nível de classe '+req.class_level_min);
+ if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{if(!featSelections.some(item=>item.id===id)&&monkBonusFeat.id!==id&&MONK_AUTO_FEAT_ID!==id){const dependency=featCatalog.find(item=>item.id===id);reasons.push(dependency?dependency.nome_pt:'outro talento obrigatório');}});
+ if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,requiredParameter])=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===featParameterKey(requiredParameter))&&!(monkBonusFeat.id===id&&featParameterKey(monkBonusFeat.parameter)===featParameterKey(requiredParameter))&&MONK_AUTO_FEAT_ID!==id){const dependency=featCatalog.find(item=>item.id===id);reasons.push((dependency?dependency.nome_pt:'Talento obrigatório')+' ('+requiredParameter+')');}});
+ if(Array.isArray(req.feat_parameter_matches)&&parameter)req.feat_parameter_matches.forEach(id=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===parameterKey)&&!(monkBonusFeat.id===id&&featParameterKey(monkBonusFeat.parameter)===parameterKey)&&MONK_AUTO_FEAT_ID!==id){const dependency=featCatalog.find(item=>item.id===id);reasons.push('A mesma escolha de '+(dependency?dependency.nome_pt:'talento exigido'));}});
+ if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
+ if(req.special_ability_required)reasons.push('Habilidade especial exigida: '+String(req.special_ability_required).replace(/_/g,' '));
+ if(req.weapon_proficiency_required&&parameter&&!monkWeaponProficient(parameter,req.parameter_type))reasons.push('O Monge não possui proficiência com '+parameter+'.');
+ if(req.parameter_type==='weapon_exotic'&&parameter&&!monkExoticWeapon(parameter))reasons.push('Escolha uma arma exótica válida do catálogo D&D 3.5.');
+ if(req.conditional_ability_min&&parameter){Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameter);});}
+ if(req.dynamic_prerequisites)reasons.push('Pré-requisito especial que precisa de conferência');
+ const supported=new Set(['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','bab_min','caster_level_min','character_level_min','class_key_required','class_level_min','for_min','des_min','con_min','int_min','sab_min','car_min','feat_ids','skill_ranks','special_ability_required','weapon_proficiency_required','feat_parameters','feat_parameter_matches','dynamic_prerequisites','parameter_type','repeatable','repeatable_mode','conditional_ability_min']);
+ if(Object.keys(req).some(key=>!supported.has(key)))reasons.push('Pré-requisito não interpretado automaticamente');
+ const knownConstraint=Object.keys(req).some(key=>!['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','parameter_type','repeatable','repeatable_mode'].includes(key));
+ if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
+ return {eligible:reasons.length===0,reasons};
+}
+function featTextSections(raw){
+ const text=String(raw||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+ const pattern=/(?:^|\n|\s)(Pré-requisitos?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
+ const matches=[];let match;
+ while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex,index:match.index});
+ if(!matches.length)return [{label:'',text}];
+ const sections=[];const first=text.slice(0,matches[0].index).trim();if(first)sections.push({label:'',text:first});
+ matches.forEach((item,index)=>{const end=index+1<matches.length?matches[index+1].index:text.length;const value=text.slice(item.start,end).trim();if(value)sections.push({label:item.label,text:value});});
+ return sections;
+}
+function featBenefitSummary(feat){
+ const sections=featTextSections(feat.descricao_pt);
+ const benefit=sections.find(section=>/^benefício$/i.test(section.label));
+ const source=benefit?benefit.text:(sections.find(section=>!/^normal$|^especial$|^pré-requisitos?$/i.test(section.label))||sections[0]||{}).text||'';
+ const compact=source.replace(/\s+/g,' ').trim();
+ if(!compact)return 'Consulte os detalhes deste talento.';
+ const sentence=compact.match(/^.{1,230}?(?:[.!?](?:\s|$)|$)/);
+ return (sentence?sentence[0]:compact.slice(0,220)+(compact.length>220?'…':'')).trim();
+}
+function appendFeatTable(parent,headers,rows){
+ const wrap=document.createElement('div');wrap.className='feat-detail-table-wrap';
+ const table=document.createElement('table');table.className='feat-detail-table';
+ const thead=document.createElement('thead'),headRow=document.createElement('tr');
+ headers.forEach(value=>{const th=document.createElement('th');th.textContent=value;headRow.append(th);});thead.append(headRow);table.append(thead);
+ const tbody=document.createElement('tbody');
+ rows.forEach(values=>{const row=document.createElement('tr');values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});tbody.append(row);});
+ table.append(tbody);wrap.append(table);parent.append(wrap);
+}
+function renderFeatFullText(root,feat){
+ root.replaceChildren();
+ const sections=featTextSections(feat.descricao_pt);
+ sections.forEach(section=>{
+  const block=document.createElement('section');block.className='feat-detail-section';
+  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
+  const lines=section.text.split(/\n+/).map(line=>line.trim()).filter(Boolean);
+  const pipeRows=lines.filter(line=>line.includes('|')).map(line=>line.split('|').map(cell=>cell.trim()));
+  if(pipeRows.length>=2){
+   const headers=pipeRows[0],rows=pipeRows.slice(1).filter(row=>row.length===headers.length);
+   if(rows.length){appendFeatTable(block,headers,rows);root.append(block);return;}
+  }
+  const modifierItems=section.text.split(';').map(item=>item.trim()).filter(item=>item.includes('—'));
+  if(modifierItems.length>=2){
+   const rows=modifierItems.map(item=>{const parts=item.split('—');return [parts[0].trim(),parts.slice(1).join('—').trim()];});
+   appendFeatTable(block,['Fator','Modificador'],rows);
+   const remaining=section.text.split(';').map(item=>item.trim()).filter(item=>item&&!item.includes('—'));
+   remaining.forEach(line=>{const p=document.createElement('p');p.textContent=line;block.append(p);});
+   root.append(block);return;
+  }
+  let list=null;
+  lines.forEach(line=>{
+   const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
+   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
+  });
+  root.append(block);
+ });
+}
+function featRequirementSummary(feat,eligibility){
+ const sections=featTextSections(feat.descricao_pt);
+ const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ if(source&&source.text)return source.text;
+ if(!eligibility.eligible)return eligibility.reasons.join(' · ');
+ return 'Pré-requisitos atendidos.';
+}
+function renderFeatFullText(root,feat){
+ root.replaceChildren();
+ const sections=featTextSections(feat.descricao_pt);
+ sections.forEach(section=>{
+  const block=document.createElement('section');block.className='feat-detail-section';
+  if(section.label){const heading=document.createElement('h3');heading.textContent=section.label;block.append(heading);}
+  const lines=section.text.split(/\\n+/).map(line=>line.trim()).filter(Boolean);
+  let list=null;
+  lines.forEach(line=>{
+   const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+   if(bullet){if(!list){list=document.createElement('ul');block.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}
+   list=null;const paragraph=document.createElement('p');paragraph.textContent=line;block.append(paragraph);
+  });
+  root.append(block);
+ });
+}
+function openFeatDetail(feat){
+ const modal=document.getElementById('feat-detail-modal');
+ document.getElementById('feat-detail-title').textContent=feat.nome_pt;
+ renderFeatFullText(document.getElementById('feat-detail-content'),feat);
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
+ document.getElementById('feat-detail-close').focus();
+}
+function closeFeatDetail(){
+ const modal=document.getElementById('feat-detail-modal');if(!modal)return;
+ modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('feat-detail-open');
+}
+function renderTalents(){
+ const slots=featSlotCount(),selectedIds=featSelections.map(item=>item.id),search=normalizeSkillName(els.talentsSearch&&els.talentsSearch.value||'');
+ const sorted=featCatalog.slice().sort((a,b)=>Number(featEligibility(b).eligible)-Number(featEligibility(a).eligible)||String(a.nome_pt).localeCompare(String(b.nome_pt),'pt-BR'));
+ const visible=sorted.filter(feat=>!search||normalizeSkillName(feat.nome_pt).includes(search)||normalizeSkillName(feat.descricao_pt).includes(search));
+ const available=featCatalog.filter(feat=>featEligibility(feat).eligible).length;
+ if(els.talentsCount)els.talentsCount.textContent=available+' disponíveis · '+featCatalog.length+' talentos no catálogo';
+ if(els.talentsSelected){const names=featSelections.map(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return feat?feat.nome_pt+(item.parameter?' ('+item.parameter+')':''):item.id;});els.talentsSelected.textContent=featSelections.length+' de '+slots+' talentos escolhidos'+(slots>1?' (inclui o talento adicional humano)':'')+(names.length?': '+names.join(' · '):'');}
+ els.talentsGrid.replaceChildren();
+ visible.forEach(feat=>{
+  const eligibility=featEligibility(feat),chosen=selectedIds.includes(feat.id),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible?' is-locked':'');card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label','Ver detalhes de '+feat.nome_pt);
+  const head=document.createElement('div');head.className='feat-card-head';const title=document.createElement('h3');title.textContent=feat.nome_pt;const status=document.createElement('span');status.className='feat-status '+(chosen?'selected':eligibility.eligible?'available':'locked');status.textContent=chosen?'Escolhido':eligibility.eligible?'Disponível':'Bloqueado';head.append(title,status);card.append(head);
+  const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(featRequirementSummary(feat,eligibility)));card.append(req);
+  const benefit=document.createElement('p');benefit.className='feat-card-benefit';const benefitLabel=document.createElement('strong');benefitLabel.textContent='Benefício';benefit.append(benefitLabel,document.createTextNode(featBenefitSummary(feat)));card.append(benefit);
+  const parameterExisting=featSelections.find(item=>item.id===feat.id);
+  let parameterInput=null;
+  if(feat.exige_parametro){const label=document.createElement('label');label.className='feat-parameter-label';label.textContent='Escolha '+featParameterLabel(feat.requisitos&&feat.requisitos.parameter_type)+':';parameterInput=document.createElement('input');parameterInput.type='text';parameterInput.maxLength=60;parameterInput.className='feat-parameter-input';parameterInput.placeholder='Informe sua escolha';parameterInput.value=parameterExisting?parameterExisting.parameter:'';parameterInput.addEventListener('click',event=>event.stopPropagation());parameterInput.addEventListener('keydown',event=>event.stopPropagation());label.append(parameterInput);card.append(label);}
+  const action=document.createElement('button');action.type='button';action.className='feat-select-button';action.textContent=chosen?'Remover seleção':eligibility.eligible?'Escolher talento':'Indisponível';action.disabled=!chosen&&(!eligibility.eligible||featSelections.length>=slots);action.addEventListener('click',event=>{event.stopPropagation();if(chosen){featSelections=featSelections.filter(item=>item.id!==feat.id);}else{if(featSelections.length>=slots){showError('Você já escolheu todos os talentos disponíveis.');return;}const parameter=parameterInput?parameterInput.value.trim():'';if(feat.exige_parametro&&!parameter){showError('Informe a opção exigida por este talento.');return;}const currentEligibility=featEligibility(feat,parameter);if(!currentEligibility.eligible){showError(currentEligibility.reasons.join(' · '));return;}featSelections.push({id:feat.id,parameter});}clearError();saveDraft();renderTalents();});card.append(action);
+  card.addEventListener('click',()=>openFeatDetail(feat));card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFeatDetail(feat);}});
+  els.talentsGrid.append(card);
+ });
+ els.continue.disabled=featSelections.length!==slots;
+ els.continue.textContent=featSelections.length===slots?'Confirmar talentos':'Escolha '+(slots-featSelections.length)+' talento(s)';
+}
+function showTalentsStage(){stage='talents';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.monkStage.hidden=true;els.magicStage.hidden=true;els.reviewStage.hidden=true;els.talentsStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar às características do Monge';els.continue.hidden=false;els.title.textContent='Talentos';els.description.textContent='Escolha os talentos normais do personagem e o talento adicional racial, se houver.';setProgress('talents','Escolha os talentos','O talento adicional de classe e o talento automático já foram registrados.');renderTalents();saveDraft();}
+
+function confirmTalents(){if(featSelections.length!==featSlotCount()){showError('Escolha todos os talentos normais disponíveis antes de avançar.');return;}const invalid=featSelections.filter(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return !feat||!featEligibility(feat,item.parameter).eligible;});if(invalid.length){showError('Um talento normal selecionado perdeu um pré-requisito. Revise as escolhas destacadas.');renderTalents();return;}clearError();saveDraft();showEquipmentStage();}
+
+function renderEquipment(){const gold=document.getElementById('equipment-gold');if(gold)gold.textContent=equipment.goldRoll?equipment.gold+' po':'Aguardando rolagem';const roll=document.getElementById('equipment-gold-roll');if(roll)roll.textContent=equipment.goldRoll?'Dados: '+equipment.goldRoll.dice.join(' + ')+' = '+equipment.gold+' po':'Role 5d4 para obter as PO iniciais do Monge.';const button=document.getElementById('roll-starting-gold');if(button){button.disabled=!!equipment.goldRoll;button.textContent=equipment.goldRoll?'Ouro registrado':'Rolar 5d4 PO';}}
+
+function showEquipmentStage(){stage='magic';equipment.packageVersion=2;equipment.packageId=null;equipment.items=[];els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.monkStage.hidden=true;els.magicStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('equipment-stage').hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar aos talentos';els.continue.hidden=false;els.title.textContent='Riqueza inicial';els.description.textContent='Role o ouro inicial previsto para o Monge. O inventário ficará vazio para você registrar seus itens depois.';setProgress('magic','Defina sua riqueza inicial','O Monge rola 5d4 PO. Não há kit inicial nesta etapa.');renderEquipment();saveDraft();}
+
+function rollMonkStartingGold(){if(equipment.goldRoll)return;const dice=Array.from({length:5},()=>1+Math.floor(Math.random()*4)),total=dice.reduce((a,b)=>a+b,0),gold=total;equipment.gold=gold;equipment.goldRoll={dice,total,multiplier:1,gold,formula:'5d4'};renderEquipment();saveDraft();}
+
+function confirmEquipment(){if(!equipment.goldRoll){showError('Role 5d4 para registrar o dinheiro inicial.');return;}clearError();equipmentConfirmed=true;saveDraft();showReview();}
+
+function showReview(){stage='review';renderReview();els.attributeStage.hidden=true;els.identityStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.monkStage.hidden=true;els.magicStage.hidden=true;document.getElementById('equipment-stage').hidden=true;els.reviewStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar à riqueza inicial';els.continue.hidden=true;const b=document.getElementById('save-character-button');if(b){b.hidden=characterSaved;b.disabled=isSavingCharacter;b.textContent='Salvar ficha e concluir';}els.title.textContent='Ficha completa';els.description.textContent='Confira o personagem antes de salvar.';setProgress('review','Ficha completa','Todas as informações do Monge reunidas.');saveDraft();}
+
 function confirmAttributes(){const calc=result();if(!calc.complete){showError('Distribua exatamente os 25 pontos para avançar.');return;}confirmed=true;saveDraft();showSkillsStage();}
 function showIdentity(){stage='identity';els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.monkStage.hidden=true;els.magicStage.hidden=true;els.reviewStage.hidden=true;els.identityStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar aos atributos';els.continue.textContent='Avançar para atributos';els.continue.disabled=false;els.title.textContent='Identidade do personagem';els.description.textContent='Dê um nome ao personagem e registre os detalhes que quiser levar para a campanha.';setProgress('identity','Dê identidade ao seu personagem','Escolha um nome e acrescente detalhes narrativos se desejar. Raça, classe e nível já estão definidos.');writeIdentity();saveDraft();document.getElementById('identity-name').focus();}
 function backFromIdentity(){readIdentity();stage='identity';els.identityStage.hidden=false;els.attributeStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('budget-box').hidden=true;els.back.textContent='Editar atributos';els.continue.textContent='Continuar: identidade';els.continue.disabled=false;els.title.textContent='Atributos definidos';els.description.textContent='Confira os resultados calculados automaticamente antes de seguir.';setProgress('attributes','Confira os atributos do personagem','Os valores finais já incluem os ajustes raciais. Eles são calculados pelo sistema e não podem ser editados diretamente.');saveDraft();}
 function editAttributes(){confirmed=false;stage='attributes';saveDraft();els.attributeStage.hidden=false;els.skillsStage.hidden=true;els.talentsStage.hidden=true;els.monkStage.hidden=true;els.magicStage.hidden=true;els.reviewStage.hidden=true;els.identityStage.hidden=true;document.getElementById('budget-box').hidden=false;document.getElementById('budget-caption').textContent='PONTOS UTILIZADOS';els.back.hidden=true;els.title.textContent='Distribuição de atributos';els.description.textContent='Cada atributo começa em 8. Use os controles para distribuir seu orçamento.';setProgress('attributes','Construa os atributos do seu personagem','Distribua os 25 pontos entre os seis atributos. Os ajustes da sua raça são aplicados automaticamente e não consomem pontos.');render();}
-function saveIdentity(){readIdentity();if(!isLawfulAlignment(identity.alignment)){showError('Escolha uma tendência leal para o Monge.');document.getElementById('identity-alignment').focus();return;}if(!String(identity.name||'').trim()){showError('Informe o nome do personagem para continuar.');document.getElementById('identity-name').focus();return;}const age=ageInfo();if(!age){showError('Escolha uma faixa etária e informe uma idade dentro dos limites da raça.');document.getElementById('identity-age-category').focus();return;}clearError();identity.name=String(identity.name).trim();stage='attributes';saveDraft();els.identityStage.hidden=true;els.attributeStage.hidden=false;els.magicStage.hidden=true;els.reviewStage.hidden=true;document.getElementById('budget-box').hidden=false;els.back.hidden=false;els.back.textContent='Voltar à identidade';els.continue.textContent='Avançar';els.continue.disabled=true;els.title.textContent='Distribuição de atributos';els.description.textContent='Distribua os 25 pontos. Os ajustes raciais e etários serão aplicados automaticamente ao resultado.';setProgress('attributes','Construa os atributos do seu Monge','Distribua os 25 pontos entre os seis atributos. A raça e a idade aplicam seus ajustes automaticamente, sem consumir pontos.');render();}
+function saveIdentity(){readIdentity();if(!isLawfulAlignment(identity.alignment)){showError('Escolha uma tendência leal para o Monge.');document.getElementById('identity-alignment').focus();return;}if(!String(identity.name||'').trim()){showError('Informe o nome do personagem.');document.getElementById('identity-name').focus();return;}if(!ageInfo()){showError('Informe uma idade válida para a raça.');document.getElementById('identity-age').focus();return;}clearError();saveDraft();showAttributeStage();}
 
 async function init(){
  if(!rules)throw new Error('O motor de regras da criação não foi carregado.');
