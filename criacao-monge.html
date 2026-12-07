@@ -382,6 +382,16 @@ body.feat-detail-open{overflow:hidden}
 @media(max-width:480px){}
 
 .monk-bonus-search{display:grid;gap:7px;margin:14px 0 18px}.monk-bonus-search label{font-size:12px;color:#c7bda9;letter-spacing:.04em}.monk-bonus-search input{width:min(420px,100%);padding:11px 13px;border:1px solid #555044;border-radius:8px;background:#202220;color:#eee5d4}.monk-selection-summary{margin:14px 0;padding:12px 14px;border:1px solid #514735;border-radius:8px;color:#e7d7b8;background:#171614;font-size:13px}
+
+/* Resumo de atributos: hierarquia textual e leitura responsiva */
+.derived-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;align-items:stretch}
+.derived-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:13px;border:1px solid #454238;border-radius:8px;background:linear-gradient(145deg,#20211e,#171918);line-height:1.45}
+.derived-card small{display:block;color:#c9b98f;font:600 10px 'Cinzel',serif;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
+.derived-card strong{display:block;margin:0;color:#f0e5d0;font:600 19px 'Cinzel',serif;line-height:1.25;font-variant-numeric:tabular-nums}
+.derived-card span{display:block;margin:0;color:#c1bdb3;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.sheet-detail-card{line-height:1.55;overflow-wrap:anywhere}
+.feat-card-prereq,.feat-card-benefit{white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+
 </style>
 </head>
 <body>
@@ -435,7 +445,7 @@ body.feat-detail-open{overflow:hidden}
       <div class="helper skill-footnote"><span><strong>Limite no 1º nível:</strong> até 4 graduações em perícias de classe e até 2 nas demais. Perícias que exigem treinamento estão identificadas nos cartões.</span></div>
     </div>
     <div id="talents-stage" hidden>
-      <div class="talents-summary"><div><strong id="talents-selected">0 de 1 talento escolhido</strong><span id="talents-count">Carregando catálogo…</span></div><input id="talents-search" type="search" placeholder="Buscar talento pelo nome ou descrição" aria-label="Buscar talento"></div>
+      <div class="talents-summary"><div><strong id="talents-selected">0 de 1 talento escolhido</strong><span id="talents-count">Carregando catálogo…</span></div></div>
       <div id="talents-grid" class="talents-grid"></div>
       <p class="talents-note">O Monge já recebe Ataque Desarmado Aprimorado automaticamente e escolhe seu talento adicional de classe na etapa anterior. Aqui escolha apenas o talento normal do personagem e o talento adicional racial, se for humano.</p>
     </div>
