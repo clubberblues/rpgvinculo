@@ -96,7 +96,7 @@ A auditoria também corrigiu cálculos que estavam inconsistentes nas fichas já
 - As onze páginas e seus scripts estão na lista de preparação dos arquivos web para Android.
 - A validação estática inclui todas as páginas e scripts de classe.
 - O workflow Android observa as páginas de criação de todas as classes.
-- Foram adicionadas verificações de regressão para Guerreiro, Monge, Ladino, cálculos das classes conjuradoras e restrições de tendência.
+- Foram adicionadas verificações de regressão para Guerreiro, Monge, Ladino, cálculos das classes conjuradoras, restrições de tendência e indicadores de progresso das onze fichas.
 - O teste público automatizado das páginas foi concluído com sucesso; a validação estática mais recente também passou com todos os testes de regra.
 - O build Android foi iniciado para a versão que inclui as páginas e scripts das onze classes; o artefato precisa terminar de ser publicado antes de ser considerado pronto.
 
