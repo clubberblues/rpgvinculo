@@ -66,7 +66,7 @@ test('Druid Nature Bond follows D&D 3.5: one animal companion, with no domain al
   assert.match(html, /id="druid-selection-summary"/);
   assert.match(script, /druidBond=\{type:'companion',animal:''\}/);
   assert.match(script, /function druidBondIsValid\(\)\{return druidBond\.type==='companion'/);
-  assert.match(script, /No D&D 3\.5, o Druida recebe um companheiro animal no 1º nível\. Esta classe não recebe domínios\./);
+  assert.match(script, /No D&D 3\.5, o vínculo de 1º nível do Druida concede um companheiro animal\./);
   assert.match(script, /Escolha um companheiro animal válido para o Druida\./);
   assert.doesNotMatch(script, /companheiro animal ou um domínio|companheiro animal ou domínio válido/i);
 });
@@ -85,6 +85,8 @@ test('Druid spell levels are read from the Drd entry, not the lowest level share
 test('Druid spellbook and final sheet group spells using the Druid-specific circle', () => {
   assert.match(script, /sort\(\(a,b\)=>\(druidSpellLevel\(a\)\?\?99\)/);
   assert.match(script, /druidSpellLevel\(s\)===g\.n/);
+  assert.match(script, /0º círculo · Truques/);
+  assert.doesNotMatch(script, /Orisons/);
   assert.match(script, /all\.filter\(s=>druidSpellLevel\(s\)!==null&&druidSpellLevel\(s\)<=1\)/);
   assert.doesNotMatch(script, /all\.filter\(s=>Number\(s\.circulo\)<=1\)/);
 });
