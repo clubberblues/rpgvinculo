@@ -56,5 +56,13 @@ jobs:
         run: node --check cleric-creation-v1.js
       - name: Check Druid creation script syntax
         run: node --check druid-creation-v1.js
+      - name: Check Paladin creation script syntax
+        run: node --check paladin-creation-v1.js
+      - name: Check Barbarian creation script syntax
+        run: node --check barbarian-creation-v1.js
+      - name: Check Fighter creation script syntax
+        run: node --check fighter-creation-v1.js
+      - name: Check Monk creation script syntax
+        run: node --check monk-creation-v1.js
       - name: Test D&D 3.5 character creation rules
         run: node --test tests/character-creation-rules.test.js tests/ranger-creation.test.js tests/bard-creation.test.js tests/cleric-creation.test.js tests/druid-creation.test.js
