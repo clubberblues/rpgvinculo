@@ -29,7 +29,7 @@ test('Cleric creation defers spell preparation to campaign play', () => {
   assert.match(script, /tipo_conjuracao:'divina_preparada'/);
   assert.match(script, /preparacao:'durante a campanha'/);
   assert.match(script, /dominios:selectedDomainIds\.slice\(\)/);
-  assert.match(script, /Não escolha magias preparadas agora/);
+  assert.match(script, /Você não escolhe magias nesta etapa/);
 });
 
 test('Cleric level-one values use d8, Fortitude +2, Reflexes +0, Will +2 and Wisdom casting', () => {
@@ -66,4 +66,16 @@ test('Cleric casting panel explains Wisdom, divine preparation, domain slots and
 
 test('Old Bard-derived spell selections are discarded when restoring Cleric drafts', () => {
   assert.match(script, /parsed\.selectedDomainIds\.filter\(id=>typeof id==='string'&&domainCatalog\.some\(domain=>domain\.domain_id===id\)\)\.slice\(0,2\)/);
+});
+
+test('Cleric domain selection is separate from spell preparation and clearly shows granted domain spells', () => {
+  assert.doesNotMatch(html, /known-spells-search|Buscar domínio pelo nome/);
+  assert.match(script, /function domainSpells\(domain\)/);
+  assert.match(script, /Magias concedidas pelos domínios/);
+  assert.match(script, /Magias da classe:/);
+  assert.match(script, /selectedDomainIds\.length\+' de 2 domínios escolhidos'/);
+  assert.match(script, /Escolher domínio/);
+  assert.match(script, /Remover domínio/);
+  assert.match(script, /domainAllowed\(domain\)/);
+  assert.doesNotMatch(script, /known-spells-search/);
 });
