@@ -220,7 +220,7 @@ async function saveFinalCharacter(){
   const knownSpells=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).map(spell=>spell.id).concat(selectedFirstLevelSpells());
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
+  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_automaticos_classe:automaticClassFeatRecords(),talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:1,pacote:'phb35_wizard',itens:WIZARD_STARTING_GEAR.map(item=>({nome:item.name,detalhe:item.detail,quantidade:1,origem:'pacote_inicial'})),ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
@@ -426,6 +426,10 @@ function featEligibility(feat){
  if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
  if(req.conditional_ability_min)reasons.push('Requisito de atributo condicionado à escolha precisa de conferência');
  return {eligible:reasons.length===0,reasons};
+}
+function automaticClassFeatRecords(){
+ const grants={barbarian:['srd35_feat_shield_proficiency'],bard:['srd35_feat_shield_proficiency'],cleric:['srd35_feat_shield_proficiency'],druid:['srd35_feat_shield_proficiency'],fighter:['srd35_feat_shield_proficiency','srd35_feat_tower_shield_proficiency'],paladin:['srd35_feat_shield_proficiency'],ranger:['srd35_feat_shield_proficiency']};
+ return (grants[klass&&klass.class_key]||[]).map(id=>({id,parametro:null,origem:'talento concedido automaticamente pela classe'}));
 }
 function featTextSections(raw){
  const text=String(raw||'')
