@@ -346,10 +346,10 @@ function closeFeatDetail(){
 }
 function renderTalents(){
  const slots=featSlotCount(),selectedIds=featSelections.map(item=>item.id),search=normalizeSkillName(els.talentsSearch&&els.talentsSearch.value||'');
- const sorted=featCatalog.slice().sort((a,b)=>Number(featEligibility(b).eligible)-Number(featEligibility(a).eligible)||String(a.nome_pt).localeCompare(String(b.nome_pt),'pt-BR'));
+ const normalFeats=featCatalog.filter(feat=>feat.id!==MONK_AUTO_FEAT_ID);const sorted=normalFeats.slice().sort((a,b)=>Number(featEligibility(b).eligible)-Number(featEligibility(a).eligible)||String(a.nome_pt).localeCompare(String(b.nome_pt),'pt-BR'));
  const visible=sorted.filter(feat=>!search||normalizeSkillName(feat.nome_pt).includes(search)||normalizeSkillName(feat.descricao_pt).includes(search));
- const available=featCatalog.filter(feat=>featEligibility(feat).eligible).length;
- if(els.talentsCount)els.talentsCount.textContent=available+' disponíveis · '+featCatalog.length+' talentos no catálogo';
+ const available=normalFeats.filter(feat=>featEligibility(feat).eligible).length;
+ if(els.talentsCount)els.talentsCount.textContent=available+' disponíveis · '+normalFeats.length+' talentos no catálogo';
  if(els.talentsSelected){const names=featSelections.map(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return feat?feat.nome_pt+(item.parameter?' ('+item.parameter+')':''):item.id;});els.talentsSelected.textContent=featSelections.length+' de '+slots+' talentos escolhidos'+(slots>1?' (inclui o talento adicional humano)':'')+(names.length?': '+names.join(' · '):'');}
  els.talentsGrid.replaceChildren();
  visible.forEach(feat=>{
