@@ -299,6 +299,10 @@ function confirmSkills(){const used=skillPointsSpent();if(used!==skillBudgetTota
 function featSlotCount(){const raceName=normalizeSkillName(race&&race.nome);return raceName==='humano'||raceName==='human'?2:1;}
 function featParameterLabel(type){return ({school:'escola de magia',weapon:'arma',weapon_martial:'arma marcial',weapon_exotic:'arma exótica',crossbow:'tipo de besta'})[type]||'opção exigida pelo talento';}
 function skillRankForRequirement(key){const names={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração',furtividade:'Furtividade',hide:'Esconder-se',acrobacia:'Acrobacia',tumble:'Acrobacia',saltar:'Saltar',jump:'Saltar'};const wanted=normalizeSkillName(names[key]||key);const skill=allAllocatableSkills().find(item=>normalizeSkillName(item.nome).replace(/^.*\((.*)\)$/,'$1')===wanted||normalizeSkillName(item.nome)===wanted);return skill?Number(skillRanks[skill.id]||0):0;}
+function specialAbilityRequirementLabel(key){
+ const labels={turn_or_rebuke_creatures:'Habilidade de expulsar ou repreender mortos-vivos (Clérigo; Paladino somente a partir do 4º nível)',wild_shape:'Forma Selvagem (Druida a partir do 5º nível)',familiar:'Familiar arcano, alinhamento compatível e nível de conjurador exigido'};
+ return labels[String(key||'')]||String(key||'').replace(/_/g,' ');
+}
 function featEligibility(feat){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
  const abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
@@ -381,11 +385,27 @@ function renderFeatFullText(root,feat){
  });
 }
 function featRequirementSummary(feat,eligibility){
- const sections=featTextSections(feat.descricao_pt);
+ const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
+ const sections=featTextSections(feat&&feat.descricao_pt);
  const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
- if(source&&source.text)return source.text;
- if(!eligibility.eligible)return eligibility.reasons.join(' · ');
- return 'Pré-requisitos atendidos.';
+ let requirement=source&&source.text?source.text:String(req.raw||'').trim();
+ if(!requirement){
+  const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};
+  Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});
+  if(Number(req.bab_min||0)>0)parts.push('BBA +'+req.bab_min);
+  if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);
+  if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);
+  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dependency=featCatalog.find(item=>item.id===id);parts.push(dependency?dependency.nome_pt:String(id).replace(/_/g,' '));});
+  if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([name,rank])=>parts.push('Graduações em '+name.replace(/_/g,' ')+' '+rank));
+  if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
+  requirement=parts.join('; ');
+ }
+ requirement=String(requirement||'Nenhum pré-requisito adicional.').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bCon\b/gi,'Constituição').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bBAB\b/gi,'BBA').replace(/\s+/g,' ').trim();
+ const notes=[];
+ if(req.dynamic_prerequisites)notes.push(String(req.dynamic_prerequisites));
+ const missing=eligibility&&Array.isArray(eligibility.reasons)?eligibility.reasons:[];
+ if(missing.length)notes.push('Ainda não atende: '+missing.join('; '));
+ return [requirement,...notes].filter(Boolean).join(' · ');
 }
 function renderFeatFullText(root,feat){
  root.replaceChildren();
