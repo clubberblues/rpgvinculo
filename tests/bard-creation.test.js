@@ -48,7 +48,7 @@ test('Bard music and Bardic Knowledge are class features, not familiar choices',
 
 test('Bard has the correct initial wealth and non-lawful alignment restriction', () => {
   assert.match(script, /function rollBardStartingGold\(\).*length:4.*Math\.floor\(Math\.random\(\)\*4\).*gold=total\*10/);
-  assert.match(script, /O Bardo deve ter qualquer tendência que não seja Leal/);
+  assert.match(script, /Escolha uma tendência não leal para o Bardo/);
   assert.match(html, /4d4 × 10/);
 });
 
