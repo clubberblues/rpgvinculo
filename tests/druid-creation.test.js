@@ -19,7 +19,7 @@ function extractFunction(name) {
     const char = script[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\\\') escaped = true;
+      else if (char === '\\') escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -39,35 +39,35 @@ function extractFunction(name) {
 const druidSpellLevel = extractFunction('druidSpellLevel');
 
 test('Druid creation page is linked from class selection and included in Android assets', () => {
-  assert.match(html, /druid-creation-v1\\.js\\?v=/);
-  assert.match(lobby, /classeKey === 'druid' \\? 'criacao-druida\\.html'/);
-  assert.match(mobile, /'criacao-druida\\.html'/);
-  assert.match(mobile, /'druid-creation-v1\\.js'/);
+  assert.match(html, /druid-creation-v1\.js\?v=/);
+  assert.match(lobby, /classeKey === 'druid' \? 'criacao-druida\.html'/);
+  assert.match(mobile, /'criacao-druida\.html'/);
+  assert.match(mobile, /'druid-creation-v1\.js'/);
 });
 
 test('Druid script parses and loads only the Druid class spell list', () => {
   assert.doesNotThrow(() => new vm.Script(script));
   assert.match(script, /classId==='druida'/);
-  assert.match(script, /contains\\('classes',\\[isDruid\\?'druid':'wizard'\\]\\)/);
-  assert.match(script, /function druidSpellLevel\\(spell\\)/);
+  assert.match(script, /contains\('classes',\[isDruid\?'druid':'wizard'\]\)/);
+  assert.match(script, /function druidSpellLevel\(spell\)/);
 });
 
 test('Druid level-one core values follow D&D 3.5: d8, BAB +0, Fort +2, Ref +0, Will +2', () => {
-  assert.match(script, /hpBase=isDruid\\?8:4,fortBase=isDruid\\?2:0/);
-  assert.match(script, /Math\\.max\\(1,8\\+a\\.CON\\.modifier\\)/);
-  assert.match(script, /modifierLabel\\(2\\+a\\.CON\\.modifier\\+racialSaveBonus\\('fortitude'\\)\\)/);
-  assert.match(script, /modifierLabel\\(a\\.DES\\.modifier\\+racialSaveBonus\\('reflexos'\\)\\)/);
-  assert.match(script, /modifierLabel\\(2\\+a\\.SAB\\.modifier\\+racialSaveBonus\\('vontade'\\)\\)/);
-  assert.match(script, /\\['Bônus Base de Ataque','\\+0'\\]/);
+  assert.match(script, /hpBase=isDruid\?8:4,fortBase=isDruid\?2:0/);
+  assert.match(script, /Math\.max\(1,8\+a\.CON\.modifier\)/);
+  assert.match(script, /modifierLabel\(2\+a\.CON\.modifier\+racialSaveBonus\('fortitude'\)\)/);
+  assert.match(script, /modifierLabel\(a\.DES\.modifier\+racialSaveBonus\('reflexos'\)\)/);
+  assert.match(script, /modifierLabel\(2\+a\.SAB\.modifier\+racialSaveBonus\('vontade'\)\)/);
+  assert.match(script, /\['Bônus Base de Ataque','\+0'\]/);
 });
 
 test('Druid Nature Bond follows D&D 3.5: one animal companion, with no domain alternative', () => {
   assert.match(html, /id="druid-animals-grid"/);
   assert.match(html, /id="druid-selection-summary"/);
-  assert.match(script, /druidBond=\\{type:'companion',animal:''\\}/);
-  assert.match(script, /function druidBondIsValid\\(\\)\\{return druidBond\\.type==='companion'/);
-  assert.match(script, /No D&D 3\\.5, o Druida recebe um companheiro animal no 1º nível\\. Esta classe não recebe domínios\\./);
-  assert.match(script, /Escolha um companheiro animal válido para o Druida\\./);
+  assert.match(script, /druidBond=\{type:'companion',animal:''\}/);
+  assert.match(script, /function druidBondIsValid\(\)\{return druidBond\.type==='companion'/);
+  assert.match(script, /No D&D 3\.5, o Druida recebe um companheiro animal no 1º nível\. Esta classe não recebe domínios\./);
+  assert.match(script, /Escolha um companheiro animal válido para o Druida\./);
   assert.doesNotMatch(script, /companheiro animal ou um domínio|companheiro animal ou domínio válido/i);
 });
 
@@ -83,22 +83,22 @@ test('Druid spell levels are read from the Drd entry, not the lowest level share
 });
 
 test('Druid spellbook and final sheet group spells using the Druid-specific circle', () => {
-  assert.match(script, /sort\\(\\(a,b\\)=>\\(druidSpellLevel\\(a\\)\\?\\?99\\)/);
-  assert.match(script, /druidSpellLevel\\(s\\)===g\\.n/);
-  assert.match(script, /all\\.filter\\(s=>druidSpellLevel\\(s\\)!==null&&druidSpellLevel\\(s\\)<=1\\)/);
-  assert.doesNotMatch(script, /all\\.filter\\(s=>Number\\(s\\.circulo\\)<=1\\)/);
+  assert.match(script, /sort\(\(a,b\)=>\(druidSpellLevel\(a\)\?\?99\)/);
+  assert.match(script, /druidSpellLevel\(s\)===g\.n/);
+  assert.match(script, /all\.filter\(s=>druidSpellLevel\(s\)!==null&&druidSpellLevel\(s\)<=1\)/);
+  assert.doesNotMatch(script, /all\.filter\(s=>Number\(s\.circulo\)<=1\)/);
 });
 
 test('Druid level-one spellcasting uses Wisdom and leaves daily preparation to campaign play', () => {
-  assert.match(script, /Conjuração divina por Sabedoria\\. No 1º nível: 3 espaços-base de 0º círculo e 1 de 1º/);
-  assert.match(script, /A preparação ocorre durante a campanha e não é controlada nesta etapa\\./);
-  assert.match(script, /a\\.SAB\\.final>=11\\?11\\+a\\.SAB\\.modifier/);
+  assert.match(script, /Conjuração divina por Sabedoria\. No 1º nível: 3 espaços-base de 0º círculo e 1 de 1º/);
+  assert.match(script, /A preparação ocorre durante a campanha e não é controlada nesta etapa\./);
+  assert.match(script, /a\.SAB\.final>=11\?11\+a\.SAB\.modifier/);
   assert.match(script, /druid_nature_bond:'companion'/);
-  assert.match(script, /magias_conhecidas:\\[\\]/);
+  assert.match(script, /magias_conhecidas:\[\]/);
 });
 
 test('Druid initial wealth is 2d4 x 10 gp and is stored with the roll', () => {
-  assert.match(script, /dice=\\[1\\+Math\\.floor\\(Math\\.random\\(\\)\\*4\\),1\\+Math\\.floor\\(Math\\.random\\(\\)\\*4\\)\\]/);
+  assert.match(script, /dice=\[1\+Math\.floor\(Math\.random\(\)\*4\),1\+Math\.floor\(Math\.random\(\)\*4\)\]/);
   assert.match(script, /formula:'2d4 × 10'/);
   assert.match(html, /2d4 × 10/);
 });
