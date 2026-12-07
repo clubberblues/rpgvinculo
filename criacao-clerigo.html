@@ -98,7 +98,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 
 
 
-/* Características do Clérigo: Música de Clérigo e regras condicionais */
+/* Características de classe do Clérigo */
 .cleric-school-topic,.cleric-features-topic{padding:20px;border:1px solid #514735;border-radius:12px;background:linear-gradient(145deg,#1b1c1a,#141718);box-shadow:inset 0 1px #d2b47712,0 12px 28px #0003}
 .cleric-features-topic{margin-top:24px;border-color:#3c4a4b;background:linear-gradient(145deg,#182020,#131819)}
 .cleric-topic-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
@@ -356,6 +356,14 @@ body.feat-detail-open{overflow:hidden}
 .cleric-spell-card.is-selected{border-color:#d5b979;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
 @media(max-width:460px){.cleric-spell-card{min-height:140px;padding:11px}}
 </style>
+<style id="cleric-specific-spell-ui">
+.cleric-domain-explanation{border-color:#6a593d;background:linear-gradient(135deg,#282319,#1b1b19);color:#e7dcc4}
+.cleric-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cleric-domain-grid .known-spells-card{min-height:124px;text-align:left}
+#cleric-class-features-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cleric-class-features-grid .deity-banner{min-height:120px}
+@media(max-width:620px){.cleric-domain-grid,#cleric-class-features-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <main class="creation-shell">
@@ -407,17 +415,16 @@ body.feat-detail-open{overflow:hidden}
       <p class="talents-note">Os talentos bloqueados continuam visíveis para consulta. A seleção respeita os pré-requisitos identificados no catálogo; requisitos que ainda não podem ser verificados automaticamente permanecem bloqueados.</p>
     </div>
     <div id="cleric-features-stage" hidden>
-      <section class="cleric-section cleric-features-topic" aria-labelledby="cleric-music-title">
-        <div class="cleric-topic-heading"><span class="cleric-topic-symbol" aria-hidden="true">🎼</span><div><h3 class="cleric-section-title" id="cleric-music-title">Música de Clérigo</h3><p class="cleric-section-intro">No 1º nível, o Clérigo pode usar música ou poesia para produzir efeitos mágicos. Cantar, recitar, declamar, assobiar ou tocar um instrumento são formas válidas de atuação.</p></div></div>
-        <div id="cleric-music-grid" class="cleric-grid"></div>
+      <section class="cleric-section cleric-features-topic" aria-labelledby="cleric-class-features-title">
+        <div class="cleric-topic-heading"><span class="cleric-topic-symbol" aria-hidden="true">✦</span><div><h3 class="cleric-section-title" id="cleric-class-features-title">Características do Clérigo</h3><p class="cleric-section-intro">Aura, domínios, conversão espontânea e expulsar ou fascinar mortos-vivos.</p></div></div>
+        <div id="cleric-class-features-grid" class="cleric-grid"></div>
       </section>
-      <div id="cleric-music-summary" class="cleric-selection-summary" aria-live="polite"></div>
-      <p class="cleric-section-intro">Conhecimento de Clérigo também é concedido no 1º nível: teste com bônus igual ao nível de Clérigo + modificador de Inteligência; 5 graduações em Conhecimento (História) concedem +2 adicionais.</p>
+      <div id="cleric-class-features-summary" class="cleric-selection-summary" aria-live="polite"></div>
     </div>
     <div id="known-spells-stage" hidden>
       <section class="cleric-section known-spells-topic">
         <div class="cleric-topic-heading"><span class="cleric-topic-symbol" aria-hidden="true">📖</span><div><h3 class="cleric-section-title">Divindade e domínios</h3><p class="cleric-section-intro">Escolha uma divindade (ou causa/filosofia) e exatamente dois domínios compatíveis.</p></div></div>
-        <div class="known-spells-rules-note">O Clérigo tem acesso à lista completa de magias de clérigo. A preparação será feita durante a campanha; não escolha magias preparadas agora.</div>
+        <div class="known-spells-rules-note">Magia divina: Sabedoria é o atributo-chave. O Clérigo tem acesso à lista da classe; a preparação por oração ou meditação será feita durante a campanha. Esta etapa é apenas para divindade e domínios.</div>
 <label class="equipment-field"><span>Divindade ou filosofia</span><select id="cleric-deity-select"><option value="">Causa ou filosofia sem divindade</option></select></label>
 <input id="known-spells-search" class="known-spells-search" type="search" placeholder="Buscar domínio pelo nome ou poder concedido..." autocomplete="off">
         <div id="known-spells-status" class="known-spells-status" aria-live="polite">Carregando domínios...</div>
