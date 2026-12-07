@@ -10,6 +10,10 @@ on:
       - 'criacao-patrulheiro.html'
       - 'bard-creation-v1.js'
       - 'criacao-bardo.html'
+      - 'cleric-creation-v1.js'
+      - 'criacao-clerigo.html'
+      - 'cleric-creation-v1.js'
+      - 'criacao-clerigo.html'
       - 'scripts/**'
       - 'tests/**'
       - '.github/workflows/validate-static.yml'
@@ -48,5 +52,7 @@ jobs:
         run: node --check ranger-creation-v1.js
       - name: Check Bard creation script syntax
         run: node --check bard-creation-v1.js
+      - name: Check Cleric creation script syntax
+        run: node --check cleric-creation-v1.js
       - name: Test D&D 3.5 character creation rules
-        run: node --test tests/character-creation-rules.test.js tests/ranger-creation.test.js tests/bard-creation.test.js
+        run: node --test tests/character-creation-rules.test.js tests/ranger-creation.test.js tests/bard-creation.test.js tests/cleric-creation.test.js
