@@ -355,6 +355,36 @@ body.feat-detail-open{overflow:hidden}
 .cleric-spell-card .known-spells-card-mark{font-size:10px!important}
 .cleric-spell-card.is-selected{border-color:#d5b979;background:linear-gradient(155deg,#3a3020,#1a1d1c);box-shadow:inset 0 0 0 1px #bda16c44}
 @media(max-width:460px){.cleric-spell-card{min-height:140px;padding:11px}}
+
+/* Organização da escolha de domínios do Clérigo */
+.cleric-domain-count{display:block;color:var(--gold2);font:700 15px 'Cinzel',serif;margin-bottom:4px}
+#known-spells-status{display:flex;flex-direction:column;gap:4px;margin:18px 0}
+.cleric-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.cleric-domain-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:18px;border:1px solid #42403a;border-radius:12px;background:linear-gradient(145deg,#202120,#151718);transition:border-color .18s,background .18s,box-shadow .18s}
+.cleric-domain-card.is-selected{border:2px solid var(--gold);padding:17px;background:linear-gradient(145deg,#29251c,#191a19);box-shadow:inset 0 0 0 1px #c4a46a22}
+.cleric-domain-card.is-unavailable{opacity:.48}
+.cleric-domain-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cleric-domain-card-top h3{margin:0;color:#f0e5cf;font:700 17px 'Cinzel',serif}
+.cleric-domain-state{flex:none;color:var(--muted);font:600 10px 'Cinzel',serif;letter-spacing:.5px;text-transform:uppercase}
+.cleric-domain-state.selected{color:var(--gold2)}
+.cleric-domain-power-label{color:var(--gold);font:600 9px 'Cinzel',serif;letter-spacing:1px;text-transform:uppercase}
+.cleric-domain-power{margin:0;color:#d0ccc2;font-size:15px;line-height:1.4;flex:1}
+.cleric-domain-select{align-self:flex-start;min-height:36px;padding:7px 13px;border:1px solid #776744;border-radius:7px;background:#27251f;color:#e9d5a9;font:600 11px 'Cinzel',serif;cursor:pointer}
+.cleric-domain-select[aria-pressed=true]{background:#3a3020;border-color:var(--gold);color:#f7e5bd}
+.cleric-domain-select:disabled{opacity:.4;cursor:not-allowed}
+.cleric-domain-spells{margin:24px 0;padding:20px;border:1px solid #393a36;border-radius:12px;background:#121515}
+.cleric-domain-spells-heading h3{margin:0 0 6px;color:var(--gold2);font:700 17px 'Cinzel',serif}
+.cleric-domain-spells-heading p,.cleric-domain-spells-note{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.4}
+.cleric-domain-spell-block{padding:14px 0;border-top:1px solid #333630}
+.cleric-domain-spell-block h4{margin:0 0 10px;color:#e9dfcb;font:600 14px 'Cinzel',serif}
+.cleric-domain-spell-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cleric-domain-spell-item{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;border:1px solid #303632;border-radius:7px;background:#1a1f1e;color:#e3e0d8;font-size:14px}
+.cleric-domain-spell-item strong{font-weight:600}
+.cleric-domain-spell-level{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#302a1e;color:var(--gold2);font:700 10px 'Cinzel',serif}
+.cleric-domain-spells-note{margin:12px 0 0;padding-top:12px;border-top:1px solid #333630}
+@media(max-width:700px){.cleric-domain-grid{grid-template-columns:1fr}.cleric-domain-spell-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cleric-domain-spell-list{grid-template-columns:1fr}.cleric-domain-card{padding:14px}}
+
 </style>
 <style id="cleric-specific-spell-ui">
 .cleric-domain-explanation{border-color:#6a593d;background:linear-gradient(135deg,#282319,#1b1b19);color:#e7dcc4}
@@ -426,7 +456,7 @@ body.feat-detail-open{overflow:hidden}
         <div class="cleric-topic-heading"><span class="cleric-topic-symbol" aria-hidden="true">📖</span><div><h3 class="cleric-section-title">Divindade e domínios</h3><p class="cleric-section-intro">Escolha uma divindade (ou causa/filosofia) e exatamente dois domínios compatíveis.</p></div></div>
         <div class="known-spells-rules-note">Magia divina: Sabedoria é o atributo-chave. O Clérigo tem acesso à lista da classe; a preparação por oração ou meditação será feita durante a campanha. Esta etapa é apenas para divindade e domínios.</div>
 <label class="equipment-field"><span>Divindade ou filosofia</span><select id="cleric-deity-select"><option value="">Causa ou filosofia sem divindade</option></select></label>
-<input id="known-spells-search" class="known-spells-search" type="search" placeholder="Buscar domínio pelo nome ou poder concedido..." autocomplete="off">
+
         <div id="known-spells-status" class="known-spells-status" aria-live="polite">Carregando domínios...</div>
         <div id="known-spells-rules" class="known-spells-rules"></div>
         <div id="known-spells-catalog" class="known-spells-catalog"></div>
