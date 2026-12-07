@@ -345,24 +345,10 @@ function renderFeatFullText(root,feat){
  });
 }
 function featRequirementSummary(feat){
- const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
- const sections=featTextSections(feat&&feat.descricao_pt),source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},sections=featTextSections(feat&&feat.descricao_pt),source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
  let requirement=source&&source.text?source.text:String(req.raw||'').trim();
- if(!requirement){
-  const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};
-  Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});
-  if(Number(req.bab_min||0)>0)parts.push('Bônus Base de Ataque +'+req.bab_min);
-  if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);
-  if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);
-  if(req.class_key_required)parts.push('Classe: '+req.class_key_required);
-  if(Number(req.class_level_min||0)>0)parts.push('Nível de classe '+req.class_level_min);
-  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push(dep?dep.nome_pt:String(id).replace(/_/g,' '));});
-  if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,p])=>{const dep=featCatalog.find(item=>item.id===id);parts.push((dep?dep.nome_pt:String(id).replace(/_/g,' '))+' ('+p+')');});
-  if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([key,rank])=>{const skill=visibleSkillCatalog().find(item=>normalizeSkillName(item.nome)===normalizeSkillName(key)||normalizeSkillName(item.id)===normalizeSkillName(key));parts.push((skill?skill.nome:key.replace(/_/g,' '))+' '+rank+' graduação(ões)');});
-  if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
-  requirement=parts.join('; ');
- }
- return String(requirement||'Nenhum pré-requisito adicional.').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bCon\b/gi,'Constituição').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bBAB\b/gi,'BBA').replace(/Spell Focus for the selected school/gi,'Foco em Magia na escola escolhida').replace(/Proficiency with selected weapon/gi,'Proficiência com a arma escolhida').replace(/\s+/g,' ').trim();
+ if(!requirement){const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});if(Number(req.bab_min||0)>0)parts.push('Bônus Base de Ataque +'+req.bab_min);if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);if(req.class_key_required)parts.push('Classe: '+req.class_key_required);if(Number(req.class_level_min||0)>0)parts.push('Nível de classe '+req.class_level_min);if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push(dep?dep.nome_pt:String(id).replace(/_/g,' '));});if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,p])=>{const dep=featCatalog.find(item=>item.id===id);parts.push((dep?dep.nome_pt:String(id).replace(/_/g,' '))+' ('+p+')');});if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([key,rank])=>{const sk=visibleSkillCatalog().find(item=>normalizeSkillName(item.nome)===normalizeSkillName(key)||normalizeSkillName(item.id)===normalizeSkillName(key));parts.push((sk?sk.nome:key.replace(/_/g,' '))+' '+rank+' graduação(ões)');});if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));requirement=parts.join('; ');}
+ return String(requirement||'Nenhum pré-requisito adicional.').replace(/\\bStr\\b/gi,'Força').replace(/\\bDex\\b/gi,'Destreza').replace(/\\bCon\\b/gi,'Constituição').replace(/\\bInt\\b/gi,'Inteligência').replace(/\\bWis\\b/gi,'Sabedoria').replace(/\\bCha\\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\\bBAB\\b/gi,'BBA').replace(/\\s+/g,' ').trim();
 }
 function renderFeatFullText(root,feat){
  root.replaceChildren();
