@@ -497,8 +497,7 @@ function appendFeatTable(parent,headers,rows){
 }
 function featRequirementSummary(feat){
  const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
- const sections=featTextSections(feat&&feat.descricao_pt);
- const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ const sections=featTextSections(feat&&feat.descricao_pt),source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
  let requirement=source&&source.text?source.text:String(req.raw||'').trim();
  if(!requirement){
   const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};
@@ -514,8 +513,7 @@ function featRequirementSummary(feat){
   if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
   requirement=parts.join('; ');
  }
- requirement=String(requirement||'Nenhum pré-requisito adicional.').replace(/\\bStr\\b/gi,'Força').replace(/\\bDex\\b/gi,'Destreza').replace(/\\bCon\\b/gi,'Constituição').replace(/\\bInt\\b/gi,'Inteligência').replace(/\\bWis\\b/gi,'Sabedoria').replace(/\\bCha\\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\\bBAB\\b/gi,'BBA').replace(/Spell Focus for the selected school/gi,'Foco em Magia na escola escolhida').replace(/Proficiency with selected weapon/gi,'Proficiência com a arma escolhida').replace(/\\s+/g,' ').trim();
- return requirement;
+ return String(requirement||'Nenhum pré-requisito adicional.').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bCon\b/gi,'Constituição').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bBAB\b/gi,'BBA').replace(/Spell Focus for the selected school/gi,'Foco em Magia na escola escolhida').replace(/Proficiency with selected weapon/gi,'Proficiência com a arma escolhida').replace(/\s+/g,' ').trim();
 }
 function featCategoryLabel(feat){
  const type=String(feat&&feat.requisitos&&feat.requisitos.type||'General').trim().toLowerCase();
