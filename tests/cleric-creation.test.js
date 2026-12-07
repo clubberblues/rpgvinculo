@@ -52,7 +52,7 @@ test('Cleric has no Bard music, Bard knowledge, known-spell selection or spontan
   assert.doesNotMatch(script, /Música de Clérigo|Contracanto|Inspirar Coragem/);
   assert.match(script, /tipo_conjuracao:'divina_preparada'/);
   assert.match(script, /magias_conhecidas:\[\]/);
-  assert.match(script, /preparação será registrada na ficha durante a campanha/);
+  assert.match(script, /registra a preparação durante a campanha/);
   assert.doesNotMatch(script, /O Clérigo conjura espontaneamente/);
 });
 
