@@ -434,10 +434,10 @@ function fighterBonusFeatEligibility(feat,parameterValue){
  (req.feat_ids||[]).forEach(id=>{if(!hasFeat(id)){const f=featCatalog.find(x=>x.id===id);missing.push(f?f.nome_pt:String(id).replace(/_/g,' '));}});
  if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,p])=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===featParameterKey(p))){const f=featCatalog.find(x=>x.id===id);missing.push((f?f.nome_pt:'Talento obrigatório')+' ('+p+')');}});
  (req.feat_parameter_matches||[]).forEach(id=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===featParameterKey(parameterValue))){const f=featCatalog.find(x=>x.id===id);missing.push('A mesma escolha de '+(f?f.nome_pt:'talento exigido'));}});
- const remainingSlots=Math.max(0,featSlotCount()-featSelections.length),canComplete=missing.length<=remainingSlots;
- const reasons=status.reasons.filter(reason=>!missing.some(name=>reason===name||reason.startsWith(name+' (')));
- if(missing.length&&!canComplete)reasons.push('Não há escolhas normais suficientes para cumprir: '+missing.join(', '));
- return {eligible:reasons.length===0,reasons,requiresOtherFeat:missing.length>0,missingPrerequisites:missing};
+ const uniqueMissing=[...new Set(missing)],remainingSlots=Math.max(0,featSlotCount()-featSelections.length),canComplete=uniqueMissing.length<=remainingSlots;
+ const reasons=status.reasons.filter(reason=>!uniqueMissing.some(name=>reason===name||reason.startsWith(name+' (')));
+ if(uniqueMissing.length&&!canComplete)reasons.push('Não há escolhas normais suficientes para cumprir: '+uniqueMissing.join(', '));
+ return {eligible:reasons.length===0,reasons,requiresOtherFeat:uniqueMissing.length>0,missingPrerequisites:uniqueMissing};
 }
 function renderFighterFeatures(){
  const root=els.fighterBonusGrid;if(!root)return;root.replaceChildren();const catalog=fighterBonusCatalog();
