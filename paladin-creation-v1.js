@@ -112,7 +112,9 @@ function renderReview(){
  sheet.append(reviewSection('Proficiências do Paladino','Todas as armas simples e marciais; todos os tipos de armadura; todos os escudos, exceto escudo de corpo.'));
  sheet.append(reviewSection('Magias','O Paladino começa a conjurar magias divinas preparadas no 4º nível. Usa Sabedoria; o nível de conjurador é metade do nível de Paladino. No 1º nível não recebe espaços de magia.'));
  const gear=reviewSection('Riqueza inicial','Inventário livre para registro manual.'),gg=reviewNode('div','sheet-equipment-grid'),gold=reviewNode('div','sheet-gold');gold.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.gold+' po'),reviewNode('span','',equipment.goldRoll.dice.join(' + ')+' × 10'));gg.append(gold);gear.append(gg,reviewNode('p','sheet-muted','Traje gratuito: '+equipment.outfit+'.'));sheet.append(gear);
- sheet.append(reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1'));root.append(sheet);
+ sheet.append(reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1'));const autoFeatRecords=automaticClassFeatRecords().map(record=>featCatalog.find(feat=>feat.id===record.id)).filter(Boolean);
+ if(autoFeatRecords.length){const autoSection=reviewSection('Talentos automáticos de classe','Concedidos pelas regras da classe; não consomem escolhas normais.');const autoGrid=reviewNode('div','sheet-card-grid');autoFeatRecords.forEach(feat=>autoGrid.append(reviewNode('article','sheet-detail-card',feat.nome_pt+' — concedido automaticamente pela classe.')));autoSection.append(autoGrid);sheet.append(autoSection);}
+ root.append(sheet);
 }
 async function saveFinalCharacter(){
  if(isSavingCharacter)return;const note=document.getElementById('save-character-status'),reject=m=>{if(note)note.textContent=m;showError(m);return false;};
