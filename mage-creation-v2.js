@@ -180,6 +180,8 @@ function renderReview(){
  const goldCard=reviewNode('div','sheet-gold');goldCard.append(reviewNode('small','','DINHEIRO INICIAL'),reviewNode('strong','',equipment.goldRoll?equipment.gold+' po':'Não rolado'),reviewNode('span','',equipment.goldRoll?'Rolagem 3d4 × 10: '+equipment.goldRoll.dice.join(' + '):''));
  gearGrid.append(goldCard);gear.append(gearGrid,reviewNode('p','sheet-muted','Traje comum gratuito: '+(equipment.outfit||'Traje de viajante')+'. Nenhum kit inicial foi adicionado.'));sheet.append(gear);
  const footer=reviewNode('footer','sheet-footer','Vínculo RPG · Ficha de criação · Nível 1');sheet.append(footer);
+ const autoFeatRecords=automaticClassFeatRecords().map(record=>featCatalog.find(feat=>feat.id===record.id)).filter(Boolean);
+ if(autoFeatRecords.length){const autoSection=reviewSection('Talentos automáticos de classe','Concedidos pelas regras da classe; não consomem escolhas normais.');const autoGrid=reviewNode('div','sheet-card-grid');autoFeatRecords.forEach(feat=>autoGrid.append(reviewNode('article','sheet-detail-card',feat.nome_pt+' — concedido automaticamente pela classe.')));autoSection.append(autoGrid);sheet.append(autoSection);}
  root.append(sheet);
 }
 async function saveFinalCharacter(){
@@ -214,14 +216,14 @@ async function saveFinalCharacter(){
   const knownSpells=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).map(spell=>spell.id).concat(selectedFirstLevelSpells());
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
+  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_automaticos_classe:automaticClassFeatRecords(),talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:2,pacote:null,itens:[],ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,formula:'3d4 × 10',traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
   const hp=Math.max(1,4+calc.abilities.CON.modifier)+familiarHitPointBonus();
   const {error:sheetError,data:sheetData}=await client.from('srd_character_sheets').update({
    atributos:Object.fromEntries(keys.map(key=>[key,calc.abilities[key].final])),
-   pv_atual:hp,pv_max:hp,ouro:gold,talentos:featSelections.map(item=>item.id),
+   pv_atual:hp,pv_max:hp,ouro:gold,talentos:[...featSelections.map(item=>item.id),...automaticClassFeatRecords().map(item=>item.id)],
    magias_conhecidas:knownSpells,pericias_treinadas:skillRows.filter(item=>item.graduacoes>0).map(item=>item.id),
    pericias:{versao:1,pontos_gastos:skillPointsSpent(),pontos_disponiveis:skillBudgetTotal(),lista:skillRows},
    magias_preparadas:prepared,equipamento_inicial:initialEquipment,identidade:identityData
@@ -446,6 +448,9 @@ function featEligibility(feat,parameterValue){
  if(req.conditional_ability_min&&parameterValue){const parameterKey=featParameterKey(parameterValue);Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameterValue);});}
  featParameterTypeErrors(req,parameter,abilities).forEach(reason=>reasons.push(reason));
  return {eligible:reasons.length===0,reasons};
+}
+function automaticClassFeatRecords(){
+ return klass&&klass.class_key==='wizard'?[{id:'srd35_feat_scribe_scroll',parametro:null,origem:'talento concedido automaticamente pela classe'}]:[];
 }
 function featTextSections(raw){
  const text=String(raw||'')
