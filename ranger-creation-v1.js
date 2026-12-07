@@ -189,6 +189,7 @@ function rangerExoticWeapon(parameter){
  const exotic=['kama','nunchaku','sai','siangham','espada bastarda','machado de guerra anao','chicote','machado duplo orc','corrente com cravos','mangual dire','martelo gancho gnomo','martelo-gancho gnomo','mangual atroz','espada de duas laminas','urgrosh anao','bolas','besta de mao','besta repetidora pesada','besta repetidora leve','rede','shuriken','bastard sword','dwarven waraxe','whip','orc double axe','spiked chain','dire flail','gnome hooked hammer','two-bladed sword','dwarven urgrosh','hand crossbow','repeating heavy crossbow','repeating light crossbow','net'];
  return exotic.includes(key);
 }
+function specialAbilityRequirementLabel(key){const labels={turn_or_rebuke_creatures:'Habilidade de expulsar ou repreender mortos-vivos (Clérigo; Paladino somente a partir do 4º nível)',wild_shape:'Forma Selvagem (Druida a partir do 5º nível)',familiar:'Familiar arcano, alinhamento compatível e nível de conjurador exigido'};return labels[String(key||'')]||String(key||'').replace(/_/g,' ');}
 function featEligibility(feat,parameterValue){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
  const parameter=String(parameterValue||'').trim(),parameterKey=featParameterKey(parameter),abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
@@ -203,24 +204,18 @@ function featEligibility(feat,parameterValue){
  if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,requiredParameter])=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===featParameterKey(requiredParameter))){const dependency=featCatalog.find(item=>item.id===id);reasons.push((dependency?dependency.nome_pt:'Talento obrigatório')+' ('+requiredParameter+')');}});
  if(Array.isArray(req.feat_parameter_matches)&&parameter)req.feat_parameter_matches.forEach(id=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===parameterKey)){const dependency=featCatalog.find(item=>item.id===id);reasons.push('A mesma escolha de '+(dependency?dependency.nome_pt:'talento exigido'));}});
  if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
- if(req.special_ability_required)reasons.push('Habilidade especial exigida: '+String(req.special_ability_required).replace(/_/g,' '));
+ if(req.special_ability_required)reasons.push(specialAbilityRequirementLabel(req.special_ability_required));
  if(req.weapon_proficiency_required&&parameter&&!rangerWeaponProficient(parameter,req.parameter_type))reasons.push('O Patrulheiro não possui proficiência com '+parameter+'.');
  if(req.parameter_type==='weapon_exotic'&&parameter&&!rangerExoticWeapon(parameter))reasons.push('Escolha uma arma exótica válida do catálogo D&D 3.5.');
  if(req.conditional_ability_min&&parameter){Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameter);});}
- if(req.dynamic_prerequisites)reasons.push('Pré-requisito especial que precisa de conferência');
+ if(req.dynamic_prerequisites)reasons.push(String(req.dynamic_prerequisites));
  const supported=new Set(['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','bab_min','caster_level_min','character_level_min','class_key_required','class_level_min','for_min','des_min','con_min','int_min','sab_min','car_min','feat_ids','skill_ranks','special_ability_required','weapon_proficiency_required','feat_parameters','feat_parameter_matches','dynamic_prerequisites','parameter_type','repeatable','repeatable_mode','conditional_ability_min']);
  if(Object.keys(req).some(key=>!supported.has(key)))reasons.push('Pré-requisito não interpretado automaticamente');
  const knownConstraint=Object.keys(req).some(key=>!['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','parameter_type','repeatable','repeatable_mode'].includes(key));
  if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
  return {eligible:reasons.length===0,reasons};
 }
-function featTextSections(raw){
- const text=String(raw||'').replace(/\\r\\n?/g,'\n').replace(/\\n/g,'\n').replace(/\\t/g,' ').replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
- const pattern=/(?:^|\n)\s*(Pré-requisitos?|Benefícios?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
- const matches=[];let match;while((match=pattern.exec(text)))matches.push({label:match[1],start:pattern.lastIndex,index:match.index});
- if(!matches.length)return [{label:'',text}];const sections=[];const first=text.slice(0,matches[0].index).trim();if(first)sections.push({label:'',text:first});
- matches.forEach((item,index)=>{const end=index+1<matches.length?matches[index+1].index:text.length;const value=text.slice(item.start,end).trim();if(value)sections.push({label:item.label,text:value});});return sections;
-}
+function featTextSections(raw){const text=String(raw||'').replace(/\\r\\n?/g,'\n').replace(/\\n/g,'\n').replace(/\\t/g,' ').replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();const pattern=/(?:^|\n)\s*(Pré-requisitos?|Benefícios?|Benefício|Normal|Especial)\s*:/gi;const matches=[];let m;while((m=pattern.exec(text)))matches.push({label:m[1],start:pattern.lastIndex,index:m.index});if(!matches.length)return [{label:'',text}];const out=[],first=text.slice(0,matches[0].index).trim();if(first)out.push({label:'',text:first});matches.forEach((x,i)=>{const v=text.slice(x.start,i+1<matches.length?matches[i+1].index:text.length).trim();if(v)out.push({label:x.label,text:v});});return out;}
 function featBenefitSummary(feat){
  const sections=featTextSections(feat.descricao_pt);
  const benefit=sections.find(section=>/^benefício$/i.test(section.label));
@@ -269,11 +264,10 @@ function renderFeatFullText(root,feat){
  });
 }
 function featRequirementSummary(feat,eligibility){
- const sections=featTextSections(feat.descricao_pt);
- const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
- if(source&&source.text)return source.text;
- if(!eligibility.eligible)return eligibility.reasons.join(' · ');
- return 'Pré-requisitos atendidos.';
+ const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},sections=featTextSections(feat&&feat.descricao_pt),source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));let requirement=source&&source.text?source.text:String(req.raw||'').trim();
+ if(!requirement){const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});if(Number(req.bab_min||0)>0)parts.push('BBA +'+req.bab_min);if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push(dep?dep.nome_pt:String(id).replace(/_/g,' '));});if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([name,rank])=>parts.push('Graduações em '+name.replace(/_/g,' ')+' '+rank));if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));requirement=parts.join('; ');}
+ requirement=String(requirement||'Nenhum pré-requisito adicional.').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bCon\b/gi,'Constituição').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bBAB\b/gi,'BBA').replace(/\s+/g,' ').trim();
+ const notes=[];if(req.dynamic_prerequisites)notes.push(String(req.dynamic_prerequisites));const missing=eligibility&&Array.isArray(eligibility.reasons)?eligibility.reasons:[];if(missing.length)notes.push('Ainda não atende: '+missing.join('; '));return [requirement,...notes].filter(Boolean).join(' · ');
 }
 function renderFeatFullText(root,feat){
  root.replaceChildren();
