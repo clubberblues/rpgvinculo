@@ -215,9 +215,6 @@ function spellSchoolId(spell){
  const found=mappings.find(([prefix])=>raw.startsWith(prefix));return found?found[1]:null;
 }
 function spellSchoolIcon(id){return ({abjuration:'🛡️',conjuration:'🌀',divination:'🔮',enchantment:'💗',evocation:'⚡',illusion:'🌫️',necromancy:'💀',transmutation:'🧪',universal:'✨'})[id]||'🔮';}
-function availableClericSpells(){return spellCatalog.filter(spell=>clericSpellLevel(spell)!==null);}
-function pruneKnownSpellSelections(){const ids=new Set(availableClericSpells().map(spell=>spell.id));selectedDomainIds=selectedDomainIds.filter(id=>ids.has(id));}
-function clericDomainsAreValid(){return Number(result().abilities.CAR.final||0)>=10&&availableClericSpells().filter(spell=>selectedDomainIds.includes(spell.id)).length===4;}
 
 
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
@@ -565,6 +562,7 @@ function deityById(id){return deityCatalog.find(d=>d.deity_id===id)||null;}
 function clericAlignmentAllowed(a,b){if(!a||!b)return true;const axis=v=>{const n=normalizeSkillName(v);return n.includes('caot')?'chaotic':n.includes('leal')?'lawful':'neutral';},moral=v=>{const n=normalizeSkillName(v);return n.includes('bom')?'good':n.includes('mal')?'evil':'neutral';},steps=(x,y)=>x===y?0:(x==='neutral'||y==='neutral'?1:2);return steps(axis(a),axis(b))+steps(moral(a),moral(b))<=1;}
 function domainAllowedByAlignment(domainId){const alignment=normalizeSkillName(identity.alignment||'');if(['good','evil','law','chaos'].includes(domainId)){if(domainId==='good'&&alignment.includes('mal'))return false;if(domainId==='evil'&&alignment.includes('bom'))return false;if(domainId==='law'&&alignment.includes('caot'))return false;if(domainId==='chaos'&&alignment.includes('leal'))return false;}return true;}
 function domainAllowed(domain){const deity=deityById(selectedDeityId);return (!deity||(Array.isArray(deity.domains)&&deity.domains.includes(domain.domain_id)))&&domainAllowedByAlignment(domain.domain_id);}
+function domainRestrictionReason(domain){const deity=deityById(selectedDeityId);if(deity&&(!Array.isArray(deity.domains)||!deity.domains.includes(domain.domain_id)))return 'Não faz parte dos domínios de '+deity.name+'.';if(!domainAllowedByAlignment(domain.domain_id))return 'Incompatível com a tendência escolhida.';return '';}
 function clericDomainsAreValid(){const deity=deityById(selectedDeityId);return selectedDomainIds.length===2&&new Set(selectedDomainIds).size===2&&selectedDomainIds.every(id=>{const domain=domainCatalog.find(item=>item.domain_id===id);return !!domain&&domainAllowed(domain);})&&(!deity||clericAlignmentAllowed(identity.alignment,deity.alignment));}
 function domainSourceName(domain){return String(domain&&domain.mechanics&&domain.mechanics.source_name||domain&&domain.domain_id||'');}
 function domainSpells(domain){const source=domainSourceName(domain);if(!source)return [];const pattern=new RegExp('(?:^|[,\\s])'+source+'\\s*(\\d+)(?:[,\\s]|$)','i');return spellCatalog.map(spell=>({spell,match:String(spell.nivel||'').match(pattern)})).filter(item=>item.match).map(item=>({...item,level:Number(item.match[1])})).sort((a,b)=>a.level-b.level||String(a.spell.nome_pt).localeCompare(String(b.spell.nome_pt),'pt-BR'));}
@@ -581,16 +579,16 @@ function renderKnownSpells(){
  const validSelected=selectedDomainIds.filter(id=>{const d=domainCatalog.find(item=>item.domain_id===id);return d&&domainAllowed(d);});
  if(validSelected.length!==selectedDomainIds.length)selectedDomainIds=validSelected;
  status.replaceChildren();const count=document.createElement('strong');count.className='cleric-domain-count';count.textContent=selectedDomainIds.length+' de 2 domínios escolhidos';const hint=document.createElement('span');hint.textContent=deity?(!clericAlignmentAllowed(identity.alignment,deity.alignment)?'A tendência do personagem não é compatível com '+deity.name+'.':'Opções permitidas por '+deity.name+'.'):'Escolha dois domínios compatíveis com sua tendência.';status.append(count,hint);
- const clericSpellCount=spellCatalog.filter(spell=>Array.isArray(spell.classes)&&spell.classes.includes('cleric')).length;note.textContent='Magias da classe: '+clericSpellCount+' no catálogo. O Clérigo pode preparar magias da lista completa da classe; os domínios acrescentam as magias exibidas abaixo e um espaço de domínio. Você não escolhe magias nesta etapa: a preparação, inclusive a escolha da magia de domínio, acontece durante a campanha.';
+ const clericSpellCount=spellCatalog.filter(spell=>Array.isArray(spell.classes)&&spell.classes.includes('cleric')).length;note.textContent='Magias da classe cadastradas em português: '+clericSpellCount+'. O Clérigo tem acesso à lista completa da classe; os domínios acrescentam as magias exibidas abaixo e um espaço de domínio. Você não escolhe magias nesta etapa: a preparação, inclusive a escolha da magia de domínio, acontece durante a campanha.';
  root.replaceChildren();
  const grid=document.createElement('div');grid.className='cleric-domain-grid';
  domainCatalog.slice().sort((a,b)=>domainName(a).localeCompare(domainName(b),'pt-BR')).forEach(domain=>{
   const allowed=domainAllowed(domain),chosen=selectedDomainIds.includes(domain.domain_id),card=document.createElement('article');card.className='cleric-domain-card'+(chosen?' is-selected':'')+(!allowed?' is-unavailable':'');
   const top=document.createElement('div');top.className='cleric-domain-card-top';const name=document.createElement('h3');name.textContent=domainName(domain);const state=document.createElement('span');state.className='cleric-domain-state'+(chosen?' selected':'');state.textContent=chosen?'✓ Escolhido':allowed?'Disponível':'Não permitido';top.append(name,state);
   const powerLabel=document.createElement('span');powerLabel.className='cleric-domain-power-label';powerLabel.textContent='Poder concedido';const power=document.createElement('p');power.className='cleric-domain-power';power.textContent=domain.granted_power_summary||'Poder concedido descrito no compêndio.';
-  const action=document.createElement('button');action.type='button';action.className='cleric-domain-select';action.disabled=!allowed||(!chosen&&selectedDomainIds.length>=2);action.textContent=chosen?'Remover domínio':selectedDomainIds.length>=2?'Limite de 2 domínios':'Escolher domínio';action.setAttribute('aria-pressed',chosen?'true':'false');
+  const restriction=document.createElement('p');restriction.className='cleric-domain-restriction';restriction.textContent=allowed?'':domainRestrictionReason(domain);const action=document.createElement('button');action.type='button';action.className='cleric-domain-select';action.disabled=!allowed||(!chosen&&selectedDomainIds.length>=2);action.textContent=chosen?'Remover domínio':selectedDomainIds.length>=2?'Limite de 2 domínios':'Escolher domínio';action.setAttribute('aria-pressed',chosen?'true':'false');
   action.addEventListener('click',()=>{if(chosen)selectedDomainIds=selectedDomainIds.filter(id=>id!==domain.domain_id);else if(selectedDomainIds.length<2)selectedDomainIds.push(domain.domain_id);clearError();renderKnownSpells();saveDraft();});
-  card.append(top,powerLabel,power,action);grid.append(card);
+  card.append(top,powerLabel,power);if(!allowed)card.append(restriction);card.append(action);grid.append(card);
  });
  root.append(grid);
  renderClericDomainSpells(root);
