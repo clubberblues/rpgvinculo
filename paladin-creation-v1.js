@@ -430,7 +430,7 @@ function showPaladinFeaturesStage(){
 }
 function advanceFromPaladinFeatures(){clearError();saveDraft();showMagicStage();}
 function paladinSpellLevel(spell){const match=String(spell&&spell.nivel||'').match(/(?:^|[,\s])Pal\s*(\d+)(?:[,\s]|$)/i);return match?Number(match[1]):null;}
-function paladinSpellCircleLabel(spell){const n=paladinSpellLevel(spell);return n!==null?n+'º círculo':'Círculo não informado';}
+function paladinSpellCircleLabel(spell){const n=paladinSpellLevel(spell);return n!==null?'Magias de '+n+'º círculo':'Círculo não informado';}
 function openPaladinSpellDetail(spell){
  const modal=document.getElementById('paladin-spell-detail-modal'),title=document.getElementById('paladin-spell-detail-title'),content=document.getElementById('paladin-spell-detail-content');
  title.textContent='📖  '+spell.nome_pt;content.replaceChildren();
@@ -440,13 +440,22 @@ function openPaladinSpellDetail(spell){
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');
 }
 function closePaladinSpellDetail(){const modal=document.getElementById('paladin-spell-detail-modal');if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('feat-detail-open');}
-function renderPaladinSpellCatalog(){
+function uniqueSpellCatalog(list){
+ const map=new Map();
+ (Array.isArray(list)?list:[]).forEach(spell=>{
+  const name=normalizeSkillName(spell.nome_pt||spell.nome||''),circle=Number.isFinite(Number(spell.circulo))?Number(spell.circulo):String(spell.nivel||'');
+  const key=name+'|'+circle,old=map.get(key),score=item=>(String(item.descricao_pt||'').length)+(item.nivel?10000:0)+(item.escola?100:0);
+  if(!old||score(spell)>score(old))map.set(key,spell);
+ });
+ return [...map.values()].sort((a,b)=>(Number(a.circulo)||0)-(Number(b.circulo)||0)||String(a.nome_pt||'').localeCompare(String(b.nome_pt||''),'pt-BR'));
+}
+function renderPaladinSpellCatalog(){spellCatalog=uniqueSpellCatalog(spellCatalog);
  const root=els.spellCatalog;if(!root)return;const q=normalizeSkillName(els.spellSearch?.value||'');
  const spells=spellCatalog.filter(spell=>!q||normalizeSkillName([spell.nome_pt,spell.descricao_pt,spell.escola].join(' ')).includes(q));
  if(els.spellStatus)els.spellStatus.textContent=spells.length+' de '+spellCatalog.length+' magias do Paladino · catálogo completo para consulta';
  root.replaceChildren();
  const circles=[...new Set(spells.map(paladinSpellLevel).filter(n=>n!==null))].sort((a,b)=>a-b);
- circles.forEach(circle=>{const section=document.createElement('section');section.className='paladin-spell-level';const heading=document.createElement('h4');heading.textContent=paladinSpellCircleLabel({circulo:circle});section.append(heading);const grid=document.createElement('div');grid.className='paladin-spell-grid';
+ circles.forEach(circle=>{const section=document.createElement('section');section.className='paladin-spell-level';const heading=document.createElement('h4');heading.textContent='Magias de '+circle+'º círculo · '+spells.filter(s=>paladinSpellLevel(s)===circle).length+' magias';section.append(heading);const grid=document.createElement('div');grid.className='paladin-spell-grid';
  spells.filter(s=>paladinSpellLevel(s)===circle).forEach(spell=>{const card=document.createElement('button');card.type='button';card.className='paladin-spell-card';const school=document.createElement('small');school.textContent=spell.escola||'Escola não informada';const name=document.createElement('strong');name.textContent=spell.nome_pt;const summary=document.createElement('span');const plain=String(spell.descricao_pt).replace(/\s+/g,' ').trim();summary.textContent=plain.slice(0,190)+(plain.length>190?'…':'');const mark=document.createElement('em');mark.textContent='Ver descrição e informações completas';card.append(school,name,summary,mark);card.addEventListener('click',()=>openPaladinSpellDetail(spell));grid.append(card);});
  section.append(grid);root.append(section);});
  if(!spells.length)root.textContent=spellCatalog.length?'Nenhuma magia corresponde à busca.':'O catálogo de magias do Paladino não possui registros em português disponíveis.';
