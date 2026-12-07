@@ -305,6 +305,14 @@ function specialAbilityRequirementLabel(key){
  const labels={turn_or_rebuke_creatures:'Habilidade de expulsar ou repreender mortos-vivos (Clérigo; Paladino somente a partir do 4º nível)',wild_shape:'Forma Selvagem (Druida a partir do 5º nível)',familiar:'Familiar arcano, alinhamento compatível e nível de conjurador exigido'};
  return labels[String(key||'')]||String(key||'').replace(/_/g,' ');
 }
+function specialAbilityRequirementMissing(key){
+ const classKey=klass&&klass.class_key;
+ if(key==='turn_or_rebuke_creatures'&&classKey==='cleric')return '';
+ if(key==='turn_or_rebuke_creatures'&&classKey==='paladin')return 'Expulsar mortos-vivos: o Paladino só recebe esta habilidade no 4º nível.';
+ if(key==='wild_shape'&&classKey==='druid')return 'Forma Selvagem: o Druida só recebe esta habilidade no 5º nível.';
+ if(key==='familiar'&&(classKey==='wizard'||classKey==='sorcerer'))return '';
+ return specialAbilityRequirementLabel(key);
+}
 function featEligibility(feat){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
  if(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===feat.id))reasons.push('Este talento é concedido automaticamente pela classe e não precisa ser escolhido.');
