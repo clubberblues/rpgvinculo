@@ -18,7 +18,7 @@ test('Cleric creation script parses and is routed from class selection', () => {
 });
 
 test('Cleric uses the D&D 3.5 divine spell list and deity/domain catalogues', () => {
-  assert.match(script, /contains\('classes',\['cleric'\]\)/);
+  assert.match(script, /from\('srd_spells'\)\.select\('id,nome_pt,descricao_pt,nivel,circulo,escola,classes'\)\.order\('circulo'\)/);
   assert.match(script, /from\('srd_deities'\)/);
   assert.match(script, /from\('srd_domains'\)/);
   assert.match(script, /function clericDomainsAreValid\(\)/);
@@ -72,7 +72,7 @@ test('Cleric domain selection is separate from spell preparation and clearly sho
   assert.doesNotMatch(html, /known-spells-search|Buscar domínio pelo nome/);
   assert.match(script, /function domainSpells\(domain\)/);
   assert.match(script, /Magias concedidas pelos domínios/);
-  assert.match(script, /Magias da classe:/);
+  assert.match(script, /Magias da classe cadastradas em português:/);
   assert.match(script, /selectedDomainIds\.length\+' de 2 domínios escolhidos'/);
   assert.match(script, /Escolher domínio/);
   assert.match(script, /Remover domínio/);
