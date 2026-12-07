@@ -320,7 +320,16 @@ function spellSchoolId(spell){
 }
 function spellSchoolName(id){return id==='universal'?'Universal':(wizardSchool(id)?.name||'Escola não identificada');}
 function spellSchoolIcon(id){return id==='universal'?'✨':(wizardSchool(id)?.icon||'🔮');}
-function availableWizardSpells(){
+function uniqueSpellCatalog(list){
+ const map=new Map();
+ (Array.isArray(list)?list:[]).forEach(spell=>{
+  const name=normalizeSkillName(spell.nome_pt||spell.nome||''),circle=Number.isFinite(Number(spell.circulo))?Number(spell.circulo):String(spell.nivel||'');
+  const key=name+'|'+circle,old=map.get(key),score=item=>(String(item.descricao_pt||'').length)+(item.nivel?10000:0)+(item.escola?100:0);
+  if(!old||score(spell)>score(old))map.set(key,spell);
+ });
+ return [...map.values()].sort((a,b)=>(Number(a.circulo)||0)-(Number(b.circulo)||0)||String(a.nome_pt||'').localeCompare(String(b.nome_pt||''),'pt-BR'));
+}
+function availableWizardSpells(){spellCatalog=uniqueSpellCatalog(spellCatalog);
  const prohibited=new Set(wizardFeatures.prohibited||[]);
  return spellCatalog.filter(spell=>{
   const circle=Number(spell.circulo);if(!Number.isInteger(circle)||circle<0||circle>1)return false;
