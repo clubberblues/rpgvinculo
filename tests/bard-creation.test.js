@@ -73,7 +73,8 @@ test('Bard page has no inherited familiar choice or familiar skill bonuses', () 
 });
 
 test('Bard initial gold roll survives draft reloads after entering equipment stage', () => {
-  assert.match(script, /\[1,2\]\.includes\(parsed\.equipment\.packageVersion\)/);\n  assert.match(script, /if\(!isValidBardGoldRoll\(equipment\.goldRoll,equipment\.gold\)\)\{equipment\.gold=null;equipment\.goldRoll=null;\}/);
+  assert.match(script, /\[1,2\]\.includes\(parsed\.equipment\.packageVersion\)/);
+  assert.match(script, /if\(!isValidBardGoldRoll\(equipment\.goldRoll,equipment\.gold\)\)\{equipment\.gold=null;equipment\.goldRoll=null;\}/);
   assert.match(script, /equipmentConfirmed=!!parsed\.equipmentConfirmed&&!!equipment\.goldRoll/);
 });
 
