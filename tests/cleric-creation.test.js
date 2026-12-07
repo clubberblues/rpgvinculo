@@ -63,3 +63,7 @@ test('Cleric casting panel explains Wisdom, divine preparation, domain slots and
   assert.match(script, /não bloqueia usos diários/);
   assert.match(script, /function clericSpellLevel\(spell\).*Clr/);
 });
+
+test('Old Bard-derived spell selections are discarded when restoring Cleric drafts', () => {
+  assert.match(script, /parsed\.selectedDomainIds\.filter\(id=>typeof id==='string'&&domainCatalog\.some\(domain=>domain\.domain_id===id\)\)\.slice\(0,2\)/);
+});
