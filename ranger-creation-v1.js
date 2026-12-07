@@ -207,7 +207,7 @@ function featEligibility(feat,parameterValue){
  if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,requiredParameter])=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===featParameterKey(requiredParameter))){const dependency=featCatalog.find(item=>item.id===id);reasons.push((dependency?dependency.nome_pt:'Talento obrigatório')+' ('+requiredParameter+')');}});
  if(Array.isArray(req.feat_parameter_matches)&&parameter)req.feat_parameter_matches.forEach(id=>{if(!featSelections.some(item=>item.id===id&&featParameterKey(item.parameter)===parameterKey)){const dependency=featCatalog.find(item=>item.id===id);reasons.push('A mesma escolha de '+(dependency?dependency.nome_pt:'talento exigido'));}});
  if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
- if(req.special_ability_required)reasons.push(specialAbilityRequirementLabel(req.special_ability_required));
+ if(req.special_ability_required){const missingAbility=specialAbilityRequirementMissing(req.special_ability_required);if(missingAbility)reasons.push(missingAbility);}
  if(req.weapon_proficiency_required&&parameter&&!rangerWeaponProficient(parameter,req.parameter_type))reasons.push('O Patrulheiro não possui proficiência com '+parameter+'.');
  if(req.parameter_type==='weapon_exotic'&&parameter&&!rangerExoticWeapon(parameter))reasons.push('Escolha uma arma exótica válida do catálogo D&D 3.5.');
  if(req.conditional_ability_min&&parameter){Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameter);});}
@@ -217,6 +217,14 @@ function featEligibility(feat,parameterValue){
  const knownConstraint=Object.keys(req).some(key=>!['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','parameter_type','repeatable','repeatable_mode'].includes(key));
  if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
  return {eligible:reasons.length===0,reasons};
+}
+function specialAbilityRequirementMissing(key){
+ const classKey=klass&&klass.class_key;
+ if(key==='turn_or_rebuke_creatures'&&classKey==='cleric')return '';
+ if(key==='turn_or_rebuke_creatures'&&classKey==='paladin')return 'Expulsar mortos-vivos: o Paladino só recebe esta habilidade no 4º nível.';
+ if(key==='wild_shape'&&classKey==='druid')return 'Forma Selvagem: o Druida só recebe esta habilidade no 5º nível.';
+ if(key==='familiar'&&(classKey==='wizard'||classKey==='sorcerer'))return '';
+ return specialAbilityRequirementLabel(key);
 }
 function automaticClassFeatRecords(){
  const grants={barbarian:['srd35_feat_shield_proficiency'],bard:['srd35_feat_shield_proficiency'],cleric:['srd35_feat_shield_proficiency'],druid:['srd35_feat_shield_proficiency'],fighter:['srd35_feat_shield_proficiency','srd35_feat_tower_shield_proficiency'],paladin:['srd35_feat_shield_proficiency'],ranger:['srd35_feat_shield_proficiency']};
