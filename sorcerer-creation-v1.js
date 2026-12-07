@@ -381,6 +381,19 @@ function specialAbilityRequirementMissing(key){
  if(key==='familiar'&&(classKey==='wizard'||classKey==='sorcerer'))return '';
  return specialAbilityRequirementLabel(key);
 }
+function featParameterTypeErrors(req,parameter,abilities){
+ const errors=[];if(!parameter)return errors;const key=featParameterKey(parameter),type=req&&req.parameter_type;
+ const schools=['abjuracao','adivinhacao','conjuracao','encantamento','evocacao','ilusao','necromancia','transmutacao'];
+ const martial=['machado de arremesso','martelo leve','machadinha','kukri','picareta leve','porrete','espada curta','machado de batalha','mangual','espada longa','picareta pesada','rapieira','cimitarra','tridente','martelo de guerra','falchion','glaive','machado grande','clava grande','mangual pesado','espadão','guisarme','alabarda','lance','ranseur','gadanho','arco longo','arco longo composto','arco curto','arco curto composto'];
+ const exotic=['kama','nunchaku','sai','siangham','espada bastarda','machado de guerra anao','chicote','machado duplo orc','corrente com cravos','mangual dire','martelo gancho gnomo','espada de duas laminas','urgrosh anao','bolas','besta de mao','besta repetidora pesada','besta repetidora leve','rede','shuriken'];
+ if(type==='spell_school'&&!schools.includes(key))errors.push('Escolha uma das oito escolas de magia.');
+ if(type==='skill'&&!visibleSkillCatalog().some(skill=>normalizeSkillName(skill.nome)===normalizeSkillName(parameter)))errors.push('Escolha uma perícia existente no catálogo.');
+ if(type==='crossbow'){if(!['besta leve','besta pesada','light crossbow','heavy crossbow'].includes(key))errors.push('Escolha uma besta leve ou pesada.');if(klass&&klass.class_key==='druid')errors.push('O Druida não possui proficiência com bestas.');}
+ if(type==='weapon_martial'&&!martial.includes(key))errors.push('Escolha uma arma marcial válida do D&D 3.5.');
+ if(type==='weapon_exotic'&&!exotic.includes(key))errors.push('Escolha uma arma exótica válida do D&D 3.5.');
+ if(req&&req.conditional_ability_min)Object.entries(req.conditional_ability_min).forEach(([ability,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(key)&&Number(abilities&&abilities[ability]&&abilities[ability].final||0)<Number(condition.minimum||0))errors.push((ability==='FOR'?'Força':ability)+' '+condition.minimum+' para '+parameter);});
+ return errors;
+}
 function featEligibility(feat,parameterValue){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[];
  if(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===feat.id))reasons.push('Este talento é concedido automaticamente pela classe e não precisa ser escolhido.');
@@ -401,6 +414,7 @@ function featEligibility(feat,parameterValue){
  const knownConstraint=Object.keys(req).some(key=>!['raw','type','audit_status','source_url','source_url_primary','official_catalog_index','parameter_type','repeatable','repeatable_mode'].includes(key));
  if(req.raw&&String(req.raw).trim()&&String(req.raw).trim().toLowerCase()!=='nenhum.'&&!knownConstraint)reasons.push('Pré-requisito textual precisa de conferência');
  if(req.conditional_ability_min&&parameterValue){const parameterKey=featParameterKey(parameterValue);Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const params=Array.isArray(condition.parameters)?condition.parameters.map(featParameterKey):[];if(params.includes(parameterKey)&&Number(abilities[key]&&abilities[key].final||0)<Number(condition.minimum||0))reasons.push((key==='FOR'?'Força':key)+' '+condition.minimum+' para '+parameterValue);});}
+ featParameterTypeErrors(req,parameter,abilities).forEach(reason=>reasons.push(reason));
  return {eligible:reasons.length===0,reasons};
 }
 function featTextSections(raw){
