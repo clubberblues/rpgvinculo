@@ -42,14 +42,14 @@ test('Bard music and Bardic Knowledge are class features, not familiar choices',
   assert.match(script, /name:'Inspirar Coragem \+1'/);
   assert.match(script, /function bardMusicSkill\(\).*>=3/);
   assert.match(script, /function bardKnowledgeBonus\(\)/);
-  assert.match(script, /musica_de_bardo:\{usos_diarios_regra:1,controle_de_uso:'narrativo'/);
+  assert.match(script, /musica_de_bardo:\{usos_diarios_regra:bardMusicUsesPerDay\(\),formula_usos_diarios:'nível de Bardo \+ modificador de Carisma \(mínimo 1\)',controle_de_uso:'narrativo'/);
   assert.doesNotMatch(html, /Familiar arcano/);
 });
 
 test('Bard has the correct initial wealth and non-lawful alignment restriction', () => {
-  assert.match(script, /function rollBardStartingGold\(\).*length:3.*Math\.floor\(Math\.random\(\)\*4\).*gold=total\*10/);
+  assert.match(script, /function rollBardStartingGold\(\).*length:4.*Math\.floor\(Math\.random\(\)\*4\).*gold=total\*10/);
   assert.match(script, /O Bardo deve ter qualquer tendência que não seja Leal/);
-  assert.match(html, /3d4 × 10/);
+  assert.match(html, /4d4 × 10/);
 });
 
 test('Bard page contains every static DOM selector used by its script', () => {
@@ -73,6 +73,25 @@ test('Bard page has no inherited familiar choice or familiar skill bonuses', () 
 });
 
 test('Bard initial gold roll survives draft reloads after entering equipment stage', () => {
-  assert.match(script, /\[1,2\]\.includes\(parsed\.equipment\.packageVersion\)/);
+  assert.match(script, /\[1,2\]\.includes\(parsed\.equipment\.packageVersion\)/);\n  assert.match(script, /if\(!isValidBardGoldRoll\(equipment\.goldRoll,equipment\.gold\)\)\{equipment\.gold=null;equipment\.goldRoll=null;\}/);
   assert.match(script, /equipmentConfirmed=!!parsed\.equipmentConfirmed&&!!equipment\.goldRoll/);
+});
+
+test('Fascinate uses the Perform check result as the Will save DC', () => {
+  assert.match(script, /o resultado é a CD do teste de Vontade da criatura/);
+  assert.doesNotMatch(script, /CD do teste de Vontade é 10 \+ metade do nível de Bardo/);
+});
+
+test('Bardic Music daily uses follow Bard level plus Charisma, without automatic consumption', () => {
+  assert.match(script, /function bardMusicUsesPerDay\(\)\{return Math\.max\(1,1\+Number\(result\(\)\.abilities\.CAR\.modifier\|\|0\)\);\}/);
+  assert.match(script, /controle_de_uso:'narrativo'/);
+  assert.match(script, /uso\(s\) por dia pela regra/);
+});
+
+test('Bard wealth rolls four d4 and invalidates old three-die drafts', () => {
+  assert.match(script, /function isValidBardGoldRoll\(roll,gold\).*roll\.dice\.length!==4/);
+  assert.match(script, /Array\.from\(\{length:4\}/);
+  assert.match(script, /formula:'4d4 × 10'/);
+  assert.match(html, /4d4 × 10/);
+  assert.doesNotMatch(script, /3d4 × 10/);
 });
