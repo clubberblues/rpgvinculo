@@ -110,3 +110,12 @@ test('Druid page contains its nature, spellbook and review controls', () => {
     assert.ok(html.includes(`id="${id}"`), `Missing HTML element #${id}`);
   }
 });
+
+
+test('Proficiências do Druida distinguem treinamento de restrição a metal', () => {
+  assert.match(script, /armaduras:\['Leves','Médias'\]/);
+  assert.match(script, /escudos:\['Todos, exceto escudo de corpo'\]/);
+  assert.match(script, /Não pode usar armaduras ou escudos metálicos/);
+  assert.match(script, /24 horas após removê-lo/);
+  assert.match(script, /Proficiente com armaduras leves e médias e com escudos/);
+});
