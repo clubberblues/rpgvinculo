@@ -9,7 +9,7 @@ const mobile = readFileSync(new URL('../scripts/prepare-mobile.mjs', import.meta
 
 test('Bard creation page is linked from the class selection flow', () => {
   assert.match(html, /bard-creation-v1\.js\?v=/);
-  assert.match(lobby, /classeKey === 'bard' \? 'criacao-bardo\.html'/);
+  assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
   assert.match(mobile, /'criacao-bardo\.html'/);
   assert.match(mobile, /'bard-creation-v1\.js'/);
 });
