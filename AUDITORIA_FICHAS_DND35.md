@@ -43,8 +43,9 @@ Em `mage-sheet-app.js`, função `applyCalculatedFields`:
 Em `mage-sheet-app.js`, função `applyCalculatedFields`, a fórmula atual da CA comum soma diretamente `dexMod`:
 `10 + armor + shield + dexMod + sizeMod + natural + deflection + other`.
 Não foi encontrado, nessa rotina, limite de Destreza máxima da armadura. O próprio texto de ajuda da ficha afirma que a Destreza respeita o limite da armadura, mas a fórmula observada não o limita.
+**Evidência adicional:** o modelo `archive/legacy-pages/ficha-original.html` possui, na seção de proteção, um campo `Des Max` junto dos dados da armadura. A rotina de cálculo não lê esse campo nem o aplica à Destreza somada na CA. Assim, não é apenas ausência de um campo de entrada: a informação já existe no modelo, mas não está conectada ao cálculo.
 **Impacto:** ao usar armadura com limite máximo de Destreza inferior ao modificador do personagem, a CA pode ficar maior que o valor permitido pelas regras. A CA de toque e desprevenido também precisa ser revisada em conjunto para garantir que usem os componentes corretos.
-**Status:** defeito confirmado na rotina de cálculo; ainda não corrigido. Investigar os campos reais da seção Armadura (CA) e o modo de informar armadura antes de propor correção.
+**Status:** defeito confirmado na rotina de cálculo; ainda não corrigido. A seção de proteção também contém um campo de falha arcana, mas a rotina o deixa como `—` e declara explicitamente que o cálculo ainda não está conectado. Registrar como cobertura pendente; confirmar se deve ser automatizado a partir dos dados de armadura sem introduzir um fluxo de equipamento equipado que o usuário não solicitou.
 
 ### 3. Criação — atributos e perícias
 - O fluxo de criação do Mago inicializa os seis atributos em 10 (`DEFAULT_WIZARD_ATTRIBUTES`) e usa orçamento de 25 pontos; 10 em cada atributo consome 12 pontos segundo a tabela point-buy, portanto isso é uma distribuição inicial válida dentro do orçamento, não uma distribuição de custo zero.
