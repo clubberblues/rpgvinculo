@@ -239,7 +239,7 @@ function barbarianWeaponProficient(parameter,type){
 }
 function barbarianExoticWeapon(parameter){
  const key=featParameterKey(parameter);
- const exotic=new Set(['espada bastarda','machado de guerra anao','mangual duplo','martelo gancho gnomo','martelo-gancho gnomo','kama','nunchaku','sai','siangham','corrente com cravos','chicote','machado duplo orc','espada de duas laminas','urgrosh anao','besta de mao','besta de repeticao leve','besta de repeticao pesada','rede','shuriken']);
+ const exotic=new Set(['espada bastarda','machado de guerra anao','mangual duplo','martelo gancho gnomo','martelo-gancho gnomo','kama','nunchaku','sai','siangham','corrente com cravos','chicote','machado duplo orc','espada de duas laminas','urgrosh anao','besta de mao','besta de repeticao leve','besta de repeticao pesada','rede','bolas','shuriken']);
  return exotic.has(key);
 }
 function specialAbilityRequirementLabel(key){
