@@ -48,3 +48,20 @@ for (const [className, file, helperName] of classes) {
     assert.equal(sandbox.checkExotic('Kukri'), false);
   });
 }
+
+
+test('Todas as outras classes validam o tipo de arma exótica pelo catálogo comum', () => {
+  const sharedValidated = [
+    '../bard-creation-v1.js',
+    '../cleric-creation-v1.js',
+    '../druid-creation-v1.js',
+    '../monk-creation-v1.js',
+    '../rogue-creation-v1.js',
+    '../sorcerer-creation-v1.js',
+    '../mage-creation-v2.js',
+  ];
+  for (const file of sharedValidated) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.match(source, /type==='weapon_exotic'&&!rules\.isExoticWeapon\(parameter\)/, file);
+  }
+});
