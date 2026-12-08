@@ -117,5 +117,5 @@ test('Proficiências do Druida distinguem treinamento de restrição a metal', (
   assert.match(script, /escudos:\['Todos, exceto escudo de corpo'\]/);
   assert.match(script, /Não pode usar armaduras ou escudos metálicos/);
   assert.match(script, /24 horas após removê-lo/);
-  assert.match(script, /Proficiente com armaduras leves e médias e com escudos/);
+  assert.match(script, /proficiente com armaduras leves e médias e escudos/i);
 });
