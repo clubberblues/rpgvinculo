@@ -3603,7 +3603,7 @@ function dnd35LanguageNormalize(value){
     if (creating) attrs = dnd35AtributosIniciais(state.raca,baseAttrs,state.identidade);
     if (!Object.keys(attrs).length) attrs = dnd35AtributosIniciais(state.raca);
     var points = dnd35PontosCompra(baseAttrs), level = Math.max(1,Number(state.sheet.nivel)||1), conMod = dnd35Modificador(attrs.CON);
-    var dadoVida = Math.max(1,Number(state.classe.dado_vida)||8), familiarHpBonus=String(state.identidade&&state.identidade.familiar_id||'')==='toad'&&!(state.identidade&&state.identidade.familiar_proximo===false)?3:0, hpCalc = Math.max(1,dadoVida+conMod+familiarHpBonus), hpMax = Math.max(1,Number(state.sheet.pv_max)||hpCalc);
+    var dadoVida = Math.max(1,Number(state.classe.dado_vida)||8), familiarIsToad=String(state.identidade&&state.identidade.familiar_id||'')==='toad',familiarHpBonus=familiarIsToad&&!(state.identidade&&state.identidade.familiar_proximo===false)?3:0, hpCalc = Math.max(1,dadoVida+conMod+familiarHpBonus),storedHpMax=Number(state.sheet.pv_max)||hpCalc,hpMax = Math.max(1,storedHpMax+(familiarIsToad&&state.identidade&&state.identidade.familiar_pv_aplicado?(familiarHpBonus?0:-3):familiarHpBonus));
     var hpAtual = state.sheet.pv_atual == null ? hpMax : Number(state.sheet.pv_atual), ajustes = dnd35Objeto(state.raca.ajustes_atributos);
     var nome = creating ? '' : (state.character.nome || 'Sem nome'), classMap = dnd35SkillMap(state);
     var dexMod=dnd35Modificador(attrs.DES), fortMod=dnd35Modificador(attrs.CON), reflexMod=dexMod, willMod=dnd35Modificador(attrs.SAB), sizeBonus=dnd35ModificadorTamanho(state.raca.tamanho);
