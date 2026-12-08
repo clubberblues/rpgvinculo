@@ -2808,7 +2808,7 @@ function dnd35LanguageNormalize(value){
     var bonusMatch=String(line).match(/idiomas adicionais:\s*([^.]*)/i);
     var bonusNames=bonusMatch?bonusMatch[1].replace(/\s+e\s+/gi,',').split(',').map(function(x){return x.trim();}).filter(Boolean):[];
     var allSelectable=languages.filter(function(l){return !l.is_secret;}).map(function(l){return l.nome;});
-    var bonusOptions=anyBonus?allSelectable:allSelectable.filter(function(name){return bonusNames.some(function(x){return dnd35LanguageNormalize(x)===dnd35LanguageNormalize(name);});});
+    var bonusOptions=anyBonus?allSelectable:allSelectable.filter(function(name){return bonusNames.some(function(x){return dnd35LanguageNormalize(x)===dnd35LanguageNormalize(name);});});if(String(state.classe&&state.classe.id||'')==='mago'&&allSelectable.some(function(name){return dnd35LanguageNormalize(name)==='draconico';})&&!bonusOptions.some(function(name){return dnd35LanguageNormalize(name)==='draconico';}))bonusOptions.push(canonical('Dracônico'));
     var intMod=Math.max(0,dnd35Modificador(attrs.INT));
     return {automatic:Array.from(new Set(automatic)),bonusOptions:bonusOptions,bonusCount:Math.min(intMod,bonusOptions.length),intBonus:intMod,allSelectable:allSelectable,anyBonus:anyBonus};
   }
