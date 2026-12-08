@@ -72,6 +72,13 @@ A ficha apresenta as dez opções de familiar e seus benefícios, mas os cálcul
 O módulo racial conhece o bônus de +2 do Elfo contra encantamentos, mas o resumo de resistências chama a função racial sem contexto e mostra apenas o bônus universal. Não encontrei, no fluxo ativo da ficha, uma rolagem contextual que acrescente o +2 quando o efeito é um encantamento. O traço aparece como texto na ficha, mas não está conectado ao total de resistência em uma situação específica.
 - **Status:** bônus racial condicional descrito, mas sem aplicação automática contextual localizada.
 
+### Talentos adicionais do Mago — motor correto, descrição do catálogo incompleta
+- A ficha oferece um talento adicional nos níveis 5, 10, 15 e 20, e a rotina de avanço permite qualquer talento desde que os pré-requisitos normais sejam atendidos. A função SQL também valida os pré-requisitos. Isso corresponde ao texto do Livro do Jogador/SRD, que afirma que o Mago não fica limitado às categorias de criação de item, metamágicos ou Maestria em Magia ao escolher esses talentos.
+- Porém, os resumos em `srd_class_level_features` dizem que a escolha deve ser limitada a criação de item, metamágicos ou Maestria em Magia. Essa descrição é incompleta e induz o jogador a pensar que o motor deveria restringir a escolha.
+- O metadado `engine_status='needs_implementation'` também está desatualizado para essa escolha: o fluxo de avanço e a validação de pré-requisitos já existem.
+- Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm (seção Bonus Feats; ver também a edição brasileira do Livro do Jogador).
+- **Status:** lógica do motor correta; texto/estado de implementação do catálogo precisam ser corrigidos em etapa futura.
+
 ### Lacuna condicional — especialização do Mago
 A escolha de escola e escolas proibidas está presente, e a validação impede escolas proibidas. Porém o SRD também concede +2 em testes de Identificar Magia para aprender magias da escola especializada. A rotina de perícias não aplica esse bônus condicional e o fluxo de aprender/copiar magia não o apresenta.
 - **Status:** bônus condicional não integrado; verificar se deve ser aplicado no teste de aprendizado ou explicitado como bônus manual.
