@@ -5,13 +5,27 @@ import { readFileSync } from 'node:fs';
 const lobby = readFileSync(new URL('../lobby.html', import.meta.url), 'utf8');
 const sheet = readFileSync(new URL('../ficha.html', import.meta.url), 'utf8');
 
-test('toda nova ficha D&D 3.5 começa no motor integrado com raça e classe escolhidas', () => {
-  assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
-  assert.match(lobby, /destino\.searchParams\.set\('mode', 'criar'\)/);
-  assert.match(lobby, /destino\.searchParams\.set\('ruleset', 'dnd35'\)/);
+test('cada classe D&D 3.5 inicia sua página própria com raça e classe escolhidas', () => {
+  const routes = {
+    wizard: 'criacao-mago.html',
+    druid: 'criacao-druida.html',
+    sorcerer: 'criacao-feiticeiro.html',
+    ranger: 'criacao-patrulheiro.html',
+    bard: 'criacao-bardo.html',
+    cleric: 'criacao-clerigo.html',
+    paladin: 'criacao-paladino.html',
+    barbarian: 'criacao-barbaro.html',
+    fighter: 'criacao-guerreiro.html',
+    rogue: 'criacao-ladino.html',
+    monk: 'criacao-monge.html'
+  };
+  for (const [classKey, page] of Object.entries(routes)) {
+    assert.match(lobby, new RegExp(classKey + ":'" + page.replaceAll('.', '\\\\.') + "'"));
+  }
   assert.match(lobby, /destino\.searchParams\.set\('raca', String\(racaSelecionadaGrimorio\.id\)\)/);
   assert.match(lobby, /destino\.searchParams\.set\('classe', String\(classeSelecionadaGrimorio\.id\)\)/);
-  assert.doesNotMatch(lobby, /criacao-mago\.html|criacao-clerigo\.html|criacao-druida\.html|criacao-bardo\.html/);
+  assert.match(lobby, /var paginaCriacao = paginasCriacao\[classeKey\]/);
+  assert.doesNotMatch(lobby, /Todas as classes D&D 3\.5 usam o motor integrado da ficha/);
 });
 
 test('cada criação inicia um estado novo e conclui pela RPC de criação', () => {
