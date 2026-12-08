@@ -255,3 +255,11 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - No primeiro CI do commit da rota, **Validate application JavaScript** e **Public pages smoke test** passaram. **Static validation** falhou porque seis testes ainda exigiam as rotas antigas; as seis asserções foram atualizadas e o novo teste de fichas independentes foi adicionado. A nova execução da suíte após esses ajustes ainda não foi localizada.
 - **Build Android APK** estava em execução, após concluir a sincronização dos arquivos web para o projeto Android; resultado final ainda pendente.
 - O teste manual de criar dois personagens idênticos em raça/classe e editar cada um separadamente continua necessário para validação ponta a ponta.
+
+
+## Correção visual da criação integrada — 2026-12-08
+- A captura enviada pelo usuário mostrou que a criação estava sendo renderizada como formulário em pergaminho, com banner antigo, sem navegação por etapas e painéis claros — diferente do layout aprovado.
+- Causa confirmada em `ficha.html`: o renderer adicionava a classe `dnd35-inline-creation`, e os blocos CSS `dnd35-parchment-reference-skin` e `dnd35-inline-creation-sheet` forçavam o tema de pergaminho, escondiam `.dnd35-create-nav` / `.dnd35-tabs` e expandiam os painéis em formulário linear.
+- Correção aplicada: removida a classe de apresentação inline do HTML de criação, removido o banner legado de topo e removida a camada CSS de pergaminho. A estrutura volta a usar a apresentação D&D 3.5 integrada e sua navegação normal.
+- Commit: `87ca0dfdab9145d3c748d5ec304cf5848b22ddb1`.
+- Validação estática confirmou a atualização do renderer e remoção do bloco de tema de pergaminho. A confirmação visual final depende de recarregar a página publicada e conferir no navegador; ainda não declarar o layout visual aprovado até essa conferência.
