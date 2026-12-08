@@ -57,6 +57,10 @@ A ficha apresenta as dez opções de familiar e seus benefícios, mas os cálcul
 - Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm#familiars
 - **Status:** lacuna de aplicação de característica de classe confirmada; ainda não corrigida.
 
+### Lacuna de aplicação — bônus racial condicional do Elfo
+O módulo racial conhece o bônus de +2 do Elfo contra encantamentos, mas o resumo de resistências chama a função racial sem contexto e mostra apenas o bônus universal. Não encontrei, no fluxo ativo da ficha, uma rolagem contextual que acrescente o +2 quando o efeito é um encantamento. O traço aparece como texto na ficha, mas não está conectado ao total de resistência em uma situação específica.
+- **Status:** bônus racial condicional descrito, mas sem aplicação automática contextual localizada.
+
 ### Lacuna condicional — especialização do Mago
 A escolha de escola e escolas proibidas está presente, e a validação impede escolas proibidas. Porém o SRD também concede +2 em testes de Identificar Magia para aprender magias da escola especializada. A rotina de perícias não aplica esse bônus condicional e o fluxo de aprender/copiar magia não o apresenta.
 - **Status:** bônus condicional não integrado; verificar se deve ser aplicado no teste de aprendizado ou explicitado como bônus manual.
@@ -80,6 +84,11 @@ A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para at
 - A função SQL `srd35_deslocamento_personagem` calcula deslocamento usando `srd_character_equipment` e `srd_equipment`, não as anotações manuais `equipment_notes`.
 - **Impacto:** o peso digitado no inventário manual atualiza a indicação de carga, mas não recalcula a redução de deslocamento por carga média/pesada.
 - **Status:** integração ausente confirmada; ainda não corrigida.
+
+### Lacunas de apresentação — agarrar e idiomas
+- O resumo de combate mostra BBA, iniciativa e bases de ataque corpo a corpo/à distância, mas não apresenta o modificador de agarrar (BBA + FOR + modificador de tamanho). Não encontrei cálculo de agarrar no fluxo ativo.
+- A etapa de idiomas da ficha ativa usa um campo de texto livre e declara que não há catálogo, seleção automática nem validação. O fluxo sequencial de escolher e confirmar idiomas, incluindo idiomas automáticos da raça e idiomas adicionais por Inteligência, não está conectado à criação atual. A função de criação envia `p_idiomas:{}` e persiste apenas `idiomas_livres` em texto.
+- **Status:** lacunas confirmadas na ficha atual; a questão dos idiomas também diverge do fluxo guiado previamente definido para a ficha.
 
 ### CA, armadura e perícias — fórmula versus integração
 - Correção de um apontamento anterior: o código legado `mage-sheet-app.js` ignorava o limite máximo de Destreza da armadura, mas **não é a rotina ativa da ficha D&D 3.5**.
