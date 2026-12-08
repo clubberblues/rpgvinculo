@@ -19,7 +19,7 @@ function extractFunction(source, name) {
     const char = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === '\\\\') escaped = true;
+      else if (char === '\\') escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -37,10 +37,10 @@ for (const [className, file, helperName] of classes) {
   test(`${className} validates exotic weapon proficiency parameters without missing dependencies`, () => {
     const source = readFileSync(new URL(file, import.meta.url), 'utf8');
     const declarations = ['normalizeSkillName', 'featParameterKey', helperName]
-      .map(name => extractFunction(source, name)).join('\\n');
+      .map(name => extractFunction(source, name)).join('\n');
     const sandbox = {};
     vm.createContext(sandbox);
-    vm.runInContext(`${declarations}\\nglobalThis.checkExotic = ${helperName};`, sandbox);
+    vm.runInContext(`${declarations}\nglobalThis.checkExotic = ${helperName};`, sandbox);
     assert.equal(sandbox.checkExotic('Espada bastarda'), true);
     assert.equal(sandbox.checkExotic('Martelo-gancho gnomo'), true);
     assert.equal(sandbox.checkExotic('Nunchaku'), true);
