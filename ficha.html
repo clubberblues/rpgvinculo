@@ -3690,7 +3690,7 @@ function dnd35LanguageNormalize(value){
     reviewPages.push({title:'Equipamentos e objetos',html:'<section class="dnd35-panel"><h2>Equipamentos e objetos</h2>'+reviewEquipmentHtml+'</section>'});
     reviewPages.push({title:'Idiomas conhecidos',html:dnd35LanguageSummaryMarkup(state)});
     var reviewPage=Math.max(0,Math.min(Number(state.reviewPage)||0,reviewPages.length-1));
-    var reviewSheetHtml='<div class="dnd35-review-sheet"><div class="dnd35-review-stage">'+reviewPages.map(function(page){return '<section class="dnd35-review-page">'+page.html+'</section>';}).join('')+'</div></div>';    var html='<div class="dnd35-page '+(creating?'dnd35-inline-creation':'')+'">'+(creating?'<div class="dnd35-journey-art" aria-hidden="true"><img src="https://i.imgur.com/gqhUvsf.jpeg" alt="" loading="eager" decoding="async"></div>':'')+'<header class="dnd35-header"><div><div class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</div>'+(creating?'<label class="dnd35-name-label" for="dnd35-nome">Nome do personagem</label><input class="dnd35-name-input" id="dnd35-nome" maxlength="60" autocomplete="off" placeholder="Nome do personagem" value="'+esc(state.nomeDraft||'')+'">':'<h1>'+esc(nome)+'</h1>')+'<p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · Nível '+level+'</p>'+''+'</div><a class="dnd35-link" href="lobby.html">Voltar ao Lobby</a></header>'+
+    var reviewSheetHtml='<div class="dnd35-review-sheet"><div class="dnd35-review-stage">'+reviewPages.map(function(page){return '<section class="dnd35-review-page">'+page.html+'</section>';}).join('')+'</div></div>';    var html='<div class="dnd35-page"><header class="dnd35-header"><div><div class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</div>'+(creating?'<label class="dnd35-name-label" for="dnd35-nome">Nome do personagem</label><input class="dnd35-name-input" id="dnd35-nome" maxlength="60" autocomplete="off" placeholder="Nome do personagem" value="'+esc(state.nomeDraft||'')+'">':'<h1>'+esc(nome)+'</h1>')+'<p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · Nível '+level+'</p>'+''+'</div><a class="dnd35-link" href="lobby.html">Voltar ao Lobby</a></header>'+
       createNav+levelupNotice+levelupPanel+dnd35RaceMechanicsMarkup(state)+(creating?'':heroHtml+identitySummaryHtml+combatSummaryHtml+attackMarkup)+'<div class="dnd35-grid"><section class="dnd35-panel" '+(creating?'data-creation-step="identity" '+(createStep!=='identity'?'hidden':''):'')+'><h2>Identidade'+(creating?' <button type="button" class="dnd35-help" data-dnd35-help="identity">?</button>':'')+'</h2>'+(creating?dnd35DwarfIdentityMarkup(state):'')+
       '<div class="dnd35-meta"><div class="dnd35-stat"><small>Raça</small><strong>'+esc(state.raca.nome)+'</strong></div><div class="dnd35-stat"><small>Classe</small><strong>'+esc(state.classe.nome)+'</strong></div><div class="dnd35-stat"><small>Nível</small><strong>'+level+'</strong></div><div class="dnd35-stat"><small>Dado de Vida</small><strong>d'+dadoVida+'</strong></div><div class="dnd35-stat"><small>Pontos de Vida</small><strong class="dnd35-hp">'+hpAtual+' / '+hpMax+'</strong></div><div class="dnd35-stat"><small>Deslocamento</small><strong>'+esc(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m base'):state.deslocamentoEfetivo+' m')+'</strong></div><div class="dnd35-stat"><small>Tamanho</small><strong>'+esc(state.raca.tamanho||'—')+'</strong></div><div class="dnd35-stat"><small>XP</small><strong>'+Math.max(0,Number(state.sheet.xp)||0)+'</strong></div></div>'+(creating?'<p class="dnd35-note">Distribua até 25 pontos de compra entre valores-base de 8 a 18. Os ajustes raciais são aplicados depois. PV inicial = dado de vida máximo + modificador de Constituição (mínimo 1).</p>':'')+'</section>'+
       '<section class="dnd35-panel" '+(creating?'data-creation-step="attributes" '+(createStep!=='attributes'?'hidden':''):'')+'><h2>Atributos'+(creating?' <button type="button" class="dnd35-help" data-dnd35-help="attributes">?</button>':'')+'</h2><div class="dnd35-attrs">'+attrHtml+'</div>'+(creating?'<p id="dnd35-point-budget" class="dnd35-point-budget">Pontos de compra: '+points+' / 25 · Restam '+(25-points)+'</p>':'')+'<p class="dnd35-note">Ajustes raciais: '+esc(Object.keys(ajustes).length?Object.keys(ajustes).map(function(k){return k+' '+(Number(ajustes[k])>0?'+':'')+ajustes[k];}).join(' · '):'nenhum')+'</p>'+(creating&&Number(state.identidade&&state.identidade.idade)>=250?'<p class="dnd35-note">Idade venerável: ajustes adicionais de –6 em FOR, DES e CON e +3 em INT, SAB e CAR (efeitos cumulativos).</p>':creating&&Number(state.identidade&&state.identidade.idade)>=188?'<p class="dnd35-note">Velhice: ajustes adicionais cumulativos de –3 em FOR, DES e CON e +2 em INT, SAB e CAR.</p>':creating&&Number(state.identidade&&state.identidade.idade)>=125?'<p class="dnd35-note">Maturidade: –1 em FOR, DES e CON e +1 em INT, SAB e CAR.</p>':'')+'</section>'+
@@ -4330,52 +4330,7 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 @media(max-width:640px){.dnd35-load-summary{grid-template-columns:1fr}.dnd35-load-limits{grid-template-columns:1fr 1fr}.dnd35-personal-summary .dnd35-meta,.dnd35-combat-summary .dnd35-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
-<style id="dnd35-parchment-reference-skin">
-/* Pele visual alinhada às fichas guerreiro.html e mago.feiticeiro(1).html: pergaminho, tinta, latão e cenário de fantasia escuro. */
-body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at top,#2a1f14 0%,#0a0603 70%),#0a0603!important;color:#2b1a0e!important}
-.ficha.dnd35-mode{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(145deg,#e8d8b0,#d9c39a)!important;background-blend-mode:multiply,normal!important;color:#2b1a0e!important;border:1px solid #0c0906!important;border-radius:3px!important;box-shadow:inset 0 0 0 1px #8b6f47,inset 0 0 0 5px #e8d8b0,inset 0 0 0 6px #8b6f4788,0 30px 60px #000b,0 6px 0 #0c0906!important}
-.ficha.dnd35-mode .dnd35-page{color:#2b1a0e!important}
-.ficha.dnd35-mode .dnd35-header{border-color:#8b6f4777!important}
-.ficha.dnd35-mode .dnd35-kicker{color:#8b6f47!important}
-.ficha.dnd35-mode .dnd35-header h1{color:#1a0f08!important;text-shadow:0 1px #fff5!important}
-.ficha.dnd35-mode .dnd35-header p{color:#5a3f28!important}
-.ficha.dnd35-mode .dnd35-link{background:#1b2419!important;color:#f4d07a!important;border-color:#b08d57!important}
-.ficha.dnd35-mode .dnd35-panel,.ficha.dnd35-mode .dnd35-build-panel,.ficha.dnd35-mode .dnd35-section{background:rgba(255,255,255,.34)!important;border:1px solid rgba(139,111,71,.65)!important;border-radius:4px!important;box-shadow:inset 0 1px #fff6,0 2px 7px #3b27100c!important;color:#2b1a0e!important}
-.ficha.dnd35-mode .dnd35-panel h2,.ficha.dnd35-mode .dnd35-build-panel h2,.ficha.dnd35-mode .dnd35-section-title{color:#3a2510!important;border-color:#b08d5777!important;text-shadow:0 1px #fff6!important}
-.ficha.dnd35-mode .dnd35-note,.ficha.dnd35-mode .dnd35-panel p,.ficha.dnd35-mode .dnd35-build-panel p,.ficha.dnd35-mode .dnd35-list{color:#5a3f28!important}
-.ficha.dnd35-mode .dnd35-stat{background:rgba(255,255,255,.38)!important;border-color:#8b6f4755!important}
-.ficha.dnd35-mode .dnd35-stat small{color:#765333!important}
-.ficha.dnd35-mode .dnd35-stat strong{color:#1a0f08!important}
-.ficha.dnd35-mode .dnd35-attr{background:rgba(255,255,255,.38)!important;border-color:#8b6f47!important}
-.ficha.dnd35-mode .dnd35-attr small,.ficha.dnd35-mode .dnd35-attr-mod{color:#5a3f28!important}
-.ficha.dnd35-mode .dnd35-attr strong{color:#1a0f08!important}
-.ficha.dnd35-mode .dnd35-attr-step{background:#1b2419!important;color:#f5ecd6!important;border-color:#b08d57!important}
-.ficha.dnd35-mode input,.ficha.dnd35-mode select,.ficha.dnd35-mode textarea{background:rgba(255,255,255,.5)!important;color:#1a0f08!important;border-color:#8b6f47!important}
-.ficha.dnd35-mode input::placeholder,.ficha.dnd35-mode textarea::placeholder{color:#8a7358!important}
-.ficha.dnd35-mode .dnd35-create-nav{background:linear-gradient(110deg,#1b2419,#263222 50%,#1b2419)!important;border-color:#8b6f47!important}
-.ficha.dnd35-mode .dnd35-create-step{background:rgba(255,255,255,.08)!important;color:#eadfc9!important;border-color:#8b6f47!important}
-.ficha.dnd35-mode .dnd35-create-step.active{background:linear-gradient(145deg,#d5b878,#b08d57)!important;color:#1a0f08!important;border-color:#6f542d!important}
-.ficha.dnd35-mode .dnd35-stage-actions{background:linear-gradient(145deg,#1b2419,#10170f)!important;border-color:#b08d57!important}
-.ficha.dnd35-mode .dnd35-stage-actions button{background:#1b2419!important;color:#f4d07a!important;border-color:#b08d57!important}
-.ficha.dnd35-mode .dnd35-save{background:linear-gradient(180deg,#d8b66b,#b08d57)!important;color:#1a0f08!important;border-color:#8b6f47!important}
-.ficha.dnd35-mode .dnd35-skill,.ficha.dnd35-mode .dnd35-feat-card,.ficha.dnd35-mode .dnd35-feature-card,.ficha.dnd35-mode .dnd35-review-grid article{background:rgba(255,255,255,.42)!important;border-color:#9b7b4e!important;color:#2b1a0e!important;box-shadow:inset 0 1px #fff8,0 2px 5px #3b27100c!important}
-.ficha.dnd35-mode .dnd35-skill-summary-name,.ficha.dnd35-mode .dnd35-feature-card strong,.ficha.dnd35-mode .dnd35-feat-card h3{color:#3a2510!important}
-.ficha.dnd35-mode .dnd35-skill-total,.ficha.dnd35-mode .dnd35-feature-card small{color:#805d32!important}
-.ficha.dnd35-mode .dnd35-skill-expanded{background:rgba(255,255,255,.28)!important}
-.ficha.dnd35-mode .dnd35-grimoire{background:linear-gradient(145deg,#f0e2bf,#ddc99f)!important;color:#2b1a0e!important;border-color:#8b6f47!important}
-.ficha.dnd35-mode .dnd35-grimoire h2,.ficha.dnd35-mode .dnd35-grimoire b,.ficha.dnd35-mode .dnd35-grimoire strong{color:#2b1a0e!important}
-.ficha.dnd35-mode .dnd35-grimoire p,.ficha.dnd35-mode .dnd35-grimoire-guide{color:#5a3f28!important}
-.ficha.dnd35-mode .dnd35-grimoire-ledger article{background:rgba(255,255,255,.48)!important;border-color:#b08d57!important}
-.ficha.dnd35-mode .dnd35-grimoire-ledger b{color:#3a2510!important}.ficha.dnd35-mode .dnd35-grimoire-ledger span{color:#5a3f28!important}
-.ficha.dnd35-mode .dnd35-grimoire-btn,.ficha.dnd35-mode .dnd35-grimoire-action{background:#1b2419!important;color:#f4d07a!important;border-color:#b08d57!important}
-.ficha.dnd35-mode .dnd35-spell-card-face{background:linear-gradient(145deg,#f5ecd6,#e4d4ad)!important;color:#2b1a0e!important;border-color:#9b7b4e!important}
-.ficha.dnd35-mode .dnd35-spell-card-face h3{color:#3a2510!important}.ficha.dnd35-mode .dnd35-spell-card-back .dnd35-spell-description{color:#4d3926!important}
-.ficha.dnd35-mode .dnd35-spell-flip{background:#1b2419!important;color:#f4d07a!important;border-color:#b08d57!important}
-.ficha.dnd35-mode .dnd35-load-summary{background:linear-gradient(145deg,#263222,#1b2419)!important;color:#f5ecd6!important}
-.ficha.dnd35-mode .dnd35-load-summary span{color:#e6ddc8!important}.ficha.dnd35-mode .dnd35-load-summary strong{color:#f4d07a!important}
-.ficha.dnd35-mode .dnd35-review-sheet .dnd35-panel{background:rgba(255,255,255,.34)!important}
-@media(max-width:760px){.ficha.dnd35-mode{padding:14px!important}}
-</style>
+<!-- Tema de pergaminho removido: a ficha D&D 3.5 usa o tema carvão aprovado. -->
 
 <style id="dnd35-inline-creation-sheet">
 /* Criação integrada à folha tradicional: sem navegação por telas ou cartões de etapa. */
