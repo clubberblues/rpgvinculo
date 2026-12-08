@@ -84,9 +84,12 @@ O módulo racial conhece o bônus de +2 do Elfo contra encantamentos, mas o resu
 - Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm (seção Bonus Feats; ver também a edição brasileira do Livro do Jogador).
 - **Status:** lógica do motor correta; texto/estado de implementação do catálogo precisam ser corrigidos em etapa futura.
 
-### Lacuna condicional — especialização do Mago
-A escolha de escola e escolas proibidas está presente, e a validação impede escolas proibidas. Porém o SRD também concede +2 em testes de Identificar Magia para aprender magias da escola especializada. A rotina de perícias não aplica esse bônus condicional e o fluxo de aprender/copiar magia não o apresenta.
-- **Status:** bônus condicional não integrado; verificar se deve ser aplicado no teste de aprendizado ou explicitado como bônus manual.
+### Defeitos/lacunas — especialização do Mago
+- A escolha de escola e escolas proibidas está presente, e a validação impede escolas proibidas. A contagem de escolas proibidas está correta: Universalista 0; Adivinhação especializada 1; demais especializações 2.
+- **Defeito confirmado:** quando o Mago especialista aprende as duas magias gratuitas ao subir de nível, uma delas deve pertencer à escola especializada. A interface não exige isso e a função SQL `salvar_grimorio_srd` também não valida; a variável `v_specialized_count` existe na função, mas não é utilizada. Assim, um especialista pode registrar as duas magias gratuitas de outras escolas permitidas.
+- O SRD também concede +2 em testes de Identificar Magia (Spellcraft) para aprender magias da escola especializada. A rotina de perícias não aplica esse bônus condicional e o fluxo de cópia apenas pede confirmação de que o Mestre validou o teste; não mostra o +2.
+- **Status:** exigência de uma magia da escola especializada por avanço é defeito de regra confirmado; bônus de +2 em Spellcraft não integrado ao fluxo de teste.
+- Fonte: https://www.d20srd.org/srd/magicOverview/arcaneSpells.htm#addingSpellstoaWizardsSpellbook
 
 ### Magias e grimório — o que está correto e o que falta
 - O SRD define a CD de resistência das magias do Mago como `10 + círculo da magia + modificador de INT`.
