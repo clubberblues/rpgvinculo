@@ -222,3 +222,7 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 ### Decisões preservadas
 - A preparação de magias do Mago continua livre e manual, sem descanso obrigatório, limite diário ou consumo automático.
 - Itens continuam sendo registrados manualmente; apenas os campos que o jogador preencher e marcar como “Em uso” influenciam CA/penalidade.
+
+
+- **Correção complementar de tamanho:** o modificador de tamanho compartilhado da ficha agora segue a escala D&D 3.5 completa para ataques e CA (Miúdo +2, Pequeno +1, Médio 0, Grande −1, Enorme −2, Imenso −4, Colossal −8; categorias menores conforme a tabela). CA de toque e desprevenido usam o modificador efetivo retornado pelo cálculo de CA.
+- **CI:** no commit `1296b8e238e97c018f03ed3a4f3062211bc079c1`, a validação estática e a checagem de sintaxe JavaScript passaram; os testes de smoke test e build APK ainda estavam em execução. O ajuste de tamanho posterior está no commit `0e23548fcc1221785967a86d47e6a7a1aa67e73e` e precisa ser incluído na próxima rodada de CI.
