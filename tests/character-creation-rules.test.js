@@ -90,3 +90,13 @@ test('tamanho desconhecido não é convertido silenciosamente em tamanho médio'
   assert.throws(() => rules.sizeEffects('Gigantesco'), /não reconhecida/);
   assert.throws(() => rules.sizeEffects(null), /não reconhecida/);
 });
+
+
+test('catálogo comum reconhece as armas exóticas do SRD 3.5 e rejeita armas marciais', () => {
+  assert.equal(rules.isExoticWeapon('Espada bastarda'), true);
+  assert.equal(rules.isExoticWeapon('Martelo-gancho gnomo'), true);
+  assert.equal(rules.isExoticWeapon('Bolas'), true);
+  assert.equal(rules.isExoticWeapon('Besta de repetição pesada'), true);
+  assert.equal(rules.isExoticWeapon('Kukri'), false);
+  assert.equal(rules.isExoticWeapon('Espada longa'), false);
+});
