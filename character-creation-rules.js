@@ -119,6 +119,22 @@
     return Object.freeze({ category, ...SIZE_RULES[category] });
   }
 
+  const EXOTIC_WEAPON_KEYS = new Set([
+    'espada bastarda','bastard sword','machado de guerra anao','dwarven waraxe',
+    'mangual duplo','dire flail','urgrosh anao','dwarven urgrosh',
+    'martelo gancho gnomo','gnome hooked hammer','machado duplo orc','orc double axe',
+    'espada de duas laminas','two bladed sword','corrente com cravos','spiked chain',
+    'kama','nunchaku','sai','siangham','chicote','whip','bolas',
+    'besta de mao','hand crossbow','besta de repeticao pesada','repeating heavy crossbow',
+    'besta de repeticao leve','repeating light crossbow','rede','net','shuriken'
+  ]);
+
+  function isExoticWeapon(value) {
+    const key = String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+    return EXOTIC_WEAPON_KEYS.has(key);
+  }
+
   function wizardInitialFirstLevelSpellCount(finalIntelligence) {
     const score = Number(finalIntelligence);
     if (!Number.isFinite(score)) throw new TypeError('Inteligência precisa ser numérica.');
@@ -150,6 +166,7 @@
     sizeEffects,
     SIZE_RULES,
     wizardInitialFirstLevelSpellCount,
+    isExoticWeapon,
     firstLevelSkillPoints
   });
 });
