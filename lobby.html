@@ -1590,10 +1590,39 @@ body{background:#10150f;color:#e8eadc}.bg-image{opacity:.055;filter:grayscale(.8
       definirStatusGrimorio('Selecione uma raça e uma classe antes de prosseguir.', true);
       return;
     }
-    // Todas as classes D&D 3.5 usam o motor integrado da ficha.
-    // Cada abertura inicia um estado novo; nenhuma ficha anterior é reutilizada.
-    var destino = new URL('ficha.html', window.location.href);
-    destino.searchParams.set('v', '20261208-independent-sheets-01');
+    // Cada classe retorna ao seu fluxo próprio de criação.
+    // Os modelos individuais compartilham regras auxiliares e persistência,
+    // mas preservam etapas e características específicas de cada classe.
+    var classeKey = String(classeSelecionadaGrimorio.class_key || '').toLowerCase();
+    var paginasCriacao = {
+      wizard:'criacao-mago.html',
+      druid:'criacao-druida.html',
+      sorcerer:'criacao-feiticeiro.html',
+      ranger:'criacao-patrulheiro.html',
+      bard:'criacao-bardo.html',
+      cleric:'criacao-clerigo.html',
+      paladin:'criacao-paladino.html',
+      barbarian:'criacao-barbaro.html',
+      fighter:'criacao-guerreiro.html',
+      rogue:'criacao-ladino.html',
+      monk:'criacao-monge.html'
+    };
+    var versoesCriacao = {
+      wizard:'20261208-feat-parameter-fix-01',
+      druid:'20261208-feat-parameter-fix-01',
+      sorcerer:'20261208-feat-parameter-fix-01',
+      ranger:'20261207-rules-audit-06',
+      bard:'20261208-feat-parameter-fix-01',
+      cleric:'20261208-feat-parameter-fix-01',
+      paladin:'20261207-rules-audit-05',
+      barbarian:'20261207-rules-audit-05',
+      fighter:'20261207-rules-audit-05',
+      rogue:'20261207-rules-audit-03',
+      monk:'20261207-rules-audit-03'
+    };
+    var paginaCriacao = paginasCriacao[classeKey] || 'ficha.html';
+    var destino = new URL(paginaCriacao, window.location.href);
+    destino.searchParams.set('v', versoesCriacao[classeKey] || '20261208-class-specific-flow-restore');
     destino.searchParams.set('mode', 'criar');
     destino.searchParams.set('ruleset', 'dnd35');
     destino.searchParams.set('raca', String(racaSelecionadaGrimorio.id));
