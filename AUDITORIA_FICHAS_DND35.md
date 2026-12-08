@@ -263,3 +263,32 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - Correção aplicada: removida a classe de apresentação inline do HTML de criação, removido o banner legado de topo e removida a camada CSS de pergaminho. A estrutura volta a usar a apresentação D&D 3.5 integrada e sua navegação normal.
 - Commit: `87ca0dfdab9145d3c748d5ec304cf5848b22ddb1`.
 - Validação estática confirmou a atualização do renderer e remoção do bloco de tema de pergaminho. A confirmação visual final depende de recarregar a página publicada e conferir no navegador; ainda não declarar o layout visual aprovado até essa conferência.
+
+
+## Investigação de recuperação da interface aprovada — 2026-12-08
+
+### Correções importantes ao registro anterior
+- A descrição anterior da correção visual no commit `87ca0dfdab9145d3c748d5ec304cf5848b22ddb1` estava incorreta/incompleta: o commit removeu a classe `dnd35-inline-creation` do renderer e o banner `dnd35-journey-art`, mas **não removeu** os blocos CSS `dnd35-parchment-reference-skin` nem `dnd35-inline-creation-sheet`. A leitura atual de `main:ficha.html` confirma que ambos ainda existem.
+- Portanto, não registrar que o tema de pergaminho foi removido. O CSS `dnd35-parchment-reference-skin` continua afetando globalmente `.ficha.dnd35-mode`; a camada `dnd35-inline-creation-sheet` continua no arquivo, embora seus seletores dependam da classe inline no renderer.
+- O SHA atual de `main:ficha.html` na inspeção foi `764e0fcca1c01fffe09082f54f884960964b4a65`. O arquivo atual contém a camada carvão/bronze e também camadas posteriores de pergaminho/inline; a simples presença do tema carvão não prova que ele seja o visual efetivamente renderizado.
+
+### Linha do tempo visual comprovada
+- `e344369397c7b3dc5e8cd265f9916ea8decdabd5` — commit intitulado “Alinha visual da ficha ao pergaminho medieval das referências”. Introduziu o bloco `dnd35-parchment-reference-skin`, explicitamente referenciando os arquivos `guerreiro.html` e `mago.feiticeiro(1).html` como referências visuais. Esses nomes não aparecem como arquivos versionados no tree atual; o lobby contém páginas de criação específicas, mas são artefatos distintos.
+- `509e426e4d31bc1ac081eb7cf90c063a531e91e3` — commit “Refactor wizard creation into inline traditional character sheet”. Mudou `createNav` para string vazia, retirando a navegação lateral das etapas; adicionou a classe `dnd35-inline-creation` ao renderer e passou a exibir criação em folha tradicional inline. A versão imediatamente anterior, `ecf305993bdae35be01ed27793e85913ac471a73`, ainda gerava o menu `.dnd35-create-nav`.
+- `e5338be3c8a65f3502167217ad8835313632fe6b` — refinou a composição da ficha inline, incluindo resumo de combate e painel de ataques.
+- `87ca0dfdab9145d3c748d5ec304cf5848b22ddb1` — retirou novamente a classe inline e a arte/banner da jornada, mas não limpou os blocos CSS globais que a investigação anterior dizia terem sido removidos.
+
+### Arquivos e versões comparados
+- `main:ficha.html`: motor atualmente ligado pelo lobby; arquivo extenso com motor SRD, regras e persistência. Não confundir “motor ativo” com “layout aprovado”.
+- `main:criacao-mago.html` e `main:criacao-guerreiro.html`: páginas separadas de criação, com cerca de 60–62 mil caracteres e estrutura própria baseada em `.sheet-hero`. Não são equivalentes ao motor integrado `ficha.html`.
+- `feature/complete-character-sheet-rework:ficha.html`: versão de 445 mil caracteres.
+- `feature/mage-character-creation-flow:ficha.html`: versão de 380 mil caracteres.
+- `feat/original-sheet-integration:ficha.html`: versão de 571 mil caracteres; contém camadas visuais de carvão/bronze, navegação lateral, painel hero com arte e identidade, mas também camadas posteriores de pergaminho/inline. A branch não deve ser restaurada inteira sem diff e validação.
+- `ficha-original.html` na main é apenas um arquivo histórico/redirect curto; `archive/legacy-pages/ficha-original.html` é uma ficha antiga de Mago e não deve ser tratada como a interface atual aprovada.
+
+### Conclusão desta rodada
+- A interface visual aprovada **ainda não foi identificada de forma conclusiva**. Existem sinais claros de regressões e de versões misturadas.
+- Candidato estrutural relevante para comparação: a versão pré-inline `ecf305993bdae35be01ed27793e85913ac471a73`, que preservava `.dnd35-create-nav`, antes da refatoração de 21/11. Isso não é confirmação de que seja a versão visual final aprovada.
+- Não foi feita nenhuma alteração de interface, lobby, regras ou banco nesta rodada. Apenas inspeção de branches, commits e arquivos.
+- Próxima ação segura: comparar os commits que introduziram `dnd35-wide-layout-and-training-flow`, `dnd35-sheet-layout-corrections`, `dnd35-charcoal-bronze-final` e a etapa pré-inline, incluindo os arquivos de referência visuais mencionados no commit de pergaminho. Depois, identificar uma versão de referência por estrutura/estilos e verificar seu renderer antes de qualquer restauração.
+- Não restaurar branches inteiras, não trocar novamente a rota do lobby e não declarar o layout recuperado sem confirmação visual.
