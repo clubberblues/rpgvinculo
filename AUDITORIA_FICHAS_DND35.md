@@ -55,7 +55,8 @@ A ficha apresenta as dez opções de familiar e seus benefícios, mas os cálcul
 - O SRD condiciona os benefícios especiais do familiar à distância de até 1 milha; Prontidão exige proximidade de 1,5 m.
 - **Impacto:** a ficha mostra o benefício escolhido, mas não o soma ao resultado correspondente. O jogador/Mestre precisa lembrar e aplicar manualmente.
 - Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm#familiars
-- **Status:** lacuna de aplicação de característica de classe confirmada; ainda não corrigida.
+- A interface permite escolher “Não adquirir familiar agora” e diz que a escolha pode ser feita depois, mas a escolha do familiar só aparece no fluxo de criação; não encontrei controle equivalente na ficha existente/campanha para fazer essa escolha posteriormente.
+- **Status:** lacuna de aplicação de característica de classe confirmada; a opção “deixar para depois” também não tem fluxo posterior localizado; ainda não corrigida.
 
 ### Lacuna de aplicação — bônus racial condicional do Elfo
 O módulo racial conhece o bônus de +2 do Elfo contra encantamentos, mas o resumo de resistências chama a função racial sem contexto e mostra apenas o bônus universal. Não encontrei, no fluxo ativo da ficha, uma rolagem contextual que acrescente o +2 quando o efeito é um encantamento. O traço aparece como texto na ficha, mas não está conectado ao total de resistência em uma situação específica.
@@ -72,6 +73,7 @@ A escolha de escola e escolas proibidas está presente, e a validação impede e
 - A preparação do Mago não impõe limite diário nem consumo automático, conforme decisão expressa do usuário; a ficha permite remover manualmente uma ocorrência usada.
 - A seleção de novas magias em avanço de nível usa `catalogMax` para listar opções, enquanto a progressão efetivamente disponível e a Inteligência são verificadas no servidor. Assim, opções de círculo acima do permitido por INT podem aparecer na lista e só ser rejeitadas ao salvar. **Classificação:** validação visual tardia/UX, não gravação inválida no banco.
 - A fórmula da CD de resistência (10 + círculo + INT) não foi encontrada como valor calculado/exibido na ficha atual. **Status:** informação derivada não apresentada; verificar se o fluxo de rolagem externo já a calcula.
+- O catálogo contém 378 magias de Mago, do 0º ao 9º círculo; as 378 têm `nome_pt`, `descricao_pt` e `source_status='verified_srd'`. No nível inicial, são 19 truques e 47 magias de 1º círculo, todas com nome e descrição em português e marcadas como verificadas. Isso confirma cobertura dos registros, não uma revisão semântica linha a linha das traduções.
 - Inconsistência de teste: `character-creation-rules.js` tem `wizardInitialFirstLevelSpellCount` que retorna 0 para INT abaixo de 11, mas o fluxo ativo e a função SQL preservam as três magias iniciais no grimório e impedem apenas sua preparação/conjuração. O helper/teste precisa ser confrontado com a regra de grimório inicial do SRD; não tratar o retorno 0 como verdade sem resolver essa diferença.
 
 ### Defeito confirmado — peso dos pertences não persiste
@@ -87,7 +89,7 @@ A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para at
 
 ### Lacunas de apresentação — agarrar e idiomas
 - O resumo de combate mostra BBA, iniciativa e bases de ataque corpo a corpo/à distância, mas não apresenta o modificador de agarrar (BBA + FOR + modificador de tamanho). Não encontrei cálculo de agarrar no fluxo ativo.
-- A etapa de idiomas da ficha ativa usa um campo de texto livre e declara que não há catálogo, seleção automática nem validação. O fluxo sequencial de escolher e confirmar idiomas, incluindo idiomas automáticos da raça e idiomas adicionais por Inteligência, não está conectado à criação atual. A função de criação envia `p_idiomas:{}` e persiste apenas `idiomas_livres` em texto.
+- A etapa de idiomas da ficha ativa usa um campo de texto livre e declara que não há catálogo, seleção automática nem validação. O fluxo sequencial de escolher e confirmar idiomas, incluindo idiomas automáticos da raça e idiomas adicionais por Inteligência, não está conectado à criação atual. A função de criação envia `p_idiomas:{}` e persiste apenas `idiomas_livres` em texto. Isso também não oferece ao Mago a escolha de substituir um idioma adicional racial por Dracônico de forma validada.
 - **Status:** lacunas confirmadas na ficha atual; a questão dos idiomas também diverge do fluxo guiado previamente definido para a ficha.
 
 ### CA, armadura e perícias — fórmula versus integração
