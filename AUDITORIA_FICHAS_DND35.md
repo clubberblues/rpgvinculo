@@ -32,6 +32,11 @@
 
 ## Mago — estado da auditoria
 
+### Progressão de nível conferida
+- O avanço do Mago concede o talento geral nos níveis 3, 6, 9, 12, 15 e 18, além dos talentos adicionais de Mago nos níveis 5, 10, 15 e 20. A tela e a função SQL exigem a quantidade correta de escolhas.
+- A função SQL de avanço valida pré-requisitos dos talentos (atributos, BBA, nível, nível de conjurador, graduações e parâmetros), além de impedir escolhas repetidas indevidas.
+- A função SQL aplica o aumento de atributo a cada 4 níveis, recalcula retroativamente os pontos de perícia quando INT aumenta e os PV de todos os níveis já adquiridos quando CON aumenta. A fórmula observada está correta.
+
 ### Dados de classe conferidos
 Registro `srd_classes.id='mago'`:
 - Dado de Vida d4: correto.
