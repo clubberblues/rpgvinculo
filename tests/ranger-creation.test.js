@@ -41,6 +41,7 @@ const functions = [
   "rangerWeaponProficient",
   "rangerExoticWeapon",
   "rangerSpellLevel",
+  "featParameterTypeErrors",
   "featEligibility",
 ].map(extractFunction).join("\n");
 
