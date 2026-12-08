@@ -130,8 +130,8 @@
   ]);
 
   function isExoticWeapon(value) {
-    const key = String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
-      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+    const key = String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
     return EXOTIC_WEAPON_KEYS.has(key);
   }
 
