@@ -80,3 +80,37 @@ test('Cleric domain selection is separate from spell preparation and clearly sho
   assert.doesNotMatch(script, /known-spells-search|openKnownSpellDetail|availableClericSpells/);
   assert.match(script, /openClericDomainSpellDetail/);
 });
+
+
+test('Domínios do Clérigo são definidos antes das perícias e alteram a lista de classe', () => {
+  assert.match(script, /function clericDomainClassSkills\(\)/);
+  assert.match(script, /animal.*plant.*Conhecimento \(Natureza\)/s);
+  assert.match(script, /selectedDomainIds\.includes\('knowledge'\)/);
+  assert.match(script, /selectedDomainIds\.includes\('travel'\)/);
+  assert.match(script, /selectedDomainIds\.includes\('trickery'\)/);
+  assert.match(script, /function confirmAttributes\(\).*showKnownSpellsStage\(\)/);
+  assert.match(script, /function skillIsClass\(skill\).*clericDomainClassSkills\(\)/);
+});
+
+test('Domínio da Guerra concede Foco em Arma e proficiência marcial quando necessário', () => {
+  assert.match(script, /selectedDomainIds\.includes\('war'\)/);
+  assert.match(script, /id:'foco_em_arma',parametro:weapon,origem:'dominio_guerra'/);
+  assert.match(script, /id:'srd35_feat_martial_weapon_proficiency',parametro:weapon/);
+  assert.match(script, /favored_weapon/);
+});
+
+test('Clérigo registra aura, energia de expulsão e conversão espontânea', () => {
+  assert.match(script, /function clericTurningMode\(\)/);
+  assert.match(script, /function clericAura\(\)/);
+  assert.match(script, /function clericSpontaneousConversion\(\)/);
+  assert.match(script, /identity\.turningChoice/);
+  assert.match(script, /conversao_espontanea:\{tipo:clericSpontaneousConversion\(\)/);
+  assert.match(script, /Math\.max\(0,3\+Number\(calc\.abilities\.CAR\.modifier/);
+  assert.match(script, /cleric-turning-choice/);
+});
+
+test('A etapa de domínios precede a distribuição de perícias no fluxo e na barra de progresso', () => {
+  assert.match(script, /knownSpellsActive\?3:skillsActive\?4:talentsActive\?5:clericActive\?6/);
+  assert.match(html, /stage-known-spells">Domínios/);
+  assert.match(html, /stage-known-spells[\s\S]*stage-skills/);
+});
