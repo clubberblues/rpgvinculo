@@ -57,7 +57,18 @@ Não foi encontrado, nessa rotina, limite de Destreza máxima da armadura. O pr�
 - Pontos de perícia são calculados por `max(1, perícias_por_nível + modificador de INT) × 4` no 1º nível, somando bônus racial aplicável.
 - Graduações máximas e custos de perícias de classe/cruzadas são tratados na interface de criação. Ainda falta testar mudanças de INT depois de alocar graduações e confirmar a atualização/validação do orçamento.
 
-### 5. Magias e escolhas de classe — verificação parcial
+### 5. Defeito confirmado — quantidade inicial de magias no grimório
+O SRD 3.5 estabelece que o Mago começa com todos os truques de Mago (exceto escolas proibidas) e **três magias de 1º círculo**, recebendo uma magia adicional para cada ponto de bônus de Inteligência. A exigência de Inteligência 10 + círculo é uma regra separada para aprender/preparar/conjurar a magia; ela não elimina as três magias iniciais do grimório. Referência: https://www.d20srd.org/srd/classes/sorcererWizard.htm
+
+Há três implementações divergentes/incorretas:
+- `character-creation-rules.js`, `wizardInitialFirstLevelSpellCount`: retorna 0 quando INT < 11; o teste correspondente confirma essa regra incorreta.
+- `mage-creation-v2.js`, `requiredFirstLevelSpells`: também retorna 0 quando INT < 11, impedindo registrar as três magias iniciais no grimório.
+- `mage-sheet-app.js`, `expectedInitialSpellCount`: usa `Math.max(1, 3 + modificador INT)`; para INT 8, permite 2, quando a quantidade inicial deve continuar sendo 3.
+
+Além disso, a rotina `spellEligibility` da ficha editável não verifica o requisito de INT 10 + círculo para preparar/conjurar. A preparação pode continuar sem limite diário/descanso, conforme a decisão do usuário, mas a exigência de atributo da regra-base deve ser respeitada ou claramente sinalizada.
+**Status:** defeito de regra confirmado na contagem inicial e lacuna confirmada na validação de Inteligência para preparação. Ainda não corrigido.
+
+### 6. Magias e escolhas de classe — verificação parcial
 - O catálogo filtra magias da lista de Mago e exclui escolas proibidas.
 - O maior círculo acessível usa `ceil(nível/2)`, limitado a 9; para níveis 1–20 essa expressão corresponde ao avanço de círculos do Mago.
 - A CD é apresentada como 10 + modificador de Inteligência + círculo.
