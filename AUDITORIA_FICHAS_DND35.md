@@ -292,3 +292,30 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - Não foi feita nenhuma alteração de interface, lobby, regras ou banco nesta rodada. Apenas inspeção de branches, commits e arquivos.
 - Próxima ação segura: comparar os commits que introduziram `dnd35-wide-layout-and-training-flow`, `dnd35-sheet-layout-corrections`, `dnd35-charcoal-bronze-final` e a etapa pré-inline, incluindo os arquivos de referência visuais mencionados no commit de pergaminho. Depois, identificar uma versão de referência por estrutura/estilos e verificar seu renderer antes de qualquer restauração.
 - Não restaurar branches inteiras, não trocar novamente a rota do lobby e não declarar o layout recuperado sem confirmação visual.
+
+## Confirmação da regressão do renderer e snapshot visual candidato — 2026-12-08
+
+### Evidências verificadas diretamente nos arquivos
+- O snapshot 8e2077dd35a198e361c941afa8810f907be4d62a (ficha.html, blob 65285a1c53518743e9debf9f089e0f6fb4e660f4) contém simultaneamente:
+  - createNav gerando o menu lateral de etapas quando creating é verdadeiro;
+  - o tema carvão/bronze (dnd35-charcoal-bronze-final);
+  - o layout amplo com navegação lateral (dnd35-wide-layout-and-training-flow);
+  - as correções do painel hero de arte e identidade (dnd35-sheet-layout-corrections);
+  - o CSS editorial do painel hero;
+  - nenhuma camada dnd35-parchment-reference-skin e nenhuma apresentação inline aplicada ao renderer.
+- Esse snapshot é anterior ao commit e344369397c7b3dc5e8cd265f9916ea8decdabd5, que adicionou a pele de pergaminho. Ele é, até aqui, o candidato histórico mais consistente com a combinação carvão/bronze + navegação lateral + ficha horizontal/hero.
+- O commit 509e426e4d31bc1ac081eb7cf90c063a531e91e3 alterou createNav para string vazia e adicionou a classe dnd35-inline-creation ao renderer. Isso desativou a navegação lateral e ativou a camada visual de criação inline.
+- O commit 87ca0dfdab9145d3c748d5ec304cf5848b22ddb1 removeu a classe inline do renderer e o banner de jornada, além de retirar o bloco CSS global de pergaminho. Entretanto, não restaurou o menu lateral: createNav continuou vazio desde o commit 509.
+- No main atual, a criação continua sem menu lateral. O renderer também inclui heroHtml apenas quando creating é falso; assim, a arte grande e os dados ao lado aparecem na ficha já criada/revisada, não durante o formulário de criação. Isso corresponde à separação de etapas conhecida, mas precisa ser conferido contra a referência visual aprovada.
+- O CSS dnd35-inline-creation-sheet ainda existe no arquivo atual, mas seus seletores principais dependem da classe dnd35-inline-creation, que o renderer atual não adiciona. Portanto, a presença desse bloco não significa que ele esteja ativo.
+
+### Correção do registro anterior
+- O registro da seção anterior dizia que o commit 87 não havia removido dnd35-parchment-reference-skin. Isso estava incorreto: o patch do próprio commit 87 mostra a remoção do bloco completo. O arquivo atual confirma que o identificador não existe mais.
+- O que permaneceu foi o bloco dnd35-inline-creation-sheet, agora sem a classe que ativaria seus seletores principais.
+- A falha visual estrutural remanescente que está comprovada é a ausência da navegação lateral, pois o commit 87 não reverteu createNav='' introduzido no commit 509.
+
+### Decisão segura
+- Snapshot candidato para comparação: 8e2077dd35a198e361c941afa8810f907be4d62a. Não restaurar o arquivo inteiro nem mover a branch main para esse commit: ele é um ponto de referência histórico, não um pacote de regras atual.
+- A correção mínima provável, caso a comparação visual final confirme, será recuperar apenas a geração do menu lateral a partir do renderer anterior ao commit 509, mantendo o motor e as correções funcionais atuais da main.
+- Não foi feita alteração de interface, renderer, lobby, regras ou banco nesta etapa. Foi feita somente esta atualização de auditoria.
+- Antes de qualquer correção visual em produção, ainda é necessário validar a composição visual exata contra uma captura ou referência original; os arquivos nomeados no comentário do commit e344 (guerreiro.html e mago.feiticeiro(1).html) não aparecem nas árvores das branches consultadas.
