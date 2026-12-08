@@ -3576,7 +3576,11 @@ function dnd35LanguageNormalize(value){
         var result=await sb.rpc('salvar_anotacoes_equipamento_srd',{p_character_id:String(CHAR_ID),p_equipment_notes:notes});
         if(result.error)throw result.error;
         state.identidade=state.identidade||{};state.identidade.equipment_notes=result.data||notes;
-        if(status)status.textContent='Anotações salvas.';
+        var movementResult=await sb.rpc('srd35_deslocamento_personagem',{p_character_id:String(CHAR_ID),p_base_speed_m:Number(state.raca.deslocamento)});
+        if(!movementResult.error&&Number.isFinite(Number(movementResult.data)))state.deslocamentoEfetivo=Number(movementResult.data);
+        renderizarFichaSRD35();
+        var refreshedStatus=document.querySelector('[data-manual-save-status]');
+        if(refreshedStatus)refreshedStatus.textContent='Anotações salvas; carga e deslocamento atualizados.';
       }catch(error){if(status)status.textContent='Não foi possível salvar: '+(error.message||String(error));}
       finally{save.disabled=false;}
     });
