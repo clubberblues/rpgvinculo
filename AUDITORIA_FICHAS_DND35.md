@@ -101,6 +101,7 @@ A escolha de escola e escolas proibidas está presente, e a validação impede e
 ### Defeito confirmado — peso dos pertences não persiste
 A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para atualizar o total/capacidade de carga. Porém a função SQL `salvar_anotacoes_equipamento_srd` reconstrói cada item salvando somente `nome`, `quantidade` e `detalhes`; não grava `peso_kg`.
 - **Impacto:** depois de salvar e recarregar a ficha, os pesos unitários são perdidos e o cálculo do peso total/carga deixa de refletir os itens.
+- A seção também exige clicar em um botão de salvar; não há gravação automática a cada edição.
 - **Status:** defeito de persistência confirmado; ainda não corrigido.
 
 ### Lacuna de integração — carga manual não altera deslocamento
@@ -108,6 +109,11 @@ A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para at
 - A função SQL `srd35_deslocamento_personagem` calcula deslocamento usando `srd_character_equipment` e `srd_equipment`, não as anotações manuais `equipment_notes`.
 - **Impacto:** o peso digitado no inventário manual atualiza a indicação de carga, mas não recalcula a redução de deslocamento por carga média/pesada.
 - **Status:** integração ausente confirmada; ainda não corrigida.
+
+### Edição durante a campanha — atributo não é editável diretamente
+Os controles `+` e `−` dos seis atributos são renderizados apenas quando `creating=true`. Na ficha existente, os valores aparecem como leitura; o único aumento de atributo disponível no fluxo atual é o +1 automático a cada quatro níveis.
+- **Impacto:** o jogador não consegue ajustar diretamente um atributo na ficha durante a campanha para refletir alteração narrativa/temporária, apesar da diretriz anterior de manter valores ajustáveis manualmente.
+- **Status:** divergência de comportamento em relação ao requisito de edição ampla; confirmar a abrangência desejada antes de corrigir.
 
 ### Lacunas de apresentação — agarrar e idiomas
 - O resumo de combate mostra BBA, iniciativa e bases de ataque corpo a corpo/à distância, mas não apresenta o modificador de agarrar (BBA + FOR + modificador de tamanho). Não encontrei cálculo de agarrar no fluxo ativo.
