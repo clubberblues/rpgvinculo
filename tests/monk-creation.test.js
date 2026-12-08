@@ -10,7 +10,7 @@ const mobile=readFileSync(new URL('../scripts/prepare-mobile.mjs',import.meta.ur
 
 test('Monge tem página própria e está roteado para web e APK',()=>{
  assert.match(html,/monk-creation-v1\.js\?v=/);
- assert.match(lobby,/classeKey === 'monk' \? 'criacao-monge\.html'/);
+ assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
  assert.match(mobile,/'criacao-monge\.html'/);
  assert.match(mobile,/'monk-creation-v1\.js'/);
 });
