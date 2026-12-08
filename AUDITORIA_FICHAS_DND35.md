@@ -198,3 +198,27 @@ As correções abaixo foram aplicadas diretamente na branch `main`, sem reconstr
 ### Decisões de projeto preservadas
 - Preparação de magias do Mago continua livre e manual, sem controle automático de descanso, limite diário ou consumo obrigatório.
 - O inventário continua manual; esta correção apenas preserva peso e o utiliza para calcular carga/deslocamento, sem criar loja, catálogo ou efeitos automáticos de itens.
+
+
+## Segunda rodada de correções — 2026-12-08
+
+Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no banco:
+
+1. **Familiar — benefícios:** bônus de habilidade de morcego (+3 Ouvir), gato (+3 Mover-se em Silêncio), lagarto (+3 Escalar), corvo (+3 Avaliação) e víbora (+3 Blefar); bônus do falcão (+3 Observar em luz intensa) e da coruja (+3 Observar na penumbra) com controles situacionais; rato (+2 Fortitude), doninha (+2 Reflexos), sapo (+3 PV). O vínculo especial é condicionado por um controle de proximidade de 1 milha; Prontidão é outro controle de 1,5 m (+2 Ouvir/Observar). A criação grava esses estados e o servidor soma os +3 PV do sapo aos PV iniciais.
+2. **CD das magias:** os cards do grimório exibem a CD para resistir, calculada como 10 + círculo + modificador de Inteligência do Mago.
+3. **Especialização:** durante o aprendizado, o card de magia da escola especializada informa o bônus de +2 em Identificar Magia. A validação do servidor para uma das duas magias gratuitas por nível da especialização, aplicada na rodada anterior, permanece ativa.
+4. **Idiomas:** a criação substitui o campo livre por idiomas raciais automáticos e seletores dos idiomas adicionais permitidos pelo modificador de Inteligência. Dracônico pode ser selecionado pelo Mago quando houver uma escolha adicional disponível. O servidor valida o catálogo, evita repetições, exige a quantidade correspondente ao modificador de INT e persiste em `idiomas_conhecidos`.
+5. **Agarrar:** incluído o cálculo BBA + modificador de FOR + modificador de tamanho próprio de agarrar (−16 a +16, conforme categoria).
+6. **Elfo:** a ficha agora exibe o bônus racial de +2 contra efeitos de Encantamento como bônus situacional separado, sem inflar o valor geral de Vontade.
+7. **Proteção manual e penalidade de armadura:** a seção manual de proteção ganhou tipo (armadura/escudo), bônus de CA, limite de DES, penalidade de armadura e estado “Em uso”. Os campos são persistidos pelo RPC. A penalidade é aplicada às perícias marcadas como sujeitas a penalidade de armadura, e os bônus de armadura/escudo e limite de DES alimentam a CA.
+8. **CA de toque e desprevenido:** os dois valores são exibidos separadamente. A CA de toque exclui armadura e escudo; a CA desprevenida remove DES, salvo Esquiva Sobrenatural, mantendo armadura, escudo, tamanho e efeitos aplicáveis.
+
+### Verificação técnica
+- O CI de validação estática e de JavaScript passou para o commit `366d72b1b63e507371ca4f70f2e1ffe9a98b7fa9`, depois de corrigir um erro de sintaxe no markup dos controles do familiar.
+- O commit seguinte `1296b8e238e97c018f03ed3a4f3062211bc079c1` conectou também os campos estruturados da proteção manual no fluxo de criação; os workflows desse commit foram iniciados e estavam em execução no momento deste registro.
+- Consultas ao Supabase confirmaram persistência de peso, proteção manual, penalidade de armadura, validação de idiomas, bônus de PV do sapo e regra da escola especializada.
+- Ainda falta teste funcional visual em navegador com personagens de diferentes raças/familiares, especialmente armadura/escudo manual e as condições de luz/proximidade. A validação estática não substitui esses testes.
+
+### Decisões preservadas
+- A preparação de magias do Mago continua livre e manual, sem descanso obrigatório, limite diário ou consumo automático.
+- Itens continuam sendo registrados manualmente; apenas os campos que o jogador preencher e marcar como “Em uso” influenciam CA/penalidade.
