@@ -260,7 +260,7 @@ function featParameterTypeErrors(req,parameter,abilities){
  const martial=['machado de arremesso','martelo leve','machadinha','kukri','picareta leve','porrete','espada curta','machado de batalha','mangual','espada longa','picareta pesada','rapieira','cimitarra','tridente','martelo de guerra','falchion','glaive','machado grande','clava grande','mangual pesado','espadão','guisarme','alabarda','lance','ranseur','gadanho','arco longo','arco longo composto','arco curto','arco curto composto'];
  if(type==='spell_school'&&!schools.includes(key))errors.push('Escolha uma das oito escolas de magia.');
  if(type==='skill'&&!visibleSkillCatalog().some(skill=>normalizeSkillName(skill.nome)===normalizeSkillName(parameter)))errors.push('Escolha uma perícia existente no catálogo.');
- if(type==='crossbow'){if(!['besta leve','besta pesada','light crossbow','heavy crossbow'].includes(key))errors.push('Escolha uma besta leve ou pesada.');if(klass&&klass.class_key==='druid')errors.push('O Druida não possui proficiência com bestas.');}
+ if(type==='crossbow'){if(!['besta leve','besta pesada','light crossbow','heavy crossbow'].includes(key))errors.push('Escolha uma besta leve ou pesada.');else{const classKey=klass&&klass.class_key,proficientBoth=['barbarian','fighter','paladin','ranger'].includes(classKey),proficientLightOnly=['bard','cleric','rogue','sorcerer','wizard'].includes(classKey),isLight=['besta leve','light crossbow'].includes(key);if(!proficientBoth&&!(proficientLightOnly&&isLight))errors.push('A classe não possui proficiência com '+parameter+'.');}}
  if(type==='weapon_martial'&&!martial.includes(key))errors.push('Escolha uma arma marcial válida do D&D 3.5.');
 
 
