@@ -246,3 +246,12 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - Commit da correção: `150c700e6290c11eca57cb63c2cfed50d26aa986`.
 - CI disparada para validação JavaScript, validação estática, smoke test das páginas públicas e build Android; resultados ainda pendentes no momento deste registro.
 - **Teste funcional ainda necessário:** no lobby, criar um Mago, salvar, voltar, criar outro Mago com a mesma raça/classe e confirmar que os dois IDs aparecem separadamente em “Minhas Fichas”; abrir e editar um sem alterar o outro. Repetir com uma segunda classe para confirmar o encaminhamento geral.
+
+
+### Ajuste da cobertura automatizada da rota unificada — 2026-12-08
+- Os seis testes que ainda exigiam que o lobby encaminhasse Bard, Clérigo, Druida, Guerreiro, Monge e Ladino às páginas antigas foram atualizados para verificar a rota integrada. Os testes continuam verificando os arquivos e as regras específicas dessas classes; apenas a expectativa de navegação foi atualizada.
+- Criado `tests/independent-character-creation.test.js`, cobrindo rota única, parâmetros de raça/classe, estado novo, RPC de criação e abertura independente pela galeria.
+- Verificação estática direta dos arquivos atuais confirmou todos os nove pontos do novo contrato.
+- No primeiro CI do commit da rota, **Validate application JavaScript** e **Public pages smoke test** passaram. **Static validation** falhou porque seis testes ainda exigiam as rotas antigas; as seis asserções foram atualizadas e o novo teste de fichas independentes foi adicionado. A nova execução da suíte após esses ajustes ainda não foi localizada.
+- **Build Android APK** estava em execução, após concluir a sincronização dos arquivos web para o projeto Android; resultado final ainda pendente.
+- O teste manual de criar dois personagens idênticos em raça/classe e editar cada um separadamente continua necessário para validação ponta a ponta.
