@@ -165,3 +165,36 @@ Os controles `+` e `−` dos seis atributos são renderizados apenas quando `cre
 - Defeitos confirmados: peso racial de Gnomo/Halfling não varia conforme a rolagem de altura; perícia de classe Decifrar Escrita ausente; benefícios do familiar não aplicados; peso unitário do inventário manual não persistido; peso manual não afeta deslocamento.
 - Lacunas a fechar: bônus de especialização, CD de magia, CA de toque/desprevenido, conexão de proteção manual com CA/penalidade de armadura.
 - Nenhuma alteração foi feita nos modelos, motor ou banco de dados nesta auditoria; somente este registro foi atualizado.
+
+
+## Correções aplicadas — 2026-12-08
+
+As correções abaixo foram aplicadas diretamente na branch `main`, sem reconstruir os modelos de classe:
+
+1. **Perícia do Mago — Decifrar Escrita:** adicionada a `pericias_classe` do registro `srd_classes.id='mago'`. Consulta de verificação confirmou que o JSON contém a perícia.
+2. **Especialização do Mago — magias gratuitas por nível:** a função `salvar_grimorio_srd` agora rejeita o registro de um nível em que nenhuma das magias gratuitas pertença à escola especializada. A regra não interfere em magias copiadas para o grimório nem na preparação manual livre.
+3. **Peso dos itens manuais — persistência:** `salvar_anotacoes_equipamento_srd` agora valida e preserva o campo `peso_kg` em cada item.
+4. **Carga e deslocamento:** `srd35_deslocamento_personagem` agora soma os pesos dos itens de `identidade.equipment_notes`, respeitando quantidade, e a ficha recalcula o deslocamento depois de salvar as anotações.
+5. **Altura/peso de Gnomo e Halfling:** corrigida a tabela usada pela criação para calcular o peso adicional a partir da rolagem de altura (2d4 × 0,5 kg), em vez de fixar o acréscimo em 0,5 kg.
+
+### Verificação das correções
+- Consulta ao banco confirmou Decifrar Escrita como perícia de classe do Mago.
+- Inspeção das definições instaladas confirmou os novos trechos de persistência do peso, integração de carga manual e validação da escola especializada.
+- A atualização do deslocamento é disparada após salvar o inventário manual.
+- O ajuste de Gnomo/Halfling foi publicado em `ficha.html`; ainda requer teste visual/funcional no navegador com personagens dessas raças.
+
+### Ainda pendente — não declarar como corrigido
+- Aplicação dos benefícios do familiar nos totais de perícia, PV e resistências, incluindo as condições de distância/iluminação e Prontidão.
+- CD das magias (10 + círculo + modificador de INT) apresentada/calculada no fluxo da ficha.
+- Bônus +2 em Identificar Magia para aprender magias da escola especializada.
+- Idiomas guiados: idiomas automáticos raciais, escolhas adicionais por INT e seleção de Dracônico quando aplicável.
+- Modificador de agarrar (BBA + FOR + tamanho).
+- Bônus racial condicional do Elfo contra encantamentos.
+- Penalidade de armadura nas perícias e integração de proteção manual com CA.
+- CA de toque e CA desprevenido.
+- Edição manual de atributos durante campanha, caso o requisito continue valendo para a ficha ativa.
+- Testes automatizados focados no motor ativo em `ficha.html`; a suíte existente não cobre esse motor.
+
+### Decisões de projeto preservadas
+- Preparação de magias do Mago continua livre e manual, sem controle automático de descanso, limite diário ou consumo obrigatório.
+- O inventário continua manual; esta correção apenas preserva peso e o utiliza para calcular carga/deslocamento, sem criar loja, catálogo ou efeitos automáticos de itens.
