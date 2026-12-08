@@ -42,7 +42,7 @@ test('Bard music and Bardic Knowledge are class features, not familiar choices',
   assert.match(script, /name:'Inspirar Coragem \+1'/);
   assert.match(script, /function bardMusicSkill\(\).*>=3/);
   assert.match(script, /function bardKnowledgeBonus\(\)/);
-  assert.match(script, /musica_de_bardo:\{usos_diarios_regra:bardMusicUsesPerDay\(\),formula_usos_diarios:'nível de Bardo \+ modificador de Carisma \(mínimo 1\)',controle_de_uso:'narrativo'/);
+  assert.match(script, /musica_de_bardo:\{usos_diarios_regra:bardMusicUsesPerDay\(\),formula_usos_diarios:'1 uso por nível de Bardo',controle_de_uso:'narrativo'/);
   assert.doesNotMatch(html, /Familiar arcano/);
 });
 
@@ -83,8 +83,9 @@ test('Fascinate uses the Perform check result as the Will save DC', () => {
   assert.doesNotMatch(script, /CD do teste de Vontade é 10 \+ metade do nível de Bardo/);
 });
 
-test('Bardic Music daily uses follow Bard level plus Charisma, without automatic consumption', () => {
-  assert.match(script, /function bardMusicUsesPerDay\(\)\{return Math\.max\(1,1\+Number\(result\(\)\.abilities\.CAR\.modifier\|\|0\)\);\}/);
+test('Bardic Music daily uses equal Bard level and are not consumed automatically', () => {
+  assert.match(script, /function bardMusicUsesPerDay\(\)\{return 1;\}/);
+  assert.match(script, /formula_usos_diarios:'1 uso por nível de Bardo'/);
   assert.match(script, /controle_de_uso:'narrativo'/);
   assert.match(script, /uso\(s\) por dia pela regra/);
 });
