@@ -10,7 +10,7 @@ const mobile=readFileSync(new URL('../scripts/prepare-mobile.mjs',import.meta.ur
 
 test('Guerreiro tem página própria e está roteado para web e APK',()=>{
  assert.match(html,/fighter-creation-v1\.js\?v=/);
- assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
+ assert.match(lobby, /fighter:'criacao-guerreiro\.html'/);
  assert.match(mobile,/'criacao-guerreiro\.html'/);
  assert.match(mobile,/'fighter-creation-v1\.js'/);
 });
