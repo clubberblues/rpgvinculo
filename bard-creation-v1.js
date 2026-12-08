@@ -480,7 +480,7 @@ const BARDIC_MUSIC_FEATURES=[
 function bardMusicSkill(){return allAllocatableSkills().find(x=>normalizeSkillName(x.nome).startsWith('atuacao (')&&Number(skillRanks[x.id]||0)>=3)||null;}
 function bardMusicUnlocked(){return !!bardMusicSkill();}
 function bardKnowledgeBonus(){const h=allAllocatableSkills().find(x=>normalizeSkillName(x.nome)==='conhecimento (historia)');return 1+Number(result().abilities.INT.modifier||0)+(h&&Number(skillRanks[h.id]||0)>=5?2:0);}
-function bardMusicUsesPerDay(){return Math.max(1,Number(klass&&klass.nivel||1));}
+function bardMusicUsesPerDay(){return 1;}
 function isValidBardGoldRoll(roll,gold){if(!roll||!Array.isArray(roll.dice)||roll.dice.length!==4||!roll.dice.every(value=>Number.isInteger(value)&&value>=1&&value<=4))return false;const total=roll.dice.reduce((sum,value)=>sum+value,0),expected=total*10;return Number(roll.total)===total&&Number(roll.multiplier)===10&&Number(roll.gold)===expected&&Number(gold)===expected;}
 function closeBardDetail(){const modal=document.getElementById('bard-detail-modal');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('feat-detail-open');}}
 
