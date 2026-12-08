@@ -120,6 +120,9 @@ A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para at
 - A raça Elfo está cadastrada como Médio, deslocamento 9 m, +2 DES/-2 CON, imunidade a sono mágico, +2 contra encantamentos, visão na penumbra, proficiências raciais e idiomas SRD: Comum/Élfico automáticos e Dracônico/Gnoll/Gnômico/Goblin/Orc/Silvestre adicionais.
 
 ## Testes e alertas herdados
+- A suíte atual `tests/caster-combat-calculations.test.js` lê `bard-creation-v1.js`, `cleric-creation-v1.js`, `druid-creation-v1.js`, `sorcerer-creation-v1.js` e `mage-creation-v2.js`. Os testes de criação, alinhamento e progresso também apontam para `criacao-mago.html` e `mage-creation-v2.js`.
+- Não encontrei testes que carreguem ou executem o motor inline da ficha D&D 3.5 atual em `ficha.html`. Portanto, os testes verdes dos scripts antigos não cobrem as fórmulas e integrações que estão sendo auditadas nesta rota ativa.
+- **Impacto:** falhas e acertos da CI atual não bastam para certificar a ficha ativa; será necessário criar testes focados no motor atual depois que a auditoria definir os resultados esperados.
 - Última execução CI consultada: 85 testes aprovados e 2 falhos (87 no total).
 - Os dois testes falhos são de proficiência com bestas e reportam ausência de `featParameterKey` nos scripts de classe que o teste tenta extrair. Isso demonstra falha da validação automatizada/teste de integração, mas não prova isoladamente que a regra de proficiência esteja errada na aplicação.
 - O dado de classe do Mago contém as proficiências de besta leve e pesada; os testes falhos devem ser reavaliados contra o motor ativo e não tratados automaticamente como falha da regra.
