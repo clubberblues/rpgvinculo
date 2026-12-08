@@ -11,7 +11,7 @@ const mobile = readFileSync(new URL('../scripts/prepare-mobile.mjs', import.meta
 test('Cleric creation script parses and is routed from class selection', () => {
   assert.doesNotThrow(() => new vm.Script(script));
   assert.match(html, /cleric-creation-v1\.js\?v=/);
-  assert.match(lobby, /classeKey === 'cleric' \? 'criacao-clerigo\.html'/);
+  assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
   assert.match(mobile, /'criacao-clerigo\.html'/);
   assert.match(mobile, /'cleric-creation-v1\.js'/);
   assert.match(script, /klass\.class_key!=='cleric'/);
