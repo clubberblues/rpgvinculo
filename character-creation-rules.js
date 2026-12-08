@@ -120,7 +120,10 @@
   }
 
   function wizardInitialFirstLevelSpellCount(finalIntelligence) {
-    return 3 + Math.max(0, abilityModifier(finalIntelligence));
+    const score = Number(finalIntelligence);
+    if (!Number.isFinite(score)) throw new TypeError('Inteligência precisa ser numérica.');
+    if (score < 11) return 0;
+    return 3 + Math.max(0, abilityModifier(score));
   }
 
   function firstLevelSkillPoints(classSkillPoints, finalIntelligence, racialBonus) {
