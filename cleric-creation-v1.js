@@ -473,7 +473,6 @@ function closeClericDetail(){const modal=document.getElementById('cleric-detail-
 
 
 
-function advanceFromClericFeatures(){clearError();saveDraft();showEquipmentStage();}
 
 
 
