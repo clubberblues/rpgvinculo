@@ -10,7 +10,7 @@ const mobile=readFileSync(new URL('../scripts/prepare-mobile.mjs',import.meta.ur
 
 test('Ladino tem página própria e está roteado para web e APK',()=>{
  assert.match(html,/rogue-creation-v1\.js\?v=/);
- assert.match(lobby,/classeKey === 'rogue' \? 'criacao-ladino\.html'/);
+ assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
  assert.match(mobile,/'criacao-ladino\.html'/);
  assert.match(mobile,/'rogue-creation-v1\.js'/);
 });
