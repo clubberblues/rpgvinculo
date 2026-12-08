@@ -226,3 +226,23 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 
 - **Correção complementar de tamanho:** o modificador de tamanho compartilhado da ficha agora segue a escala D&D 3.5 completa para ataques e CA (Miúdo +2, Pequeno +1, Médio 0, Grande −1, Enorme −2, Imenso −4, Colossal −8; categorias menores conforme a tabela). CA de toque e desprevenido usam o modificador efetivo retornado pelo cálculo de CA.
 - **CI:** no commit `1296b8e238e97c018f03ed3a4f3062211bc079c1`, a validação estática e a checagem de sintaxe JavaScript passaram; os testes de smoke test e build APK ainda estavam em execução. O ajuste de tamanho posterior está no commit `0e23548fcc1221785967a86d47e6a7a1aa67e73e` e precisa ser incluído na próxima rodada de CI.
+
+
+## Correção — fichas independentes e criação repetida — 2026-12-08
+
+### Defeito confirmado
+- A criação do Mago era iniciada pelo lobby em `criacao-mago.html`, fluxo antigo baseado em `mage-creation-v2.js`, em vez do motor integrado de `ficha.html?ruleset=dnd35`.
+- O rascunho antigo era identificado por conta + raça + classe (`vinculo:dnd35:creation:v3:<user>:<race>:<class>`). Ele persistia `createdCharacterId` e `characterSaved`. Ao iniciar outro personagem com a mesma raça e classe, o navegador recuperava o ID anterior e o salvamento atualizava a ficha existente.
+- A função atual do banco `criar_personagem_srd` insere um novo registro em `public.characters` e cria uma nova linha em `srd_character_sheets`; não há restrição única por usuário/raça/classe na tabela `characters`. Portanto, a causa estava no fluxo antigo/rascunho do cliente, não numa regra do banco que impedisse múltiplas fichas.
+
+### Correção aplicada na main
+- O lobby agora encaminha **todas as classes D&D 3.5** para o motor integrado `ficha.html`, passando `mode=criar`, `ruleset=dnd35`, raça e classe selecionadas. Cada abertura cria um estado novo em memória e a rotina de conclusão chama a RPC que insere um novo personagem.
+- A galeria “Minhas Fichas” agora abre qualquer ficha com registro em `srd_character_sheets` pela rota integrada `ficha.html?ruleset=dnd35&char=<id>`, sem enviar Magos para `ficha-original.html`.
+- O fluxo legado `criacao-mago.html` deixa de ser o destino do botão de criação do lobby. Rascunhos antigos ficam isolados e não são reutilizados pela nova rota.
+
+### Verificação e pendências
+- Verificação do arquivo publicado no GitHub confirmou que o lobby usa a rota integrada para criar e abrir fichas D&D 3.5; os direcionamentos antigos `criacao-mago.html` e `ficha-original.html` não aparecem mais no lobby.
+- A definição SQL de `criar_personagem_srd` foi inspecionada: usa `INSERT INTO public.characters ... RETURNING id` e cria a ficha SRD pelo novo ID.
+- Commit da correção: `150c700e6290c11eca57cb63c2cfed50d26aa986`.
+- CI disparada para validação JavaScript, validação estática, smoke test das páginas públicas e build Android; resultados ainda pendentes no momento deste registro.
+- **Teste funcional ainda necessário:** no lobby, criar um Mago, salvar, voltar, criar outro Mago com a mesma raça/classe e confirmar que os dois IDs aparecem separadamente em “Minhas Fichas”; abrir e editar um sem alterar o outro. Repetir com uma segunda classe para confirmar o encaminhamento geral.
