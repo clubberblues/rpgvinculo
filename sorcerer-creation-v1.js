@@ -389,6 +389,7 @@ function featParameterTypeErrors(req,parameter,abilities){
  if(type==='skill'&&!visibleSkillCatalog().some(skill=>normalizeSkillName(skill.nome)===normalizeSkillName(parameter)))errors.push('Escolha uma perícia existente no catálogo.');
  if(type==='crossbow'){if(!['besta leve','besta pesada','light crossbow','heavy crossbow'].includes(key))errors.push('Escolha uma besta leve ou pesada.');if(klass&&klass.class_key==='druid')errors.push('O Druida não possui proficiência com bestas.');}
  if(type==='weapon_martial'&&!martial.includes(key))errors.push('Escolha uma arma marcial válida do D&D 3.5.');
+ if(type==='weapon_exotic'&&!rules.isExoticWeapon(parameter))errors.push('Escolha uma arma exótica válida do D&D 3.5.');
 
 
  return errors;
