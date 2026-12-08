@@ -435,17 +435,13 @@ function advanceFromPaladinFeatures(){clearError();saveDraft();showMagicStage();
 function paladinSpellLevel(spell){const match=String(spell&&spell.nivel||'').match(/(?:^|[,\s])Pal\s*(\d+)(?:[,\s]|$)/i);return match?Number(match[1]):null;}
 function paladinSpellCircleLabel(spell){const n=paladinSpellLevel(spell);return n!==null?'Magias de '+n+'º círculo':'Círculo não informado';}
 function renderPaladinSpellDescription(raw,root){
- const text=String(raw||'').replace(/\\\\r\\\\n?/g,'\n').replace(/\\\\n/g,'\n').replace(/\\r/g,'').trim();
+ const text=String(raw||'').replace(/\r\n?/g,'\n').replaceAll('\\\\n','\n').replaceAll('\\n','\n').replace(/\n{3,}/g,'\n\n').trim();
  const lines=text.split(/\n+/).map(line=>line.trim()).filter(Boolean),metadata=[],body=[];
  const labels=['Nível','Escola','Componentes','Tempo de Execução','Tempo de Conjuração','Alcance','Alvo','Alvos','Área','Efeito','Efeitos','Duração','Teste de Resistência','Resistência à Magia','Foco','Componente Material','Custo em XP'];
- lines.forEach(line=>{
-  const label=labels.find(item=>line.toLocaleLowerCase('pt-BR').startsWith(item.toLocaleLowerCase('pt-BR')+':'));
-  if(label)metadata.push({label,value:line.slice(label.length+1).trim()});else body.push(line);
- });
+ lines.forEach(line=>{const label=labels.find(item=>line.toLocaleLowerCase('pt-BR').startsWith(item.toLocaleLowerCase('pt-BR')+':'));if(label)metadata.push({label,value:line.slice(label.length+1).trim()});else body.push(line);});
  root.replaceChildren();
  if(metadata.length){const grid=document.createElement('div');grid.className='paladin-spell-detail-meta';metadata.forEach(field=>{const item=document.createElement('div');item.className='paladin-spell-detail-field';const label=document.createElement('small');label.textContent=field.label;const value=document.createElement('strong');value.textContent=field.value;item.append(label,value);grid.append(item);});root.append(grid);}
- const prose=document.createElement('div');prose.className='paladin-spell-detail-prose';
- let list=null;
+ const prose=document.createElement('div');prose.className='paladin-spell-detail-prose';let list=null;
  body.forEach(line=>{const bullet=line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);if(bullet){if(!list){list=document.createElement('ul');prose.append(list);}const li=document.createElement('li');li.textContent=bullet[1];list.append(li);return;}list=null;const p=document.createElement('p');p.textContent=line;prose.append(p);});
  if(prose.childNodes.length)root.append(prose);
 }
