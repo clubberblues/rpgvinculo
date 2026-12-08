@@ -327,3 +327,14 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - A especificação visual atual registrada para o projeto é distinta: tema carvão/grafite/preto com bronze discreto, composição horizontal/hero para arte e identidade, e navegação lateral sutil nas etapas de criação. O snapshot 8e2077dd35a198e361c941afa8810f907be4d62a reúne esses elementos no motor integrado antes das regressões de pergaminho e criação inline.
 - A Biblioteca também contém imagens de fichas antigas do Vínculo (por exemplo, Alric, Lumi e Vesper) com regras e campos genéricos próprios, incluindo PM/RM e habilidades de outras classes. Não usar essas imagens como fonte de regras ou layout final D&D 3.5 sem confirmação; elas pertencem a outro modelo de ficha.
 - Nenhum dos arquivos de referência foi modificado. Esta atualização registra sua localização e distingue explicitamente as referências estáticas antigas da interface integrada atual.
+
+## Recuperação dos fluxos individuais de criação — 2026-12-08
+
+- O commit `150c700e62` havia alterado `lobby.html` para encaminhar todas as classes diretamente a `ficha.html?mode=criar&ruleset=dnd35`. Isso substituiu os fluxos individuais, embora as 11 páginas e seus scripts específicos continuassem versionados.
+- Restaurada em `lobby.html` a seleção de rota por `class_key`: Mago, Druida, Feiticeiro, Patrulheiro, Bardo, Clérigo, Paladino, Bárbaro, Guerreiro, Ladino e Monge voltam a abrir suas respectivas páginas `criacao-*.html`.
+- Cada rota continua recebendo os identificadores de raça e classe selecionados. Os scripts individuais leem esses parâmetros pela URL e usam as regras auxiliares compartilhadas.
+- A rota de abertura de personagens já salvos permanece no motor integrado `ficha.html?ruleset=dnd35&char=...`; a mudança foi restrita à jornada de criação. Isso preserva a abertura e edição das fichas existentes.
+- Foram atualizados os testes de roteamento para exigir as 11 páginas específicas e não a antiga rota única.
+- Commit de restauração da rota: `bcb68a0a181bbbfce3ae27dad51f9180061d4c91`. Ajustes de testes seguiram em commits posteriores.
+- Validação estática concluída com sucesso no commit `ef57dda8035ad8675683772e0d0e16f5352a628d`. A publicação do GitHub Pages ainda estava em andamento no momento deste registro.
+- Não foi realizada validação visual/manual. O usuário fará a conferência das telas; não declarar o visual aprovado até essa validação.
