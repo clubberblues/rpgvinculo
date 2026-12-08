@@ -44,6 +44,7 @@ for (const [className, file, helperName] of classes) {
     assert.equal(sandbox.checkExotic('Espada bastarda'), true);
     assert.equal(sandbox.checkExotic('Martelo-gancho gnomo'), true);
     assert.equal(sandbox.checkExotic('Nunchaku'), true);
+    assert.equal(sandbox.checkExotic('Bolas'), true);
     assert.equal(sandbox.checkExotic('Kukri'), false);
   });
 }
