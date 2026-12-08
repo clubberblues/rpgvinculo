@@ -40,6 +40,13 @@ Registro `srd_classes.id='mago'`:
 - Proficiências registradas: clava, adaga, besta leve, besta pesada e bordão; nenhuma armadura ou escudo: correto.
 - Característica de nível 1: Invocar Familiar e Escrever Pergaminho. A função SQL `salvar_talentos_bonus_classe_inicial_srd` adiciona Escrever Pergaminho automaticamente à ficha, com origem `class_feature`: correto.
 
+### Defeito confirmado — tabela de altura e peso do Elfo incorreta
+A função `dnd35RaceBodyProfile` usa para Elfo masculino base 145 cm/42 kg e feminino 145 cm/40 kg, com modificadores em centímetros e quilogramas. A função SQL `criar_personagem_srd_completo` valida Elfo entre 150–175 cm, peso 43–78 kg (masculino) e 41–76 kg (feminino).
+- A Tabela 6-6 do Livro do Jogador/SRD informa Elfo masculino e feminino com altura-base de 4'5" (aprox. 135 cm), peso-base de 85 lb (aprox. 38,6 kg) para masculino e 80 lb (aprox. 36,3 kg) para feminino, altura +2d6 polegadas e peso multiplicado pelo mesmo resultado × 1d6 lb.
+- **Impacto:** a criação pode rejeitar altura/peso válidos e aceitar valores fora da faixa produzida pela tabela oficial. A tela e o banco concordam entre si, mas ambos usam valores incorretos.
+- Fonte: https://www.d20srd.org/srd/description.htm#heightAndWeight
+- **Status:** defeito confirmado para Elfo; conferir as demais seis raças, pois a tabela de interface e as faixas SQL são codificadas para todas elas.
+
 ### Defeito confirmado — perícia de classe ausente
 A lista `srd_classes.pericias_classe` do Mago contém Concentração, Ofício, Conhecimento (qualquer), Profissão e Identificar Magia, mas **não contém Decifrar Escrita**.
 - `Decifrar Escrita` existe no catálogo `srd_skills`, é baseada em INT e é somente treinada.
@@ -115,7 +122,8 @@ A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para at
 - O dado de classe do Mago contém as proficiências de besta leve e pesada; os testes falhos devem ser reavaliados contra o motor ativo e não tratados automaticamente como falha da regra.
 
 ## Próximas verificações — Mago
-1. Confirmar o efeito da raça em todos os cálculos condicionais (salvamentos contra encantamento, imunidade a sono, sentidos e portas secretas).
+1. Corrigir a conferência das tabelas de altura/peso para todas as raças e comparar os limites do JavaScript com a validação SQL.
+2. Confirmar o efeito da raça em todos os cálculos condicionais (salvamentos contra encantamento, imunidade a sono, sentidos e portas secretas).
 2. Conferir CDs de magia, requisitos de atributo, progressão de círculos, bônus de espaços, escolas proibidas e bônus de especialização; revisar seleção de magias inválidas que só são rejeitadas ao salvar.
 3. Verificar o familiar e seus benefícios no motor ativo, inclusive proximidade, Prontidão e aplicação dos bônus.
 4. Conferir ataques, BBA, dano, iniciativa, agarrar, PV, deslocamento, carga e penalidades de armadura.
