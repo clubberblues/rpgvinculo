@@ -39,9 +39,10 @@ test('modificadores usam arredondamento para baixo também em valores negativos'
   assert.equal(rules.abilityModifier(12), 1);
 });
 
-test('Mago mantém três magias iniciais mesmo com penalidade de Inteligência', () => {
-  assert.equal(rules.wizardInitialFirstLevelSpellCount(8), 3);
-  assert.equal(rules.wizardInitialFirstLevelSpellCount(10), 3);
+test('Mago só aprende magias de 1º círculo com Inteligência 11 ou maior', () => {
+  assert.equal(rules.wizardInitialFirstLevelSpellCount(8), 0);
+  assert.equal(rules.wizardInitialFirstLevelSpellCount(10), 0);
+  assert.equal(rules.wizardInitialFirstLevelSpellCount(11), 3);
   assert.equal(rules.wizardInitialFirstLevelSpellCount(12), 4);
   assert.equal(rules.wizardInitialFirstLevelSpellCount(16), 6);
 });
