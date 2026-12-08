@@ -47,13 +47,17 @@ Não foi encontrado, nessa rotina, limite de Destreza máxima da armadura. O pr�
 **Impacto:** ao usar armadura com limite máximo de Destreza inferior ao modificador do personagem, a CA pode ficar maior que o valor permitido pelas regras. A CA de toque e desprevenido também precisa ser revisada em conjunto para garantir que usem os componentes corretos.
 **Status:** defeito confirmado na rotina de cálculo; ainda não corrigido. A seção de proteção também contém um campo de falha arcana, mas a rotina o deixa como `—` e declara explicitamente que o cálculo ainda não está conectado. Registrar como cobertura pendente; confirmar se deve ser automatizado a partir dos dados de armadura sem introduzir um fluxo de equipamento equipado que o usuário não solicitou.
 
-### 3. Criação — atributos e perícias
+### 3. Lacunas adicionais confirmadas — ataques e carga
+- A seção `Ataques` do modelo possui campos de arma, bônus, dano, crítico, alcance e tipo. Na rotina de recálculo do Mago, os blocos de ataque recebem apenas notas/avisos raciais; não há recálculo do bônus de ataque ou do dano quando FOR/DES mudam. A ajuda contextual, porém, afirma que esses valores são calculados. **Classificação:** integração incompleta entre atributos e ataques; confirmar a extensão esperada para armas manuais antes de propor qualquer alteração.
+- O peso total dos itens é somado automaticamente em `updateEquipmentWeight`, mas não encontrei cálculo das faixas de carga leve/média/pesada a partir de Força e tamanho, nem atualização do deslocamento por sobrecarga. A ficha tem os campos dessas faixas, e a regra compartilhada fornece apenas multiplicadores por tamanho. **Classificação:** cálculo de carga ainda não conectado; verificar se o projeto espera que as faixas sejam preenchidas automaticamente ou permaneçam manuais.
+
+### 4. Criação — atributos e perícias
 - O fluxo de criação do Mago inicializa os seis atributos em 10 (`DEFAULT_WIZARD_ATTRIBUTES`) e usa orçamento de 25 pontos; 10 em cada atributo consome 12 pontos segundo a tabela point-buy, portanto isso é uma distribuição inicial válida dentro do orçamento, não uma distribuição de custo zero.
 - Mudanças nos atributos passam por `recalculateCreationFromAttributes` e chamam `applyCalculatedFields`; há recálculo dos campos derivados.
 - Pontos de perícia são calculados por `max(1, perícias_por_nível + modificador de INT) × 4` no 1º nível, somando bônus racial aplicável.
 - Graduações máximas e custos de perícias de classe/cruzadas são tratados na interface de criação. Ainda falta testar mudanças de INT depois de alocar graduações e confirmar a atualização/validação do orçamento.
 
-### 4. Magias e escolhas de classe — verificação parcial
+### 5. Magias e escolhas de classe — verificação parcial
 - O catálogo filtra magias da lista de Mago e exclui escolas proibidas.
 - O maior círculo acessível usa `ceil(nível/2)`, limitado a 9; para níveis 1–20 essa expressão corresponde ao avanço de círculos do Mago.
 - A CD é apresentada como 10 + modificador de Inteligência + círculo.
