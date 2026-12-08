@@ -40,7 +40,7 @@ const druidSpellLevel = extractFunction('druidSpellLevel');
 
 test('Druid creation page is linked from class selection and included in Android assets', () => {
   assert.match(html, /druid-creation-v1\.js\?v=/);
-  assert.match(lobby, /var destino = new URL\('ficha\.html', window\.location\.href\)/);
+  assert.match(lobby, /druid:'criacao-druida\.html'/);
   assert.match(mobile, /'criacao-druida\.html'/);
   assert.match(mobile, /'druid-creation-v1\.js'/);
 });
