@@ -2,96 +2,121 @@
 
 ## Objetivo e limites
 - Auditar os 11 modelos já construídos, começando pelo **Mago**.
-- Conferir fidelidade às regras D&D 3.5 e se os atributos/decisões atualizam os campos derivados corretamente.
+- Conferir fidelidade às regras D&D 3.5 e se atributos/decisões atualizam os campos derivados.
 - Conferir criação, edição, carregamento e persistência.
 - **Não reconstruir fichas nem ampliar funcionalidades.**
-- **Não alterar código de produção durante a auditoria.** Registrar defeitos comprovados; correções só em etapa separada e pontual.
+- **Não alterar código de produção durante a auditoria.** Registrar defeitos comprovados; correções ficam para etapa separada e pontual.
 - Diferenciar regras automatizadas de campos deliberadamente manuais/narrativos.
 
 ## Como retomar
 1. Ler este arquivo primeiro.
-2. Consultar os arquivos e SHAs listados abaixo na branch `main`; conferir se mudaram antes de continuar.
-3. Retomar em **Mago — CA, atributos e dependências**, depois demais áreas da ficha do Mago.
+2. Conferir os SHAs/versões dos arquivos abaixo na branch `main`; se mudaram, reler os trechos envolvidos.
+3. Retomar em **Mago — perícias, familiar, magias, CA e persistência**.
 4. Ao concluir cada classe, atualizar este registro com evidências, testes, defeitos e próximo ponto.
 5. Ao final, consolidar a matriz das 11 classes.
 
-## Escopo atual — Mago
+## Fonte de verdade da auditoria
+- O fluxo D&D 3.5 atual está integrado em **`ficha.html`**, rota `ficha.html?ruleset=dnd35&char=...`. Esse arquivo contém criação e ficha em campanha.
+- `mage-sheet-app.js` e `archive/legacy-pages/ficha-original.html` são código legado/arquivado. Achados anteriores feitos apenas nesses arquivos **não devem ser atribuídos à ficha atual**.
+- `criacao-mago.html` e `mage-creation-v2.js` também representam um fluxo antigo separado; não são a referência principal para a auditoria da rota integrada atual.
+- O modelo ativo consulta e grava dados SRD no Supabase. A auditoria inclui o JavaScript da ficha e as funções SQL chamadas por ele.
 
-### Arquivos identificados na main
-- `mage-creation-v2.js` — criação guiada do Mago. SHA: `c4d4247fa88e581286b3dc36b3e14e4198595d62`.
-- `criacao-mago.html` — página de criação que carrega `mage-creation-v2.js`. SHA: `3b71737bea76a946ff59fdc2b4b5901a0bb5cdea`.
-- `archive/legacy-pages/ficha-original.html` — modelo original de ficha que carrega o motor de edição do Mago. SHA: `2007564e2866c76f862be047625a61912c1aff64`.
-- `mage-sheet-app.js` — integração de edição/cálculos/salvamento da ficha do Mago. SHA: `f8f3ec9624bc408899aeaeb24ae654539c02a5cf`.
-- `mage-sheet-core.js` — coleta/hidratação de campos da ficha. SHA: `1d9f4b495a0b19392d2096071187a55fba92fce9`.
-- `character-creation-rules.js` — regras compartilhadas de compra de atributos, modificadores, tamanho, perícias e magias iniciais. SHA: `04661a8466357fd6c9deb9937d401b40dc9dec76`.
-- `race-rules.js` — modificadores raciais compartilhados. SHA: `61aa7ba12947126ed7ca14cf9ce14c301162046b`.
-- `tests/character-creation-rules.test.js` — testes compartilhados. SHA: `481436e02d085799d81806c8132c49016a68a223`.
-- `tests/crossbow-proficiency.test.js` — teste de proficiência com bestas. SHA: `d2c16225dcddf1d647914eea14247c376b5474cb`.
+## Arquivos/objetos consultados
+- `ficha.html` — motor ativo de criação, cálculos, perícias, magias, equipamento e carregamento da ficha. SHA: `2c34ca23133752cdf0dcb61f37c1912617f3951a`.
+- `race-rules.js` — bônus raciais condicionais e de perícia. SHA: `61aa7ba12947126ed7ca14cf9ce14c301162046b`.
+- `character-creation-rules.js` — funções auxiliares compartilhadas e testes. SHA anterior: `04661a8466357fd6c9deb9937d401b40dc9dec76`.
+- `tests/character-creation-rules.test.js` — testes das regras compartilhadas. SHA anterior: `481436e02d085799d81806c8132c49016a68a223`.
+- `tests/crossbow-proficiency.test.js` — teste de proficiência com bestas. SHA anterior: `d2c16225dcddf1d647914eea14247c376b5474cb`.
+- Banco: projeto Supabase `grrgwxcagvvafdmzsmro`; tabelas `srd_classes`, `srd_class_level_features`, `srd_skills`, `srd_races`, `srd_character_sheets`, `srd_character_equipment`, `srd_equipment`.
+- Funções SQL lidas: `finalizar_criacao_personagem_srd`, `criar_personagem_srd_completo`, `salvar_talentos_bonus_classe_inicial_srd`, `salvar_grimorio_srd`, `salvar_anotacoes_equipamento_srd`, `srd_calcular_ca_personagem_srd`, `srd35_deslocamento_personagem`.
 
-## Achados confirmados até aqui
+## Mago — estado da auditoria
 
-### 1. Cálculos básicos do Mago — parcialmente conferidos
-Em `mage-sheet-app.js`, função `applyCalculatedFields`:
-- Modificador de atributo usa `Math.floor((valor - 10) / 2)`, compatível com D&D 3.5.
-- PV de Mago nível 1 usa máximo do d4 + modificador de Constituição, com mínimo de 1 PV.
-- Resistências de Mago nível 1 usam Fortitude +0, Reflexos +0 e Vontade +2, somando Constituição/Destreza/Sabedoria, respectivamente.
-- Iniciativa soma modificador de Destreza e bônus adicionais.
-- Agarrar soma BBA, Força, modificador de tamanho e outros bônus.
-- CA comum, toque e desprevenido são calculadas separadamente.
+### Dados de classe conferidos
+Registro `srd_classes.id='mago'`:
+- Dado de Vida d4: correto.
+- 2 pontos de perícia por nível: correto.
+- Progressão de BBA ruim: correta.
+- Proficiências registradas: clava, adaga, besta leve, besta pesada e bordão; nenhuma armadura ou escudo: correto.
+- Característica de nível 1: Invocar Familiar e Escrever Pergaminho. A função SQL `salvar_talentos_bonus_classe_inicial_srd` adiciona Escrever Pergaminho automaticamente à ficha, com origem `class_feature`: correto.
 
-### 2. Defeito confirmado — limite máximo de Destreza da armadura não aplicado
-Em `mage-sheet-app.js`, função `applyCalculatedFields`, a fórmula atual da CA comum soma diretamente `dexMod`:
-`10 + armor + shield + dexMod + sizeMod + natural + deflection + other`.
-Não foi encontrado, nessa rotina, limite de Destreza máxima da armadura. O próprio texto de ajuda da ficha afirma que a Destreza respeita o limite da armadura, mas a fórmula observada não o limita.
-**Evidência adicional:** o modelo `archive/legacy-pages/ficha-original.html` possui, na seção de proteção, um campo `Des Max` junto dos dados da armadura. A rotina de cálculo não lê esse campo nem o aplica à Destreza somada na CA. Assim, não é apenas ausência de um campo de entrada: a informação já existe no modelo, mas não está conectada ao cálculo.
-**Impacto:** ao usar armadura com limite máximo de Destreza inferior ao modificador do personagem, a CA pode ficar maior que o valor permitido pelas regras. A CA de toque e desprevenido também precisa ser revisada em conjunto para garantir que usem os componentes corretos.
-**Status:** defeito confirmado na rotina de cálculo; ainda não corrigido. A seção de proteção também contém um campo de falha arcana, mas a rotina o deixa como `—` e declara explicitamente que o cálculo ainda não está conectado. Registrar como cobertura pendente; confirmar se deve ser automatizado a partir dos dados de armadura sem introduzir um fluxo de equipamento equipado que o usuário não solicitou.
+### Defeito confirmado — perícia de classe ausente
+A lista `srd_classes.pericias_classe` do Mago contém Concentração, Ofício, Conhecimento (qualquer), Profissão e Identificar Magia, mas **não contém Decifrar Escrita**.
+- `Decifrar Escrita` existe no catálogo `srd_skills`, é baseada em INT e é somente treinada.
+- O SRD 3.5 inclui Decipher Script entre as perícias de classe do Wizard.
+- **Impacto:** a ficha trata Decifrar Escrita como perícia fora de classe: cobra 2 pontos por graduação e aplica o limite de graduações de perícia cruzada, quando deveria custar 1 ponto e usar o limite de perícia de classe.
+- Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm
+- **Status:** defeito confirmado nos dados da classe; ainda não corrigido.
 
-### 3. Lacunas adicionais confirmadas — ataques e carga
-- A seção `Ataques` do modelo possui campos de arma, bônus, dano, crítico, alcance e tipo. Na rotina de recálculo do Mago, os blocos de ataque recebem apenas notas/avisos raciais; não há recálculo do bônus de ataque ou do dano quando FOR/DES mudam. A ajuda contextual, porém, afirma que esses valores são calculados. **Classificação:** integração incompleta entre atributos e ataques; confirmar a extensão esperada para armas manuais antes de propor qualquer alteração.
-- O peso total dos itens é somado automaticamente em `updateEquipmentWeight`, mas não encontrei cálculo das faixas de carga leve/média/pesada a partir de Força e tamanho, nem atualização do deslocamento por sobrecarga. A ficha tem os campos dessas faixas, e a regra compartilhada fornece apenas multiplicadores por tamanho. **Classificação:** cálculo de carga ainda não conectado; verificar se o projeto espera que as faixas sejam preenchidas automaticamente ou permaneçam manuais.
+### Defeito confirmado — benefícios do familiar não refletem nos valores derivados
+A ficha apresenta as dez opções de familiar e seus benefícios, mas os cálculos de perícias, PV e resistências não consultam `identidade.familiar_id`.
+- Morcego: +3 Ouvir; Gato: +3 Mover-se em Silêncio; Falcão: +3 Observar sob luz intensa; Lagarto: +3 Escalar; Coruja: +3 Observar na penumbra; Rato: +2 Fortitude; Corvo: +3 Avaliação; Víbora pequena: +3 Blefar; Sapo: +3 PV; Doninha: +2 Reflexos.
+- O texto da própria ficha também descreve Prontidão (+2 Ouvir e Observar quando o familiar está a até 1,5 m), mas não há estado/controle para ativar esse bônus nem inclusão nos totais.
+- O SRD condiciona os benefícios especiais do familiar à distância de até 1 milha; Prontidão exige proximidade de 1,5 m.
+- **Impacto:** a ficha mostra o benefício escolhido, mas não o soma ao resultado correspondente. O jogador/Mestre precisa lembrar e aplicar manualmente.
+- Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm#familiars
+- **Status:** lacuna de aplicação de característica de classe confirmada; ainda não corrigida.
 
-### 4. Criação — atributos e perícias
-- O fluxo de criação do Mago inicializa os seis atributos em 10 (`DEFAULT_WIZARD_ATTRIBUTES`) e usa orçamento de 25 pontos; 10 em cada atributo consome 12 pontos segundo a tabela point-buy, portanto isso é uma distribuição inicial válida dentro do orçamento, não uma distribuição de custo zero.
-- Mudanças nos atributos passam por `recalculateCreationFromAttributes` e chamam `applyCalculatedFields`; há recálculo dos campos derivados.
-- Pontos de perícia são calculados por `max(1, perícias_por_nível + modificador de INT) × 4` no 1º nível, somando bônus racial aplicável.
-- Graduações máximas e custos de perícias de classe/cruzadas são tratados na interface de criação. Ainda falta testar mudanças de INT depois de alocar graduações e confirmar a atualização/validação do orçamento.
+### Lacuna condicional — especialização do Mago
+A escolha de escola e escolas proibidas está presente, e a validação impede escolas proibidas. Porém o SRD também concede +2 em testes de Identificar Magia para aprender magias da escola especializada. A rotina de perícias não aplica esse bônus condicional e o fluxo de aprender/copiar magia não o apresenta.
+- **Status:** bônus condicional não integrado; verificar se deve ser aplicado no teste de aprendizado ou explicitado como bônus manual.
 
-### 5. Defeito confirmado — quantidade inicial de magias no grimório
-O SRD 3.5 estabelece que o Mago começa com todos os truques de Mago (exceto escolas proibidas) e **três magias de 1º círculo**, recebendo uma magia adicional para cada ponto de bônus de Inteligência. A exigência de Inteligência 10 + círculo é uma regra separada para aprender/preparar/conjurar a magia; ela não elimina as três magias iniciais do grimório. Referência: https://www.d20srd.org/srd/classes/sorcererWizard.htm
+### Magias e grimório — o que está correto e o que falta
+- O SRD define a CD de resistência das magias do Mago como `10 + círculo da magia + modificador de INT`.
+- A ficha calcula progressão de círculos e bônus de espaços com base na Inteligência; a função SQL `salvar_grimorio_srd` valida requisito de atributo para preparar/conjurar e para magias aprendidas em avanço de nível.
+- O grimório inicial é tratado separadamente: todos os truques permitidos e três magias de 1º círculo, mais uma por ponto de bônus de INT. As magias iniciais podem constar no livro mesmo que o atributo ainda impeça prepará-las; a preparação continua sujeita a INT 10 + círculo.
+- A preparação do Mago não impõe limite diário nem consumo automático, conforme decisão expressa do usuário; a ficha permite remover manualmente uma ocorrência usada.
+- A seleção de novas magias em avanço de nível usa `catalogMax` para listar opções, enquanto a progressão efetivamente disponível e a Inteligência são verificadas no servidor. Assim, opções de círculo acima do permitido por INT podem aparecer na lista e só ser rejeitadas ao salvar. **Classificação:** validação visual tardia/UX, não gravação inválida no banco.
+- A fórmula da CD de resistência (10 + círculo + INT) não foi encontrada como valor calculado/exibido na ficha atual. **Status:** informação derivada não apresentada; verificar se o fluxo de rolagem externo já a calcula.
+- Inconsistência de teste: `character-creation-rules.js` tem `wizardInitialFirstLevelSpellCount` que retorna 0 para INT abaixo de 11, mas o fluxo ativo e a função SQL preservam as três magias iniciais no grimório e impedem apenas sua preparação/conjuração. O helper/teste precisa ser confrontado com a regra de grimório inicial do SRD; não tratar o retorno 0 como verdade sem resolver essa diferença.
 
-Há três implementações divergentes/incorretas:
-- `character-creation-rules.js`, `wizardInitialFirstLevelSpellCount`: retorna 0 quando INT < 11; o teste correspondente confirma essa regra incorreta.
-- `mage-creation-v2.js`, `requiredFirstLevelSpells`: também retorna 0 quando INT < 11, impedindo registrar as três magias iniciais no grimório.
-- `mage-sheet-app.js`, `expectedInitialSpellCount`: usa `Math.max(1, 3 + modificador INT)`; para INT 8, permite 2, quando a quantidade inicial deve continuar sendo 3.
+### Defeito confirmado — peso dos pertences não persiste
+A seção manual de equipamento oferece campo `peso_kg` e usa esse valor para atualizar o total/capacidade de carga. Porém a função SQL `salvar_anotacoes_equipamento_srd` reconstrói cada item salvando somente `nome`, `quantidade` e `detalhes`; não grava `peso_kg`.
+- **Impacto:** depois de salvar e recarregar a ficha, os pesos unitários são perdidos e o cálculo do peso total/carga deixa de refletir os itens.
+- **Status:** defeito de persistência confirmado; ainda não corrigido.
 
-Além disso, a rotina `spellEligibility` da ficha editável não verifica o requisito de INT 10 + círculo para preparar/conjurar. A preparação pode continuar sem limite diário/descanso, conforme a decisão do usuário, mas a exigência de atributo da regra-base deve ser respeitada ou claramente sinalizada.
-**Status:** defeito de regra confirmado na contagem inicial e lacuna confirmada na validação de Inteligência para preparação. Ainda não corrigido.
+### Lacuna de integração — carga manual não altera deslocamento
+- A tela manual grava itens em `srd_character_sheets.identidade.equipment_notes` e calcula a faixa de carga na própria ficha.
+- A função SQL `srd35_deslocamento_personagem` calcula deslocamento usando `srd_character_equipment` e `srd_equipment`, não as anotações manuais `equipment_notes`.
+- **Impacto:** o peso digitado no inventário manual atualiza a indicação de carga, mas não recalcula a redução de deslocamento por carga média/pesada.
+- **Status:** integração ausente confirmada; ainda não corrigida.
 
-### 6. Magias e escolhas de classe — verificação parcial
-- O catálogo filtra magias da lista de Mago e exclui escolas proibidas.
-- O maior círculo acessível usa `ceil(nível/2)`, limitado a 9; para níveis 1–20 essa expressão corresponde ao avanço de círculos do Mago.
-- A CD é apresentada como 10 + modificador de Inteligência + círculo.
-- O Mago recebe Escrever Pergaminho como talento bônus de classe no 1º nível.
-- A contagem de magias iniciais de 1º círculo usa 3 + modificador positivo de INT; ainda falta confrontar seleção, duplicidade, truques e validação final com os registros do banco.
-- Não presumir que preparação/limites diários devam ser automatizados: respeitar as decisões de produto já registradas pelo usuário para a ficha durante a campanha.
+### CA, armadura e perícias — fórmula versus integração
+- Correção de um apontamento anterior: o código legado `mage-sheet-app.js` ignorava o limite máximo de Destreza da armadura, mas **não é a rotina ativa da ficha D&D 3.5**.
+- Na ficha ativa, `srd_calcular_ca_personagem_srd` aplica `MIN(modificador de DES, limite máximo de DES da armadura)`, soma armadura, escudo, tamanho e efeitos, e trata perda de Destreza por condições. A fórmula SQL de CA normal está correta quanto ao limite máximo de Destreza.
+- Porém essa função lê apenas itens em `srd_character_equipment` com `equipado=true`. A seção manual `protection` salva texto/quantidade/peso em `equipment_notes` e declara que não aplica efeitos de equipamento automaticamente. Portanto, os registros manuais de proteção não alteram a CA efetiva.
+- A ficha atual apresenta apenas a CA normal; não apresenta CA de toque nem valor de CA desprevenido, e a função chamada pela tela usa apenas contexto `normal`. A função SQL também não oferece contexto de toque.
+- `dnd35RenderSkills` sinaliza quais perícias sofrem penalidade de armadura, mas o total calculado soma graduações, atributo, bônus de classe, bônus racial e tamanho; não subtrai penalidade de armadura.
+- **Status:** fórmula normal de CA conferida; integração do inventário manual com CA/penalidade de armadura e cobertura de CA de toque/desprevenido ainda pendentes. Não confundir com erro na fórmula de CA normal.
+
+### Cálculos e dados que passaram na primeira conferência
+- Compra de atributos usa tabela padrão de 25 pontos (8=0, 9=1, 10=2, 11=3, 12=4, 13=5, 14=6, 15=8, 16=10, 17=13, 18=16).
+- Ajustes raciais e efeitos cumulativos de idade são aplicados aos atributos finais. Os modificadores cumulativos de idade (meia-idade -1/+1, velho -3/+2, venerável -6/+3) correspondem à acumulação das etapas descritas no SRD.
+- Mago: PV inicial usa d4 máximo + modificador de CON, mínimo 1.
+- Mago: BBA ruim resulta em +0 no 1º nível; Fortitude e Reflexos são progressões ruins e Vontade é boa.
+- Perícias: pontos iniciais usam (2 + modificador de INT), mínimo 1, multiplicado por 4; humano recebe +4 no 1º nível. Perícia de classe custa 1 ponto, cruzada custa 2; limite de graduações é nível+3 ou metade disso. Bônus de classe +3 é aplicado quando há ao menos 1 graduação.
+- Bônus raciais de perícia do Elfo (+2 Ouvir, Procurar, Observar) são aplicados por `DND35RaceRules`.
+- A raça Elfo está cadastrada como Médio, deslocamento 9 m, +2 DES/-2 CON, imunidade a sono mágico, +2 contra encantamentos, visão na penumbra, proficiências raciais e idiomas SRD: Comum/Élfico automáticos e Dracônico/Gnoll/Gnômico/Goblin/Orc/Silvestre adicionais.
 
 ## Testes e alertas herdados
 - Última execução CI consultada: 85 testes aprovados e 2 falhos (87 no total).
-- Os dois testes falhos são de proficiência com bestas e reportam ausência da função `featParameterKey` nos scripts de classe que o teste tenta extrair. Isso demonstra falha da validação automatizada/teste de integração, mas não prova isoladamente que a regra de proficiência esteja errada na aplicação.
-- Verificar o comportamento real da proficiência e a origem comum/compartilhada da função antes de classificar como defeito de regra.
+- Os dois testes falhos são de proficiência com bestas e reportam ausência de `featParameterKey` nos scripts de classe que o teste tenta extrair. Isso demonstra falha da validação automatizada/teste de integração, mas não prova isoladamente que a regra de proficiência esteja errada na aplicação.
+- O dado de classe do Mago contém as proficiências de besta leve e pesada; os testes falhos devem ser reavaliados contra o motor ativo e não tratados automaticamente como falha da regra.
 
 ## Próximas verificações — Mago
-1. Ler a estrutura exata da seção Armadura (CA) e confirmar como bônus/armaduras são informados; testar limite máximo de Destreza, CA de toque, desprevenido, esquiva e bônus condicionais.
-2. Conferir atributos e efeitos em todos os campos: FOR, DES, CON, INT, SAB e CAR; recálculo ao alterar valores e atributos temporários.
-3. Conferir ataques, BBA, agarrar, resistências, iniciativa, PV, perícias, capacidade de carga, deslocamento e penalidades de armadura.
-4. Conferir talentos, pré-requisitos, talento bônus, familiar e características de Mago.
-5. Conferir grimório, círculos, CD, componentes e campos manuais; validar sem impor limites narrativos que o usuário decidiu deixar livres.
-6. Conferir salvamento, recarregamento e edição de ficha existente; verificar se campos calculados e manuais são preservados corretamente.
-7. Executar/estender testes focados e registrar o resultado.
+1. Confirmar o efeito da raça em todos os cálculos condicionais (salvamentos contra encantamento, imunidade a sono, sentidos e portas secretas).
+2. Conferir CDs de magia, requisitos de atributo, progressão de círculos, bônus de espaços, escolas proibidas e bônus de especialização; revisar seleção de magias inválidas que só são rejeitadas ao salvar.
+3. Verificar o familiar e seus benefícios no motor ativo, inclusive proximidade, Prontidão e aplicação dos bônus.
+4. Conferir ataques, BBA, dano, iniciativa, agarrar, PV, deslocamento, carga e penalidades de armadura.
+5. Conferir talentos, pré-requisitos e Scribe Scroll no registro da ficha.
+6. Conferir CA normal, toque e desprevenido, além da conexão entre proteção manual e CA.
+7. Testar salvamento, recarregamento e edição de ficha existente, especialmente pesos de pertences, perícias e grimório.
+8. Executar/estender testes focados e registrar o resultado.
 
 ## Estado
 - Auditoria geral: em andamento.
 - Classe atual: **Mago**.
-- Área atual: cálculos derivados, com primeiro defeito confirmado na CA (limite máximo de Destreza da armadura).
-- Nenhuma alteração foi feita nos modelos, motor ou banco de dados nesta auditoria.
+- Fonte ativa: `ficha.html` + funções SQL D&D 3.5.
+- Defeitos confirmados: perícia de classe Decifrar Escrita ausente; benefícios do familiar não aplicados; peso unitário do inventário manual não persistido; peso manual não afeta deslocamento.
+- Lacunas a fechar: bônus de especialização, CD de magia, CA de toque/desprevenido, conexão de proteção manual com CA/penalidade de armadura.
+- Nenhuma alteração foi feita nos modelos, motor ou banco de dados nesta auditoria; somente este registro foi atualizado.
