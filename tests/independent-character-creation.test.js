@@ -20,7 +20,7 @@ test('cada classe D&D 3.5 inicia sua página própria com raça e classe escolhi
     monk: 'criacao-monge.html'
   };
   for (const [classKey, page] of Object.entries(routes)) {
-    assert.match(lobby, new RegExp(classKey + ":'" + page.replaceAll('.', '\\\\.') + "'"));
+    assert.ok(lobby.includes(classKey + ":'" + page + "'"));
   }
   assert.match(lobby, /destino\.searchParams\.set\('raca', String\(racaSelecionadaGrimorio\.id\)\)/);
   assert.match(lobby, /destino\.searchParams\.set\('classe', String\(classeSelecionadaGrimorio\.id\)\)/);
