@@ -327,6 +327,7 @@ function wizardFichaIdentity(features,conditions){
   familiar_id:familiar,
   familiar_proximo:state.withinMile!==false,
   familiar_alertness:!!state.withinArmReach,
+  familiar_pv_aplicado:familiar==='toad'&&state.withinMile!==false,
   familiar_vision_condition:familiar==='hawk'&&lighting==='bright'?'bright':(familiar==='owl'&&lighting==='shadows'?'dim':'')
  };
 }
@@ -653,7 +654,7 @@ function renderWizardLanguages(){
   slot.append(label,select,confirm);slots.append(slot);
  }
  root.append(slots);
- const status=document.createElement('p');status.className='wizard-language-status';status.textContent=selectedBonusLanguages.length===rules.count?'Todos os idiomas adicionais foram confirmados.':(rules.count-selectedBonusLanguages.length)+' escolha(s) de idioma restante(s).';root.append(status);
+ const status=document.createElement('p');status.className='wizard-language-status';status.textContent=selectedBonusLanguages.length>rules.count?'Remova '+(selectedBonusLanguages.length-rules.count)+' idioma(s) excedente(s).':(selectedBonusLanguages.length===rules.count?'Todos os idiomas adicionais foram confirmados.':(rules.count-selectedBonusLanguages.length)+' escolha(s) de idioma restante(s).');root.append(status);
  if(!languageCatalog.length){const warning=document.createElement('p');warning.className='wizard-language-warning';warning.textContent='O catálogo oficial de idiomas não foi carregado. Não é possível concluir a seleção com segurança.';root.append(warning);}
 }
 
