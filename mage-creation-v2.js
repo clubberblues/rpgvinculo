@@ -449,7 +449,7 @@ function specialAbilityRequirementMissing(key){
 }
 function featParameterTypeErrors(req,parameter,abilities){
  const errors=[];if(!parameter)return errors;const key=featParameterKey(parameter),type=req&&req.parameter_type;
- const schools=['abjuracao','adivinhacao','conjuracao','encantamento','evocacao','ilusao','necromancia','transmutacao'];
+ const schools=['abjuration','conjuration','divination','enchantment','evocation','illusion','necromancy','transmutation'];
  const martial=['machado de arremesso','martelo leve','machadinha','kukri','picareta leve','porrete','espada curta','machado de batalha','mangual','espada longa','picareta pesada','rapieira','cimitarra','tridente','martelo de guerra','falchion','glaive','machado grande','clava grande','mangual pesado','espadao','guisarme','alabarda','lance','ranseur','gadanho','arco longo','arco longo composto','arco curto','arco curto composto'];
  if(type==='spell_school'&&!schools.includes(key))errors.push('Escolha uma das oito escolas de magia.');
  if(type==='skill'&&!visibleSkillCatalog().some(skill=>normalizeSkillName(skill.nome)===normalizeSkillName(parameter)))errors.push('Escolha uma perícia existente no catálogo.');
@@ -458,6 +458,18 @@ function featParameterTypeErrors(req,parameter,abilities){
  if(type==='weapon_exotic'&&!rules.isExoticWeapon(parameter))errors.push('Escolha uma arma exótica válida do D&D 3.5.');
 
 
+ return errors;
+}
+function featParameterPrerequisiteErrors(req,parameter,selections){
+ const errors=[],chosen=Array.isArray(selections)?selections:[];
+ if(req&&req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,required])=>{
+  const valid=chosen.some(item=>item&&item.id===id&&featParameterKey(item.parameter||item.parametro)===featParameterKey(required));
+  if(!valid)errors.push('O talento pré-requisito '+id+' precisa da opção '+required+'.');
+ });
+ if(req&&Array.isArray(req.feat_parameter_matches))req.feat_parameter_matches.forEach(id=>{
+  const valid=chosen.some(item=>item&&item.id===id&&featParameterKey(item.parameter||item.parametro)===featParameterKey(parameter));
+  if(!valid)errors.push('Este talento exige a mesma escola ou escolha do talento pré-requisito '+id+'.');
+ });
  return errors;
 }
 function featEligibility(feat,parameterValue){
@@ -471,6 +483,7 @@ function featEligibility(feat,parameterValue){
  if(req.class_key_required&&req.class_key_required!==klass.class_key)reasons.push('Classe exigida: '+req.class_key_required);
  if(Number(req.class_level_min||0)>1)reasons.push('Nível de classe '+req.class_level_min);
  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{if(!featSelections.some(item=>item.id===id)&&!(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===id))){const dependency=featCatalog.find(item=>item.id===id);reasons.push(dependency?dependency.nome_pt:'outro talento obrigatório');}});
+ featParameterPrerequisiteErrors(req,parameter,featSelections).forEach(reason=>reasons.push(reason));
  if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
  if(req.special_ability_required){const missingAbility=specialAbilityRequirementMissing(req.special_ability_required);if(missingAbility)reasons.push(missingAbility);}
  
