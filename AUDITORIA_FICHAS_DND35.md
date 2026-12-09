@@ -338,3 +338,13 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - Commit de restauração da rota: `bcb68a0a181bbbfce3ae27dad51f9180061d4c91`. Ajustes de testes seguiram em commits posteriores.
 - Validação estática concluída com sucesso no commit `ef57dda8035ad8675683772e0d0e16f5352a628d`. A publicação do GitHub Pages ainda estava em andamento no momento deste registro.
 - Não foi realizada validação visual/manual. O usuário fará a conferência das telas; não declarar o visual aprovado até essa validação.
+
+
+## Fichas independentes por jogador — 2026-12-08
+
+- Causa identificada: os 11 fluxos individuais usavam a mesma chave de rascunho para uma combinação de usuário + raça + classe (vinculo:dnd35:creation:v3). O rascunho guardava também createdCharacterId e characterSaved; ao iniciar outra ficha da mesma raça/classe, o navegador recuperava o ID do personagem anterior.
+- Correção: cada abertura de criação no Lobby agora gera um identificador exclusivo (draft) e o inclui na URL. Os 11 scripts incorporam esse identificador à chave local de rascunho, isolando atributos, escolhas, retrato, estado de salvamento e ID do personagem entre tentativas.
+- A versão dos scripts nas 11 páginas individuais foi atualizada para evitar que o navegador reutilize arquivos antigos em cache.
+- Inspeção do banco: characters.id é a chave primária; não há restrição única por usuário + campanha, raça ou classe na tabela characters. As fichas D&D 3.5 e os dados associados referenciam o personagem por character_id. Portanto, não foi necessária alteração de esquema para permitir vários personagens; a falha estava na reutilização do rascunho no navegador.
+- Foi criado tests/independent-character-drafts.test.js para validar a geração de identificador novo, a separação das chaves de rascunho nas 11 classes e a atualização dos recursos carregados.
+- A independência foi corrigida no código de main; a confirmação automatizada depende da execução do CI e a confirmação visual/prática depende de criar duas fichas da mesma raça e classe e verificar que ambas aparecem separadamente na estante. Não declarar teste manual concluído antes dessa conferência.
