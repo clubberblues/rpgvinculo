@@ -1,5 +1,7 @@
 # Reestruturação da criação e consulta de fichas — D&D 3.5
 
+> **Padrão visual oficial:** seguir `docs/FICHA_VISUAL_OFICIAL.md` para criação, revisão, consulta e edição. Os modelos individuais das classes permanecem distintos; o padrão compartilhado define identidade visual e critérios de qualidade, não um formulário genérico.
+
 > **Especificação de produto, não status de implementação.** O escopo geral descreve a direção pretendida para as classes básicas; a implementação atual está focada no Mago e seu estado está registrado em `MAGE_SHEET_REBUILD_STATUS.md`. Não presumir que as 11 classes estejam implementadas.
 
 ## Decisão de produto
