@@ -61,9 +61,11 @@ test('parâmetros de talentos da identidade são recuperados quando sheet.talent
     }
   };
   const result = sandbox.saved(state);
-  assert.equal(result.length, 1);
+  assert.equal(result.length, 2);
   assert.equal(result[0].id, 'srd35_feat_spell_focus');
   assert.equal(result[0].parametro, 'Ilusão');
+  assert.equal(result[1].id, 'srd35_feat_scribe_scroll');
+  assert.equal(result[1].origem, 'class_feature');
 });
 
 test('Foco em Magia acrescenta +1 à CD somente na escola escolhida', () => {
