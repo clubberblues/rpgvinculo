@@ -360,9 +360,9 @@ function uniqueSpellCatalog(list){
  return [...map.values()].sort((a,b)=>(Number(a.circulo)||0)-(Number(b.circulo)||0)||String(a.nome_pt||'').localeCompare(String(b.nome_pt||''),'pt-BR'));
 }
 function availableWizardSpells(){spellCatalog=uniqueSpellCatalog(spellCatalog);
- const prohibited=new Set(wizardFeatures.prohibited||[]);
+ const intelligence=Number(result().abilities.INT.final||0),prohibited=new Set(wizardFeatures.prohibited||[]);
  return spellCatalog.filter(spell=>{
-  const circle=Number(spell.circulo);if(!Number.isInteger(circle)||circle<0||circle>1)return false;
+  const circle=Number(spell.circulo);if(!Number.isInteger(circle)||circle<0||circle>1||intelligence<10+circle)return false;
   const school=spellSchoolId(spell);
   return school==='universal'||(school!==null&&!prohibited.has(school));
  });
