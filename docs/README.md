@@ -88,3 +88,8 @@ Snapshots e inventários são registros de auditoria datados; não os trate como
 ## Documentos na raiz
 
 A raiz também contém documentos de arquitetura, escopo e planos datados. Consulte [Carta do projeto](../PROJECT_CHARTER.md), [Arquitetura do motor de regras D&D 3.5](../DND35_RULE_ENGINE_ARCHITECTURE.md), [Plano de auditoria da mesa](../PLANO_AUDITORIA_MESA_2026-11-02.md) e [Plano mestre da mesa](../PLANO_MESTRE_MESA.md). Arquivos SQL na raiz incluem scripts e migrations de épocas distintas; não execute um arquivo isoladamente sem verificar seu propósito, dependências e se já foi aplicado.
+
+
+## Padrões oficiais da ficha
+
+- [Modelo visual oficial da ficha](FICHA_VISUAL_OFICIAL.md) — identidade carvão/grafite/bronze, tipografia, composição, interação e critérios de aceite.
