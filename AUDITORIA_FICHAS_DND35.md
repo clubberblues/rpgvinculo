@@ -525,3 +525,15 @@ No commit `1f36fa9b717952d527b59ce47d202ede9ddfb542`:
 2. Repetir com um Mago de outra raça e com outro Mago da mesma raça/classe para confirmar independência.
 3. Conferir manualmente magias cujo registro técnico herda campos de outra magia; não preencher valores ausentes sem fonte.
 4. Confirmar os valores persistidos de familiar, idioma, talentos com parâmetros, especialização e escolas proibidas.
+
+
+### Atualização de publicação — 2026-12-09
+Após o checkpoint acima:
+- `Static validation`: sucesso, 136 testes aprovados, 0 reprovados.
+- `Validate application JavaScript`: sucesso.
+- `Public pages smoke test`: sucesso.
+- GitHub Pages: publicação do commit `1f36fa9b717952d527b59ce47d202ede9ddfb542` concluída com sucesso.
+- O commit `80a4e4028f370ec67a751bf75e164c1e953b1068` acrescentou apenas este checkpoint de auditoria; sua publicação estava na fila.
+- Build Android não é necessário para o teste do fluxo web e continuava em execução.
+
+**Atenção:** a publicação bem-sucedida confirma que os arquivos foram disponibilizados no Pages; não equivale a teste manual de criação/salvamento/reabertura de personagem. O Mago permanece aguardando validação funcional no navegador.
