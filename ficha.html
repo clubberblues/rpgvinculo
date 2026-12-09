@@ -2655,7 +2655,52 @@ function dnd35TranslateCatalogText(value){
     return rules[n]||'Use esta perícia quando a ação exigir treinamento ou conhecimento específico. O Mestre define a dificuldade (CD) conforme a situação, o tempo disponível e as condições do ambiente.';
   }
   
-  function dnd35RenderSkills(state, attrs, creating, classMap) {
+  function dnd35SkillSynergyInfo(ranks,targetId){
+ var rules=[
+  {source:'blefe',target:'diplomacia',label:'Blefe'},
+  {source:'blefe',target:'disfarce',label:'Blefe',condition:'quando age em personagem e sabe que está sendo observado'},
+  {source:'blefe',target:'intimidacao',label:'Blefe'},
+  {source:'blefe',target:'prestidigitacao',label:'Blefe'},
+  {source:'decifrar_escrita',target:'usar_instrumento_magico',label:'Decifrar Escrita',condition:'ao usar pergaminhos'},
+  {source:'fuga',target:'srd35_skill_use_rope',label:'Arte da Fuga',condition:'em testes para amarrar alguém'},
+  {source:'adestrar_animais',target:'cavalgar',label:'Adestrar Animais'},
+  {source:'saltar',target:'acrobacia',label:'Saltar'},
+  {source:'conhecimento_arcano',target:'srd35_skill_spellcraft',label:'Conhecimento (Arcano)'},
+  {source:'conhecimento_arquitetura',target:'procurar',label:'Conhecimento (Arquitetura)',condition:'para encontrar portas secretas ou compartimentos ocultos'},
+  {source:'conhecimento_masmorras',target:'sobrevivencia',label:'Conhecimento (Masmorras)',condition:'em ambientes subterrâneos'},
+  {source:'conhecimento_geografia',target:'sobrevivencia',label:'Conhecimento (Geografia)',condition:'para evitar se perder ou evitar perigos naturais'},
+  {source:'conhecimento_local',target:'srd35_skill_gather_information',label:'Conhecimento (Local)'},
+  {source:'conhecimento_natureza',target:'sobrevivencia',label:'Conhecimento (Natureza)',condition:'em ambientes naturais acima do solo'},
+  {source:'conhecimento_nobreza',target:'diplomacia',label:'Conhecimento (Nobreza)'},
+  {source:'conhecimento_planos',target:'sobrevivencia',label:'Conhecimento (Planos)',condition:'em outros planos'},
+  {source:'procurar',target:'sobrevivencia',label:'Procurar',condition:'ao encontrar ou seguir rastros'},
+  {source:'sentir_motivacao',target:'diplomacia',label:'Sentir Motivação'},
+  {source:'srd35_skill_spellcraft',target:'usar_instrumento_magico',label:'Identificar Magia',condition:'ao usar pergaminhos'},
+  {source:'sobrevivencia',target:'conhecimento_natureza',label:'Sobrevivência'},
+  {source:'acrobacia',target:'srd35_skill_balance',label:'Acrobacia'},
+  {source:'acrobacia',target:'saltar',label:'Acrobacia'},
+  {source:'srd35_skill_use_rope',target:'escalar',label:'Usar Cordas',condition:'ao escalar cordas'},
+  {source:'srd35_skill_use_rope',target:'fuga',label:'Usar Cordas',condition:'ao escapar de amarras de corda'},
+  {source:'usar_instrumento_magico',target:'srd35_skill_spellcraft',label:'Usar Instrumento Mágico',condition:'ao decifrar pergaminhos'}
+ ];
+ var active=rules.filter(function(rule){return rule.target===String(targetId)&&Number(ranks&&ranks[rule.source]||0)>=5;});
+ var total=active.filter(function(rule){return !rule.condition;}).length*2;
+ var conditional=active.filter(function(rule){return !!rule.condition;}).map(function(rule){return rule.label+' +2 '+rule.condition+'.';});
+ if(String(targetId)==='avaliacao'&&Object.keys(ranks||{}).some(function(id){return (id==='oficio'||id.indexOf('srd35_skill_oficio_')===0)&&Number(ranks[id]||0)>=5;}))conditional.push('Ofício +2 em itens relacionados à especialização.');
+ return {total:total,conditional:conditional};
+}
+function dnd35WizardSpellcraftNote(state,skillId){
+ if(String(skillId)!=='srd35_skill_spellcraft')return '';
+ var classKey=dnd35SpellClassKey(state.classe&&state.classe.class_key)||dnd35SpellClassKey(state.classe&&state.classe.id)||dnd35SpellClassKey(state.classe&&state.classe.nome);
+ if(classKey!=='wizard')return '';
+ var identity=state.identidade||{},specialization=String(identity.wizard_specialization||'');
+ if(!specialization||specialization==='universalista')return '';
+ var notes=['Especialista em '+dnd35SpellSchoolNamePt(specialization)+': +2 em Identificar Magia ao lidar com magia ou efeito dessa escola.'];
+ var prohibited=Array.isArray(identity.wizard_prohibited_schools)?identity.wizard_prohibited_schools:[];
+ if(prohibited.length)notes.push('−5 ao lidar com magia ou efeito das escolas proibidas ('+prohibited.map(dnd35SpellSchoolNamePt).join(', ')+').');
+ return '<p class="dnd35-note">'+esc(notes.join(' '))+'</p>';
+}
+function dnd35RenderSkills(state, attrs, creating, classMap) {
     var ranks=dnd35Objeto(state.sheet.pericias),budget=dnd35PericiaBudget(state,attrs),spent=dnd35PericiaCostTotal(state,ranks,classMap),manualArmorCheckPenalty=(dnd35ManualEquipmentState(state).protection||[]).filter(function(x){return x.equipado;}).reduce(function(total,x){return total+Math.max(0,Number(x.penalidade_armadura)||0);},0);
     var level=Math.max(1,Number(state.sheet.nivel)||1),html=creating?'<p class="dnd35-note">Atuação e Conhecimento têm especialidades próprias. Ofício e Profissão também: cada atividade escolhida recebe graduações e consome seus próprios pontos.</p>':'';
     var sorted=state.skills.slice().sort(function(a,b){var ac=!!classMap[String(a.id)],bc=!!classMap[String(b.id)];return ac===bc?String(a.nome).localeCompare(String(b.nome),'pt-BR'):(ac?-1:1);});
@@ -2664,15 +2709,15 @@ function dnd35TranslateCatalogText(value){
       if(['srd35_skill_perform','srd35_skill_knowledge','oficio','profissao'].indexOf(id)>=0&&(creating||rank<=0))return;
       var isLanguage=String(skill.id)==='srd35_skill_speak_language',max=isLanguage?budget:(isClass?level+3:(level+3)/2),options='';
       if(creating){var step=isLanguage?1:(isClass?1:0.5);for(var v=0;v<=max+0.001;v+=step)options+='<option value="'+v+'"'+(Math.abs(v-rank)<0.001?' selected':'')+'>'+v+'</option>';}
-      var abilityMod=dnd35Modificador(attrs[ability]),classBonus=isClass&&rank>=1?3:0,racialBonus=window.DND35RaceRules?window.DND35RaceRules.skill(state.raca,skill.nome):0,familiarId=String(state.identidade&&state.identidade.familiar_id||''),familiarSkillBonus=state.identidade&&state.identidade.familiar_proximo===false?0:((({bat:{ouvir:3},cat:{'mover se em silencio':3},lizard:{escalar:3},raven:{avaliacao:3},snake_small_viper:{blefar:3}}[familiarId]||{})[dnd35Norm(skill.nome)]||0)+((state.identidade&&state.identidade.familiar_alertness&&['ouvir','observar'].indexOf(dnd35Norm(skill.nome))>=0)?2:0)+((familiarId==='hawk'&&state.identidade&&state.identidade.familiar_vision_condition==='bright'&&dnd35Norm(skill.nome)==='observar')?3:0)+((familiarId==='owl'&&state.identidade&&state.identidade.familiar_vision_condition==='dim'&&dnd35Norm(skill.nome)==='observar')?3:0)),specializationBonus=0,sizeName=String(state.raca&&state.raca.tamanho||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),skillName=String(skill.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),sizeBonus=/^pequeno$|^small$/.test(sizeName)&&skillName==='esconder-se'?4:0,computed=rank+abilityMod+classBonus+racialBonus+sizeBonus+familiarSkillBonus+specializationBonus-(skill.penalidade_armadura?manualArmorCheckPenalty:0),labels=[],situationalNote=skillName==='esconder-se'&&window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='gnomo'?'<p class="dnd35-note">Gnomo: +4 adicional em Esconder-se somente em terrenos arborizados; aplique esse bônus quando a situação ocorrer.</p>':'';
+      var abilityMod=dnd35Modificador(attrs[ability]),classBonus=isClass&&rank>=1?3:0,racialBonus=window.DND35RaceRules?window.DND35RaceRules.skill(state.raca,skill.nome):0,familiarId=String(state.identidade&&state.identidade.familiar_id||''),familiarSkillBonus=state.identidade&&state.identidade.familiar_proximo===false?0:((({bat:{ouvir:3},cat:{'mover se em silencio':3},lizard:{escalar:3},raven:{avaliacao:3},snake_small_viper:{blefar:3}}[familiarId]||{})[dnd35Norm(skill.nome)]||0)+((state.identidade&&state.identidade.familiar_alertness&&['ouvir','observar'].indexOf(dnd35Norm(skill.nome))>=0)?2:0)+((familiarId==='hawk'&&state.identidade&&state.identidade.familiar_vision_condition==='bright'&&dnd35Norm(skill.nome)==='observar')?3:0)+((familiarId==='owl'&&state.identidade&&state.identidade.familiar_vision_condition==='dim'&&dnd35Norm(skill.nome)==='observar')?3:0)),specializationBonus=0,sizeName=String(state.raca&&state.raca.tamanho||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),skillName=String(skill.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),sizeBonus=/^pequeno$|^small$/.test(sizeName)&&skillName==='esconder-se'?4:0,synergyInfo=dnd35SkillSynergyInfo(ranks,id),computed=rank+abilityMod+classBonus+racialBonus+sizeBonus+familiarSkillBonus+specializationBonus+synergyInfo.total-(skill.penalidade_armadura?manualArmorCheckPenalty:0),labels=[],situationalNote=skillName==='esconder-se'&&window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='gnomo'?'<p class="dnd35-note">Gnomo: +4 adicional em Esconder-se somente em terrenos arborizados; aplique esse bônus quando a situação ocorrer.</p>':'';
       labels.push(isClass?'Perícia de classe':'Fora de classe');
       if(skill.treinada_apenas)labels.push('Somente treinada');
-      if(skill.penalidade_armadura)labels.push('Penalidade de armadura');
+      if(skill.penalidade_armadura)labels.push('Penalidade de armadura');if(synergyInfo.total)labels.push('Sinergia +'+synergyInfo.total);if(synergyInfo.conditional.length)situationalNote+='<p class="dnd35-note">Sinergia condicional: '+esc(synergyInfo.conditional.join(' '))+'</p>';situationalNote+=dnd35WizardSpellcraftNote(state,id);
       var trainedWarning=skill.treinada_apenas&&rank<1?'<div class="dnd35-warning">Esta perícia exige treinamento; sem graduações, não pode ser usada.</div>':'';
       html+='<details class="dnd35-skill"><summary class="dnd35-skill-summary"><span class="dnd35-skill-summary-name">'+esc(skill.nome)+'</span><strong class="dnd35-skill-total">'+(computed>=0?'+':'')+computed+'</strong><span class="dnd35-skill-chevron" aria-hidden="true">⌄</span></summary><div class="dnd35-skill-expanded"><div class="dnd35-skill-head"><span class="dnd35-badge">'+esc(labels.join(' · '))+'</span></div>'+
         '<p class="dnd35-skill-meta">Atributo-chave: '+esc(ability)+' · Limite: '+max+' graduações · Custo: '+((isClass||isLanguage)?'1':'2')+' ponto(s) por graduação'+(rank%1?' · passos de 0,5':'')+'</p>'+
         (creating?'<div class="dnd35-skill-control"><label for="skill-'+esc(id)+'">Graduações</label><select id="skill-'+esc(id)+'" data-skill="'+esc(id)+'">'+options+'</select></div>':'<p>Graduações: <b>'+rank+'</b></p>')+
-        (isLanguage?'<div class="dnd35-formula">Cada graduação nesta opção representa um idioma. Registre o nome do idioma na seção de idiomas.</div>':'<div class="dnd35-formula"><strong>Bônus total atual: '+(computed>=0?'+':'')+computed+'</strong><span>Graduações '+rank+' · '+esc(ability)+' '+(abilityMod>=0?'+':'')+abilityMod+(classBonus?' · classe +3':'')+(racialBonus?' · raça '+(racialBonus>0?'+':'')+racialBonus:'')+(sizeBonus?' · tamanho +'+sizeBonus:'')+(familiarSkillBonus?' · familiar +'+familiarSkillBonus:'')+(skill.penalidade_armadura&&manualArmorCheckPenalty?' · penalidade de armadura −'+manualArmorCheckPenalty:'')+'</span></div>')+
+        (isLanguage?'<div class="dnd35-formula">Cada graduação nesta opção representa um idioma. Registre o nome do idioma na seção de idiomas.</div>':'<div class="dnd35-formula"><strong>Bônus total atual: '+(computed>=0?'+':'')+computed+'</strong><span>Graduações '+rank+' · '+esc(ability)+' '+(abilityMod>=0?'+':'')+abilityMod+(classBonus?' · classe +3':'')+(racialBonus?' · raça '+(racialBonus>0?'+':'')+racialBonus:'')+(sizeBonus?' · tamanho +'+sizeBonus:'')+(familiarSkillBonus?' · familiar +'+familiarSkillBonus:'')+(synergyInfo.total?' · sinergia +'+synergyInfo.total:'')+(skill.penalidade_armadura&&manualArmorCheckPenalty?' · penalidade de armadura −'+manualArmorCheckPenalty:'')+'</span></div>')+
         situationalNote+trainedWarning+(skill.descricao?'<details class="dnd35-skill-rules"><summary>Regras e usos da perícia</summary><p>'+esc(dnd35SkillUsePt35(skill))+'</p>'+(skill.srd_source_url?'<a href="'+esc(skill.srd_source_url)+'" target="_blank" rel="noopener noreferrer">Fonte SRD ↗</a>':'')+'</details>':'')+'</div></details>';
     });
     var specs=dnd35Objeto(state.identidade).skill_specializations;
