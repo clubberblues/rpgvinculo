@@ -47,9 +47,10 @@ const functions = [
   'dnd35SpellSchoolKey',
   'dnd35SpellSchoolNamePt',
   'dnd35SavedFeatRecords',
+  'dnd35HasFeatParameter',
   'dnd35SpellDcBonuses'
 ].map(extractFunction).join('\n');
-vm.runInContext(functions + '\nglobalThis.saved = dnd35SavedFeatRecords; globalThis.bonuses = dnd35SpellDcBonuses;', sandbox);
+vm.runInContext(functions + '\nglobalThis.saved = dnd35SavedFeatRecords; globalThis.hasParameter = dnd35HasFeatParameter; globalThis.bonuses = dnd35SpellDcBonuses;', sandbox);
 
 test('parâmetros de talentos da identidade são recuperados quando sheet.talentos contém só IDs', () => {
   const state = {
@@ -112,4 +113,20 @@ test('escola Evocação em português corresponde ao identificador de escola do 
     identidade: { talentos_detalhados: [{ id: 'srd35_feat_spell_focus', parametro: 'Evocação' }] }
   };
   assert.equal(sandbox.bonuses(state, 'evocation').total, 1);
+});
+
+test('talentos repetíveis reconhecem qualquer seleção anterior com o mesmo parâmetro', () => {
+  const records = [
+    { id: 'srd35_feat_spell_focus', parametro: 'Ilusão' },
+    { id: 'srd35_feat_spell_focus', parametro: 'Evocação' }
+  ];
+  assert.equal(sandbox.hasParameter(records, 'srd35_feat_spell_focus', 'Evocação'), true);
+  assert.equal(sandbox.hasParameter(records, 'srd35_feat_spell_focus', 'Ilusão'), true);
+  assert.equal(sandbox.hasParameter(records, 'srd35_feat_spell_focus', 'Adivinhação'), false);
+});
+
+test('a ficha salva renderiza os talentos a partir dos detalhes preservados na identidade', () => {
+  assert.match(source, /dnd35SavedFeatRecords\(state\)\.filter/);
+  assert.match(source, /Escolha: '\+esc\(parameter\)/);
+  assert.match(source, /dnd35SpellDcBonuses\(state,schoolKey\)/);
 });
