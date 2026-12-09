@@ -449,3 +449,33 @@ Os campos técnicos não são uniformemente explícitos na fonte:
 **Interpretação importante:** não preencher campos ausentes com valores presumidos. O SRD omite os campos de teste de resistência e resistência à magia para magias cujo alvo é “Você”; também há magias que funcionam como outra magia e herdam suas características. As omissões por alvo pessoal são corretas. As entradas que herdam características de outra magia precisam de revisão para decidir se o verso deve exibir os valores herdados ou uma referência clara à magia-base. Exemplo confirmado na fonte: Proteção contra o Caos funciona como Proteção contra o Mal, com exceções descritas no texto.
 
 Nenhuma alteração foi feita no banco nesta conferência. A tradução dos nomes e descrições do Mago está completa; a revisão de metadados técnicos herdados permanece como pendência específica, sem automatizar efeitos de magia.
+
+
+## Correção transversal — parâmetros de talentos e CD de magias — 2026-12-09
+
+### Defeitos encontrados
+1. Os 11 fluxos individuais convertiam nomes de escolas para identificadores internos em inglês, mas comparavam esses identificadores com uma lista em português. O resultado era rejeitar escolhas válidas de Foco em Magia.
+2. O fluxo individual do Mago não verificava `feat_parameter_matches` nem `feat_parameters`; assim, Foco em Magia Maior poderia ser escolhido para uma escola diferente daquela coberta por Foco em Magia.
+3. A ficha salva recebia os IDs dos talentos no campo `sheet.talentos`, mas os parâmetros escolhidos estavam em `identidade.talentos_detalhados`. A visualização de talentos consultava apenas o primeiro campo e perdia o nome/descrição ou a escola escolhida.
+4. O cálculo de CD das magias do Mago não somava Foco em Magia, Foco em Magia Maior nem o +1 racial do Gnomo para magias de Ilusão.
+5. A validação de pré-requisitos na ficha podia olhar apenas a primeira ocorrência de um talento repetível, mesmo quando outra ocorrência possuía o parâmetro correto.
+
+### Correções aplicadas
+- Os identificadores das oito escolas foram padronizados na validação dos 11 scripts.
+- O Mago agora verifica parâmetros fixos e correspondência de escola para pré-requisitos encadeados.
+- A ficha salva combina `talentos_detalhados`, IDs gravados em `sheet.talentos` e talentos automáticos da classe. Isso preserva parâmetros e mantém talentos automáticos disponíveis para validação de pré-requisitos sem exibi-los como escolhas manuais.
+- A visualização de talentos salvos mostra o parâmetro escolhido, como “Escolha: Ilusão”.
+- Foco em Magia acrescenta +1 à CD na escola escolhida; Foco em Magia Maior acrescenta +1 adicional na mesma escola; Gnomo acrescenta +1 à CD de magias de Ilusão.
+- A comparação de pré-requisitos agora aceita qualquer seleção anterior correspondente, inclusive quando o talento foi escolhido mais de uma vez para escolas diferentes.
+- Corrigido o alias de Evocação para manter a correspondência entre o nome português e o identificador interno.
+
+### Testes
+- `tests/mage-feat-parameters.test.js`: oito escolas válidas, escola inválida e exigência de mesma escola para Foco em Magia Maior.
+- `tests/dnd35-spell-school-parameters.test.js`: validação das oito escolas nos 11 fluxos individuais.
+- `tests/ficha-spell-dc-bonuses.test.js`: parâmetros recuperados, Foco em Magia, Foco em Magia Maior, bônus racial do Gnomo e talentos repetíveis.
+- A validação estática do commit `06ec8c7748bd816af7c9d742219ae6d25d2a3065` concluiu com **120 testes aprovados e 0 reprovados**.
+
+### Estado atualizado do Mago
+- Correções de identidade, familiar, PV do Sapo, idiomas, divindade opcional, idade, parâmetros de talentos e CD de magias implementadas.
+- A publicação do GitHub Pages e os testes públicos/empacotamento ainda precisam concluir a execução atual.
+- O teste funcional de navegador e banco — criar Mago, salvar, voltar ao Lobby, reabrir e conferir todos os dados — continua pendente. Não marcar o Mago como certificado até esse teste.
