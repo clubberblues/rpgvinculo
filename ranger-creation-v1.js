@@ -195,7 +195,7 @@ function rangerExoticWeapon(parameter){
 function specialAbilityRequirementLabel(key){const labels={turn_or_rebuke_creatures:'Habilidade de expulsar ou repreender mortos-vivos (Clérigo; Paladino somente a partir do 4º nível)',wild_shape:'Forma Selvagem (Druida a partir do 5º nível)',familiar:'Familiar arcano, alinhamento compatível e nível de conjurador exigido'};return labels[String(key||'')]||String(key||'').replace(/_/g,' ');}
 function featParameterTypeErrors(req,parameter,abilities){
  const errors=[];if(!parameter)return errors;const key=featParameterKey(parameter),type=req&&req.parameter_type;
- const schools=['abjuracao','adivinhacao','conjuracao','encantamento','evocacao','ilusao','necromancia','transmutacao'];
+ const schools=['abjuration','conjuration','divination','enchantment','evocation','illusion','necromancy','transmutation'];
  const martial=['machado de arremesso','martelo leve','machadinha','kukri','picareta leve','porrete','espada curta','machado de batalha','mangual','espada longa','picareta pesada','rapieira','cimitarra','tridente','martelo de guerra','falchion','glaive','machado grande','clava grande','mangual pesado','espadão','guisarme','alabarda','lance','ranseur','gadanho','arco longo','arco longo composto','arco curto','arco curto composto'];
  if(type==='spell_school'&&!schools.includes(key))errors.push('Escolha uma das oito escolas de magia.');
  if(type==='skill'&&!visibleSkillCatalog().some(skill=>normalizeSkillName(skill.nome)===normalizeSkillName(parameter)))errors.push('Escolha uma perícia existente no catálogo.');
