@@ -378,8 +378,8 @@ function skillBreakdown(skill){
  const attribute=ability?ability.modifier:0;
  const racial=racialSkillBonus(skill);
  const sizeBonus=normalizeSkillName(skill.nome)==='esconder-se'?rules.sizeEffects(race.tamanho).hide:0;
- // These sources are shown separately; they remain zero until a verified
- // feat, synergy, equipment or situational rule is explicitly implemented.
+ // A ficha inicial é de 1º nível: o máximo é 4 graduações, abaixo do limiar de 5 para sinergia.
+ // A ficha salva calcula as sinergias quando o personagem alcançar esse limiar.
  const talents=alertnessSkillBonus(skill),synergy=0,equipment=0,other=familiarSkillBonus(skill);
  return {rank,attribute,racial,sizeBonus,talents,synergy,equipment,other,total:rank+attribute+racial+sizeBonus+talents+synergy+equipment+other};
 }
