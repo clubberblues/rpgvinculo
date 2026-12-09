@@ -427,3 +427,25 @@ A publicação do GitHub Pages desse commit ainda estava em execução na últim
 - Mago: integração de identidade, idiomas sequenciais, familiar opcional, PV do Sapo sem duplicação e divindade opcional corrigidos.
 - Mago ainda requer validação funcional de ponta a ponta: criar, salvar, reabrir e confirmar valores persistidos e bônus em condições diferentes.
 - As outras dez classes ainda precisam de revisão individual de suas escolhas, progressões, perícias, talentos, proficiências, recursos e cálculos; a correção transversal de idade não certifica o restante das regras.
+
+
+## Conferência do catálogo de magias e idiomas do Mago — banco de dados — 2026-12-09
+
+Consulta somente de leitura ao projeto Supabase de produção:
+- Magias oficiais verificadas com a classe Mago: 378.
+- Nome em português preenchido: 378/378.
+- Descrição em português preenchida: 378/378.
+- Todos os 378 registros possuem `dados_tecnicos.source_field_values`.
+- Idiomas oficiais cadastrados: 20, incluindo 1 idioma secreto; o seletor do Mago filtra `is_secret=true`.
+
+Os campos técnicos não são uniformemente explícitos na fonte:
+- Tempo de conjuração presente em 304/378 registros.
+- Teste de resistência presente em 286/378.
+- Resistência à magia presente em 278/378.
+- Alcance presente em 315/378.
+- Duração presente em 316/378.
+- Componentes presentes em 318/378.
+
+**Interpretação importante:** não preencher campos ausentes com valores presumidos. O SRD omite os campos de teste de resistência e resistência à magia para magias cujo alvo é “Você”; também há magias que funcionam como outra magia e herdam suas características. As omissões por alvo pessoal são corretas. As entradas que herdam características de outra magia precisam de revisão para decidir se o verso deve exibir os valores herdados ou uma referência clara à magia-base. Exemplo confirmado na fonte: Proteção contra o Caos funciona como Proteção contra o Mal, com exceções descritas no texto.
+
+Nenhuma alteração foi feita no banco nesta conferência. A tradução dos nomes e descrições do Mago está completa; a revisão de metadados técnicos herdados permanece como pendência específica, sem automatizar efeitos de magia.
