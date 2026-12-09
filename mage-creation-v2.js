@@ -221,7 +221,7 @@ async function saveFinalCharacter(){
   const knownSpells=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).map(spell=>spell.id).concat(selectedFirstLevelSpells());
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_automaticos_classe:automaticClassFeatRecords(),talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,proficiencias:{armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armaduras:[],escudos:[]},traje:equipment.outfit};
+  const identityData={...wizardFichaIdentity(wizardFeatures,familiarConditions),nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_automaticos_classe:automaticClassFeatRecords(),talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,proficiencias:{armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armaduras:[],escudos:[]},traje:equipment.outfit};
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:2,pacote:null,itens:[],ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,formula:'3d4 × 10',traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
@@ -315,6 +315,20 @@ function alertnessSkillBonus(skill){const name=normalizeSkillName(skill.nome);co
 function familiarSpecificBonusActive(){const id=wizardFeatures.familiar;if(!id||!familiarConditions.withinMile)return false;if(id==='hawk')return familiarConditions.lighting==='bright';if(id==='owl')return familiarConditions.lighting==='shadows';return true;}
 function familiarSaveBonus(kind){if(!familiarConditions.withinMile)return 0;return kind==='fortitude'&&wizardFeatures.familiar==='rat'?2:kind==='reflexos'&&wizardFeatures.familiar==='weasel'?2:0;}
 function familiarHitPointBonus(){return familiarConditions.withinMile&&wizardFeatures.familiar==='toad'?3:0;}
+function wizardFichaIdentity(features,conditions){
+ const selected=features&&features.specialization||'';
+ const familiar=features&&features.familiar||'';
+ const state=conditions||{};
+ const lighting=state.lighting||'normal';
+ return {
+  wizard_specialization:selected==='generalist'?'universalista':selected,
+  wizard_prohibited_schools:Array.isArray(features&&features.prohibited)?features.prohibited.slice():[],
+  familiar_id:familiar,
+  familiar_proximo:state.withinMile!==false,
+  familiar_alertness:!!state.withinArmReach,
+  familiar_vision_condition:familiar==='hawk'&&lighting==='bright'?'bright':(familiar==='owl'&&lighting==='shadows'?'dim':'')
+ };
+}
 function wizardSpecializationBenefits(){
  const id=wizardFeatures.specialization;
  return id&&id!=='generalist'?{school:wizardSchool(id),extraSlotsAtLevel1:Number(result().abilities.INT.final)>=11?1:0,spellLearningBonus:2}:{school:null,extraSlotsAtLevel1:0,spellLearningBonus:0};
