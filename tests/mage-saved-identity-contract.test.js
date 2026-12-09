@@ -48,6 +48,7 @@ test('familiar, proximidade e Prontidão são persistidos com os campos esperado
   assert.equal(result.familiar_id, 'toad');
   assert.equal(result.familiar_proximo, true);
   assert.equal(result.familiar_alertness, true);
+  assert.equal(result.familiar_pv_aplicado, true);
 });
 
 test('condições visuais de falcão e coruja usam os identificadores da ficha salva', () => {
@@ -61,4 +62,5 @@ test('ausência de familiar não cria benefícios nem escolhas de escola', () =>
   assert.equal(result.familiar_id, '');
   assert.equal(result.familiar_alertness, false);
   assert.equal(result.familiar_vision_condition, '');
+  assert.equal(result.familiar_pv_aplicado, false);
 });
