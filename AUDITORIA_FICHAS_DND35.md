@@ -479,3 +479,49 @@ Nenhuma alteração foi feita no banco nesta conferência. A tradução dos nome
 - Correções de identidade, familiar, PV do Sapo, idiomas, divindade opcional, idade, parâmetros de talentos e CD de magias implementadas.
 - A publicação do GitHub Pages e os testes públicos/empacotamento ainda precisam concluir a execução atual.
 - O teste funcional de navegador e banco — criar Mago, salvar, voltar ao Lobby, reabrir e conferir todos os dados — continua pendente. Não marcar o Mago como certificado até esse teste.
+
+
+## Regras adicionais — disponibilidade de magias e sinergias de perícia — 2026-12-09
+
+### Requisito de atributo para aprender magias
+A regra geral do D&D 3.5 exige atributo de conjuração igual a 10 + círculo da magia para aprender, preparar ou conjurar. A ficha salva já aplicava esse limite ao calcular espaços disponíveis para as classes conjuradoras. O fluxo individual do Mago, porém, ainda oferecia truques mesmo com Inteligência abaixo de 10.
+
+Correção:
+- `availableWizardSpells()` agora filtra cada magia por `INT >= 10 + círculo`.
+- INT 8: não aprende truques nem magias de 1º círculo.
+- INT 10: pode aprender truques, mas não magias de 1º círculo.
+- INT 11: pode aprender magias de 1º círculo e recebe as três escolhas iniciais.
+- INT 14: recebe cinco escolhas iniciais de 1º círculo.
+- Escolas proibidas continuam excluídas.
+
+Teste: `tests/mage-spell-ability-gates.test.js`.
+
+### Sinergias de perícia
+A ficha salva não somava sinergias de perícia depois de 5 graduações. Isso deixava incompletos os totais durante a evolução do personagem.
+
+Correção em `ficha.html`:
+- Sinergias universais de +2 são somadas ao total quando a perícia de origem tem 5 ou mais graduações.
+- Sinergias dependentes da situação são mostradas separadamente; não são somadas ao total sem saber o contexto da jogada.
+- A ficha identifica a origem do bônus aplicado.
+- Ofício mantém a condição de que o item avaliado seja relacionado à especialização.
+- Para o Mago especialista, a perícia Identificar Magia exibe +2 ao lidar com magia/efeito da escola especializada e −5 ao lidar com magia/efeito de escola proibida.
+- A criação de personagem é de 1º nível, cujo máximo de graduações é 4; portanto, não há sinergia de 5 graduações na criação inicial. A ficha salva passa a calcular quando o personagem atingir o requisito.
+
+Teste: `tests/dnd35-skill-synergy.test.js`.
+
+### Idiomas por raça
+A matriz de idiomas do Mago foi ampliada nos testes para cobrir as sete raças básicas: Anão, Elfo, Gnomo, Halfling, Humano, Meio-Elfo e Meio-Orc. A consulta ao catálogo confirmou os identificadores usados no banco e o filtro de idioma secreto. Teste: `tests/mage-language-rules.test.js`.
+
+### Validação automatizada atual
+No commit `1f36fa9b717952d527b59ce47d202ede9ddfb542`:
+- 136 testes aprovados.
+- 0 testes reprovados.
+- Validação de sintaxe JavaScript aprovada.
+- Teste público das páginas e publicação do GitHub Pages ainda em execução na última consulta.
+- APK Android ainda em execução; não é pré-requisito para validar o fluxo web.
+
+### Pendências reais para certificar o Mago
+1. Teste funcional no site: criar um Mago com raça e escola escolhidas, salvar, voltar ao Lobby, reabrir a ficha e conferir dados e cálculos.
+2. Repetir com um Mago de outra raça e com outro Mago da mesma raça/classe para confirmar independência.
+3. Conferir manualmente magias cujo registro técnico herda campos de outra magia; não preencher valores ausentes sem fonte.
+4. Confirmar os valores persistidos de familiar, idioma, talentos com parâmetros, especialização e escolas proibidas.
