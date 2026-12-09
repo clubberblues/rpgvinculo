@@ -394,3 +394,36 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 ### Estado atualizado
 - Mago: correções de integração e idiomas implementadas; validação estática aprovada; validação funcional de navegador/banco ainda pendente.
 - As demais classes continuam na matriz geral de auditoria. Não estão certificadas apenas porque os scripts passam na verificação de sintaxe.
+
+
+## Correção transversal — envelhecimento D&D 3.5 e divindade do Mago — 2026-12-09
+
+### Ajustes de idade: defeito encontrado nas 11 classes
+A revisão dos fluxos individuais mostrou que a conclusão anterior sobre os ajustes de idade não correspondia ao código efetivamente usado pelas páginas de criação. Todos os 11 scripts aplicavam valores incorretos para as faixas Idoso e Venerável. Como os ajustes são aplicados diretamente aos atributos finais, o erro afetava os valores gravados na ficha.
+
+Valores corrigidos conforme D&D 3.5:
+- Adulto: 0 nos atributos físicos e 0 nos mentais.
+- Meia-idade: −1 em Força, Destreza e Constituição; +1 em Inteligência, Sabedoria e Carisma.
+- Idoso: −3 nos físicos; +2 nos mentais.
+- Venerável: −6 nos físicos; +3 nos mentais.
+
+A correção foi aplicada aos 11 scripts individuais: Bárbaro, Bardo, Clérigo, Druida, Guerreiro, Mago, Monge, Paladino, Patrulheiro, Ladino e Feiticeiro. As páginas receberam novas versões de cache para não reutilizarem JavaScript antigo.
+
+Foi criado `tests/dnd35-age-adjustments.test.js`, que executa a função de idade de cada um dos 11 scripts e verifica as três faixas com valores de idade válidos.
+
+### Mago: divindade opcional
+O fluxo do Mago exigia selecionar uma divindade antes de avançar. Isso foi removido: a classe não exige culto a uma divindade. A interface agora oferece explicitamente “Sem divindade específica”, e o salvamento mantém `divindade: null` quando essa opção é usada.
+
+### Validação automatizada
+No commit `02e8722714e7ec675a9f53fd752e300af42d8a61`, a validação estática concluiu com:
+- 106 testes aprovados.
+- 0 testes reprovados.
+- Inclui teste dos ajustes de idade nas 11 classes, integração de identidade do Mago, idiomas, familiar opcional, divindade opcional e isolamento de rascunhos.
+
+A publicação do GitHub Pages desse commit ainda estava em execução na última consulta. O build Android também não estava concluído. Não foi realizado teste manual de navegador.
+
+### Estado
+- Correção dos ajustes de idade: aplicada em todas as 11 classes e coberta por teste automatizado.
+- Mago: integração de identidade, idiomas sequenciais, familiar opcional, PV do Sapo sem duplicação e divindade opcional corrigidos.
+- Mago ainda requer validação funcional de ponta a ponta: criar, salvar, reabrir e confirmar valores persistidos e bônus em condições diferentes.
+- As outras dez classes ainda precisam de revisão individual de suas escolhas, progressões, perícias, talentos, proficiências, recursos e cálculos; a correção transversal de idade não certifica o restante das regras.
