@@ -76,3 +76,27 @@ test('a criação persiste idiomas no campo estruturado consumido pela ficha sal
   assert.match(source, /idiomas_conhecidos:wizardLanguagePayload\(\)/);
   assert.match(source, /function wizardLanguagePayload\(/);
 });
+
+test('as sete raças possuem idiomas automáticos e opções adicionais corretos para o Mago', () => {
+  const catalog = [
+    ['Abissal',false],['Anão',false],['Aquan',false],['Auran',false],['Celestial',false],
+    ['Comum',false],['Dracônico',false],['Druídico',true],['Élfico',false],['Gigante',false],
+    ['Gnoll',false],['Gnômico',false],['Goblin',false],['Halfling',false],['Ígneo',false],
+    ['Infernal',false],['Orc',false],['Silvestre',false],['Subcomum',false],['Terrano',false]
+  ].map(([nome,is_secret]) => ({ nome, is_secret }));
+  const expected = {
+    anao: { automatic: ['Comum','Anão'], options: ['Dracônico','Gigante','Gnômico','Goblin','Orc','Terrano','Subcomum'] },
+    elfo: { automatic: ['Comum','Élfico'], options: ['Dracônico','Gnoll','Gnômico','Goblin','Orc','Silvestre'] },
+    gnomo: { automatic: ['Comum','Gnômico'], options: ['Dracônico','Anão','Élfico','Gigante','Goblin','Orc'] },
+    halfling: { automatic: ['Comum','Halfling'], options: ['Dracônico','Anão','Élfico','Gnômico','Goblin','Orc'] },
+    humano: { automatic: ['Comum'], options: catalog.filter(x => !x.is_secret && x.nome !== 'Comum').map(x => x.nome) },
+    'meio-elfo': { automatic: ['Comum','Élfico'], options: catalog.filter(x => !x.is_secret && !['Comum','Élfico'].includes(x.nome)).map(x => x.nome) },
+    'meio-orc': { automatic: ['Comum','Orc'], options: ['Dracônico','Gigante','Gnoll','Goblin','Abissal'] }
+  };
+  for (const [raceId, rule] of Object.entries(expected)) {
+    const actual = sandbox.rules({ id: raceId }, catalog, 2);
+    assert.deepEqual(Array.from(actual.automatic).sort(), rule.automatic.slice().sort(), raceId + ' automatic');
+    assert.deepEqual(Array.from(actual.options).sort(), rule.options.slice().sort(), raceId + ' options');
+    assert.equal(actual.count, 2, raceId + ' INT bonus');
+  }
+});
