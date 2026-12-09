@@ -384,7 +384,7 @@ body.feat-detail-open{overflow:hidden}
         
         <div class="identity-field"><label for="identity-age-category">Faixa etária *</label><select id="identity-age-category" name="age_category" required><option value="">Escolha a categoria</option><option value="Adulto">Adulto</option><option value="Meia-idade">Meia-idade</option><option value="Idoso">Idoso</option><option value="Venerável">Venerável</option></select></div><div class="identity-field"><label for="identity-age">Idade (anos) *</label><input id="identity-age" name="age" type="number" min="1" max="10000" step="1" placeholder="Escolha primeiro a faixa etária" disabled required><small id="age-range" style="color:#aaa69d;font-size:13px">Os limites de idade serão exibidos após escolher a faixa etária.</small></div>
       </div>
-      <section class="deity-section" aria-labelledby="deity-title"><div class="deity-section-title" id="deity-title">Escolha sua divindade</div><div id="deity-catalog" class="deity-grid"></div><p class="deity-note" id="deity-note">Selecione uma das divindades apresentadas para sua classe. As informações de tendência, portfólio e domínios acompanham cada opção.</p></section>
+      <section class="deity-section" aria-labelledby="deity-title"><div class="deity-section-title" id="deity-title">Divindade (opcional)</div><div id="deity-catalog" class="deity-grid"></div><p class="deity-note" id="deity-note">A escolha de divindade é opcional para o Mago. Você pode escolher uma opção ou seguir sem uma divindade específica.</p></section>
       <div class="identity-helper"><strong>Já preenchido automaticamente:</strong> jogador autenticado, raça, classe e nível. A idade será usada na próxima etapa para determinar a faixa etária e aplicar os ajustes de atributos previstos nas regras da raça.</div>
       <section class="portrait-section" aria-label="Imagem do personagem"><div class="portrait-heading">Representação visual do personagem</div><div class="portrait-tools"><button id="portrait-choose" class="secondary" type="button">Adicionar imagem</button><button id="portrait-edit" class="secondary" type="button" hidden>Ajustar recorte</button><button id="portrait-remove" class="secondary" type="button" hidden>Remover imagem</button><input id="portrait-file" type="file" accept="image/png,image/jpeg,image/gif" hidden></div><div id="portrait-frame" class="portrait-frame empty"><img id="portrait-render" alt="Prévia da imagem do personagem" hidden><span class="portrait-empty-label">A imagem do personagem aparecerá aqui</span></div><p class="portrait-help">PNG, JPEG ou GIF · enquadramento quadrado · arraste e ajuste o zoom antes de salvar.</p></section>
     </div>
@@ -466,6 +466,6 @@ body.feat-detail-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=20261207-rules-engine-03"></script>
-<script src="mage-creation-v2.js?v=20261209-mage-finalization-02" defer></script>
+<script src="mage-creation-v2.js?v=20261209-mage-finalization-03" defer></script>
 </body>
 </html>
