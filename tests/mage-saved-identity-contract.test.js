@@ -64,3 +64,8 @@ test('ausência de familiar não cria benefícios nem escolhas de escola', () =>
   assert.equal(result.familiar_vision_condition, '');
   assert.equal(result.familiar_pv_aplicado, false);
 });
+
+test('Mago pode seguir sem divindade, pois a classe não exige culto', () => {
+  assert.doesNotMatch(source, /if\(!identity\.deity\)\{showError\('Escolha uma divindade/);
+  assert.match(source, /Sem divindade específica/);
+});
