@@ -157,6 +157,7 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .familiar-condition-light select{min-height:36px;padding:6px 10px;border:1px solid #5d5b4b;border-radius:6px;background:#101615;color:#eee4d2}
 .familiar-conditions p{margin:10px 0 0;color:#aaa99d;font-size:12px;line-height:1.5}
 
+.wizard-language-panel{margin:20px 0;padding:17px;border:1px solid #554a36;border-radius:8px;background:linear-gradient(145deg,#211e18,#171a19);color:#e8dfce}.wizard-language-heading h3{margin:0 0 6px;color:#e1c58d;font:700 14px Cinzel,serif}.wizard-language-heading p{margin:0 0 14px;color:#aaa69d;font-size:13px;line-height:1.45}.wizard-language-automatic{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 12px;border:1px solid #45443d;border-radius:6px;background:#191c1b}.wizard-language-automatic strong{color:#cbb47f;font:700 10px Cinzel,serif;text-transform:uppercase}.wizard-language-automatic span{color:#eee4d0;font-size:13px}.wizard-language-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}.wizard-language-slot{display:grid;gap:7px;padding:11px;border:1px solid #45443d;border-radius:6px;background:#191c1b}.wizard-language-slot span,.wizard-language-slot label{color:#aaa69d;font-size:11px}.wizard-language-slot strong{color:#eee4d0;font:600 14px Cinzel,serif}.wizard-language-slot select{width:100%;min-height:38px;padding:7px;background:#101615;color:#eee4d0;border:1px solid #5d5b4b;border-radius:5px}.wizard-language-slot button{justify-self:start}.wizard-language-slot.is-current{border-color:#bda16c}.wizard-language-status{margin:10px 0 0;color:#cbb47f;font-size:12px}.wizard-language-warning{color:#e2a08d;font-size:12px}@media(max-width:600px){.wizard-language-panel{padding:12px}.wizard-language-slots{grid-template-columns:1fr}}
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
 .skill-card{min-width:0;padding:11px;border:1px solid #383d3d;border-radius:7px;background:linear-gradient(145deg,#1c2020,#151819);display:flex;flex-direction:column;gap:9px}
 .skill-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-height:34px}
@@ -395,7 +396,7 @@ body.feat-detail-open{overflow:hidden}
         <div id="skill-points-remaining">0 pontos restantes</div>
       </div>
       <p class="skill-instruction">Todas as perícias estão disponíveis para escolha. As perícias da classe custam 1 ponto por graduação; as demais custam 2 pontos por graduação e avançam em meios pontos.</p>
-      <div class="skill-table-wrap"><div id="skills-grid"></div></div>
+      <div class="skill-table-wrap"><div id="skills-grid"></div></div><section id="wizard-languages" class="wizard-language-panel" aria-live="polite"></section>
       <p class="skill-table-legend">O total soma graduações, atributo e bônus raciais. Talentos inclui Prontidão (+2 em Ouvir e Observar), concedida pelo familiar a até 1,5 m ou pelo talento escolhido; o bônus não se acumula. Outros inclui o bônus próprio do familiar (a até 1 milha). Falcão exige luz forte e coruja exige sombras.</p>
       <section class="skill-specializations">
         <div class="skill-specialization-block">
@@ -465,6 +466,6 @@ body.feat-detail-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="race-rules.js?v=5"></script>
 <script src="character-creation-rules.js?v=20261207-rules-engine-03"></script>
-<script src="mage-creation-v2.js?v=20261208-independent-drafts-01" defer></script>
+<script src="mage-creation-v2.js?v=20261209-mage-language-contract-01" defer></script>
 </body>
 </html>
