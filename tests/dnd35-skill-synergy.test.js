@@ -48,12 +48,14 @@ vm.runInContext([
 test('Conhecimento (Arcano) com 5 ranks concede +2 em Identificar Magia', () => {
   const result = sandbox.synergy({ conhecimento_arcano: 5 }, 'srd35_skill_spellcraft');
   assert.equal(result.total, 2);
+  assert.deepEqual(Array.from(result.universal), ['Conhecimento (Arcano) +2']);
   assert.equal(result.conditional.length, 0);
 });
 
 test('sinergias universais de Diplomacia acumulam corretamente', () => {
   const result = sandbox.synergy({ blefe: 5, sentir_motivacao: 5, conhecimento_nobreza: 5 }, 'diplomacia');
   assert.equal(result.total, 6);
+  assert.equal(result.universal.length, 3);
 });
 
 test('Acrobacia com 5 ranks concede +2 em Equilíbrio e Saltar', () => {
@@ -107,5 +109,6 @@ test('Mago universalista não recebe bônus condicional de especialista', () => 
 
 test('a ficha soma sinergias universais e mostra as condicionais separadamente', () => {
   assert.match(source, /computed=rank\+abilityMod\+classBonus\+racialBonus\+sizeBonus\+familiarSkillBonus\+specializationBonus\+synergyInfo\.total/);
+  assert.match(source, /Sinergias aplicadas:/);
   assert.match(source, /Sinergia condicional:/);
 });
