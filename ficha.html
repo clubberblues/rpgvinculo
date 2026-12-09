@@ -2405,9 +2405,9 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -18%,#1a1e
   function dnd35SavedFeatRecords(state){
  var raw=dnd35Objeto(state&&state.sheet&&state.sheet.talentos),saved=Array.isArray(raw)?raw.map(function(item){return typeof item==='string'?{id:item}:item;}).filter(function(item){return item&&item.id;}):[];
  var identity=state&&state.identidade||{},details=Array.isArray(identity.talentos_detalhados)?identity.talentos_detalhados.filter(function(item){return item&&item.id;}):[];
- var detailIds=details.map(function(item){return String(item.id);}),automatic=Array.isArray(identity.talentos_automaticos_classe)?identity.talentos_automaticos_classe.map(function(item){return String(item&&item.id||item);}):[];
+ var detailIds=details.map(function(item){return String(item.id);}),automaticRecords=Array.isArray(identity.talentos_automaticos_classe)?identity.talentos_automaticos_classe.map(function(item){return typeof item==='string'?{id:item,origem:'class_feature'}:Object.assign({},item,{origem:item&&item.origem||'class_feature'});}):[],automatic=automaticRecords.map(function(item){return String(item.id);});
  var extras=saved.filter(function(item){var id=String(item.id);return detailIds.indexOf(id)<0&&automatic.indexOf(id)<0;});
- return details.concat(extras);
+ return details.concat(extras,automaticRecords);
 }
 function dnd35HasFeatParameter(records,id,parameter){var target=dnd35FeatParamNorm(parameter);return Array.isArray(records)&&records.some(function(item){return String(item&&item.id||item)===String(id)&&dnd35FeatParamNorm(item&&(item.parametro||item.parameter)||'')===target;});}
 function dnd35SpellDcBonuses(state,schoolKey){
