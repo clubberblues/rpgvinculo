@@ -348,3 +348,49 @@ Os oito pontos que ainda estavam pendentes foram tratados na ficha ativa e no ba
 - Inspeção do banco: characters.id é a chave primária; não há restrição única por usuário + campanha, raça ou classe na tabela characters. As fichas D&D 3.5 e os dados associados referenciam o personagem por character_id. Portanto, não foi necessária alteração de esquema para permitir vários personagens; a falha estava na reutilização do rascunho no navegador.
 - Foi criado tests/independent-character-drafts.test.js para validar a geração de identificador novo, a separação das chaves de rascunho nas 11 classes e a atualização dos recursos carregados.
 - A independência foi corrigida no código de main; a confirmação automatizada depende da execução do CI e a confirmação visual/prática depende de criar duas fichas da mesma raça e classe e verificar que ambas aparecem separadamente na estante. Não declarar teste manual concluído antes dessa conferência.
+
+
+## Finalização do Mago — integração da criação individual com a ficha salva — 2026-12-09
+
+### Escopo confirmado
+- O Lobby encaminha a criação do Mago para `criacao-mago.html` / `mage-creation-v2.js`.
+- Depois de salvo, o personagem é aberto e editado pelo motor `ficha.html`.
+- Portanto, a validação precisa cobrir o contrato entre esses dois fluxos; conferir somente o motor integrado não certifica o que a criação individual realmente grava.
+
+### Defeitos confirmados na integração
+1. **Especialização e escolas proibidas:** a criação gravava `especializacao` e `escolas_proibidas`; a ficha salva procura `wizard_specialization` e `wizard_prohibited_schools`. A ficha perdia a especialização e não conseguia aplicar a validação/progressão correspondente depois de salvar.
+2. **Identificador de Mago generalista:** a criação usa `generalist`; a ficha salva usa `universalista`. Sem conversão, a ficha não reconhecia a opção generalista.
+3. **Familiar:** a criação gravava `familiar` e `condicoes_familiar`; a ficha salva procura `familiar_id`, `familiar_proximo`, `familiar_alertness` e `familiar_vision_condition`. Os benefícios escolhidos podiam deixar de ser aplicados após reabrir a ficha.
+4. **PV do Sapo:** a criação já incluía os +3 PV no valor salvo, mas não marcava `familiar_pv_aplicado`. Ao abrir a ficha, o cálculo poderia somar o bônus novamente.
+5. **Familiar adiado:** a interface oferecia “Não adquirir familiar agora”, mas o validador exigia uma das dez opções. A promessa da interface não correspondia à regra de validação.
+6. **Idiomas:** a criação individual do Mago não tinha seletor de idiomas e não gravava a coluna estruturada `idiomas_conhecidos`, embora a ficha salva e o fluxo SRD já consumam esse campo.
+
+### Correções aplicadas na main
+- Criada a conversão `wizardFichaIdentity` para gravar os campos lidos pela ficha salva.
+- `generalist` é convertido para `universalista`; as escolas proibidas são preservadas.
+- Familiar, proximidade, Prontidão e condição de visão são convertidos para os identificadores esperados pela ficha. “Sombras” da criação é convertido para `dim` na ficha salva.
+- A identidade marca `familiar_pv_aplicado=true` somente quando o familiar é Sapo e está dentro de 1 milha, evitando duplicar os +3 PV já incluídos no salvamento inicial.
+- A escolha de familiar pode ser adiada; se houver uma escolha, ela precisa ser uma das opções válidas.
+- Adicionado ao estágio de perícias um painel de idiomas com seleção e confirmação sequencial. Ele mostra idiomas automáticos da raça, exige uma escolha por vez até completar o modificador positivo de INT, impede repetição, exclui idiomas secretos e permite ao Mago escolher Dracônico como idioma adicional.
+- Os idiomas são gravados em `srd_character_sheets.idiomas_conhecidos` no formato `automaticos`, `bonus_inteligencia` e `comprados_falar_idioma`.
+- A versão do script da página foi atualizada para evitar cache antigo.
+
+### Arquivos e testes
+- `mage-creation-v2.js` — SHA atual: `92f57bf40121de7a4bd664b0e70a5137759541cc`.
+- `criacao-mago.html` — SHA atual: `7a0b20d9e96fef3d6fc58122483adba6491fd2bc`.
+- `tests/mage-saved-identity-contract.test.js` — cobre especialização, escolas proibidas, identificador generalista, familiar, condição de visão e marcação de PV do Sapo.
+- `tests/mage-language-rules.test.js` — cobre idiomas automáticos do Elfo, idiomas adicionais, Dracônico para Mago, idiomas secretos e modificador negativo de INT.
+- `tests/independent-character-drafts.test.js` — atualizado para reconhecer a nova versão do script do Mago.
+- A validação estática do commit `175d9e1ff8dbfba735700840bcda8c1e9176901e` concluiu com sucesso. A validação de sintaxe JavaScript e o smoke test público também passaram em execução anterior da mesma sequência de mudanças.
+- A publicação do GitHub Pages e o build Android ainda estavam em execução na última consulta. Não houve teste manual de navegador nem teste ponta a ponta de salvar/reabrir com dados reais nesta rodada.
+
+### Próxima validação funcional do Mago
+1. Criar um Mago Elfo com INT 14: confirmar Comum/Élfico automáticos, escolher dois idiomas adicionais um de cada vez e conferir que Dracônico está disponível.
+2. Salvar e reabrir: confirmar que os idiomas permanecem na ficha e que especialização/escolas proibidas continuam corretas.
+3. Repetir com Mago generalista e com familiar adiado.
+4. Testar Sapo, Rato, Doninha, Falcão e Coruja: verificar PV sem duplicação, resistências, bônus de perícia, distância e condição de iluminação após reabrir.
+5. Depois de fechar o Mago, levar a mesma conferência de contrato e idiomas aos outros dez fluxos individuais; não presumir que compartilham as correções deste script.
+
+### Estado atualizado
+- Mago: correções de integração e idiomas implementadas; validação estática aprovada; validação funcional de navegador/banco ainda pendente.
+- As demais classes continuam na matriz geral de auditoria. Não estão certificadas apenas porque os scripts passam na verificação de sintaxe.
