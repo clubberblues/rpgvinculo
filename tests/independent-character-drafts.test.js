@@ -47,6 +47,6 @@ test('all class creation pages load the isolated-draft script version', () => {
   ];
   for (const filename of pages) {
     const source = fs.readFileSync(path.join(root, filename), 'utf8');
-    assert.match(source, /creation-(?:v1|v2)\.js\?v=(?:20261208-independent-drafts-01|20261209-mage-finalization-03|20261209-age-rules-01)/, filename);
+    assert.match(source, /creation-(?:v1|v2)\.js\?v=(?:20261208-independent-drafts-01|20261209-mage-finalization-03|20261209-age-rules-01|20261209-mage-feat-rules-04|20261209-feat-school-02)/, filename);
   }
 });
