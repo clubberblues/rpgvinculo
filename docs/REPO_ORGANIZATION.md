@@ -357,3 +357,14 @@ A organização seletiva foi aplicada na branch `main`, preservando conteúdos e
 A estrutura SQL agora separa migrations versionadas, SQL manual/histórico, verificações e cópias redundantes. Os scripts arquivados não são uma sequência executável nem evidência de que tenham sido aplicados. Nenhum arquivo foi apagado; nenhum SQL foi executado; o Supabase não foi alterado.
 
 A validação final deve confirmar a árvore, referências Markdown, sintaxe dos redirects e os workflows de publicação/validação. Arquivos mantidos na raiz por contrato de caminho não devem ser movidos sem atualizar e validar os consumidores.
+
+
+## Padrão visual oficial e triagem de legado — 2026-12-08
+
+- A ficha passa a seguir docs/FICHA_VISUAL_OFICIAL.md. O padrão fixa carvão/grafite/bronze, tipografia editorial legível, composição limpa e critérios de aceite, sem unificar os fluxos próprios das 11 classes.
+- Não apagar ficha.html: continua sendo a rota de consulta/edição de fichas salvas e é referenciada pelo Lobby, pelos testes e pelo empacotamento.
+- Não apagar criacao-*.html nem os 11 scripts de classe: são os fluxos individuais restaurados e fazem parte do produto atual.
+- Não apagar ficha-original.html (stub da raiz) nem archive/legacy-pages/ficha-original.html: mage-sheet-app.js ainda navega para a rota antiga depois de criar um Mago; o stub encaminha para a página arquivada. Essa dependência deve ser migrada e testada antes de qualquer remoção.
+- lobby_atualizado.html e archive/legacy-pages/lobby_atualizado.html são legado/histórico. O stub da raiz preserva links antigos; a cópia arquivada é referência histórica. Não há evidência suficiente para apagar a cópia sem consultar links externos e histórico operacional.
+- O diretório archive/ é arquivo histórico, não código carregado automaticamente pela aplicação inteira. A presença de um arquivo nele não é motivo suficiente para apagá-lo.
+- Resultado desta triagem: nenhum arquivo antigo foi apagado. As referências encontradas demonstram que pelo menos a rota antiga da ficha do Mago ainda é consumida. A limpeza deve continuar por grupos pequenos, com busca de referências, inspeção de workflows/Capacitor, teste de regressão e rollback antes de cada remoção.
