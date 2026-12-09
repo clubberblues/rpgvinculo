@@ -2694,7 +2694,7 @@ function dnd35WizardSpellcraftNote(state,skillId){
  var classKey=dnd35SpellClassKey(state.classe&&state.classe.class_key)||dnd35SpellClassKey(state.classe&&state.classe.id)||dnd35SpellClassKey(state.classe&&state.classe.nome);
  if(classKey!=='wizard')return '';
  var identity=state.identidade||{},specialization=String(identity.wizard_specialization||'');
- if(!specialization||specialization==='universalista')return '';
+ if(!specialization||['universalista','universalist','generalist'].indexOf(specialization.toLowerCase())>=0)return '';
  var notes=['Especialista em '+dnd35SpellSchoolNamePt(specialization)+': +2 em Identificar Magia ao lidar com magia ou efeito dessa escola.'];
  var prohibited=Array.isArray(identity.wizard_prohibited_schools)?identity.wizard_prohibited_schools:[];
  if(prohibited.length)notes.push('−5 ao lidar com magia ou efeito das escolas proibidas ('+prohibited.map(dnd35SpellSchoolNamePt).join(', ')+').');
