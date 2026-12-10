@@ -342,3 +342,100 @@ test('a criação carrega dados técnicos da classe para validar suas proficiên
   assert.match(mageSource, /srd_classes'\)\.select\('id,nome,class_key,pericias_por_nivel,pericias_classe,bab_progression,dados_tecnicos'\)/);
   assert.match(mageSource, /req\.weapon_proficiency_required&&parameter/);
 });
+
+
+test('talento sem pré-requisitos não exibe uma exigência inventada', () => {
+  const sandbox = {
+    featCatalog: [],
+    visibleSkillCatalog: () => [],
+    normalizeSkillName: normalize,
+    specialAbilityRequirementLabel: value => value
+  };
+  vm.createContext(sandbox);
+  const code = [extractFunction(mageSource, 'featParameterKey'), extractFunction(mageSource, 'featTextSections'), extractFunction(mageSource, 'featRequirementSummary')].join('\n');
+  vm.runInContext(code + '\nglobalThis.summary = featRequirementSummary;', sandbox);
+  assert.equal(sandbox.summary({ requisitos: { raw: '', type: 'General' }, descricao_pt: 'Benefício: Você recebe +2.' }), '');
+  assert.equal(sandbox.summary({ requisitos: { raw: 'Nenhum.', type: 'General' }, descricao_pt: 'Benefício: Você recebe +2.' }), '');
+});
+
+test('o resumo mostra o talento pré-requisito pelo nome e une a exigência de parâmetro sem duplicá-la', () => {
+  const sandbox = {
+    featCatalog: [{ id: 'srd35_feat_spell_focus', nome_pt: 'Foco em Magia' }],
+    visibleSkillCatalog: () => [],
+    normalizeSkillName: normalize,
+    specialAbilityRequirementLabel: value => value
+  };
+  vm.createContext(sandbox);
+  const code = [
+    extractFunction(mageSource, 'featParameterKey'),
+    extractFunction(mageSource, 'featTextSections'),
+    extractFunction(mageSource, 'featRequirementSummary')
+  ].join('\n');
+  vm.runInContext(code + '\nglobalThis.summary = featRequirementSummary;', sandbox);
+  const result = sandbox.summary({
+    requisitos: {
+      feat_ids: ['srd35_feat_spell_focus'],
+      feat_parameter_matches: ['srd35_feat_spell_focus'],
+      parameter_type: 'spell_school'
+    },
+    descricao_pt: 'Escolha uma escola de magia à qual você já tenha aplicado Foco em Magia.'
+  });
+  assert.equal(result, 'Foco em Magia (mesma escola escolhida)');
+});
+
+test('Aprimorar Invocação apresenta o talento e a escola exigida de forma única', () => {
+  const sandbox = {
+    featCatalog: [{ id: 'srd35_feat_spell_focus', nome_pt: 'Foco em Magia' }],
+    visibleSkillCatalog: () => [],
+    normalizeSkillName: normalize,
+    specialAbilityRequirementLabel: value => value
+  };
+  vm.createContext(sandbox);
+  const code = [
+    extractFunction(mageSource, 'featParameterKey'),
+    extractFunction(mageSource, 'featTextSections'),
+    extractFunction(mageSource, 'featRequirementSummary')
+  ].join('\n');
+  vm.runInContext(code + '\nglobalThis.summary = featRequirementSummary;', sandbox);
+  const result = sandbox.summary({
+    requisitos: {
+      feat_ids: ['srd35_feat_spell_focus'],
+      feat_parameters: { srd35_feat_spell_focus: 'conjuration' }
+    },
+    descricao_pt: ''
+  });
+  assert.equal(result, 'Foco em Magia (Conjuração)');
+});
+
+test('o talento só fica elegível quando os atributos e o BBA do Mago de 1º nível cumprem o requisito', () => {
+  const sandbox = {
+    featSelections: [],
+    featCatalog: [],
+    klass: { class_key: 'wizard', bab_progression: 'poor' },
+    result: () => ({ abilities: { FOR: { final: 12 }, DES: { final: 12 }, INT: { final: 14 }, SAB: { final: 10 }, CON: { final: 10 }, CAR: { final: 10 } } }),
+    automaticClassFeatRecords: () => [],
+    featParameterPrerequisiteErrors: () => [],
+    weaponProficiencyRequirementMissing: () => '',
+    skillRankForRequirement: () => 0,
+    specialAbilityRequirementMissing: () => '',
+    featParameterTypeErrors: () => [],
+    featParameterKey: normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource, 'featEligibility') + '\nglobalThis.eligible = featEligibility;', sandbox);
+  assert.equal(sandbox.eligible({ requisitos: { for_min: 13 } }).eligible, false);
+  assert.equal(sandbox.eligible({ requisitos: { des_min: 13 } }).eligible, false);
+  assert.equal(sandbox.eligible({ requisitos: { bab_min: 1 } }).eligible, false);
+  sandbox.result = () => ({ abilities: { FOR: { final: 13 }, DES: { final: 13 }, INT: { final: 14 }, SAB: { final: 10 }, CON: { final: 10 }, CAR: { final: 10 } } });
+  assert.equal(sandbox.eligible({ requisitos: { for_min: 13 } }).eligible, true);
+  assert.equal(sandbox.eligible({ requisitos: { des_min: 13 } }).eligible, true);
+  sandbox.klass.bab_progression = 'good';
+  assert.equal(sandbox.eligible({ requisitos: { bab_min: 1 } }).eligible, true);
+});
+
+test('o cartão omite a linha Pré-requisito quando não existe requisito real e bloqueia seleção inválida', () => {
+  assert.match(mageSource, /const requirementSummary=featRequirementSummary\\(feat\\);if\\(requirementSummary\\)\\{/);
+  assert.match(mageSource, /action\\.disabled=canRemove\\?false:!canAdd/);
+  assert.match(mageSource, /parameterInput\\.addEventListener\\('input',updateTalentChoiceState\\)/);
+  assert.doesNotMatch(mageSource, /Nenhum pré-requisito adicional\\./);
+});
