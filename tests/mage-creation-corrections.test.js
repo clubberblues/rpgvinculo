@@ -259,6 +259,34 @@ test('os dez familiares aplicam os benefícios corretos e respeitam distância e
   assert.equal(familiarSandbox.hpBonus(), 0);
 });
 
+test('a confirmação revalida cada talento usando o parâmetro que o jogador escolheu', () => {
+  const sandbox = {
+    featSelections: [
+      { id: 'srd35_feat_spell_focus', parameter: 'conjuration' },
+      { id: 'srd35_feat_greater_spell_focus', parameter: 'conjuration' }
+    ],
+    featCatalog: [
+      { id: 'srd35_feat_spell_focus', nome_pt: 'Foco em Magia' },
+      { id: 'srd35_feat_greater_spell_focus', nome_pt: 'Foco em Magia Maior' }
+    ],
+    featEligibility(feat, parameter) {
+      if (feat.id === 'srd35_feat_greater_spell_focus' && parameter !== 'conjuration') {
+        return { eligible: false, reasons: ['A escola escolhida não corresponde ao pré-requisito.'] };
+      }
+      return { eligible: true, reasons: [] };
+    }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource, 'selectedFeatEligibilityErrors') +
+    '\nglobalThis.validate = selectedFeatEligibilityErrors;', sandbox);
+  assert.equal(sandbox.validate().length, 0);
+  sandbox.featSelections[1].parameter = 'illusion';
+  assert.equal(sandbox.validate().length, 1);
+  assert.match(sandbox.validate()[0].reasons[0], /escola escolhida/);
+  assert.match(mageSource, /const invalid=selectedFeatEligibilityErrors\(\)/);
+  assert.match(mageSource, /featEligibility\(feat,entry\.item\.parameter\|\|''\)/);
+});
+
 test('os dez familiares usam identificadores aceitos pela ficha salva', () => {
   const ids = Array.from(mageSource.matchAll(/\{id:'([^']+)',name:'/g), match => match[1]);
   const expected = ['bat','cat','hawk','lizard','owl','rat','raven','snake_small_viper','toad','weasel'];
