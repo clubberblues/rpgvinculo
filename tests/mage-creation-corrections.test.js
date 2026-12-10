@@ -284,7 +284,38 @@ test('a confirmação revalida cada talento usando o parâmetro que o jogador es
   assert.equal(sandbox.validate().length, 1);
   assert.match(sandbox.validate()[0].reasons[0], /escola escolhida/);
   assert.match(mageSource, /const invalid=selectedFeatEligibilityErrors\(\)/);
-  assert.match(mageSource, /featEligibility\(feat,entry\.item\.parameter\|\|''\)/);
+  assert.match(mageSource, /featEligibility\(feat,entry\.item\.parameter\|\|''\s*,entry\.item\)/);
+});
+
+
+test('um talento selecionado não se invalida por contar a própria escolha como duplicata', () => {
+  const feat = { id: 'srd35_feat_power_attack', nome_pt: 'Ataque Poderoso', requisitos: { type: 'General', raw: '' } };
+  const sandbox = {
+    featSelections: [{ id: feat.id, parameter: '' }],
+    featCatalog: [feat],
+    klass: { class_key: 'wizard', bab_progression: 'poor' },
+    result: () => ({ abilities: { FOR: { final: 10 }, DES: { final: 10 }, INT: { final: 14 }, SAB: { final: 10 }, CON: { final: 10 }, CAR: { final: 10 } } }),
+    automaticClassFeatRecords: () => [],
+    featParameterPrerequisiteErrors: () => [],
+    weaponProficiencyRequirementMissing: () => '',
+    skillRankForRequirement: () => 0,
+    specialAbilityRequirementMissing: () => '',
+    featParameterTypeErrors: () => [],
+    normalizeSkillName: normalize
+  };
+  vm.createContext(sandbox);
+  const code = [
+    extractFunction(mageSource, 'featParameterKey'),
+    extractFunction(mageSource, 'featEligibility'),
+    extractFunction(mageSource, 'selectedFeatEligibilityErrors')
+  ].join('\\n');
+  vm.runInContext(code + '\\nglobalThis.validate = selectedFeatEligibilityErrors;', sandbox);
+  assert.equal(sandbox.validate().length, 0);
+  sandbox.featSelections.push({ id: feat.id, parameter: '' });
+  assert.equal(sandbox.validate().length, 2);
+  assert.ok(sandbox.validate().every(item => item.reasons.includes('Este talento já foi escolhido.')));
+  assert.match(mageSource, /featEligibility\(feat,selection\.parameter\|\|''\s*,selection\)/);
+  assert.match(mageSource, /invalidSelections=existingSelections\.filter\(entry=>!featEligibility\(feat,entry\.item\.parameter\|\|''\s*,entry\.item\)\.eligible\)/);
 });
 
 test('os dez familiares usam identificadores aceitos pela ficha salva', () => {
