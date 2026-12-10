@@ -308,8 +308,8 @@ test('um talento selecionado não se invalida por contar a própria escolha como
     extractFunction(mageSource, 'featParameterKey'),
     extractFunction(mageSource, 'featEligibility'),
     extractFunction(mageSource, 'selectedFeatEligibilityErrors')
-  ].join('\\n');
-  vm.runInContext(code + '\\nglobalThis.validate = selectedFeatEligibilityErrors;', sandbox);
+  ].join('\n');
+  vm.runInContext(code + '\nglobalThis.validate = selectedFeatEligibilityErrors;', sandbox);
   assert.equal(sandbox.validate().length, 0);
   sandbox.featSelections.push({ id: feat.id, parameter: '' });
   assert.equal(sandbox.validate().length, 2);
