@@ -185,6 +185,14 @@ test('bônus condicionais de resistência são expostos por raça e condição',
   assert.equal(raceRules.save({ id: 'anao' }, 'fortitude', ''), 0);
 });
 
+test('os dez familiares usam identificadores aceitos pela ficha salva', () => {
+  const ids = Array.from(mageSource.matchAll(/\{id:'([^']+)',name:'/g), match => match[1]);
+  const expected = ['bat','cat','hawk','lizard','owl','rat','raven','snake_small_viper','toad','weasel'];
+  assert.deepEqual(ids.filter(id => expected.includes(id)).sort(), expected.slice().sort());
+  assert.match(mageSource, /snake_small_viper:\['blefe',3\]/);
+  assert.doesNotMatch(mageSource, /\{id:'viper',name:'Víbora/);
+});
+
 test('a criação apresenta a seleção do idioma do Corvo e a CD final dentro de cada magia', () => {
   assert.match(mageSource, /wizard-raven-language-select/);
   assert.match(mageSource, /Campos técnicos herdados de/);
