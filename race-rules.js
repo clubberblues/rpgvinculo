@@ -18,6 +18,25 @@ function attack(r,target,weapon){const a=get(r).attacks,t=norm(target),w=norm(we
 function ac(r,target){return /giant|gigante/.test(norm(target))?Number(get(r).ac.giant)||0:0;}
 function weaponProficient(r,name){const raceId=id(r),w=norm(name);const lists={anao:['machado de guerra anao','urgrosh anao'],elfo:['espada longa','rapieira','arco longo','arco curto','arco longo composto','arco curto composto'],gnomo:['martelo gancho gnomo']};return (lists[raceId]||[]).some(function(x){return w===norm(x)||w.indexOf(norm(x))>=0;});}
 function skillPoints(r,level){const c=get(r).conditional,l=Math.max(1,Number(level)||1);return (Number(c.bonusSkillFirst)||0)+(Number(c.bonusSkillPerLevel)||0)*Math.max(0,l-1);}
+
+function conditionalSkillNotes(r,n){
+ if(id(r)!=='anao')return [];
+ const key=norm(n),d=get(r).conditional,notes=[];
+ if(key==='procurar')notes.push({bonus:Number(d.stonecunning)||0,condition:'para notar construção incomum de pedra'});
+ if(key==='avaliacao')notes.push({bonus:Number(d.stoneCraftBonus)||0,condition:'para avaliar objetos de pedra ou metal'});
+ if(key==='oficio'||key.indexOf('oficio ')===0)notes.push({bonus:Number(d.stoneCraftBonus)||0,condition:'para trabalhos de pedra ou metal'});
+ return notes.filter(item=>item.bonus>0);
+}
+function conditionalSaveNotes(r){
+ const d=get(r).saves,notes=[];
+ if(Number(d.poison)>0)notes.push({bonus:Number(d.poison),condition:'contra veneno',kind:'fortitude'});
+ if(Number(d.magic)>0)notes.push({bonus:Number(d.magic),condition:'contra magias e habilidades similares',kind:'all'});
+ if(Number(d.enchantment)>0)notes.push({bonus:Number(d.enchantment),condition:'contra encantamentos',kind:'all'});
+ if(Number(d.illusion)>0)notes.push({bonus:Number(d.illusion),condition:'contra ilusões',kind:'all'});
+ if(Number(d.fear)>0)notes.push({bonus:Number(d.fear),condition:'contra medo (bônus moral)',kind:'all'});
+ return notes;
+}
+
 function snapshot(r){const d=get(r);return {id:id(r),skills:d.skills,saves:d.saves,attacks:d.attacks,ac:d.ac,conditional:d.conditional,senses:d.senses,immunities:d.immunities,proficiencies:d.proficiencies};}
-root.DND35RaceRules=Object.freeze({data:DATA,normalize:norm,id,get,skill,save,attack,ac,weaponProficient,skillPoints,snapshot});
+root.DND35RaceRules=Object.freeze({data:DATA,normalize:norm,id,get,skill,save,attack,ac,weaponProficient,skillPoints,conditionalSkillNotes,conditionalSaveNotes,snapshot});
 })(typeof window!=='undefined'?window:globalThis);
