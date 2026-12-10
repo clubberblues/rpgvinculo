@@ -310,8 +310,8 @@ test('proficiência com arma é conferida a partir dos dados da classe e dos tal
     rules: { isExoticWeapon(value) { return normalize(value) === 'besta de mao'; } }
   };
   vm.createContext(sandbox);
-  const code = [extractFunction(mageSource, 'featParameterKey'), extractFunction(mageSource, 'weaponProficiencyRequirementMissing')].join('\\n');
-  vm.runInContext(code + '\\nglobalThis.check = weaponProficiencyRequirementMissing;', sandbox);
+  const code = [extractFunction(mageSource, 'featParameterKey'), extractFunction(mageSource, 'weaponProficiencyRequirementMissing')].join('\n');
+  vm.runInContext(code + '\nglobalThis.check = weaponProficiencyRequirementMissing;', sandbox);
   assert.equal(sandbox.check('Besta leve'), '');
   assert.equal(sandbox.check('Clava'), '');
   assert.match(sandbox.check('Espada longa'), /Proficiência/);
@@ -333,7 +333,7 @@ test('o resumo de pré-requisitos não oculta exigência de proficiência com ar
   };
   vm.createContext(sandbox);
   const code = extractFunction(mageSource, 'featRequirementSummary');
-  vm.runInContext(code + '\\nglobalThis.summary = featRequirementSummary;', sandbox);
+  vm.runInContext(code + '\nglobalThis.summary = featRequirementSummary;', sandbox);
   assert.match(sandbox.summary({ requisitos: { weapon_proficiency_required: true, parameter_type: 'weapon', raw: '' } }), /Proficiência com a arma escolhida/);
   assert.match(sandbox.summary({ requisitos: { weapon_proficiency_required: true, parameter_type: 'crossbow', raw: '' } }), /tipo de besta escolhido/);
 });
