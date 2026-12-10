@@ -89,7 +89,7 @@ function renderFamiliarConditions(){
  const mileLabel=document.createElement('label');mileLabel.className='familiar-condition-toggle';
  const mile=document.createElement('input');mile.type='checkbox';mile.checked=!!familiarConditions.withinMile;
  mile.addEventListener('change',()=>{familiarConditions.withinMile=mile.checked;if(!mile.checked)familiarConditions.withinArmReach=false;renderReview();renderSkills();saveDraft();});
- mileLabel.append(mile,document.createTextNode(' Familiar a até 1 milha (bônus próprios da criatura)'));root.append(mileLabel);
+ mileLabel.append(mile,document.createTextNode(' Familiar a até 1.609 m (bônus próprios da criatura)'));root.append(mileLabel);
  const reachLabel=document.createElement('label');reachLabel.className='familiar-condition-toggle';
  const reach=document.createElement('input');reach.type='checkbox';reach.checked=!!familiarConditions.withinArmReach;reach.disabled=!familiarConditions.withinMile;
  reach.addEventListener('change',()=>{familiarConditions.withinArmReach=reach.checked;if(reach.checked)familiarConditions.withinMile=true;renderReview();renderSkills();saveDraft();});
@@ -154,7 +154,7 @@ function renderReview(){
  const familiar=sorcererFamiliar(sorcererFeatures.familiar);const familiarGrid=reviewNode('div','sheet-card-grid');
  familiarGrid.append(reviewNode('article','sheet-detail-card',familiar?familiar.name+' · '+familiar.bonus:'Familiar não selecionado'));
  const alertness=characterHasAlertness()?'Prontidão concedida pelo talento':(familiar&&familiarConditions.withinArmReach?'Prontidão ativa: familiar a até 1,5 m':'Prontidão inativa');
- familiarGrid.append(reviewNode('p','sheet-muted',alertness+(familiar&&familiarConditions.withinMile?' · Familiar a até 1 milha.':' · Familiar fora do alcance de 1 milha.')));sorcerer.append(familiarGrid);sheet.append(sorcerer);
+ familiarGrid.append(reviewNode('p','sheet-muted',alertness+(familiar&&familiarConditions.withinMile?' · Familiar a até 1.609 m.':' · Familiar fora do alcance de 1.609 m.')));sorcerer.append(familiarGrid);sheet.append(sorcerer);
  const spells=reviewSection('Magias conhecidas','O Feiticeiro conjura espontaneamente qualquer magia desta lista.');
  const spellGrid=reviewNode('div','sheet-spell-grid');
  const known=availableSorcererSpells().filter(spell=>knownSpellSelections.includes(spell.id));
@@ -554,16 +554,16 @@ const SORCERER_SCHOOLS=[
 {id:'transmutation',name:'Transmutação',icon:'🔄',summary:'Magias que transformam propriedades, formas e capacidades de criaturas e objetos.',briefing:'A Transmutação altera as propriedades físicas de criaturas, objetos e matéria. Pode modificar tamanho, forma, movimento, resistência e capacidades, além de transformar substâncias. É uma escola versátil, capaz de aprimorar aliados ou mudar as condições do ambiente.',examples:'Aumentar pessoa, patas de aranha, voo e velocidade.'}
 ];
 const SORCERER_FAMILIARS=[
-{id:'bat',name:'Morcego',icon:'🦇',bonus:'+3 em Ouvir (até 1 milha)',briefing:'O morcego é um familiar ágil, com sentidos auditivos excepcionais. Concede ao mestre +3 em testes de Ouvir enquanto estiver a até 1 milha do familiar.'},
-{id:'cat',name:'Gato',icon:'🐈',bonus:'+3 em Mover-se Silenciosamente (até 1 milha)',briefing:'Discreto e silencioso, o gato favorece movimentos furtivos. Concede ao mestre +3 em testes de Mover-se Silenciosamente enquanto estiver a até 1 milha do familiar.'},
-{id:'hawk',name:'Falcão',icon:'🦅',bonus:'+3 em Observar sob luz forte (até 1 milha)',briefing:'O falcão é atento e possui excelente visão. Concede ao mestre +3 em testes de Observar quando estiver sob luz forte e a até 1 milha do familiar.'},
-{id:'lizard',name:'Lagarto',icon:'🦎',bonus:'+3 em Escalar (até 1 milha)',briefing:'Pequeno e adaptado a superfícies difíceis, o lagarto auxilia em escaladas. Concede ao mestre +3 em testes de Escalar enquanto estiver a até 1 milha do familiar.'},
-{id:'owl',name:'Coruja',icon:'🦉',bonus:'+3 em Observar nas sombras (até 1 milha)',briefing:'A coruja é silenciosa e possui visão aguçada em ambientes escuros. Concede ao mestre +3 em testes de Observar quando estiver nas sombras e a até 1 milha do familiar.'},
-{id:'rat',name:'Rato',icon:'🐀',bonus:'+2 em Fortitude (até 1 milha)',briefing:'Resistente e adaptável, o rato favorece a resistência física. Concede ao mestre +2 em testes de resistência de Fortitude enquanto estiver a até 1 milha do familiar.'},
-{id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em Avaliação (até 1 milha)',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação enquanto estiver a até 1 milha. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade sobrenatural.'},
-{id:'snake_small_viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em Blefar (até 1 milha)',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1 milha do familiar.'},
-{id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 PV (até 1 milha)',briefing:'O sapo compartilha sua resistência com o mestre. Concede +3 pontos de vida ao total do mestre enquanto estiver a até 1 milha do familiar.'},
-{id:'weasel',name:'Doninha',icon:'🦡',bonus:'+2 em testes de Reflexos (até 1 milha)',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos enquanto estiver a até 1 milha do familiar.'}
+{id:'bat',name:'Morcego',icon:'🦇',bonus:'+3 em Ouvir (até 1.609 m)',briefing:'O morcego é um familiar ágil, com sentidos auditivos excepcionais. Concede ao mestre +3 em testes de Ouvir enquanto estiver a até 1.609 m do familiar.'},
+{id:'cat',name:'Gato',icon:'🐈',bonus:'+3 em Mover-se Silenciosamente (até 1.609 m)',briefing:'Discreto e silencioso, o gato favorece movimentos furtivos. Concede ao mestre +3 em testes de Mover-se Silenciosamente enquanto estiver a até 1.609 m do familiar.'},
+{id:'hawk',name:'Falcão',icon:'🦅',bonus:'+3 em Observar sob luz forte (até 1.609 m)',briefing:'O falcão é atento e possui excelente visão. Concede ao mestre +3 em testes de Observar quando estiver sob luz forte e a até 1.609 m do familiar.'},
+{id:'lizard',name:'Lagarto',icon:'🦎',bonus:'+3 em Escalar (até 1.609 m)',briefing:'Pequeno e adaptado a superfícies difíceis, o lagarto auxilia em escaladas. Concede ao mestre +3 em testes de Escalar enquanto estiver a até 1.609 m do familiar.'},
+{id:'owl',name:'Coruja',icon:'🦉',bonus:'+3 em Observar nas sombras (até 1.609 m)',briefing:'A coruja é silenciosa e possui visão aguçada em ambientes escuros. Concede ao mestre +3 em testes de Observar quando estiver nas sombras e a até 1.609 m do familiar.'},
+{id:'rat',name:'Rato',icon:'🐀',bonus:'+2 em Fortitude (até 1.609 m)',briefing:'Resistente e adaptável, o rato favorece a resistência física. Concede ao mestre +2 em testes de resistência de Fortitude enquanto estiver a até 1.609 m do familiar.'},
+{id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em Avaliação (até 1.609 m)',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação enquanto estiver a até 1.609 m. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade sobrenatural.'},
+{id:'snake_small_viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em Blefar (até 1.609 m)',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1.609 m do familiar.'},
+{id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 PV (até 1.609 m)',briefing:'O sapo compartilha sua resistência com o mestre. Concede +3 pontos de vida ao total do mestre enquanto estiver a até 1.609 m do familiar.'},
+{id:'weasel',name:'Doninha',icon:'🦡',bonus:'+2 em testes de Reflexos (até 1.609 m)',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos enquanto estiver a até 1.609 m do familiar.'}
 ];
 function sorcererSchool(id){return SORCERER_SCHOOLS.find(item=>item.id===id);}
 function sorcererFamiliar(id){return SORCERER_FAMILIARS.find(item=>item.id===id);}
@@ -574,7 +574,7 @@ function sorcererChoiceStatus(){const familiar=sorcererFamiliar(sorcererFeatures
 function openSorcererDetail(item){
  const modal=document.getElementById('sorcerer-detail-modal'),title=document.getElementById('sorcerer-detail-title'),content=document.getElementById('sorcerer-detail-content'),action=document.getElementById('sorcerer-detail-select');
  title.textContent=(item.icon||'🐾')+'  '+item.name;content.replaceChildren();const intro=document.createElement('p');intro.textContent=item.briefing||item.bonus||'Familiar arcano do Feiticeiro.';content.append(intro);
- const shared=document.createElement('section'),heading=document.createElement('h3'),detail=document.createElement('p');heading.textContent='Habilidades do familiar';detail.textContent='O familiar compartilha magias, possui vínculo empático e evasão aprimorada. O benefício específico indicado no cartão funciona enquanto estiver a até 1 milha. Prontidão (+2 em Ouvir e Observar) só funciona quando estiver a até 1,5 m. As demais capacidades são adquiridas conforme o Feiticeiro avança de nível.';shared.append(heading,detail);content.append(shared);
+ const shared=document.createElement('section'),heading=document.createElement('h3'),detail=document.createElement('p');heading.textContent='Habilidades do familiar';detail.textContent='O familiar compartilha magias, possui vínculo empático e evasão aprimorada. O benefício específico indicado no cartão funciona enquanto estiver a até 1.609 m. Prontidão (+2 em Ouvir e Observar) só funciona quando estiver a até 1,5 m. As demais capacidades são adquiridas conforme o Feiticeiro avança de nível.';shared.append(heading,detail);content.append(shared);
  if(item.bonus){const h=document.createElement('h3'),p=document.createElement('p');h.textContent='Benefício desta criatura';p.textContent=item.bonus;content.append(h,p);}
  action.disabled=false;action.textContent='Escolher este familiar';action.onclick=()=>{sorcererFeatures.familiar=item.id;renderSorcererFeatures();renderSkills();closeSorcererDetail();saveDraft();};
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('feat-detail-open');action.focus();
