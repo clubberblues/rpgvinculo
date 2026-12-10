@@ -502,7 +502,7 @@ function weaponProficiencyRequirementMissing(value){
   'estrela da manha','morningstar','lança curta','shortspear','lança longa','longspear',
   'bordao','quarterstaff','lança','spear','besta pesada','heavy crossbow','besta leve',
   'light crossbow','dardo','dart','azagaia','javelin','funda','sling'
- ]);
+ ].map(featParameterKey));
  const martialWeapons=new Set([
   'machado de arremesso','throwing axe','martelo leve','light hammer','machadinha','handaxe',
   'kukri','picareta leve','light pick','porrete','sap','espada curta','short sword',
@@ -513,7 +513,7 @@ function weaponProficiencyRequirementMissing(value){
   'guisarme','alabarda','halberd','lance','ranseur','gadanho','scythe',
   'arco longo','longbow','arco longo composto','composite longbow',
   'arco curto','shortbow','arco curto composto','composite shortbow'
- ]);
+ ].map(featParameterKey));
  const classWeapons=klass&&klass.dados_tecnicos&&klass.dados_tecnicos.proficiencias&&klass.dados_tecnicos.proficiencias.armas;
  const declared=Array.isArray(classWeapons)?classWeapons.map(featParameterKey):[];
  if(declared.includes(key))return '';
