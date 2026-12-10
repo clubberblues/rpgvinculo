@@ -1,0 +1,192 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const mageSource = fs.readFileSync(path.join(__dirname, '..', 'mage-creation-v2.js'), 'utf8');
+const raceSource = fs.readFileSync(path.join(__dirname, '..', 'race-rules.js'), 'utf8');
+
+function extractFunction(source, name) {
+  const start = source.indexOf('function ' + name + '(');
+  assert.notEqual(start, -1, 'Missing ' + name);
+  const open = source.indexOf('{', start);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = open; i < source.length; i += 1) {
+    const char = source[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "'" || char === '"' || char === String.fromCharCode(96)) { quote = char; continue; }
+    if (char === '{') depth += 1;
+    if (char === '}') {
+      depth -= 1;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  throw new Error('Unclosed ' + name);
+}
+function normalize(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+const spellSandbox = {
+  normalizeSkillName: normalize,
+  spellSchoolName(id) {
+    return ({abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'})[id] || 'Universal';
+  },
+  spellSchoolId(spell) {
+    const value = normalize(spell && spell.escola);
+    if (value.startsWith('ilusao') || value.startsWith('illusion')) return 'illusion';
+    if (value.startsWith('evocacao') || value.startsWith('evocation')) return 'evocation';
+    if (value.startsWith('abjuracao') || value.startsWith('abjuration')) return 'abjuration';
+    return 'universal';
+  },
+  featSelections: [],
+  race: { id: 'humano' },
+  result: () => ({ abilities: { INT: { modifier: 3 } } }),
+  window: { DND35RaceRules: { get(race) { return { conditional: { illusionDc: race && race.id === 'gnomo' ? 1 : 0 } }; } } }
+};
+vm.createContext(spellSandbox);
+const dcCode = [
+  extractFunction(mageSource, 'wizardSpellDcBonuses'),
+  extractFunction(mageSource, 'wizardSpellDc')
+].join('\n');
+vm.runInContext(dcCode + '\nglobalThis.calcDc = wizardSpellDc;', spellSandbox);
+
+test('CD da magia considera círculo e modificador de Inteligência', () => {
+  spellSandbox.featSelections = [];
+  spellSandbox.race = { id: 'humano' };
+  const result = spellSandbox.calcDc({ circulo: 1, escola: 'Evocation' });
+  assert.equal(result.value, 14);
+});
+
+test('Foco em Magia só beneficia a escola escolhida', () => {
+  spellSandbox.featSelections = [{ id: 'srd35_feat_spell_focus', parameter: 'Ilusão' }];
+  assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Evocation' }).value, 14);
+  assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Illusion' }).value, 15);
+});
+
+test('Foco em Magia Maior soma apenas com Foco em Magia na mesma escola', () => {
+  spellSandbox.race = { id: 'humano' };
+  spellSandbox.featSelections = [{ id: 'srd35_feat_greater_spell_focus', parameter: 'Ilusão' }];
+  assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Illusion' }).value, 14);
+  spellSandbox.featSelections = [
+    { id: 'srd35_feat_spell_focus', parameter: 'Ilusão' },
+    { id: 'srd35_feat_greater_spell_focus', parameter: 'Ilusão' }
+  ];
+  assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Illusion' }).value, 16);
+});
+
+test('Gnomo recebe +1 adicional somente na CD de Ilusão', () => {
+  spellSandbox.featSelections = [];
+  spellSandbox.race = { id: 'gnomo' };
+  assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Illusion' }).value, 15);
+  assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Evocation' }).value, 14);
+});
+
+const metadataSandbox = { normalizeSkillName: normalize, spellCatalog: [] };
+vm.createContext(metadataSandbox);
+const metadataFunctions = [
+  'spellMetadataLabel',
+  'spellDescriptionParts',
+  'findSpellBaseReference',
+  'resolveSpellDescriptionParts',
+  'spellHasSavingThrow'
+].map(name => extractFunction(mageSource, name)).join('\n');
+vm.runInContext(metadataFunctions + '\nglobalThis.resolve = resolveSpellDescriptionParts; globalThis.hasSave = spellHasSavingThrow;', metadataSandbox);
+const baseSpell = {
+  id: 'protection-evil',
+  nome_pt: 'Proteção contra o Mal',
+  descricao_pt: [
+    'Abjuração [Bem]',
+    '',
+    'Nível: Clérigo 1, Feiticeiro/Mago 1',
+    'Componentes: V, S, M/FD',
+    'Tempo de Execução: 1 ação padrão',
+    'Alcance: Toque',
+    'Alvo: Criatura tocada',
+    'Duração: 1 min./nível (D)',
+    'Teste de Resistência: Vontade anula (inofensiva)',
+    'Resistência à Magia: Não; veja texto',
+    '',
+    'Descrição-base da proteção.'
+  ].join('\n')
+};
+const derivedSpell = {
+  id: 'protection-chaos',
+  nome_pt: 'Proteção contra o Caos',
+  descricao_pt: [
+    'Abjuração [Ordeiro]',
+    '',
+    'Nível: Clérigo 1, Feiticeiro/Mago 1',
+    '',
+    'Esta magia funciona como proteção contra o mal, exceto que os bônus se aplicam contra criaturas caóticas.'
+  ].join('\n')
+};
+metadataSandbox.spellCatalog = [baseSpell, derivedSpell];
+
+test('magia derivada herda metadados técnicos traduzidos e mantém campos próprios', () => {
+  const parts = metadataSandbox.resolve(derivedSpell);
+  const byLabel = Object.fromEntries(parts.metadata.map(field => [field.label, field.value]));
+  assert.equal(byLabel['Nível'], 'Clérigo 1, Feiticeiro/Mago 1');
+  assert.equal(byLabel['Alcance'], 'Toque');
+  assert.equal(byLabel['Alvo'], 'Criatura tocada');
+  assert.equal(byLabel['Duração'], '1 min./nível (D)');
+  assert.equal(byLabel['Componentes'], 'V, S, M/FD');
+  assert.deepEqual(Array.from(parts.inheritedFrom), ['Proteção contra o Mal']);
+  assert.match(parts.body.join(' '), /criaturas caóticas/);
+});
+
+test('CD só aparece quando a descrição tem teste de resistência', () => {
+  const baseParts = metadataSandbox.resolve(baseSpell);
+  assert.equal(metadataSandbox.hasSave(baseParts), true);
+  assert.equal(metadataSandbox.hasSave({ metadata: [{ label: 'Teste de Resistência', value: 'Nenhum' }] }), false);
+  assert.equal(metadataSandbox.hasSave({ metadata: [{ label: 'Teste de Resistência', value: 'Nenhum; veja texto' }] }), false);
+});
+
+const identitySandbox = {};
+vm.createContext(identitySandbox);
+vm.runInContext(extractFunction(mageSource, 'wizardFichaIdentity') + '\nglobalThis.identity = wizardFichaIdentity;', identitySandbox);
+
+test('idioma do Corvo é salvo separadamente e não contamina outros familiares', () => {
+  assert.equal(identitySandbox.identity({ familiar: 'raven', familiarLanguage: 'Dracônico' }, {}).familiar_idioma, 'Dracônico');
+  assert.equal(identitySandbox.identity({ familiar: 'toad', familiarLanguage: 'Dracônico' }, {}).familiar_idioma, '');
+  assert.match(mageSource, /familiarLanguage:typeof parsed\.wizardFeatures\.familiarLanguage==='string'/);
+  assert.match(mageSource, /Escolha um idioma oficial para o Corvo familiar/);
+});
+
+const raceSandbox = {};
+vm.createContext(raceSandbox);
+vm.runInContext(raceSource, raceSandbox);
+const raceRules = raceSandbox.DND35RaceRules;
+
+test('Anão recebe notas de perícia condicionais sem somá-las ao bônus racial geral', () => {
+  assert.deepEqual(Array.from(raceRules.conditionalSkillNotes({ id: 'anao' }, 'Procurar').map(item => item.bonus)), [2]);
+  assert.deepEqual(Array.from(raceRules.conditionalSkillNotes({ id: 'anao' }, 'Avaliação').map(item => item.bonus)), [2]);
+  assert.deepEqual(Array.from(raceRules.conditionalSkillNotes({ id: 'anao' }, 'Ofício (Ferreiro)').map(item => item.bonus)), [2]);
+  assert.deepEqual(Array.from(raceRules.conditionalSkillNotes({ id: 'elfo' }, 'Procurar')), []);
+  assert.equal(raceRules.skill({ id: 'anao' }, 'Procurar'), 0);
+});
+
+test('bônus condicionais de resistência são expostos por raça e condição', () => {
+  const dwarf = raceRules.conditionalSaveNotes({ id: 'anao' });
+  assert.ok(dwarf.some(item => item.bonus === 2 && item.condition === 'contra veneno' && item.kind === 'fortitude'));
+  assert.ok(dwarf.some(item => item.bonus === 2 && /magias/.test(item.condition)));
+  assert.ok(raceRules.conditionalSaveNotes({ id: 'elfo' }).some(item => /encantamentos/.test(item.condition)));
+  assert.ok(raceRules.conditionalSaveNotes({ id: 'gnomo' }).some(item => /ilusões/.test(item.condition)));
+  assert.ok(raceRules.conditionalSaveNotes({ id: 'halfling' }).some(item => /medo/.test(item.condition)));
+  assert.deepEqual(Array.from(raceRules.conditionalSaveNotes({ id: 'humano' })), []);
+  assert.equal(raceRules.save({ id: 'anao' }, 'fortitude', ''), 0);
+});
+
+test('a criação apresenta a seleção do idioma do Corvo e a CD final dentro de cada magia', () => {
+  assert.match(mageSource, /wizard-raven-language-select/);
+  assert.match(mageSource, /Campos técnicos herdados de/);
+  assert.match(mageSource, /CD para o teste de resistência/);
+  assert.match(mageSource, /CD base de 1º círculo/);
+});
