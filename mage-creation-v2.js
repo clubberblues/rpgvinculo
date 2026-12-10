@@ -318,7 +318,7 @@ function racialSkillContextNotes(skill){return window.DND35RaceRules&&typeof win
 function familiarSkillBonus(skill){
  const name=normalizeSkillName(skill.nome),id=wizardFeatures.familiar;if(!id||!familiarConditions.withinMile)return 0;
  if(id==='hawk'&&familiarConditions.lighting!=='bright')return 0;if(id==='owl'&&familiarConditions.lighting!=='shadows')return 0;
- const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['observar',3],raven:['avaliacao',3],viper:['blefe',3]};
+ const abilities={bat:['ouvir',3],cat:['mover-se silenciosamente',3],hawk:['observar',3],lizard:['escalar',3],owl:['observar',3],raven:['avaliacao',3],snake_small_viper:['blefe',3]};
  const ability=abilities[id];return ability&&name===ability[0]?ability[1]:0;
 }
 function characterHasAlertness(){return featSelections.some(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);return feat&&normalizeSkillName(feat.nome_pt)==='prontidao';});}
@@ -715,7 +715,7 @@ const WIZARD_FAMILIARS=[
 {id:'owl',name:'Coruja',icon:'🦉',bonus:'+3 em Observar nas sombras (até 1 milha)',briefing:'A coruja é silenciosa e possui visão aguçada em ambientes escuros. Concede ao mestre +3 em testes de Observar quando estiver nas sombras e a até 1 milha do familiar.'},
 {id:'rat',name:'Rato',icon:'🐀',bonus:'+2 em Fortitude (até 1 milha)',briefing:'Resistente e adaptável, o rato favorece a resistência física. Concede ao mestre +2 em testes de resistência de Fortitude enquanto estiver a até 1 milha do familiar.'},
 {id:'raven',name:'Corvo',icon:'🐦‍⬛',bonus:'+3 em Avaliação (até 1 milha)',briefing:'Observador e curioso, o corvo é associado à atenção a objetos e detalhes. Concede ao mestre +3 em testes de Avaliação enquanto estiver a até 1 milha. Um corvo familiar pode falar um idioma, escolhido pelo mestre, como habilidade sobrenatural.'},
-{id:'viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em Blefar (até 1 milha)',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1 milha do familiar.'},
+{id:'snake_small_viper',name:'Víbora miúda',icon:'🐍',bonus:'+3 em Blefar (até 1 milha)',briefing:'A víbora miúda é um familiar serpentino, discreto e perigoso. Concede ao mestre +3 em testes de Blefar enquanto estiver a até 1 milha do familiar.'},
 {id:'toad',name:'Sapo',icon:'🐸',bonus:'+3 PV (até 1 milha)',briefing:'O sapo compartilha sua resistência com o mestre. Concede +3 pontos de vida ao total do mestre enquanto estiver a até 1 milha do familiar.'},
 {id:'weasel',name:'Doninha',icon:'🦡',bonus:'+2 em testes de Reflexos (até 1 milha)',briefing:'A doninha é rápida e ágil. Concede ao mestre +2 em testes de resistência de Reflexos enquanto estiver a até 1 milha do familiar.'}
 ];
