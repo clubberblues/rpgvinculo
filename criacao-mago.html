@@ -156,6 +156,11 @@ h1{font:700 clamp(27px,4vw,43px) 'Cinzel',serif;letter-spacing:.5px;line-height:
 .familiar-condition-light{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px}
 .familiar-condition-light select{min-height:36px;padding:6px 10px;border:1px solid #5d5b4b;border-radius:6px;background:#101615;color:#eee4d2}
 .familiar-conditions p{margin:10px 0 0;color:#aaa99d;font-size:12px;line-height:1.5}
+.wizard-raven-language-label{display:flex;flex-direction:column;gap:6px;margin-top:10px;color:#c9b98f;font-size:12px}
+.wizard-raven-language-select{min-height:38px;padding:7px 10px;border:1px solid #65583f;border-radius:6px;background:#111516;color:#eee9df;font:15px 'EB Garamond',Georgia,serif}
+.wizard-raven-language-label~small{display:block;margin-top:7px;color:#aaa69d;font-size:12px;line-height:1.4}
+.spellbook-card-dc,.sheet-spell-dc{color:#e2c58b;font-weight:700}
+.skill-context-note{display:block;margin-top:4px;color:#d5bf8d;font-size:11px;line-height:1.35}
 
 .wizard-language-panel{margin:20px 0;padding:17px;border:1px solid #554a36;border-radius:8px;background:linear-gradient(145deg,#211e18,#171a19);color:#e8dfce}.wizard-language-heading h3{margin:0 0 6px;color:#e1c58d;font:700 14px Cinzel,serif}.wizard-language-heading p{margin:0 0 14px;color:#aaa69d;font-size:13px;line-height:1.45}.wizard-language-automatic{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 12px;border:1px solid #45443d;border-radius:6px;background:#191c1b}.wizard-language-automatic strong{color:#cbb47f;font:700 10px Cinzel,serif;text-transform:uppercase}.wizard-language-automatic span{color:#eee4d0;font-size:13px}.wizard-language-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}.wizard-language-slot{display:grid;gap:7px;padding:11px;border:1px solid #45443d;border-radius:6px;background:#191c1b}.wizard-language-slot span,.wizard-language-slot label{color:#aaa69d;font-size:11px}.wizard-language-slot strong{color:#eee4d0;font:600 14px Cinzel,serif}.wizard-language-slot select{width:100%;min-height:38px;padding:7px;background:#101615;color:#eee4d0;border:1px solid #5d5b4b;border-radius:5px}.wizard-language-slot button{justify-self:start}.wizard-language-slot.is-current{border-color:#bda16c}.wizard-language-status{margin:10px 0 0;color:#cbb47f;font-size:12px}.wizard-language-warning{color:#e2a08d;font-size:12px}@media(max-width:600px){.wizard-language-panel{padding:12px}.wizard-language-slots{grid-template-columns:1fr}}
 .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:15px}
@@ -464,8 +469,8 @@ body.feat-detail-open{overflow:hidden}
 
 <div id="feat-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="feat-detail-title"><header class="feat-detail-head"><h2 id="feat-detail-title"></h2><button id="feat-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="feat-detail-content" class="feat-detail-content"></div></section></div>\n<div id="wizard-detail-modal" class="feat-detail-modal" aria-hidden="true"><section class="feat-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="wizard-detail-title"><header class="feat-detail-head"><h2 id="wizard-detail-title"></h2><button id="wizard-detail-close" class="feat-detail-close" type="button" aria-label="Fechar detalhes">×</button></header><div id="wizard-detail-content" class="wizard-detail-content"></div><div class="wizard-detail-actions"><button id="wizard-detail-select" class="wizard-detail-select" type="button">Escolher</button></div></section></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="race-rules.js?v=5"></script>
+<script src="race-rules.js?v=6"></script>
 <script src="character-creation-rules.js?v=20261207-rules-engine-03"></script>
-<script src="mage-creation-v2.js?v=20261209-mage-spell-gates-05" defer></script>
+<script src="mage-creation-v2.js?v=20261209-mage-corrections-01" defer></script>
 </body>
 </html>
