@@ -515,7 +515,15 @@ function featEligibility(feat,parameterValue){
  featParameterTypeErrors(req,parameter,abilities).forEach(reason=>reasons.push(reason));
  const priorSelections=featSelections.filter(item=>item.id===feat.id);if(priorSelections.length&&!req.repeatable)reasons.push('Este talento já foi escolhido.');if(priorSelections.length&&req.repeatable_mode==='different_parameter'&&parameter&&priorSelections.some(item=>featParameterKey(item.parameter)===featParameterKey(parameter)))reasons.push('Este talento já foi escolhido com essa opção.');return {eligible:reasons.length===0,reasons};
 }
-function automaticClassFeatRecords(){
+function selectedFeatEligibilityErrors(){
+  return featSelections.flatMap(selection=>{
+   const feat=featCatalog.find(item=>item.id===selection.id);
+   if(!feat)return [{selection,feat:null,reasons:['Talento não encontrado no catálogo carregado.']}];
+   const status=featEligibility(feat,selection.parameter||'');
+   return status.eligible?[]:[{selection,feat,reasons:status.reasons}];
+  });
+ }
+ function automaticClassFeatRecords(){
  return klass&&klass.class_key==='wizard'?[{id:'srd35_feat_scribe_scroll',parametro:null,origem:'talento concedido automaticamente pela classe'}]:[];
 }
 function featTextSections(raw){
@@ -620,9 +628,9 @@ function renderTalents(){
  if(els.talentsSelected){const names=featSelections.map(item=>{const feat=featCatalog.find(entry=>entry.id===item.id);return feat?feat.nome_pt+(item.parameter?' ('+item.parameter+')':''):item.id;});els.talentsSelected.textContent=featSelections.length+' de '+slots+' talentos escolhidos'+(slots>1?' (inclui o talento adicional humano)':'')+(names.length?': '+names.join(' · '):'');}
  els.talentsGrid.replaceChildren();
  visible.forEach(feat=>{
-  const existingSelections=featSelections.map((item,index)=>({item,index})).filter(entry=>entry.item.id===feat.id),repeatable=Boolean(feat.requisitos&&feat.requisitos.repeatable),chosen=existingSelections.length>0,eligibility=featEligibility(feat),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible&&!chosen?' is-locked':'');card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label','Ver detalhes de '+feat.nome_pt);
+  const existingSelections=featSelections.map((item,index)=>({item,index})).filter(entry=>entry.item.id===feat.id),repeatable=Boolean(feat.requisitos&&feat.requisitos.repeatable),chosen=existingSelections.length>0,eligibility=featEligibility(feat),invalidSelections=existingSelections.filter(entry=>!featEligibility(feat,entry.item.parameter||'').eligible),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible&&!chosen?' is-locked':'')+(invalidSelections.length?' is-invalid':'');card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label','Ver detalhes de '+feat.nome_pt);
   const head=document.createElement('div');head.className='feat-card-head';const title=document.createElement('h3');title.textContent=feat.nome_pt;const status=document.createElement('span');status.className='feat-status '+(chosen?'selected':eligibility.eligible?'available':'locked');status.textContent=chosen?(repeatable?'Escolhido '+existingSelections.length+'x':'Escolhido'):eligibility.eligible?'Disponível':'Bloqueado';head.append(title,status);card.append(head);
-  const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(featRequirementSummary(feat)));card.append(req);
+  const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(featRequirementSummary(feat)));card.append(req);if(invalidSelections.length){const warning=document.createElement('p');warning.className='feat-card-prereq feat-card-invalid-reason';warning.textContent=invalidSelections.map(entry=>featEligibility(feat,entry.item.parameter||'').reasons.join(' · ')).join(' | ');card.append(warning);}
   const benefit=document.createElement('p');benefit.className='feat-card-benefit';const benefitLabel=document.createElement('strong');benefitLabel.textContent='Benefício';benefit.append(benefitLabel,document.createTextNode(featBenefitSummary(feat)));card.append(benefit);
   const parameterExisting=existingSelections[0]&&existingSelections[0].item;
   let parameterInput=null;
@@ -636,7 +644,7 @@ function renderTalents(){
  els.continue.textContent=featSelections.length===slots?'Confirmar talentos':'Escolha '+(slots-featSelections.length)+' talento(s)';
 }
 function showTalentsStage(){stage='talents';els.identityStage.hidden=true;els.attributeStage.hidden=true;els.skillsStage.hidden=true;els.wizardStage.hidden=true;els.reviewStage.hidden=true;els.talentsStage.hidden=false;document.getElementById('budget-box').hidden=true;els.back.hidden=false;els.back.textContent='Voltar às perícias';els.title.textContent='Talentos';els.description.textContent='Escolha os talentos permitidos pelas regras para seu personagem de 1º nível.';setProgress('talents','Escolha os talentos do seu personagem','Os talentos disponíveis são verificados pelos atributos, nível, perícias e pré-requisitos já preenchidos.');renderTalents();saveDraft();}
-function confirmTalents(){if(featSelections.length!==featSlotCount()){showError('Escolha todos os talentos disponíveis antes de avançar.');return;}const invalid=featSelections.map(item=>featCatalog.find(feat=>feat.id===item.id)).filter(feat=>!feat||!featEligibility(feat).eligible);if(invalid.length){showError('Um talento selecionado perdeu um pré-requisito. Revise as escolhas destacadas antes de confirmar.');renderTalents();return;}clearError();saveDraft();showWizardFeaturesStage();}
+function confirmTalents(){if(featSelections.length!==featSlotCount()){showError('Escolha todos os talentos disponíveis antes de avançar.');return;}const invalid=selectedFeatEligibilityErrors();if(invalid.length){showError(invalid.map(item=>(item.feat?item.feat.nome_pt:'Talento')+': '+item.reasons.join(' · ')).join(' | '));renderTalents();return;}clearError();saveDraft();showWizardFeaturesStage();}
 
 const WIZARD_RACE_LANGUAGES={
  humano:{automatic:['Comum'],bonus:null},
