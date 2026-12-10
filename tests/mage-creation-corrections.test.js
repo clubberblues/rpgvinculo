@@ -214,6 +214,7 @@ test('os dez familiares aplicam os benefícios corretos e respeitam distância e
   assert.equal(skillBonus('owl', 'Observar', 'bright'), 0);
   assert.equal(skillBonus('raven', 'Avaliação'), 3);
   assert.equal(skillBonus('snake_small_viper', 'Blefe'), 3);
+  familiarSandbox.wizardFeatures.familiar = 'rat';
   assert.equal(familiarSandbox.saveBonus('fortitude'), 2);
   familiarSandbox.wizardFeatures.familiar = 'weasel';
   assert.equal(familiarSandbox.saveBonus('reflexos'), 2);
