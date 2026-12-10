@@ -537,3 +537,63 @@ Após o checkpoint acima:
 - Build Android não é necessário para o teste do fluxo web e continuava em execução.
 
 **Atenção:** a publicação bem-sucedida confirma que os arquivos foram disponibilizados no Pages; não equivale a teste manual de criação/salvamento/reabertura de personagem. O Mago permanece aguardando validação funcional no navegador.
+
+
+## Auditoria da criação ativa do Mago — checkpoint 2026-12-09
+
+### Rota e arquivos ativos confirmados
+- O trecho atual de `lobby.html` mapeia `class_key='wizard'` para `criacao-mago.html`.
+- `criacao-mago.html` carrega `race-rules.js`, `character-creation-rules.js` e `mage-creation-v2.js`.
+- Portanto, esta rodada audita a criação individual ativa do Mago. Não usa `ficha.html` como substituto do fluxo de criação.
+- Arquivos consultados nesta rodada: `lobby.html`, `criacao-mago.html`, `mage-creation-v2.js`, `character-creation-rules.js`, `race-rules.js` e os testes de Mago existentes.
+
+### Regras confirmadas nesta leitura
+- O banco retorna 7 raças básicas e o registro de classe Mago com 2 pontos de perícia por nível e perícias de classe: Concentração, Ofício, Conhecimento (qualquer), Profissão, Identificar Magia e Decifrar Escrita.
+- A compra de atributos usa 25 pontos, valores-base de 8 a 18 e aplica ajustes raciais/etários depois da compra.
+- Para Mago de 1º nível, os pontos de perícia são `max(1, 2 + modificador de INT) × 4`, acrescidos dos 4 pontos humanos quando aplicável. O limite é 4 graduações em perícia de classe e 2 em perícia cross-class.
+- Os talentos disponíveis no 1º nível são 1, ou 2 para Humano; Escrever Pergaminho é concedido automaticamente pela classe.
+- A criação oferece os dez familiares padrão do SRD. Os benefícios numéricos de cada um estão mapeados; Prontidão, vínculo empático, compartilhar magias e evasão aprimorada são descritos no detalhe do familiar.
+- O catálogo consultado tem 378 magias de Mago verificadas; 378/378 têm nome PT-BR, descrição PT-BR, círculo e escola preenchidos.
+- Os gates de Inteligência para círculos 0 e 1, o número de magias iniciais de 1º círculo, as escolas proibidas, os idiomas e os parâmetros de talentos têm testes existentes.
+
+### Defeitos/lacunas comprovados no fluxo de criação
+
+1. **Corvo — idioma sobrenatural sem escolha/persistência.**
+   - O cartão do Corvo informa que ele pode falar um idioma escolhido pelo mestre.
+   - Não há campo de escolha para esse idioma; `wizardFichaIdentity()` persiste o familiar e as condições, mas nenhum idioma do Corvo.
+   - O SRD confirma a capacidade especial do Corvo. Ela precisa ser registrada como escolha independente dos idiomas do personagem.
+   - Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm
+
+2. **CD na prévia da criação não reflete bônus específicos.**
+   - `render()` e `renderReview()` exibem uma CD única de 1º círculo calculada como `11 + modificador de INT`.
+   - A prévia não distingue a escola da magia nem soma Foco em Magia, Foco em Magia Maior e o +1 racial do Gnomo para Ilusão.
+   - A correção anterior do cálculo na ficha de consulta não corrige automaticamente esta prévia de criação. O valor deve ser apresentado por magia/escola, sem somar bônus de uma escola a outra.
+   - Evidência: trechos `CD das magias de 1º círculo` em `mage-creation-v2.js` (prévia de atributos e `renderReview()`); `wizardSpecializationBenefits()` não calcula CD.
+
+3. **Metadados herdados de magias não chegam integralmente ao verso do card.**
+   - A consulta da criação carrega `descricao_pt`, mas não carrega `dados_tecnicos.source_field_values`.
+   - A função `spellDescriptionParts()` só extrai os campos que já estão escritos na descrição em português.
+   - Exemplo verificado no banco: Proteção contra o Caos contém escola, nível e texto que remete a Proteção contra o Mal; seus campos técnicos de origem trazem apenas Level. Alcance, alvo, duração, componentes e demais dados herdados não aparecem no card.
+   - A pendência é identificar a magia-base e apresentar referência/valores herdados com rastreabilidade; não preencher campos por suposição.
+   - Fonte SRD: https://www.d20srd.org/srd/spells/protectionFromEvil.htm
+
+4. **Bônus raciais condicionais ainda não estão integrados aos totais contextuais da criação.**
+   - `skillBreakdown()` usa apenas `DND35RaceRules.skill(race, skill.nome)`, que retorna bônus fixos; não recebe contexto da perícia.
+   - O registro do Anão possui +2 em Procurar para notar construção incomum de pedra, +2 em Avaliação e Ofício quando relacionados a pedra/metal, e estabilidade contra encontrão/rasteira. Esses bônus condicionais aparecem como texto racial, mas não há seleção/contexto para aplicá-los nos totais da prévia.
+   - `racialSaveBonus()` chama `DND35RaceRules.save(race, kind, '')`; portanto, bônus condicionais contra veneno, magia, encantamento, ilusão e medo não podem ser refletidos como bônus situacionais no resultado genérico. O bônus universal do Halfling é aplicado.
+   - Registrar como lacuna de integração contextual do motor racial, a ser corrigida sem somar bônus situacionais indiscriminadamente.
+
+### Falso positivo descartado
+- A hipótese anterior de que os familiares padrão exigiriam uma validação de compatibilidade de tendência foi descartada. A regra de alinhamento compatível pertence à seleção de familiares aprimorados; não deve ser imposta às dez opções padrão atuais. Não implementar esse bloqueio.
+
+### Testes necessários para fechar os achados
+- Corvo: selecionar idioma permitido, avançar, salvar e confirmar a escolha na identidade da ficha; outros familiares não devem exibir esse campo.
+- CD: testar Mago Humano e Gnomo, com e sem Foco em Magia/Foco em Magia Maior; conferir magias da escola escolhida, outra escola e Ilusão.
+- Metadados: revisar cada magia que herda dados de outra; garantir que o verso indique a fonte-base ou exiba metadados traduzidos verificados.
+- Raças: testar os bônus fixos e situacionais de cada uma das sete raças sem contaminar os totais genéricos com bônus condicionais.
+
+### Estado após esta rodada
+- Auditoria de leitura da criação ativa: executada.
+- Defeitos de criação confirmados: 3 lacunas específicas do Mago e 1 lacuna transversal de integração racial contextual.
+- Correções de produção: nenhuma nesta rodada, conforme a regra do registro de auditoria de separar identificação de defeitos da etapa de correção.
+- Mago: ainda não certificado. Próxima etapa: corrigir pontualmente os achados de criação, adicionar testes de regressão e só então executar a validação funcional no navegador.
