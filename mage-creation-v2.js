@@ -491,18 +491,55 @@ function featParameterPrerequisiteErrors(req,parameter,selections){
  });
  return errors;
 }
+function weaponProficiencyRequirementMissing(value){
+ const key=featParameterKey(value),classKey=klass&&klass.class_key;
+ if(!key)return 'Escolha a arma exigida pelo talento.';
+ if(['ataque desarmado','unarmed strike','agarrar','grapple'].includes(key))return '';
+ if(['raio','ray'].includes(key))return ['bard','cleric','druid','sorcerer','wizard'].includes(classKey)?'':'A opção raio exige capacidade de conjuração.';
+ const simpleWeapons=new Set([
+  'adaga','adaga de soco','manopla','manopla com cravos','ataque desarmado','unarmed strike',
+  'maça leve','light mace','foice','sickle','clava','club','maça pesada','heavy mace',
+  'estrela da manha','morningstar','lança curta','shortspear','lança longa','longspear',
+  'bordao','quarterstaff','lança','spear','besta pesada','heavy crossbow','besta leve',
+  'light crossbow','dardo','dart','azagaia','javelin','funda','sling'
+ ]);
+ const martialWeapons=new Set([
+  'machado de arremesso','throwing axe','martelo leve','light hammer','machadinha','handaxe',
+  'kukri','picareta leve','light pick','porrete','sap','espada curta','short sword',
+  'machado de batalha','battleaxe','mangual','flail','espada longa','longsword',
+  'picareta pesada','heavy pick','rapieira','rapier','cimitarra','scimitar','tridente','trident',
+  'martelo de guerra','warhammer','falchion','glaive','machado grande','greataxe',
+  'clava grande','greatclub','mangual pesado','heavy flail','espadão','greatsword',
+  'guisarme','alabarda','halberd','lance','ranseur','gadanho','scythe',
+  'arco longo','longbow','arco longo composto','composite longbow',
+  'arco curto','shortbow','arco curto composto','composite shortbow'
+ ]);
+ const classWeapons=klass&&klass.dados_tecnicos&&klass.dados_tecnicos.proficiencias&&klass.dados_tecnicos.proficiencias.armas;
+ const declared=Array.isArray(classWeapons)?classWeapons.map(featParameterKey):[];
+ if(declared.includes(key))return '';
+ if(declared.includes('todas as armas simples e marciais')&&(simpleWeapons.has(key)||martialWeapons.has(key)))return '';
+ if(declared.includes('armas simples')&&simpleWeapons.has(key))return '';
+ const selections=Array.isArray(featSelections)?featSelections:[];
+ const granted=selections.some(item=>{
+  if(!item||featParameterKey(item.parameter||item.parametro)!==key)return false;
+  return item.id==='srd35_feat_martial_weapon_proficiency'||item.id==='srd35_feat_exotic_weapon_proficiency';
+ });
+ if(granted)return '';
+ return 'Proficiência com '+String(value||'a arma escolhida').trim()+' não consta entre as proficiências da classe nem entre os talentos escolhidos.';
+}
 function featEligibility(feat,parameterValue){
  const req=feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},abilities=result().abilities||{},reasons=[],parameter=String(parameterValue||'').trim(),parameterKey=featParameterKey(parameter);
  if(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===feat.id))reasons.push('Este talento é concedido automaticamente pela classe e não precisa ser escolhido.');
  const abilityFields={for_min:['FOR','Força'],des_min:['DES','Destreza'],con_min:['CON','Constituição'],int_min:['INT','Inteligência'],sab_min:['SAB','Sabedoria'],car_min:['CAR','Carisma']};
  Object.entries(abilityFields).forEach(([field,entry])=>{const [key,label]=entry;if(Number(req[field]||0)>Number(abilities[key]&&abilities[key].final||0))reasons.push(label+' '+req[field]);});
- const currentBab=['barbarian','fighter','paladin','ranger'].includes(klass&&klass.class_key)?1:0;if(Number(req.bab_min||0)>currentBab)reasons.push('Bônus Base de Ataque +'+req.bab_min);
+ const currentBab=klass&&klass.bab_progression==='good'?1:0;if(Number(req.bab_min||0)>currentBab)reasons.push('Bônus Base de Ataque +'+req.bab_min);
  const currentCasterLevel=['bard','cleric','druid','sorcerer','wizard'].includes(klass&&klass.class_key)?1:0;if(Number(req.caster_level_min||0)>currentCasterLevel)reasons.push('Nível de conjurador '+req.caster_level_min);
  if(Number(req.character_level_min||0)>1)reasons.push('Nível de personagem '+req.character_level_min);
  if(req.class_key_required&&req.class_key_required!==klass.class_key)reasons.push('Classe exigida: '+req.class_key_required);
  if(Number(req.class_level_min||0)>1)reasons.push('Nível de classe '+req.class_level_min);
  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{if(!featSelections.some(item=>item.id===id)&&!(typeof automaticClassFeatRecords==='function'&&automaticClassFeatRecords().some(record=>record.id===id))){const dependency=featCatalog.find(item=>item.id===id);reasons.push(dependency?dependency.nome_pt:'outro talento obrigatório');}});
  featParameterPrerequisiteErrors(req,parameter,featSelections).forEach(reason=>reasons.push(reason));
+ if(req.weapon_proficiency_required&&parameter){const missingWeaponProficiency=weaponProficiencyRequirementMissing(parameter);if(missingWeaponProficiency)reasons.push(missingWeaponProficiency);}
  if(req.skill_ranks&&typeof req.skill_ranks==='object'){const labels={cavalgar:'Cavalgar',ride:'Cavalgar',adestrar_animais:'Adestrar Animais','handle animal':'Adestrar Animais',sobrevivencia:'Sobrevivência',survival:'Sobrevivência',identificar_magia:'Identificar Magia',spellcraft:'Identificar Magia',concentracao:'Concentração',concentration:'Concentração'};Object.entries(req.skill_ranks).forEach(([key,minimum])=>{if(skillRankForRequirement(key)<Number(minimum))reasons.push('Graduações em '+(labels[key]||key.replace(/_/g,' '))+' '+minimum);});}
  if(req.special_ability_required){const missingAbility=specialAbilityRequirementMissing(req.special_ability_required);if(missingAbility)reasons.push(missingAbility);}
  
@@ -588,8 +625,26 @@ function renderFeatFullText(root,feat){
 }
 function featRequirementSummary(feat){
  const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},sections=featTextSections(feat&&feat.descricao_pt),source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
- let requirement=source&&source.text?source.text:String(req.raw||'').trim();
- if(!requirement){const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});if(Number(req.bab_min||0)>0)parts.push('Bônus Base de Ataque +'+req.bab_min);if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);if(req.class_key_required)parts.push('Classe: '+req.class_key_required);if(Number(req.class_level_min||0)>0)parts.push('Nível de classe '+req.class_level_min);if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push(dep?dep.nome_pt:String(id).replace(/_/g,' '));});if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,p])=>{const dep=featCatalog.find(item=>item.id===id);parts.push((dep?dep.nome_pt:String(id).replace(/_/g,' '))+' ('+p+')');});if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([key,rank])=>{const sk=visibleSkillCatalog().find(item=>normalizeSkillName(item.nome)===normalizeSkillName(key)||normalizeSkillName(item.id)===normalizeSkillName(key));parts.push((sk?sk.nome:key.replace(/_/g,' '))+' '+rank+' graduação(ões)');});if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));requirement=parts.join('; ');}
+ let requirement=source&&source.text?source.text:'';
+ if(!requirement){
+  const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'},classes={barbarian:'Bárbaro',bard:'Bardo',cleric:'Clérigo',druid:'Druida',fighter:'Guerreiro',monk:'Monge',paladin:'Paladino',ranger:'Patrulheiro',rogue:'Ladino',sorcerer:'Feiticeiro',wizard:'Mago'};
+  Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});
+  if(Number(req.bab_min||0)>0)parts.push('Bônus Base de Ataque +'+req.bab_min);
+  if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);
+  if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);
+  if(req.class_key_required)parts.push('Classe: '+(classes[req.class_key_required]||req.class_key_required));
+  if(Number(req.class_level_min||0)>0)parts.push('Nível de classe '+req.class_level_min);
+  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push(dep?dep.nome_pt:String(id).replace(/_/g,' '));});
+  if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,p])=>{const dep=featCatalog.find(item=>item.id===id),schools={abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'};parts.push((dep?dep.nome_pt:String(id).replace(/_/g,' '))+' ('+(schools[featParameterKey(p)]||p)+')');});
+  if(Array.isArray(req.feat_parameter_matches))req.feat_parameter_matches.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push('Mesma escolha de '+(dep?dep.nome_pt:String(id).replace(/_/g,' ')));});
+  if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([key,rank])=>{const sk=visibleSkillCatalog().find(item=>normalizeSkillName(item.nome)===normalizeSkillName(key)||normalizeSkillName(item.id)===normalizeSkillName(key));parts.push((sk?sk.nome:key.replace(/_/g,' '))+' '+rank+' graduação(ões)');});
+  if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
+  if(req.weapon_proficiency_required)parts.push(req.parameter_type==='crossbow'?'Proficiência com o tipo de besta escolhido':'Proficiência com a arma escolhida');
+  if(req.dynamic_prerequisites)parts.push(String(req.dynamic_prerequisites));
+  if(req.conditional_ability_min&&typeof req.conditional_ability_min==='object')Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const label=abilities[key.toLowerCase()+'_min']||({FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'}[key]||key),targets=Array.isArray(condition.parameters)?condition.parameters.map(value=>({ 'bastard sword':'espada bastarda','dwarven waraxe':'machado de guerra anão' }[featParameterKey(value)]||value)):[];parts.push(label+' '+condition.minimum+(targets.length?' para '+targets.join(' e '):''));});
+  requirement=parts.join('; ');
+  if(!requirement){const raw=String(req.raw||'').trim();requirement=!raw||raw.toLowerCase()==='nenhum.'?'Nenhum pré-requisito adicional.':raw;}
+ }
  return String(requirement||'Nenhum pré-requisito adicional.').replace(/\\bStr\\b/gi,'Força').replace(/\\bDex\\b/gi,'Destreza').replace(/\\bCon\\b/gi,'Constituição').replace(/\\bInt\\b/gi,'Inteligência').replace(/\\bWis\\b/gi,'Sabedoria').replace(/\\bCha\\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\\bBAB\\b/gi,'BBA').replace(/\\s+/g,' ').trim();
 }
 function renderFeatFullText(root,feat){
@@ -965,7 +1020,7 @@ async function init(){
  const auth=await client.auth.getUser();if(auth.error)throw auth.error;user=auth.data&&auth.data.user;if(!user){location.replace('index.html');return;}
  const [raceResult,classResult]=await Promise.all([
   client.from('srd_races').select('id,nome,ajustes_atributos,deslocamento,tamanho,habilidades_raciais').eq('id',raceId).maybeSingle(),
-  client.from('srd_classes').select('id,nome,class_key,pericias_por_nivel,pericias_classe').eq('id',classId).maybeSingle()
+  client.from('srd_classes').select('id,nome,class_key,pericias_por_nivel,pericias_classe,bab_progression,dados_tecnicos').eq('id',classId).maybeSingle()
  ]);
  if(raceResult.error)throw raceResult.error;if(classResult.error)throw classResult.error;const [skillsResult,featsResult,spellsResult,languagesResult,spellMetadataResult]=await Promise.all([client.from('srd_skills').select('id,nome,atributo,treinada_apenas,penalidade_armadura,descricao,dados_tecnicos,source_status').eq('source_status','verified_srd').order('nome'),client.from('srd_feats').select('id,nome_pt,descricao_pt,requisitos,exige_parametro').order('nome_pt'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').contains('classes',['wizard']).order('circulo').order('nome_pt'),client.from('srd_languages').select('id,nome,is_secret,source_status').eq('source_status','official').order('nome'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').order('circulo').order('nome_pt')]);if(skillsResult.error)throw skillsResult.error;if(featsResult.error)throw featsResult.error;if(spellsResult.error)throw spellsResult.error;if(languagesResult.error)throw languagesResult.error;if(spellMetadataResult.error)throw spellMetadataResult.error;spellMetadataCatalog=(spellMetadataResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);languageCatalog=languagesResult.data||[];skillCatalog=skillsResult.data||[];featCatalog=(featsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);spellCatalog=(spellsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);
  race=raceResult.data;klass=classResult.data;
