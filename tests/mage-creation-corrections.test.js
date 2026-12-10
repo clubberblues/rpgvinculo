@@ -158,7 +158,8 @@ test('idioma do Corvo é salvo separadamente e não contamina outros familiares'
   assert.equal(identitySandbox.identity({ familiar: 'raven', familiarLanguage: 'Dracônico' }, {}).familiar_idioma, 'Dracônico');
   assert.equal(identitySandbox.identity({ familiar: 'toad', familiarLanguage: 'Dracônico' }, {}).familiar_idioma, '');
   assert.match(mageSource, /familiarLanguage:typeof parsed\.wizardFeatures\.familiarLanguage==='string'/);
-  assert.match(mageSource, /Escolha um idioma oficial para o Corvo familiar/);
+  assert.match(mageSource, /Escolha um idioma do catálogo para o Corvo familiar/);
+  assert.match(mageSource, /languageCatalog\.forEach\(item=>\{/);
 });
 
 const raceSandbox = {};
@@ -177,6 +178,7 @@ test('Anão recebe notas de perícia condicionais sem somá-las ao bônus racial
 test('bônus condicionais de resistência são expostos por raça e condição', () => {
   const dwarf = raceRules.conditionalSaveNotes({ id: 'anao' });
   assert.ok(dwarf.some(item => item.bonus === 2 && item.condition === 'contra veneno' && item.kind === 'fortitude'));
+  assert.match(mageSource, /item\.kind==='fortitude'\?' em Fortitude'/);
   assert.ok(dwarf.some(item => item.bonus === 2 && /magias/.test(item.condition)));
   assert.ok(raceRules.conditionalSaveNotes({ id: 'elfo' }).some(item => /encantamentos/.test(item.condition)));
   assert.ok(raceRules.conditionalSaveNotes({ id: 'gnomo' }).some(item => /ilusões/.test(item.condition)));
