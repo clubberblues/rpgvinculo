@@ -483,7 +483,8 @@ function featParameterPrerequisiteErrors(req,parameter,selections){
  const errors=[],chosen=Array.isArray(selections)?selections:[];
  const schoolLabels={abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'};
  const display=value=>schoolLabels[featParameterKey(value)]||String(value||'').trim();
- const featName=id=>{const found=featCatalog.find(item=>item.id===id);return found?found.nome_pt:String(id||'').replace(/_/g,' ');};
+ const catalog=typeof featCatalog!=='undefined'&&Array.isArray(featCatalog)?featCatalog:[];
+ const featName=id=>{const found=catalog.find(item=>item.id===id);return found?found.nome_pt:String(id||'').replace(/_/g,' ');};
  if(req&&req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,required])=>{
   const valid=chosen.some(item=>item&&item.id===id&&featParameterKey(item.parameter||item.parametro)===featParameterKey(required));
   if(!valid)errors.push('Escolha '+featName(id)+' com a opção '+display(required)+'.');
