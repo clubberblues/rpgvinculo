@@ -31,8 +31,8 @@ function conditionalSkillNotes(r,n){
 }
 function conditionalCombatNotes(r){
  const d=get(r),a=d.attacks,c=d.conditional,notes=[];
- if(Number(a.orc)>0||Number(a.goblinoid)>0)notes.push({bonus:Math.max(Number(a.orc)||0,Number(a.goblinoid)||0),kind:'attack',condition:'em ataques contra orcs e goblinoides'});
- if(Number(a.kobold)>0)notes.push({bonus:Number(a.kobold),kind:'attack',condition:'em ataques contra kobolds'});
+ if(Number(a.orc)>0)notes.push({bonus:Math.max(Number(a.orc)||0,Number(a.goblinoid)||0),kind:'attack',condition:'em ataques contra orcs e goblinoides'});
+ else if(Number(a.kobold)>0)notes.push({bonus:Math.max(Number(a.kobold)||0,Number(a.goblinoid)||0),kind:'attack',condition:'em ataques contra kobolds e goblinoides'});
  if(Number(a.thrown)>0||Number(a.sling)>0)notes.push({bonus:Math.max(Number(a.thrown)||0,Number(a.sling)||0),kind:'attack',condition:'em ataques com armas arremessadas e fundas'});
  if(Number(d.ac.giant)>0)notes.push({bonus:Number(d.ac.giant),kind:'ac',condition:'bônus de esquiva na CA contra criaturas do tipo gigante'});
  if(Number(c.stability)>0)notes.push({bonus:Number(c.stability),kind:'check',condition:'em testes para resistir a encontrão ou rasteira enquanto estiver firmemente no chão'});
@@ -41,8 +41,9 @@ function conditionalCombatNotes(r){
 function conditionalTraitNotes(r){
  const d=get(r).conditional,notes=[];
  if(Number(d.secretDoorWithin)>0)notes.push({kind:'detection',condition:'pode realizar Procurar para perceber portas secretas ou ocultas ao passar a até 1,5 m (5 pés)'});
+ if(Number(d.stonecunning)>0)notes.push({kind:'detection',condition:'pode realizar Procurar para perceber construção incomum de pedra ao passar a até 3 m (10 pés)'});
  if(d.armorSpeed)notes.push({kind:'movement',condition:'o deslocamento não é reduzido por armadura ou carga média/pesada'});
- if(d.burrowingMammals)notes.push({kind:'spell-like',condition:'1/dia, pode falar com animais escavadores por 1 minuto'});
+ if(d.burrowingMammals)notes.push({kind:'spell-like',condition:'1/dia, pode falar com mamíferos escavadores por 1 minuto; outras habilidades similares à magia dependem de Carisma 10+'});
  return notes;
 }
 function conditionalSaveNotes(r){
