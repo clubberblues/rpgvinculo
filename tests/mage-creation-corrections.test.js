@@ -89,7 +89,7 @@ test('Gnomo recebe +1 adicional somente na CD de Ilusão', () => {
   assert.equal(spellSandbox.calcDc({ circulo: 1, escola: 'Evocation' }).value, 14);
 });
 
-const metadataSandbox = { normalizeSkillName: normalize, spellCatalog: [] };
+const metadataSandbox = { normalizeSkillName: normalize, spellCatalog: [], spellMetadataCatalog: [] };
 vm.createContext(metadataSandbox);
 const metadataFunctions = [
   'spellMetadataLabel',
@@ -128,7 +128,8 @@ const derivedSpell = {
     'Esta magia funciona como proteção contra o mal, exceto que os bônus se aplicam contra criaturas caóticas.'
   ].join('\n')
 };
-metadataSandbox.spellCatalog = [baseSpell, derivedSpell];
+metadataSandbox.spellCatalog = [derivedSpell];
+metadataSandbox.spellMetadataCatalog = [baseSpell, derivedSpell];
 
 test('magia derivada herda metadados técnicos traduzidos e mantém campos próprios', () => {
   const parts = metadataSandbox.resolve(derivedSpell);
