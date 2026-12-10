@@ -434,8 +434,8 @@ test('o talento só fica elegível quando os atributos e o BBA do Mago de 1º n�
 });
 
 test('o cartão omite a linha Pré-requisito quando não existe requisito real e bloqueia seleção inválida', () => {
-  assert.match(mageSource, /const requirementSummary=featRequirementSummary\\(feat\\);if\\(requirementSummary\\)\\{/);
-  assert.match(mageSource, /action\\.disabled=canRemove\\?false:!canAdd/);
-  assert.match(mageSource, /parameterInput\\.addEventListener\\('input',updateTalentChoiceState\\)/);
-  assert.doesNotMatch(mageSource, /Nenhum pré-requisito adicional\\./);
+  assert.match(mageSource, /const requirementSummary=featRequirementSummary\(feat\);if\\(requirementSummary\)\{/);
+  assert.match(mageSource, /action\.disabled=canRemove\\?false:!canAdd/);
+  assert.match(mageSource, /parameterInput\.addEventListener\\('input',updateTalentChoiceState\)/);
+  assert.doesNotMatch(mageSource, /Nenhum pré-requisito adicional\./);
 });
