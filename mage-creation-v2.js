@@ -481,13 +481,16 @@ function featParameterTypeErrors(req,parameter,abilities){
 }
 function featParameterPrerequisiteErrors(req,parameter,selections){
  const errors=[],chosen=Array.isArray(selections)?selections:[];
+ const schoolLabels={abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'};
+ const display=value=>schoolLabels[featParameterKey(value)]||String(value||'').trim();
+ const featName=id=>{const found=featCatalog.find(item=>item.id===id);return found?found.nome_pt:String(id||'').replace(/_/g,' ');};
  if(req&&req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,required])=>{
   const valid=chosen.some(item=>item&&item.id===id&&featParameterKey(item.parameter||item.parametro)===featParameterKey(required));
-  if(!valid)errors.push('O talento pré-requisito '+id+' precisa da opção '+required+'.');
+  if(!valid)errors.push('Escolha '+featName(id)+' com a opção '+display(required)+'.');
  });
  if(req&&Array.isArray(req.feat_parameter_matches))req.feat_parameter_matches.forEach(id=>{
   const valid=chosen.some(item=>item&&item.id===id&&featParameterKey(item.parameter||item.parametro)===featParameterKey(parameter));
-  if(!valid)errors.push('Este talento exige a mesma escola ou escolha do talento pré-requisito '+id+'.');
+  if(!valid)errors.push('Escolha '+featName(id)+' com a mesma opção deste talento.');
  });
  return errors;
 }
@@ -624,28 +627,57 @@ function renderFeatFullText(root,feat){
  });
 }
 function featRequirementSummary(feat){
- const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{},sections=featTextSections(feat&&feat.descricao_pt),source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
- let requirement=source&&source.text?source.text:'';
- if(!requirement){
-  const parts=[],abilities={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'},classes={barbarian:'Bárbaro',bard:'Bardo',cleric:'Clérigo',druid:'Druida',fighter:'Guerreiro',monk:'Monge',paladin:'Paladino',ranger:'Patrulheiro',rogue:'Ladino',sorcerer:'Feiticeiro',wizard:'Mago'};
-  Object.entries(abilities).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});
-  if(Number(req.bab_min||0)>0)parts.push('Bônus Base de Ataque +'+req.bab_min);
-  if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);
-  if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);
-  if(req.class_key_required)parts.push('Classe: '+(classes[req.class_key_required]||req.class_key_required));
-  if(Number(req.class_level_min||0)>0)parts.push('Nível de classe '+req.class_level_min);
-  if(Array.isArray(req.feat_ids))req.feat_ids.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push(dep?dep.nome_pt:String(id).replace(/_/g,' '));});
-  if(req.feat_parameters&&typeof req.feat_parameters==='object')Object.entries(req.feat_parameters).forEach(([id,p])=>{const dep=featCatalog.find(item=>item.id===id),schools={abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'};parts.push((dep?dep.nome_pt:String(id).replace(/_/g,' '))+' ('+(schools[featParameterKey(p)]||p)+')');});
-  if(Array.isArray(req.feat_parameter_matches))req.feat_parameter_matches.forEach(id=>{const dep=featCatalog.find(item=>item.id===id);parts.push('Mesma escolha de '+(dep?dep.nome_pt:String(id).replace(/_/g,' ')));});
-  if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([key,rank])=>{const sk=visibleSkillCatalog().find(item=>normalizeSkillName(item.nome)===normalizeSkillName(key)||normalizeSkillName(item.id)===normalizeSkillName(key));parts.push((sk?sk.nome:key.replace(/_/g,' '))+' '+rank+' graduação(ões)');});
-  if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
-  if(req.weapon_proficiency_required)parts.push(req.parameter_type==='crossbow'?'Proficiência com o tipo de besta escolhido':'Proficiência com a arma escolhida');
-  if(req.dynamic_prerequisites)parts.push(String(req.dynamic_prerequisites));
-  if(req.conditional_ability_min&&typeof req.conditional_ability_min==='object')Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{const label=abilities[key.toLowerCase()+'_min']||({FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'}[key]||key),targets=Array.isArray(condition.parameters)?condition.parameters.map(value=>({ 'bastard sword':'espada bastarda','dwarven waraxe':'machado de guerra anão' }[featParameterKey(value)]||value)):[];parts.push(label+' '+condition.minimum+(targets.length?' para '+targets.join(' e '):''));});
-  requirement=parts.join('; ');
-  if(!requirement){const raw=String(req.raw||'').trim();requirement=!raw||raw.toLowerCase()==='nenhum.'?'Nenhum pré-requisito adicional.':raw;}
- }
- return String(requirement||'Nenhum pré-requisito adicional.').replace(/\\bStr\\b/gi,'Força').replace(/\\bDex\\b/gi,'Destreza').replace(/\\bCon\\b/gi,'Constituição').replace(/\\bInt\\b/gi,'Inteligência').replace(/\\bWis\\b/gi,'Sabedoria').replace(/\\bCha\\b/gi,'Carisma').replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\\bBAB\\b/gi,'BBA').replace(/\\s+/g,' ').trim();
+ const req=feat&&feat.requisitos&&typeof feat.requisitos==='object'?feat.requisitos:{};
+ const sections=featTextSections(feat&&feat.descricao_pt);
+ const source=sections.find(section=>/^pré-requisitos?$/i.test(section.label));
+ const sourceText=String(source&&source.text||'').trim();
+ if(sourceText&&!/^(?:nenhum|não há pré-requisitos?)(?:\.)?$/i.test(sourceText))return sourceText;
+ const parts=[],abilityLabels={for_min:'Força',des_min:'Destreza',con_min:'Constituição',int_min:'Inteligência',sab_min:'Sabedoria',car_min:'Carisma'};
+ const classLabels={barbarian:'Bárbaro',bard:'Bardo',cleric:'Clérigo',druid:'Druida',fighter:'Guerreiro',monk:'Monge',paladin:'Paladino',ranger:'Patrulheiro',rogue:'Ladino',sorcerer:'Feiticeiro',wizard:'Mago'};
+ const schoolLabels={abjuration:'Abjuração',conjuration:'Conjuração',divination:'Adivinhação',enchantment:'Encantamento',evocation:'Evocação',illusion:'Ilusão',necromancy:'Necromancia',transmutation:'Transmutação'};
+ const parameterMatches=new Set(Array.isArray(req.feat_parameter_matches)?req.feat_parameter_matches:[]);
+ const fixedParameters=req.feat_parameters&&typeof req.feat_parameters==='object'?req.feat_parameters:{};
+ const parameterMatchLabel=()=>{
+  if(req.parameter_type==='spell_school')return 'mesma escola escolhida';
+  if(['weapon','weapon_martial','weapon_exotic'].includes(req.parameter_type))return 'mesma arma escolhida';
+  if(req.parameter_type==='crossbow')return 'mesmo tipo de besta escolhido';
+  return 'mesma opção escolhida';
+ };
+ const featName=id=>{const found=featCatalog.find(item=>item.id===id);return found?found.nome_pt:String(id||'').replace(/_/g,' ');};
+ const formatParameter=value=>schoolLabels[featParameterKey(value)]||String(value||'').trim();
+ Object.entries(abilityLabels).forEach(([key,label])=>{if(Number(req[key]||0)>0)parts.push(label+' '+req[key]);});
+ if(Number(req.bab_min||0)>0)parts.push('Bônus Base de Ataque +'+req.bab_min);
+ if(Number(req.caster_level_min||0)>0)parts.push('Nível de conjurador '+req.caster_level_min);
+ if(Number(req.character_level_min||0)>0)parts.push('Nível de personagem '+req.character_level_min);
+ if(req.class_key_required)parts.push('Classe: '+(classLabels[req.class_key_required]||req.class_key_required));
+ if(Number(req.class_level_min||0)>0)parts.push('Nível de classe '+req.class_level_min);
+ const listedFeatIds=new Set();
+ (Array.isArray(req.feat_ids)?req.feat_ids:[]).forEach(id=>{
+  if(listedFeatIds.has(id))return;
+  listedFeatIds.add(id);
+  let detail='';
+  if(Object.prototype.hasOwnProperty.call(fixedParameters,id))detail=' ('+formatParameter(fixedParameters[id])+')';
+  else if(parameterMatches.has(id))detail=' ('+parameterMatchLabel()+')';
+  parts.push(featName(id)+detail);
+ });
+ Object.entries(fixedParameters).forEach(([id,value])=>{if(!listedFeatIds.has(id))parts.push(featName(id)+' ('+formatParameter(value)+')');});
+ parameterMatches.forEach(id=>{if(!listedFeatIds.has(id))parts.push(featName(id)+' ('+parameterMatchLabel()+')');});
+ if(req.skill_ranks&&typeof req.skill_ranks==='object')Object.entries(req.skill_ranks).forEach(([key,rank])=>{
+  const skill=visibleSkillCatalog().find(item=>normalizeSkillName(item.nome)===normalizeSkillName(key)||normalizeSkillName(item.id)===normalizeSkillName(key));
+  parts.push((skill?skill.nome:key.replace(/_/g,' '))+' '+rank+' graduação(ões)');
+ });
+ if(req.special_ability_required)parts.push(specialAbilityRequirementLabel(req.special_ability_required));
+ if(req.weapon_proficiency_required)parts.push(req.parameter_type==='crossbow'?'Proficiência com o tipo de besta escolhido':'Proficiência com a arma escolhida');
+ if(req.dynamic_prerequisites)parts.push(String(req.dynamic_prerequisites));
+ if(req.conditional_ability_min&&typeof req.conditional_ability_min==='object')Object.entries(req.conditional_ability_min).forEach(([key,condition])=>{
+  const label=abilityLabels[key.toLowerCase()+'_min']||({FOR:'Força',DES:'Destreza',CON:'Constituição',INT:'Inteligência',SAB:'Sabedoria',CAR:'Carisma'}[key]||key);
+  const targets=Array.isArray(condition.parameters)?condition.parameters.map(value=>({'bastard sword':'espada bastarda','dwarven waraxe':'machado de guerra anão'}[featParameterKey(value)]||value)):[];
+  parts.push(label+' '+condition.minimum+(targets.length?' para '+targets.join(' e '):''));
+ });
+ if(parts.length)return [...new Set(parts)].join('; ');
+ const raw=String(req.raw||'').trim();
+ if(!raw||/^(?:nenhum|none)(?:\.)?$/i.test(raw))return '';
+ return raw.replace(/Base attack bonus/gi,'Bônus Base de Ataque').replace(/\bStr\b/gi,'Força').replace(/\bDex\b/gi,'Destreza').replace(/\bInt\b/gi,'Inteligência').replace(/\bWis\b/gi,'Sabedoria').replace(/\bCha\b/gi,'Carisma');
 }
 function renderFeatFullText(root,feat){
  root.replaceChildren();
@@ -685,13 +717,44 @@ function renderTalents(){
  visible.forEach(feat=>{
   const existingSelections=featSelections.map((item,index)=>({item,index})).filter(entry=>entry.item.id===feat.id),repeatable=Boolean(feat.requisitos&&feat.requisitos.repeatable),chosen=existingSelections.length>0,eligibility=featEligibility(feat),invalidSelections=existingSelections.filter(entry=>!featEligibility(feat,entry.item.parameter||'').eligible),card=document.createElement('article');card.className='feat-card'+(chosen?' is-selected':'')+(!eligibility.eligible&&!chosen?' is-locked':'')+(invalidSelections.length?' is-invalid':'');card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label','Ver detalhes de '+feat.nome_pt);
   const head=document.createElement('div');head.className='feat-card-head';const title=document.createElement('h3');title.textContent=feat.nome_pt;const status=document.createElement('span');status.className='feat-status '+(chosen?'selected':eligibility.eligible?'available':'locked');status.textContent=chosen?(repeatable?'Escolhido '+existingSelections.length+'x':'Escolhido'):eligibility.eligible?'Disponível':'Bloqueado';head.append(title,status);card.append(head);
-  const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(featRequirementSummary(feat)));card.append(req);if(invalidSelections.length){const warning=document.createElement('p');warning.className='feat-card-prereq feat-card-invalid-reason';warning.textContent=invalidSelections.map(entry=>featEligibility(feat,entry.item.parameter||'').reasons.join(' · ')).join(' | ');card.append(warning);}
+  const requirementSummary=featRequirementSummary(feat);if(requirementSummary){const req=document.createElement('p');req.className='feat-card-prereq';const reqLabel=document.createElement('strong');reqLabel.textContent='Pré-requisito';req.append(reqLabel,document.createTextNode(requirementSummary));card.append(req);}if(invalidSelections.length){const warning=document.createElement('p');warning.className='feat-card-prereq feat-card-invalid-reason';warning.textContent=invalidSelections.map(entry=>featEligibility(feat,entry.item.parameter||'').reasons.join(' · ')).join(' | ');card.append(warning);}
   const benefit=document.createElement('p');benefit.className='feat-card-benefit';const benefitLabel=document.createElement('strong');benefitLabel.textContent='Benefício';benefit.append(benefitLabel,document.createTextNode(featBenefitSummary(feat)));card.append(benefit);
   const parameterExisting=existingSelections[0]&&existingSelections[0].item;
   let parameterInput=null;
   if(feat.exige_parametro){const label=document.createElement('label');label.className='feat-parameter-label';label.textContent='Escolha '+featParameterLabel(feat.requisitos&&feat.requisitos.parameter_type)+':';parameterInput=document.createElement('input');parameterInput.type='text';parameterInput.maxLength=60;parameterInput.className='feat-parameter-input';parameterInput.placeholder='Informe sua escolha';parameterInput.value=repeatable?'':parameterExisting?parameterExisting.parameter:'';parameterInput.addEventListener('click',event=>event.stopPropagation());parameterInput.addEventListener('keydown',event=>event.stopPropagation());label.append(parameterInput);card.append(label);}
   if(existingSelections.length){const list=document.createElement('div');list.className='feat-selected-choices';list.style.display='flex';list.style.flexWrap='wrap';list.style.gap='6px';list.style.margin='8px 0';existingSelections.forEach(({item,index},choiceIndex)=>{const chip=document.createElement('div');chip.className='feat-selected-choice';chip.style.display='inline-flex';chip.style.alignItems='center';chip.style.gap='6px';chip.style.padding='4px 8px';chip.style.border='1px solid var(--border,#777)';chip.style.borderRadius='999px';const value=document.createElement('span');value.textContent=item.parameter||('Escolha '+(choiceIndex+1));const remove=document.createElement('button');remove.type='button';remove.className='feat-chip-remove';remove.textContent='Remover';remove.addEventListener('click',event=>{event.stopPropagation();featSelections=featSelections.filter((_,i)=>i!==index);saveDraft();renderTalents();});chip.append(value,remove);list.append(chip);});card.append(list);}
-  const action=document.createElement('button');action.type='button';action.className='feat-select-button';action.textContent=chosen&&!repeatable?'Remover seleção':chosen&&repeatable?'Adicionar outra escolha':eligibility.eligible?'Escolher talento':'Indisponível';action.disabled=repeatable?(!eligibility.eligible||featSelections.length>=slots):!chosen&&(!eligibility.eligible||featSelections.length>=slots);action.addEventListener('click',event=>{event.stopPropagation();if(chosen&&!repeatable){featSelections=featSelections.filter(item=>item.id!==feat.id);}else{if(featSelections.length>=slots){showError('Você já escolheu todos os talentos disponíveis.');return;}const parameter=parameterInput?parameterInput.value.trim():'';if(feat.exige_parametro&&!parameter){showError('Informe a opção exigida por este talento.');return;}const parameterStatus=featEligibility(feat,parameter);if(!parameterStatus.eligible){showError(parameterStatus.reasons.join(' · '));return;}featSelections.push({id:feat.id,parameter});}clearError();saveDraft();renderTalents();});card.append(action);
+  const action=document.createElement('button');action.type='button';action.className='feat-select-button';
+  const updateTalentChoiceState=()=>{
+   const chosenParameter=parameterInput?parameterInput.value.trim():'';
+   const validation=featEligibility(feat,chosenParameter);
+   const parameterPending=Boolean(feat.exige_parametro)&&!chosenParameter;
+   const canRemove=chosen&&!repeatable;
+   const canAdd=validation.eligible&&!parameterPending&&featSelections.length<slots;
+   action.disabled=canRemove?false:!canAdd;
+   action.textContent=canRemove?'Remover seleção':chosen&&repeatable?(parameterPending?'Defina a opção':'Adicionar outra escolha'):(parameterPending?'Defina a opção':canAdd?'Escolher talento':'Indisponível');
+   if(!chosen){
+    status.textContent=parameterPending&&featEligibility(feat,'').eligible?'Defina a opção':validation.eligible?'Disponível':'Bloqueado';
+    status.className='feat-status '+(validation.eligible?'available':'locked');
+    card.classList.toggle('is-locked',!canAdd);
+   }
+   if(parameterInput)parameterInput.setAttribute('aria-invalid',chosenParameter&&!validation.eligible?'true':'false');
+  };
+  action.addEventListener('click',event=>{
+   event.stopPropagation();
+   if(chosen&&!repeatable){featSelections=featSelections.filter(item=>item.id!==feat.id);}
+   else{
+    if(featSelections.length>=slots){showError('Você já escolheu todos os talentos disponíveis.');return;}
+    const parameter=parameterInput?parameterInput.value.trim():'';
+    if(feat.exige_parametro&&!parameter){showError('Informe a opção exigida por este talento.');return;}
+    const parameterStatus=featEligibility(feat,parameter);
+    if(!parameterStatus.eligible){showError(parameterStatus.reasons.join(' · '));updateTalentChoiceState();return;}
+    featSelections.push({id:feat.id,parameter});
+   }
+   clearError();saveDraft();renderTalents();
+  });
+  if(parameterInput)parameterInput.addEventListener('input',updateTalentChoiceState);
+  card.append(action);
+  updateTalentChoiceState();
   card.addEventListener('click',()=>openFeatDetail(feat));card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openFeatDetail(feat);}});
   els.talentsGrid.append(card);
  });
