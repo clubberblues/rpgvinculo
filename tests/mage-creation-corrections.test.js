@@ -216,7 +216,7 @@ test('bônus raciais condicionais de perícia, combate e detecção aparecem sem
 });
 
 function normalizeCreationName(value) {
-  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
 }
 const familiarSandbox = {
   normalizeSkillName: normalizeCreationName,
