@@ -187,8 +187,11 @@ test('bônus condicionais de resistência são expostos por raça e condição',
   assert.equal(raceRules.save({ id: 'anao' }, 'fortitude', ''), 0);
 });
 
+function normalizeCreationName(value) {
+  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+}
 const familiarSandbox = {
-  normalizeSkillName: normalize,
+  normalizeSkillName: normalizeCreationName,
   wizardFeatures: { familiar: 'bat' },
   familiarConditions: { withinMile: true, withinArmReach: true, lighting: 'normal' }
 };
