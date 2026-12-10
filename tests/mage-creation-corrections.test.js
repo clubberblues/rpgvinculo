@@ -187,6 +187,46 @@ test('bônus condicionais de resistência são expostos por raça e condição',
   assert.equal(raceRules.save({ id: 'anao' }, 'fortitude', ''), 0);
 });
 
+const familiarSandbox = {
+  normalizeSkillName: normalize,
+  wizardFeatures: { familiar: 'bat' },
+  familiarConditions: { withinMile: true, withinArmReach: true, lighting: 'normal' }
+};
+vm.createContext(familiarSandbox);
+const familiarFunctions = ['familiarSkillBonus','familiarSaveBonus','familiarHitPointBonus']
+  .map(name => extractFunction(mageSource, name)).join('\n');
+vm.runInContext(familiarFunctions +
+  '\nglobalThis.skillBonus = familiarSkillBonus; globalThis.saveBonus = familiarSaveBonus; globalThis.hpBonus = familiarHitPointBonus;',
+  familiarSandbox);
+
+test('os dez familiares aplicam os benefícios corretos e respeitam distância e iluminação', () => {
+  const skillBonus = (familiar, skill, lighting = 'normal', withinMile = true) => {
+    familiarSandbox.wizardFeatures.familiar = familiar;
+    familiarSandbox.familiarConditions = { withinMile, withinArmReach: true, lighting };
+    return familiarSandbox.skillBonus({ nome: skill });
+  };
+  assert.equal(skillBonus('bat', 'Ouvir'), 3);
+  assert.equal(skillBonus('cat', 'Mover-se Silenciosamente'), 3);
+  assert.equal(skillBonus('hawk', 'Observar', 'bright'), 3);
+  assert.equal(skillBonus('hawk', 'Observar', 'normal'), 0);
+  assert.equal(skillBonus('lizard', 'Escalar'), 3);
+  assert.equal(skillBonus('owl', 'Observar', 'shadows'), 3);
+  assert.equal(skillBonus('owl', 'Observar', 'bright'), 0);
+  assert.equal(skillBonus('raven', 'Avaliação'), 3);
+  assert.equal(skillBonus('snake_small_viper', 'Blefe'), 3);
+  assert.equal(familiarSandbox.saveBonus('fortitude'), 2);
+  familiarSandbox.wizardFeatures.familiar = 'weasel';
+  assert.equal(familiarSandbox.saveBonus('reflexos'), 2);
+  familiarSandbox.wizardFeatures.familiar = 'toad';
+  assert.equal(familiarSandbox.hpBonus(), 3);
+  assert.equal(skillBonus('bat', 'Ouvir', 'normal', false), 0);
+  familiarSandbox.wizardFeatures.familiar = 'rat';
+  familiarSandbox.familiarConditions.withinMile = false;
+  assert.equal(familiarSandbox.saveBonus('fortitude'), 0);
+  familiarSandbox.wizardFeatures.familiar = 'toad';
+  assert.equal(familiarSandbox.hpBonus(), 0);
+});
+
 test('os dez familiares usam identificadores aceitos pela ficha salva', () => {
   const ids = Array.from(mageSource.matchAll(/\{id:'([^']+)',name:'/g), match => match[1]);
   const expected = ['bat','cat','hawk','lizard','owl','rat','raven','snake_small_viper','toad','weasel'];
