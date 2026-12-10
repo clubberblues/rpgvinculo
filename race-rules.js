@@ -20,12 +20,30 @@ function weaponProficient(r,name){const raceId=id(r),w=norm(name);const lists={a
 function skillPoints(r,level){const c=get(r).conditional,l=Math.max(1,Number(level)||1);return (Number(c.bonusSkillFirst)||0)+(Number(c.bonusSkillPerLevel)||0)*Math.max(0,l-1);}
 
 function conditionalSkillNotes(r,n){
- if(id(r)!=='anao')return [];
- const key=norm(n),d=get(r).conditional,notes=[];
- if(key==='procurar')notes.push({bonus:Number(d.stonecunning)||0,condition:'para notar construção incomum de pedra'});
- if(key==='avaliacao')notes.push({bonus:Number(d.stoneCraftBonus)||0,condition:'para avaliar objetos de pedra ou metal'});
- if(key==='oficio'||key.indexOf('oficio ')===0)notes.push({bonus:Number(d.stoneCraftBonus)||0,condition:'para trabalhos de pedra ou metal'});
+ const raceId=id(r),key=norm(n),d=get(r).conditional,notes=[];
+ if(raceId==='anao'){
+  if(key==='procurar')notes.push({bonus:Number(d.stonecunning)||0,condition:'para notar construção incomum de pedra'});
+  if(key==='avaliacao')notes.push({bonus:Number(d.stoneCraftBonus)||0,condition:'para avaliar objetos de pedra ou metal'});
+  if(key==='oficio'||key.indexOf('oficio ')===0)notes.push({bonus:Number(d.stoneCraftBonus)||0,condition:'para trabalhos de pedra ou metal'});
+ }
+ if(raceId==='gnomo'&&key==='esconder se')notes.push({bonus:Number(d.hideForest)||0,condition:'quando estiver a até 3 m (10 pés) de vegetação'});
  return notes.filter(item=>item.bonus>0);
+}
+function conditionalCombatNotes(r){
+ const d=get(r),a=d.attacks,c=d.conditional,notes=[];
+ if(Number(a.orc)>0||Number(a.goblinoid)>0)notes.push({bonus:Math.max(Number(a.orc)||0,Number(a.goblinoid)||0),kind:'attack',condition:'em ataques contra orcs e goblinoides'});
+ if(Number(a.kobold)>0)notes.push({bonus:Number(a.kobold),kind:'attack',condition:'em ataques contra kobolds'});
+ if(Number(a.thrown)>0||Number(a.sling)>0)notes.push({bonus:Math.max(Number(a.thrown)||0,Number(a.sling)||0),kind:'attack',condition:'em ataques com armas arremessadas e fundas'});
+ if(Number(d.ac.giant)>0)notes.push({bonus:Number(d.ac.giant),kind:'ac',condition:'bônus de esquiva na CA contra criaturas do tipo gigante'});
+ if(Number(c.stability)>0)notes.push({bonus:Number(c.stability),kind:'check',condition:'em testes para resistir a encontrão ou rasteira enquanto estiver firmemente no chão'});
+ return notes;
+}
+function conditionalTraitNotes(r){
+ const d=get(r).conditional,notes=[];
+ if(Number(d.secretDoorWithin)>0)notes.push({kind:'detection',condition:'pode realizar Procurar para perceber portas secretas ou ocultas ao passar a até 1,5 m (5 pés)'});
+ if(d.armorSpeed)notes.push({kind:'movement',condition:'o deslocamento não é reduzido por armadura ou carga média/pesada'});
+ if(d.burrowingMammals)notes.push({kind:'spell-like',condition:'1/dia, pode falar com animais escavadores por 1 minuto'});
+ return notes;
 }
 function conditionalSaveNotes(r){
  const d=get(r).saves,notes=[];
@@ -38,5 +56,5 @@ function conditionalSaveNotes(r){
 }
 
 function snapshot(r){const d=get(r);return {id:id(r),skills:d.skills,saves:d.saves,attacks:d.attacks,ac:d.ac,conditional:d.conditional,senses:d.senses,immunities:d.immunities,proficiencies:d.proficiencies};}
-root.DND35RaceRules=Object.freeze({data:DATA,normalize:norm,id,get,skill,save,attack,ac,weaponProficient,skillPoints,conditionalSkillNotes,conditionalSaveNotes,snapshot});
+root.DND35RaceRules=Object.freeze({data:DATA,normalize:norm,id,get,skill,save,attack,ac,weaponProficient,skillPoints,conditionalSkillNotes,conditionalSaveNotes,conditionalCombatNotes,conditionalTraitNotes,snapshot});
 })(typeof window!=='undefined'?window:globalThis);
