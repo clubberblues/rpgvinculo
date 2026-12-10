@@ -301,3 +301,44 @@ test('a criação apresenta a seleção do idioma do Corvo e a CD final dentro d
   assert.match(mageSource, /CD para o teste de resistência/);
   assert.match(mageSource, /CD base de 1º círculo/);
 });
+
+test('proficiência com arma é conferida a partir dos dados da classe e dos talentos selecionados', () => {
+  const sandbox = {
+    normalizeSkillName: normalize,
+    featSelections: [],
+    klass: { class_key: 'wizard', dados_tecnicos: { proficiencias: { armas: ['Clava', 'Adaga', 'Besta leve', 'Besta pesada', 'Bordão'] } } },
+    rules: { isExoticWeapon(value) { return normalize(value) === 'besta de mao'; } }
+  };
+  vm.createContext(sandbox);
+  const code = [extractFunction(mageSource, 'featParameterKey'), extractFunction(mageSource, 'weaponProficiencyRequirementMissing')].join('\\n');
+  vm.runInContext(code + '\\nglobalThis.check = weaponProficiencyRequirementMissing;', sandbox);
+  assert.equal(sandbox.check('Besta leve'), '');
+  assert.equal(sandbox.check('Clava'), '');
+  assert.match(sandbox.check('Espada longa'), /Proficiência/);
+  assert.match(sandbox.check('Besta de mão'), /Proficiência/);
+  sandbox.featSelections = [{ id: 'srd35_feat_exotic_weapon_proficiency', parameter: 'Besta de mão' }];
+  assert.equal(sandbox.check('Besta de mão'), '');
+  sandbox.featSelections = [{ id: 'srd35_feat_martial_weapon_proficiency', parameter: 'Espada longa' }];
+  assert.equal(sandbox.check('Espada longa'), '');
+});
+
+test('o resumo de pré-requisitos não oculta exigência de proficiência com arma', () => {
+  const sandbox = {
+    featCatalog: [],
+    visibleSkillCatalog: () => [],
+    normalizeSkillName: normalize,
+    featParameterKey(value) { return normalize(value); },
+    featTextSections: () => [],
+    specialAbilityRequirementLabel: value => value
+  };
+  vm.createContext(sandbox);
+  const code = extractFunction(mageSource, 'featRequirementSummary');
+  vm.runInContext(code + '\\nglobalThis.summary = featRequirementSummary;', sandbox);
+  assert.match(sandbox.summary({ requisitos: { weapon_proficiency_required: true, parameter_type: 'weapon', raw: '' } }), /Proficiência com a arma escolhida/);
+  assert.match(sandbox.summary({ requisitos: { weapon_proficiency_required: true, parameter_type: 'crossbow', raw: '' } }), /tipo de besta escolhido/);
+});
+
+test('a criação carrega dados técnicos da classe para validar suas proficiências', () => {
+  assert.match(mageSource, /srd_classes'\)\.select\('id,nome,class_key,pericias_por_nivel,pericias_classe,bab_progression,dados_tecnicos'\)/);
+  assert.match(mageSource, /req\.weapon_proficiency_required&&parameter/);
+});
