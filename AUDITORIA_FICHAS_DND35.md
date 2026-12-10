@@ -597,3 +597,56 @@ Após o checkpoint acima:
 - Defeitos de criação confirmados: 3 lacunas específicas do Mago e 1 lacuna transversal de integração racial contextual.
 - Correções de produção: nenhuma nesta rodada, conforme a regra do registro de auditoria de separar identificação de defeitos da etapa de correção.
 - Mago: ainda não certificado. Próxima etapa: corrigir pontualmente os achados de criação, adicionar testes de regressão e só então executar a validação funcional no navegador.
+
+## Correção da criação ativa do Mago — lote 01 (2026-12-10)
+
+### Alterações aplicadas na main
+
+1. **Idioma do Corvo**
+   - A etapa de características do Mago agora apresenta uma escolha independente de idioma quando o familiar é o Corvo.
+   - A escolha é validada pelo catálogo de idiomas, salva no rascunho e em identidade.familiar_idioma, e reaparece na revisão.
+   - Não consome nem altera os idiomas conhecidos pelo personagem.
+   - O campo é exigido somente quando o familiar selecionado é o Corvo.
+
+2. **CD individual por magia**
+   - A criação agora calcula 10 + círculo + modificador de Inteligência.
+   - Soma Foco em Magia apenas para a escola correspondente; Foco em Magia Maior só soma quando Foco em Magia da mesma escola também está selecionado.
+   - Soma o +1 racial do Gnomo exclusivamente para magias de Ilusão.
+   - A CD final aparece na magia que exige teste de resistência. O valor genérico da prévia foi renomeado para CD base, evitando apresentá-lo como CD final universal.
+
+3. **Metadados técnicos herdados**
+   - A criação mantém o catálogo de escolhas do Mago separado de um catálogo de referência técnica com as magias SRD.
+   - Quando a descrição PT-BR indica que uma magia funciona como outra, o resolvedor procura a magia-base, herda seus campos técnicos traduzidos, preserva os campos específicos da magia derivada e informa a origem dos dados.
+   - O catálogo adicional é usado apenas como referência técnica; não libera magias de outras classes para seleção do Mago.
+   - A resolução automática cobre relações identificadas no padrão textual “funciona como”; a revisão individual de todas as magias derivadas ainda é necessária.
+
+4. **Bônus raciais condicionais**
+   - A criação apresenta condições de perícia, resistência, combate, CA e características especiais sem somá-las aos valores permanentes.
+   - Foram incluídos, entre outros: bônus do Anão em Procurar/Avaliação/Ofício, estabilidade, ataques contra orcs e goblinoides, defesa contra gigantes, stonecunning e deslocamento em armadura/carga; bônus do Gnomo em Esconder-se próximo à vegetação, ataques contra kobolds/goblinoides, defesa contra gigantes e comunicação com mamíferos escavadores; ataques do Halfling com armas arremessadas/fundas; e detecção élfica de portas secretas.
+   - Bônus condicionais de resistência continuam apresentados com a condição específica; o bônus contra veneno é identificado como Fortitude.
+   - Os cálculos contextuais existentes em race-rules.js não são convertidos em bônus universais.
+
+5. **Familiares**
+   - O identificador da Víbora miúda foi alinhado para snake_small_viper, compatível com o identificador usado na ficha salva.
+   - Foram acrescentados testes dos dez familiares padrão, incluindo benefícios próprios, condições de distância e restrições de iluminação para Falcão e Coruja.
+   - Não foi introduzida restrição de tendência para familiares padrão.
+
+### Arquivos alterados
+- mage-creation-v2.js
+- race-rules.js
+- criacao-mago.html (cache dos scripts atualizado para mage-corrections-02 e race-rules.js?v=7)
+- tests/mage-creation-corrections.test.js
+- tests/independent-character-drafts.test.js
+
+### Validação automatizada
+- Pipeline de validação estática concluído com sucesso.
+- Verificação de sintaxe da criação do Mago concluída com sucesso.
+- 149 testes aprovados, 0 falhas no pipeline concluído para o commit 73bd9781ceb4e529178d5796aee4c1c4c35b71c7.
+- O teste público de páginas foi executado em commit anterior do mesmo lote; o deploy/cache final ainda está sendo confirmado após a atualização de versão dos scripts.
+- Nenhuma escrita foi feita no banco de dados nesta correção.
+
+### Limites e próximas verificações
+- O Mago ainda não está certificado funcionalmente. Falta executar no navegador o fluxo completo, da seleção de raça até salvar, sair e reabrir a ficha.
+- A exibição e edição de familiar_idioma na consulta da ficha após salvar ainda precisa ser verificada; nesta rodada o campo foi integrado ao fluxo ativo de criação e à identidade persistida.
+- É necessário revisar os casos derivados do catálogo de magias individualmente para detectar formas de referência que não usem “funciona como”.
+- A auditoria completa de todas as etapas do Mago continua aberta; este lote corrige as lacunas confirmadas e os defeitos adicionais encontrados na revisão dos familiares e das condições raciais.
