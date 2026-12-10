@@ -19,7 +19,7 @@ const files = [
 test('Todas as 11 classes respeitam repeatable e repeatable_mode do catálogo SRD', () => {
   for (const file of files) {
     const source = readFileSync(new URL(file, import.meta.url), 'utf8');
-    assert.match(source, /priorSelections=featSelections\.filter\(item=>item\.id===feat\.id\)/, file);
+    assert.match(source, /priorSelections=featSelections\.filter\(item=>item\.id===feat\.id(?:&&item!==ignoredSelection)?\)/, file);
     assert.match(source, /!req\.repeatable/, file);
     assert.match(source, /req\.repeatable_mode==='different_parameter'/, file);
     assert.match(source, /priorSelections\.some\(item=>featParameterKey\(item\.parameter\)===featParameterKey\(parameter\)\)/, file);
