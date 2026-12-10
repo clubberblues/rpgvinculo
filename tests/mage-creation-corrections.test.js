@@ -7,6 +7,8 @@ const vm = require('node:vm');
 
 const mageSource = fs.readFileSync(path.join(__dirname, '..', 'mage-creation-v2.js'), 'utf8');
 const raceSource = fs.readFileSync(path.join(__dirname, '..', 'race-rules.js'), 'utf8');
+const sorcererSource = fs.readFileSync(path.join(__dirname, '..', 'sorcerer-creation-v1.js'), 'utf8');
+const fichaSource = fs.readFileSync(path.join(__dirname, '..', 'ficha.html'), 'utf8');
 
 function extractFunction(source, name) {
   const start = source.indexOf('function ' + name + '(');
@@ -257,6 +259,22 @@ test('os dez familiares aplicam os benefícios corretos e respeitam distância e
   assert.equal(familiarSandbox.saveBonus('fortitude'), 0);
   familiarSandbox.wizardFeatures.familiar = 'toad';
   assert.equal(familiarSandbox.hpBonus(), 0);
+});
+
+
+test('descrições e condições do familiar arcano exibem a distância em metros no Mago, Feiticeiro e ficha', () => {
+  for (const source of [mageSource, sorcererSource]) {
+    assert.match(source, /até 1\.609 m/);
+    assert.doesNotMatch(source, /1 milha/i);
+    assert.match(source, /Familiar a até 1\.609 m/);
+  }
+  const familiarStart = fichaSource.indexOf('function dnd35FamiliarChoiceMarkup');
+  const familiarEnd = fichaSource.indexOf('function dnd35ClassChoiceMarkup', familiarStart);
+  assert.ok(familiarStart >= 0 && familiarEnd > familiarStart);
+  const familiarMarkup = fichaSource.slice(familiarStart, familiarEnd);
+  assert.match(familiarMarkup, /1\.609 m/);
+  assert.doesNotMatch(familiarMarkup, /1 milha|1,6 km/i);
+  assert.match(fichaSource, /Familiar: o benefício especial exige que esteja a até aproximadamente 1\.609 m/);
 });
 
 test('a confirmação revalida cada talento usando o parâmetro que o jogador escolheu', () => {
