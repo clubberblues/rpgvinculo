@@ -187,6 +187,34 @@ test('bônus condicionais de resistência são expostos por raça e condição',
   assert.equal(raceRules.save({ id: 'anao' }, 'fortitude', ''), 0);
 });
 
+test('bônus raciais condicionais de perícia, combate e detecção aparecem sem virar bônus permanentes', () => {
+  const gnomeHide = raceRules.conditionalSkillNotes({ id: 'gnomo' }, 'Esconder-se');
+  assert.ok(gnomeHide.some(item => item.bonus === 4 && /vegetação/.test(item.condition)));
+  assert.equal(raceRules.skill({ id: 'gnomo' }, 'Esconder-se'), 0);
+
+  const dwarfCombat = raceRules.conditionalCombatNotes({ id: 'anao' });
+  assert.ok(dwarfCombat.some(item => item.bonus === 1 && /orcs e goblinoides/.test(item.condition)));
+  assert.ok(dwarfCombat.some(item => item.bonus === 4 && item.kind === 'ac'));
+  assert.ok(dwarfCombat.some(item => item.bonus === 4 && /encontrão ou rasteira/.test(item.condition)));
+  assert.equal(raceRules.attack({ id: 'anao' }, 'orcs', ''), 1);
+  assert.equal(raceRules.ac({ id: 'anao' }, 'giant'), 4);
+
+  const gnomeCombat = raceRules.conditionalCombatNotes({ id: 'gnomo' });
+  assert.ok(gnomeCombat.some(item => item.bonus === 1 && /kobolds e goblinoides/.test(item.condition)));
+  assert.ok(gnomeCombat.some(item => item.bonus === 4 && item.kind === 'ac'));
+
+  const halflingCombat = raceRules.conditionalCombatNotes({ id: 'halfling' });
+  assert.ok(halflingCombat.some(item => item.bonus === 1 && /arremessadas e fundas/.test(item.condition)));
+
+  assert.ok(raceRules.conditionalTraitNotes({ id: 'elfo' }).some(item => /portas secretas/.test(item.condition)));
+  assert.ok(raceRules.conditionalTraitNotes({ id: 'anao' }).some(item => /construção incomum de pedra/.test(item.condition)));
+  assert.ok(raceRules.conditionalTraitNotes({ id: 'anao' }).some(item => /armadura ou carga/.test(item.condition)));
+  assert.ok(raceRules.conditionalTraitNotes({ id: 'gnomo' }).some(item => /mamíferos escavadores/.test(item.condition)));
+  assert.match(mageSource, /conditionalCombatNotes/);
+  assert.match(mageSource, /conditionalTraitNotes/);
+  assert.match(mageSource, /Benefícios raciais condicionais/);
+});
+
 function normalizeCreationName(value) {
   return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
 }
