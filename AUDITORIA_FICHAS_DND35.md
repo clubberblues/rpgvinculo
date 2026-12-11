@@ -800,3 +800,39 @@ A classificação abaixo distingue o que deve alterar um número da ficha do que
 - Pipeline estático: **163 testes aprovados, 0 falhas**.
 - Validação estática: 25 blocos JavaScript em 16 páginas ativas; contrato de dados manuais aprovado.
 - A publicação do GitHub Pages referente a este lote ainda está em andamento no momento do checkpoint.
+
+
+## Aplicação de bônus passivos e opções de combate — lote 03 (2026-12-10/11)
+
+### Nova leitura do catálogo
+Consulta direta a `public.srd_feats` confirmou:
+- **110 talentos** no catálogo.
+- **33** com efeitos estruturados em `mechanics.resolution.effects`; **77** ainda sem efeitos estruturados.
+- Estado do motor: **27 ready**, **1 implemented** e **82 needs_review**.
+- Os efeitos estruturados não são todos modificadores permanentes: há efeitos condicionais e registros `extra_attack` que precisam de tratamento específico.
+
+### Aplicações integradas à ficha ativa
+- **Iniciativa Aprimorada:** +4 no total de iniciativa.
+- **Fortitude Maior, Reflexos Rápidos e Vontade de Ferro:** +2 no respectivo teste de resistência.
+- **Tenacidade:** +3 PV por ocorrência do talento, somados ao PV atual e máximo exibidos; a ficha mantém o valor-base armazenado e deriva o bônus a partir da seleção do talento.
+- **Penetração Mágica e Penetração de Magia Maior:** +2 cada nos testes para superar resistência à magia; os bônus não tipados se acumulam.
+- **Agarrar Aprimorado:** +4 no valor de agarrar, além da anotação de que iniciar a manobra não provoca ataque de oportunidade.
+- **Perícias:** o resolvedor agora reconhece tanto o identificador SRD (ex.: `srd35_skill_jump`) quanto a perícia correspondente em PT-BR. Isso corrige a associação de bônus estruturados cujo campo `stat` ainda usa o ID original em inglês.
+- **Combate condicional:** a ficha apresenta orientações específicas para Combater com Duas Armas, ataques adicionais, Tiro Rápido, Tiro Preciso, Acuidade com Arma, Esquiva, Mobilidade, Especialização em Combate, Ataque Poderoso, Derrubar Aprimorado, Desarmar Aprimorado, Encontrão Aprimorado, Trespassar, Ataque em Movimento, Tiro em Movimento, Ataque Giratório, Combate Montado, Punho Atordoante, Ataque Desarmado Aprimorado e Reflexos de Combate.
+- Os efeitos dependentes de distância, alvo, arma secundária, sequência de ataque ou escolha do jogador são apresentados como condicionais; não entram nos totais permanentes e não executam ações.
+
+### Limites preservados
+- Não houve alteração de schema ou gravação de novos dados no Supabase.
+- Não foram automatizados ataques, manobras, escolhas de penalidade, alvos, recursos diários ou resultados narrativos.
+- A ficha mantém os campos manuais de ataque/dano. Os bônus de arma são informativos e separados dos valores digitados.
+- Talentos sem efeitos estruturados e os 82 registros em `needs_review` não foram tratados como se estivessem mecanicamente validados. Ainda exigem revisão individual contra o SRD e classificação por efeito.
+
+### Validação
+- **166 testes aprovados, 0 falhas** no pipeline estático.
+- Validação estática: 25 blocos JavaScript em 16 páginas ativas; contrato dos dados manuais aprovado.
+- A verificação de sintaxe dos scripts da aplicação passou.
+- A publicação GitHub Pages do commit mais recente ainda deve ser confirmada separadamente após o término do deploy.
+
+### Próxima etapa
+- Completar a matriz dos 110 talentos: revisar os 77 sem efeitos estruturados e os 82 `needs_review`, identificar requisitos/efeitos ausentes, conferir CA e demais modificadores condicionais e separar capacidades narrativas/metamágicas de cálculos que a ficha pode aplicar.
+- Depois, testar a ficha ativa com personagens que possuam esses talentos e confirmar os valores após salvar, reabrir e editar.
