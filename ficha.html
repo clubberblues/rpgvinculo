@@ -2410,7 +2410,7 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -18%,#1a1e
  return details.concat(extras,automaticRecords);
 }
 function dnd35HasFeatParameter(records,id,parameter){var target=dnd35FeatParamNorm(parameter);return Array.isArray(records)&&records.some(function(item){return String(item&&item.id||item)===String(id)&&dnd35FeatParamNorm(item&&(item.parametro||item.parameter)||'')===target;});}
-function dnd35SkillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function dnd35SkillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
 function dnd35PassiveFeatSkillBonus(state,skill){
  var totals={},records=dnd35SavedFeatRecords(state),feats=Array.isArray(state&&state.feats)?state.feats:[];
  records.forEach(function(record){
