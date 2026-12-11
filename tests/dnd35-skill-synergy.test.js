@@ -144,7 +144,7 @@ test('bônus passivos de resistência, iniciativa, PV e penetração mágica sã
     {id:'srd35_feat_iron_will',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'will',value:2,bonus_type:'untyped'}]}}},
     {id:'tenacidade',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'hit_points',value:3,bonus_type:'untyped'}]}}},
     {id:'srd35_feat_spell_penetration',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'spell_penetration',value:2,bonus_type:'untyped'}]}}},
-    {id:'srd35_feat_greater_spell_penetration',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'spell_penetration',value:2,bonus_type:'untyped'}]}}]
+    {id:'srd35_feat_greater_spell_penetration',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'spell_penetration',value:2,bonus_type:'untyped'}]}}}]
   };
   const sandbox={dnd35SavedFeatRecords:state=>state.sheet.talentos,dnd35Objeto:value=>value||{}};
   vm.createContext(sandbox);
