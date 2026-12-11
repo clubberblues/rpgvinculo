@@ -181,3 +181,10 @@ test('IDs de perícias SRD em inglês são associados ao nome PT-BR da perícia'
   vm.runInContext([extractFunction('dnd35SkillEffectTargetKey'),extractFunction('dnd35PassiveFeatSkillBonus')].join('\n')+'\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',sandbox);
   assert.equal(sandbox.bonus(state,{id:'jump',nome:'Saltar'}),2);
 });
+
+test('Tenacidade entra no preview inicial, mas não duplica PV já persistidos pelo gatilho SQL', () => {
+  assert.match(source,/hpCalc=Math\.max\(1,dadoVida\+conMod\+familiarHpBonus\+featHpBonus\)/);
+  assert.match(source,/hpMax=Math\.max\(1,storedHpMax\+\(familiarIsToad/);
+  assert.match(source,/var hpAtual=state\.sheet\.pv_atual==null\?hpMax:Number\(state\.sheet\.pv_atual\)/);
+  assert.doesNotMatch(source,/storedHpMax\+\(state\.criacao\?0:featHpBonus\)/);
+});
