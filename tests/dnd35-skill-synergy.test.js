@@ -112,3 +112,27 @@ test('a ficha soma sinergias universais e mostra as condicionais separadamente',
   assert.match(source, /Sinergias aplicadas:/);
   assert.match(source, /Sinergia condicional:/);
 });
+
+test('bônus de Foco em Arma e Especialização em Arma são exibidos para a arma escolhida', () => {
+  const sandbox = {
+    dnd35SavedFeatRecords: () => [
+      {id:'srd35_feat_weapon_focus',parametro:'Espada longa'},
+      {id:'srd35_feat_weapon_specialization',parametro:'Espada longa'}
+    ],
+    dnd35Objeto: value => value || {},
+    dnd35SkillEffectTargetKey: value => normalize(value).replace(/ /g,'_')
+  };
+  const state = {
+    sheet:{talentos:[{id:'srd35_feat_weapon_focus',parametro:'Espada longa'},{id:'srd35_feat_weapon_specialization',parametro:'Espada longa'}]},
+    feats:[
+      {id:'srd35_feat_weapon_focus',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat_template:'weapon_attack:{parameter}',value:1,bonus_type:'untyped'}]}}},
+      {id:'srd35_feat_weapon_specialization',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat_template:'weapon_damage:{parameter}',value:2,bonus_type:'untyped'}]}}}
+    ]
+  };
+  sandbox.dnd35SavedFeatRecords = () => state.sheet.talentos;
+  vm.createContext(sandbox);
+  const code = extractFunction(fichaSource,'dnd35WeaponFeatBonuses');
+  vm.runInContext(code+'\\nglobalThis.bonuses=dnd35WeaponFeatBonuses;',sandbox);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Espada longa'))),{attack:1,damage:2,notes:[]});
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Adaga'))),{attack:0,damage:0,notes:[]});
+});
