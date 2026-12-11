@@ -405,7 +405,7 @@ function passiveFeatSkillBonus(skill){
    if(effect.stat_template){const parameter=String(selection.parameter||'').trim();if(!parameter)return;target=String(effect.stat_template).replace('{parameter}',parameter);}
    const key=skillEffectTargetKey(target.slice(6));
    if(!key)return;
-   const matches=[skill.id,skill.nome].some(value=>skillEffectTargetKey(value)===key);
+   const targetAlias=key.replace(/^srd35_skill_/,''),candidates=[skill.id,skill.nome,skill.key,skill.slug].map(skillEffectTargetKey),matches=candidates.some(candidate=>candidate===key||candidate.replace(/^srd35_skill_/,'')===targetAlias);
    if(!matches)return;
    const value=Number(effect.value);if(!Number.isFinite(value))return;
    const type=String(effect.bonus_type||'untyped');
