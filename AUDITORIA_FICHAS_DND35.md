@@ -836,3 +836,31 @@ Consulta direta a `public.srd_feats` confirmou:
 ### Próxima etapa
 - Completar a matriz dos 110 talentos: revisar os 77 sem efeitos estruturados e os 82 `needs_review`, identificar requisitos/efeitos ausentes, conferir CA e demais modificadores condicionais e separar capacidades narrativas/metamágicas de cálculos que a ficha pode aplicar.
 - Depois, testar a ficha ativa com personagens que possuam esses talentos e confirmar os valores após salvar, reabrir e editar.
+
+
+## Validação com ficha Mago real — primeira conferência de regras (2026-12-11)
+
+### Escopo do teste
+Foi examinada a ficha Mago de 1º nível criada no teste recente, raça Anão, comparando os valores persistidos no Supabase com as regras de criação e os cálculos da ficha ativa. Isto valida a criação e alguns resultados concretos; não certifica ainda todas as regras do Mago nem todos os 110 talentos.
+
+### Regras confirmadas pelos dados persistidos
+- **Compra de atributos:** distribuição-base custa exatamente 25 pontos. Ajustes raciais aplicados: +2 CON e −2 CAR.
+- **Idade:** 40 anos respeita a idade mínima de Anão Mago (adulto 40 + resultado mínimo de 7d6).
+- **PV:** 6 PV = d4 máximo (4) + modificador de CON +2.
+- **Perícias:** 12 pontos disponíveis e 12 gastos, como esperado para Mago de 1º nível com INT 13: (2 + 1) × 4. Os três investimentos de 2 graduações fora de classe custaram 12 pontos no total.
+- **Perícias de classe:** o registro atual de srd_classes para Mago inclui Decifrar Escrita; a ficha persistida a marca como perícia de classe. Uma observação histórica anterior que indicava ausência dessa perícia está superada pelos dados atuais.
+- **Familiar:** Morcego concede +3 em Ouvir; Prontidão, com o familiar próximo, acrescenta +2 em Ouvir e Observar. Os totais salvos são compatíveis: Ouvir +6 e Observar +3.
+- **Idiomas:** Comum e Anão automáticos; Goblin como idioma adicional, permitido pelo modificador +1 de INT.
+- **Talentos:** Ataque Poderoso é compatível com FOR 13; Escrever Pergaminho foi concedido automaticamente pela classe.
+- **Grimório inicial:** 19 truques permitidos e 4 magias de 1º círculo. Para INT 13, a regra de 3 + modificador de INT resulta em 4 magias de 1º círculo. Nenhuma magia foi marcada como preparada, mantendo a decisão de preparação manual durante a campanha.
+- **Riqueza inicial:** rolagem registrada como 3d4 × 10 po, resultados 4, 1 e 4, total 90 po.
+- **CD de magia:** a ficha ativa contém o cálculo 10 + círculo + modificador de INT + bônus de talentos aplicáveis. Para os atributos deste teste e sem Foco em Magia, os valores esperados são CD 11 para truques e CD 12 para magias de 1º círculo. A fórmula foi conferida no código; a exibição visual de cada card ainda requer conferência na interface.
+
+### Pendências e achados
+- **Persistência da identidade física:** no registro salvo, sexo, altura e peso não aparecem em srd_character_sheets.identidade, embora sejam exigidos na etapa de criação, estejam presentes no payload de ficha.html e sejam validados pela função SQL atual antes de criar a ficha. Idade e tendência foram persistidas. A causa da divergência não foi localizada nesta conferência; é necessário reproduzir e rastrear o payload e a versão publicada antes de corrigir.
+- **Bônus raciais condicionais do Anão:** race-rules.js define os bônus de +2 contra veneno, +2 contra magias/efeitos similares, +1 nos ataques contra orcs e goblinoides, +4 de esquiva na CA contra gigantes e +4 contra encontrão/rasteira quando firmemente no chão. A ficha ativa não chama os resolvedores contextuais conditionalSaveNotes, conditionalCombatNotes ou conditionalTraitNotes; os bônus não devem ser somados permanentemente, mas precisam estar acessíveis/apresentados como condicionais para consulta ou aplicação manual no contexto correto.
+- **Verificação de reabertura:** os dados de grimório, talentos, perícias e identidade precisam ser conferidos novamente depois de fechar e reabrir a ficha. A ausência dos três campos físicos já é um defeito de persistência observável no registro consultado.
+- **Cobertura dos talentos:** este teste valida apenas Ataque Poderoso e o talento de classe Escrever Pergaminho. Não substitui a auditoria individual dos 110 talentos nem confirma efeitos ainda classificados como needs_review.
+
+### Conclusão deste checkpoint
+A criação do Mago passou por uma primeira conferência de valores nucleares: atributos, PV, perícias, familiar, idiomas, grimório e ouro estão coerentes com os dados analisados. **A ficha ainda não está certificada como integralmente correta.** Prioridades seguintes: rastrear a perda de sexo/altura/peso; integrar/apresentar os modificadores raciais condicionais sem transformá-los em bônus permanentes; concluir a reabertura/edição da ficha e continuar a matriz dos talentos.
