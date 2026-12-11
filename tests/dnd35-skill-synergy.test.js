@@ -134,6 +134,9 @@ test('bônus de Foco em Arma e Especialização em Arma são exibidos para a arm
   vm.runInContext(code+'\nglobalThis.bonuses=dnd35WeaponFeatBonuses;',sandbox);
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Espada longa'))),{attack:1,damage:2,notes:[]});
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Adaga'))),{attack:0,damage:0,notes:[]});
+  state.sheet.talentos.push({id:'srd35_feat_precise_shot'});
+  state.feats.push({id:'srd35_feat_precise_shot',mechanics:{engine_status:'needs_review',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'ranged_attack_melee_engagement_penalty',value:4,bonus_type:'untyped',conditions:[{type:'target_engaged_in_melee'}]}]}}});
+  assert.match(sandbox.bonuses(state,'').notes.join(' '),/Tiro Preciso/);
 });
 
 test('bônus passivos de resistência, iniciativa, PV e penetração mágica são somados', () => {
