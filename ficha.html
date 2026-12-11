@@ -2467,13 +2467,13 @@ function dnd35WeaponFeatBonuses(state,weaponName){
  var totals={attack:{},damage:{}},notes=[],records=dnd35SavedFeatRecords(state),feats=Array.isArray(state&&state.feats)?state.feats:[];
  records.forEach(function(record){
   var id=String(record&&record.id||record||''),feat=feats.find(function(item){return String(item.id)===id;});if(!feat)return;
-  var mechanics=dnd35Objeto(feat.mechanics);
-  if(['ready','implemented'].indexOf(String(mechanics.engine_status||''))<0||!mechanics.activation||mechanics.activation.mode!=='passive')return;
+  var mechanics=dnd35Objeto(feat.mechanics),canApply=['ready','implemented'].indexOf(String(mechanics.engine_status||''))>=0;
+  if(!mechanics.activation||mechanics.activation.mode!=='passive')return;
   var effects=mechanics.resolution&&Array.isArray(mechanics.resolution.effects)?mechanics.resolution.effects:[];
   effects.forEach(function(effect){
    if(!effect||effect.kind!=='modifier')return;
    var stat=String(effect.stat||''),template=String(effect.stat_template||'');
-   if(template.indexOf('weapon_attack:')===0||template.indexOf('weapon_damage:')===0){
+   if(template.indexOf('weapon_attack:')===0||template.indexOf('weapon_damage:')===0){if(!canApply)return;
     var parameter=String(record&&(record.parametro||record.parameter)||'').trim();if(!parameter||dnd35SkillEffectTargetKey(parameter)!==dnd35SkillEffectTargetKey(weaponName))return;
     var key=template.indexOf('weapon_attack:')===0?'attack':'damage',value=Number(effect.value);if(!Number.isFinite(value))return;
     var type=String(effect.bonus_type||'untyped');if(!totals[key][type])totals[key][type]={sum:0,max:-Infinity};
