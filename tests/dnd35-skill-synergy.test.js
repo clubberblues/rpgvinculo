@@ -135,3 +135,32 @@ test('bônus de Foco em Arma e Especialização em Arma são exibidos para a arm
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Espada longa'))),{attack:1,damage:2,notes:[]});
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Adaga'))),{attack:0,damage:0,notes:[]});
 });
+
+test('bônus passivos de resistência, iniciativa, PV e penetração mágica são somados', () => {
+  const state = {sheet:{talentos:[{id:'iniciativa_aprimorada'},{id:'srd35_feat_great_fortitude'},{id:'srd35_feat_lightning_reflexes'},{id:'srd35_feat_iron_will'},{id:'tenacidade'},{id:'srd35_feat_spell_penetration'},{id:'srd35_feat_greater_spell_penetration'}]},identidade:{},feats:[
+    {id:'iniciativa_aprimorada',mechanics:{engine_status:'implemented',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'initiative',value:4,bonus_type:'untyped'}]}}},
+    {id:'srd35_feat_great_fortitude',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'fortitude',value:2,bonus_type:'untyped'}]}}},
+    {id:'srd35_feat_lightning_reflexes',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'reflex',value:2,bonus_type:'untyped'}]}}},
+    {id:'srd35_feat_iron_will',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'will',value:2,bonus_type:'untyped'}]}}},
+    {id:'tenacidade',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'hit_points',value:3,bonus_type:'untyped'}]}}},
+    {id:'srd35_feat_spell_penetration',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'spell_penetration',value:2,bonus_type:'untyped'}]}}},
+    {id:'srd35_feat_greater_spell_penetration',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'spell_penetration',value:2,bonus_type:'untyped'}]}}]
+  };
+  const sandbox={dnd35SavedFeatRecords:state=>state.sheet.talentos,dnd35Objeto:value=>value||{}};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35PassiveFeatStatBonus')+'\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  for(const [stat,value] of [['initiative',4],['fortitude',2],['reflex',2],['will',2],['hit_points',3],['spell_penetration',4]])assert.equal(sandbox.bonus(state,stat),value);
+});
+
+test('talentos condicionais de manobra e ataques adicionais aparecem sem executar ações', () => {
+  const state={sheet:{talentos:[{id:'srd35_feat_two_weapon_fighting'},{id:'srd35_feat_improved_two_weapon_fighting'},{id:'srd35_feat_rapid_shot'},{id:'srd35_feat_improved_grapple'},{id:'esquiva'}]}};
+  const sandbox={dnd35SavedFeatRecords:state=>state.sheet.talentos};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  const notes=sandbox.notes(state).join(' ');
+  assert.match(notes,/penalidade da mão principal/);
+  assert.match(notes,/ataque adicional com a mão secundária/);
+  assert.match(notes,/Tiro Rápido/);
+  assert.match(notes,/Agarrar Aprimorado/);
+  assert.match(notes,/Esquiva/);
+});
