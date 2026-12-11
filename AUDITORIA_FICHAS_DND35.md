@@ -650,3 +650,116 @@ Após o checkpoint acima:
 - A exibição e edição de familiar_idioma na consulta da ficha após salvar ainda precisa ser verificada; nesta rodada o campo foi integrado ao fluxo ativo de criação e à identidade persistida.
 - É necessário revisar os casos derivados do catálogo de magias individualmente para detectar formas de referência que não usem “funciona como”.
 - A auditoria completa de todas as etapas do Mago continua aberta; este lote corrige as lacunas confirmadas e os defeitos adicionais encontrados na revisão dos familiares e das condições raciais.
+
+## Auditoria transversal dos 110 talentos D&D 3.5 — checkpoint 2026-12-10
+
+### Escopo e método
+Leitura dos 110 registros de `public.srd_feats` (nome e descrição PT-BR, requisitos, parâmetros e `mechanics`), conferência dos cálculos da criação ativa do Mago em `mage-creation-v2.js`, da ficha em `ficha.html` e dos resolvedores SQL relacionados a talentos. Esta etapa é auditoria de leitura: não altera os 110 registros nem muda o comportamento da produção.
+
+### Retrato do catálogo
+- Total: **110 talentos**.
+- `engine_status=ready`: 27.
+- `engine_status=implemented`: 1.
+- `engine_status=needs_review`: 82.
+- Com efeitos estruturados em `mechanics.resolution.effects`: 33.
+- Sem efeitos estruturados: 77.
+- Entre os 33 com efeitos, 8 usam `stat_template` ou `kind=extra_attack`, em vez de um campo `stat` simples. Esses casos exigem resolvedor com parâmetro/estrutura de ataques; não devem ser tratados como bônus numérico comum.
+- Os estados `ready` e `implemented` são metadados do catálogo; não provam, isoladamente, que cada tela ou cálculo consome o efeito.
+
+### O que o código realmente aplica hoje
+
+1. **Testes de resistência — aplicado no resolvedor de resistência da campanha.**  
+   `priv.srd_feat_saving_throw_modifier` lê talentos `ready/implemented`, efeitos passivos e os atributos `fortitude`, `reflex` e `will`. `priv.srd_saving_throw_bonus` chama esse resolvedor. Os três talentos estruturados são Fortitude Maior, Reflexos Rápidos e Vontade de Ferro.
+
+2. **Resistência à magia — aplicado no resolvedor de resistência à magia.**  
+   `priv.srd_spell_penetration_feat_bonus` soma Penetração Mágica e Penetração de Magia Maior, quando presentes na ficha e marcadas `ready/implemented`.
+
+3. **Iniciativa — aplicado, mas com filtro mais restrito.**  
+   `priv.srd_passive_feat_modifier` procura somente talentos com `engine_status='implemented'`. O único registro nesse estado é Iniciativa Aprimorada (+4). A função é chamada nos fluxos de iniciativa do Mestre e do jogador.
+
+4. **Pontos de vida — aplicação específica por gatilho.**  
+   O trigger `srd_apply_toughness_hp_delta` acrescenta +3 PV máximos por ocorrência de Tenacidade e ajusta PV atuais sem ultrapassar o novo máximo. É uma implementação especial por ID, não o consumo genérico do campo `mechanics`.
+
+5. **CD de magias — aplicação específica na ficha.**  
+   `dnd35SpellDcBonuses` soma Foco em Magia (+1 na escola selecionada), Foco em Magia Maior (+1 adicional na mesma escola, se também houver Foco em Magia) e o bônus racial do Gnomo para Ilusão. A criação do Mago também possui cálculo próprio por magia/escola.
+
+6. **Ataques — cobertura parcial e específica.**  
+   O resolvedor de ataque contém tratamentos próprios para Acuidade com Arma, Ataque Poderoso, proficiências e Foco em Arma/Foco em Arma Maior. Não foi comprovado, nesta leitura, que todos os efeitos estruturados de ataque/dano do catálogo sejam consumidos: em especial, não marcar como concluídos Tiro à Queima-Roupa, Especialização em Arma/Maior, Tiro Rápido ou os talentos de combate com duas armas sem testes e confirmação do caminho exato.
+
+7. **Perícias — lacuna confirmada na exibição dos totais.**  
+   `dnd35RenderSkills` calcula graduação + atributo + bônus de classe + raça + tamanho + familiar + sinergia, menos penalidade de armadura. Não soma os efeitos de talentos do catálogo. Na criação individual do Mago, `skillBreakdown` inclui um tratamento específico de Prontidão/familiar, mas não um aplicador geral para os bônus de perícia dos demais talentos. Portanto, os bônus estruturados de Acrobático, Afinidade com Animais, Ágil, Aptidão Mágica, Atlético, Autossuficiente, Dedos Ágeis, Diligente, Enganador, Furtivo, Investigador, Mãos Leves, Negociador, Persuasivo e Foco em Perícia precisam ser integrados ao cálculo da ficha. Prontidão já tem tratamento específico, mas precisa de teste para evitar duplicidade com familiar.
+
+8. **CA e modificadores condicionais — não são bônus permanentes.**  
+   Esquiva, Mobilidade, Defesa com Duas Armas, Bater com Escudo Aprimorado e outros efeitos dependem de alvo, movimento, arma empunhada ou ação. Devem aparecer como modificadores situacionais identificados; não podem ser somados à CA base o tempo todo.
+
+### Matriz funcional dos 110 talentos
+
+A classificação abaixo distingue o que deve alterar um número da ficha do que representa permissão, ação ou efeito circunstancial. Efeitos condicionais só entram no cálculo quando o contexto da jogada confirma a condição.
+
+**A. Bônus passivos ou parâmetros que devem alimentar cálculos da ficha**
+- Perícias: Acrobático; Afinidade com Animais; Ágil; Aptidão Mágica; Atlético; Autossuficiente; Dedos Ágeis; Diligente; Enganador; Furtivo; Investigador; Mãos Leves; Negociador; Persuasivo; Prontidão; Foco em Perícia.
+- Resistências: Fortitude Maior; Reflexos Rápidos; Vontade de Ferro.
+- Iniciativa e PV: Iniciativa Aprimorada; Tenacidade.
+- Magia: Foco em Magia; Foco em Magia Maior; Penetração Mágica; Penetração de Magia Maior.
+- Ataque/dano com arma escolhida: Foco em Arma; Foco em Arma Maior; Especialização em Arma; Especialização em Arma Maior.
+- Ataque à distância com condição de alcance: Tiro à Queima-Roupa.
+- Ataque à distância sem penalidade específica: Tiro Preciso.
+- Combate com duas armas: Combater com Duas Armas (redução das penalidades); Combater com Duas Armas Aprimorado e Maior (ataques adicionais); Tiro Rápido (ataque adicional e penalidade na sequência). São cálculos de sequência/ataque, não bônus fixos de ficha.
+
+**B. Modificadores numéricos condicionais ou dependentes de escolha**
+- Acuidade com Arma: usa DES em vez de FOR somente com arma elegível.
+- Agarrar Aprimorado: +4 em testes de agarrar e não provocar ataque de oportunidade ao iniciar a manobra.
+- Aprimorar Invocação: +4 de aprimoramento em FOR e CON das criaturas invocadas; efeito pertence às criaturas, não aos atributos do conjurador.
+- Arqueria Montada: reduz penalidades de ataque à distância conforme movimento da montaria.
+- Ataque Poderoso: troca escolhida entre penalidade de ataque e bônus de dano corpo a corpo.
+- Atropelar Aprimorado: +4 no teste da manobra e impede que o alvo escolha evitar.
+- Bater com Escudo Aprimorado: mantém o bônus de escudo na CA ao atacar com escudo.
+- Defesa com Duas Armas: +1 de escudo na CA, com condição de empunhadura e bônus adicional ao lutar defensivamente.
+- Derrubar Aprimorado, Desarmar Aprimorado, Despedaçar Aprimorado e Encontrão Aprimorado: bônus +4 nas manobras correspondentes e regras para evitar ataques de oportunidade.
+- Especialização em Combate: troca escolhida entre ataque e CA.
+- Esquiva: +1 de esquiva contra o oponente escolhido.
+- Mobilidade: +4 de esquiva contra ataques de oportunidade provocados pelo movimento.
+- Resistência: +4 somente nos testes e situações enumerados na descrição, não em todos os testes de CON/Fortitude.
+- Tiro Longo: altera incremento de distância conforme tipo de arma.
+- Sucesso Decisivo Aprimorado: dobra a margem de ameaça somente para a arma escolhida.
+- Tiro Preciso Aprimorado: ignora benefícios de cobertura/ocultação parciais conforme a regra.
+- Disparo Múltiplo: modifica quantidade de projéteis, ataque e dano da ação específica.
+- Investida Montada Poderosa: multiplica dano apenas em investida montada.
+- Corrida e Rastrear: alteram deslocamento/testes em situações próprias.
+- Punho Atordoante: efeito de condição após ataque e resistência do alvo; não altera atributo permanente.
+- Expulsão Adicional e Expulsão Aprimorada: alteram usos/nível efetivo da capacidade de expulsar/repreender.
+- Duro de Matar: muda o comportamento de estabilização quando PV ficam entre –1 e –9.
+- Combater às Cegas e Desviar Flechas: regras defensivas acionadas por ataques/ocultação, não bônus contínuos de CA.
+- Combate Montado: reação para negar acerto na montaria mediante teste.
+- Familiar Aprimorado: muda a opção de familiar e exige validação dos requisitos próprios da escolha.
+- Proficiência com Arma Marcial, Usar Arma Exótica, Usar Armas Simples, Usar Escudos, Usar Escudo de Corpo e Proficiências com Armaduras: alteram permissões e penalidades de uso de equipamento, não o bônus de ataque/CA por si só.
+- Recarga Rápida e Saque Rápido: alteram o tempo de ações de equipamento.
+- Reflexos de Combate: altera a quantidade/disponibilidade de ataques de oportunidade.
+
+**C. Efeitos sobre magias, grimório ou criação de itens — registrar como capacidade, sem automatizar a decisão narrativa**
+- Acelerar Magia; Ampliar Magia; Aumentar Magia; Elevar Magia; Estender Magia; Magia sem Gestos; Magia Silenciosa; Maximizar Magia; Potencializar Magia: modificam uma magia escolhida e/ou o espaço de magia. Não devem alterar todos os feitiços permanentemente nem preparar magias automaticamente.
+- Contramágica Aprimorada; Dispensar Materiais; Magia Natural: concedem permissões específicas ao conjurar.
+- Maestria em Magia: exige registrar as magias escolhidas e permitir prepará-las sem consultar o grimório; não deve criar uma preparação automática.
+- Escrever Pergaminho; Criar Armas e Armaduras Mágicas; Criar Bastão; Criar Cajado; Criar Item Maravilhoso; Criar Poção; Criar Varinha; Forjar Anel: concedem capacidades de fabricação; custos, tempo e execução dependem da campanha e do Mestre.
+- Liderança: gera companheiros/seguidores e exige decisão de campanha; não é um modificador numérico automático do personagem.
+
+**D. Ações, manobras e opções de combate — manter descrição e escolha manual**
+- Agarrar Flechas; Ataque Desarmado Aprimorado; Ataque em Movimento; Ataque em Movimento Montado; Ataque Giratório; Atropelar Montado; Fintar Aprimorado; Tiro em Movimento; Trespassar; Trespassar Maior; Reflexos de Combate; Punho Atordoante; Disparo Múltiplo; Tiro Rápido; Combater com Duas Armas Aprimorado; Combater com Duas Armas Maior.
+- Esses talentos podem habilitar opções, alterar uma manobra ou sequência de ataques. A ficha deve preservar a regra e a escolha, mas não deve executar ações do jogador nem decidir resultados de combate.
+
+### Lacunas e correções que a auditoria recomenda
+
+1. Criar um leitor central de efeitos passivos de talentos, orientado por `mechanics.resolution.effects`, que resolva bônus por estatística, parâmetro e tipo de bônus sem duplicar efeitos já tratados em código específico.
+2. Integrar esse leitor aos totais de perícias da ficha e da criação do Mago; atualmente os bônus estruturados de perícia não entram no total geral.
+3. Unificar o tratamento de bônus de resistência, iniciativa, PV, CD de magia e penetração mágica para que a mesma escolha produza o mesmo resultado em criação, ficha, evolução e mesa.
+4. Revisar IDs e parâmetros usados nos resolvedores de ataque: há caminhos específicos/históricos e não se deve presumir que o ID de catálogo e o ID legado sejam intercambiáveis.
+5. Implementar efeitos condicionais apenas quando a ficha/mesa tiver o dado contextual necessário; se não houver contexto, exibir o bônus como condicional e não somá-lo ao total permanente.
+6. Classificar os 77 talentos sem efeitos estruturados, distinguindo metamagia/capacidades de ações e os modificadores que realmente podem alterar cálculos.
+7. Revisar os 8 efeitos sem `stat` direto (modelos parametrizados e ataques adicionais), com resolvedores próprios; não convertê-los artificialmente em modificadores estáticos.
+
+### Próxima ordem de trabalho
+- Primeiro: corrigir o cálculo de perícias e consolidar bônus passivos numéricos, com testes de não duplicidade.
+- Segundo: revisar ataque/dano, CA, manobras e efeitos parametrizados.
+- Terceiro: tratar talentos metamágicos e capacidades como registros e opções manuais, sem criar automação narrativa.
+- Quarto: executar testes funcionais com fichas reais e validar criação, salvamento, consulta e rolagens.
+- Esta auditoria não certifica o Mago nem afirma que todos os talentos estão implementados. Nenhuma alteração de banco ou de lógica de produção foi feita nesta etapa.
