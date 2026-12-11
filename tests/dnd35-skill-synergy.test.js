@@ -167,3 +167,13 @@ test('talentos condicionais de manobra e ataques adicionais aparecem sem executa
   assert.match(notes,/Agarrar Aprimorado/);
   assert.match(notes,/Esquiva/);
 });
+
+test('IDs de perícias SRD em inglês são associados ao nome PT-BR da perícia', () => {
+  const state={sheet:{talentos:[{id:'srd35_feat_acrobatic'}]},identidade:{},feats:[
+    {id:'srd35_feat_acrobatic',nome_pt:'Acrobático',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'skill:srd35_skill_jump',value:2,bonus_type:'untyped'}]}}}
+  ]};
+  const sandbox={dnd35SavedFeatRecords:state=>state.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:value=>String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()};
+  vm.createContext(sandbox);
+  vm.runInContext([extractFunction('dnd35SkillEffectTargetKey'),extractFunction('dnd35PassiveFeatSkillBonus')].join('\n')+'\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',sandbox);
+  assert.equal(sandbox.bonus(state,{id:'jump',nome:'Saltar'}),2);
+});
