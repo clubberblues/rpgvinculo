@@ -132,7 +132,7 @@ test('bônus de Foco em Arma e Especialização em Arma são exibidos para a arm
   sandbox.dnd35SavedFeatRecords = () => state.sheet.talentos;
   vm.createContext(sandbox);
   const code = extractFunction(fichaSource,'dnd35WeaponFeatBonuses');
-  vm.runInContext(code+'\\nglobalThis.bonuses=dnd35WeaponFeatBonuses;',sandbox);
+  vm.runInContext(code+'\nglobalThis.bonuses=dnd35WeaponFeatBonuses;',sandbox);
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Espada longa'))),{attack:1,damage:2,notes:[]});
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.bonuses(state,'Adaga'))),{attack:0,damage:0,notes:[]});
 });
