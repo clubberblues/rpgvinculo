@@ -488,3 +488,49 @@ test('o cartão omite a linha Pré-requisito quando não existe requisito real e
   assert.ok(mageSource.includes("parameterInput.addEventListener('input',updateTalentChoiceState)"));
   assert.equal(mageSource.includes('Nenhum pré-requisito adicional.'), false);
 });
+
+test('bônus passivos de talentos alteram perícias da ficha sem duplicar Prontidão do familiar', () => {
+  const sandbox = {
+    dnd35SavedFeatRecords: () => [
+      {id:'srd35_feat_acrobatic'},
+      {id:'srd35_feat_skill_focus',parametro:'Acrobacia'},
+      {id:'srd35_feat_alertness'}
+    ],
+    dnd35Objeto: value => value || {},
+    dnd35Norm: normalize,
+    feats: [],
+    ident: {}
+  };
+  const state = {
+    sheet:{talentos:[{id:'srd35_feat_acrobatic'},{id:'srd35_feat_skill_focus',parametro:'Acrobacia'},{id:'srd35_feat_alertness'}]},
+    identidade:{familiar_id:'cat',familiar_alertness:true},
+    feats:[
+      {id:'srd35_feat_acrobatic',nome_pt:'Acrobático',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'skill:acrobacia',value:2,bonus_type:'untyped'}]}}},
+      {id:'srd35_feat_skill_focus',nome_pt:'Foco em Perícia',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat_template:'skill:{parameter}',value:3,bonus_type:'untyped'}]}}},
+      {id:'srd35_feat_alertness',nome_pt:'Prontidão',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'skill:observar',value:2,bonus_type:'untyped'}]}}}
+    ]
+  };
+  sandbox.dnd35SavedFeatRecords = stateRecords => stateRecords.sheet.talentos;
+  sandbox.dnd35Objeto = value => value || {};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35SkillEffectTargetKey') + '\\n' + extractFunction(fichaSource, 'dnd35PassiveFeatSkillBonus') + '\\nglobalThis.bonus = dnd35PassiveFeatSkillBonus;', sandbox);
+  assert.equal(sandbox.bonus(state,{id:'srd35_skill_tumble',nome:'Acrobacia'}),5);
+  assert.equal(sandbox.bonus(state,{id:'srd35_skill_spot',nome:'Observar'}),0);
+  state.identidade.familiar_alertness=false;
+  assert.equal(sandbox.bonus(state,{id:'srd35_skill_spot',nome:'Observar'}),2);
+});
+
+test('criação do Mago soma efeitos passivos estruturados de talentos às perícias', () => {
+  const sandbox = {
+    featSelections:[{id:'srd35_feat_acrobatic'},{id:'srd35_feat_skill_focus',parameter:'Acrobacia'}],
+    featCatalog:[
+      {id:'srd35_feat_acrobatic',nome_pt:'Acrobático',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'skill:acrobacia',value:2,bonus_type:'untyped'}]}}},
+      {id:'srd35_feat_skill_focus',nome_pt:'Foco em Perícia',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat_template:'skill:{parameter}',value:3,bonus_type:'untyped'}]}}}
+    ],
+    normalizeSkillName: normalize
+  };
+  vm.createContext(sandbox);
+  const code = extractFunction(mageSource,'skillEffectTargetKey') + '\\n' + extractFunction(mageSource,'passiveFeatSkillBonus');
+  vm.runInContext(code+'\\nglobalThis.bonus=passiveFeatSkillBonus;',sandbox);
+  assert.equal(sandbox.bonus({id:'srd35_skill_tumble',nome:'Acrobacia'}),5);
+});
