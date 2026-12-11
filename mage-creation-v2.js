@@ -390,6 +390,31 @@ function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells(
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
 function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells();}
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
+function skillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function passiveFeatSkillBonus(skill){
+ const totals={};
+ featSelections.forEach(selection=>{
+  const feat=featCatalog.find(item=>String(item.id)===String(selection.id));if(!feat)return;
+  if(normalizeSkillName(feat.nome_pt)==='prontidao')return;
+  const mechanics=feat.mechanics||{};
+  if(!['ready','implemented'].includes(String(mechanics.engine_status||''))||!mechanics.activation||mechanics.activation.mode!=='passive')return;
+  const effects=mechanics.resolution&&Array.isArray(mechanics.resolution.effects)?mechanics.resolution.effects:[];
+  effects.forEach(effect=>{
+   if(!effect||effect.kind!=='modifier'||!String(effect.stat||effect.stat_template||'').startsWith('skill:')||effect.conditions&&effect.conditions.length)return;
+   let target=String(effect.stat||'');
+   if(effect.stat_template){const parameter=String(selection.parameter||'').trim();if(!parameter)return;target=String(effect.stat_template).replace('{parameter}',parameter);}
+   const key=skillEffectTargetKey(target.slice(6));
+   if(!key)return;
+   const matches=[skill.id,skill.nome].some(value=>skillEffectTargetKey(value)===key);
+   if(!matches)return;
+   const value=Number(effect.value);if(!Number.isFinite(value))return;
+   const type=String(effect.bonus_type||'untyped');
+   if(!totals[type])totals[type]={sum:0,max:-Infinity};
+   totals[type].sum+=value;totals[type].max=Math.max(totals[type].max,value);
+  });
+ });
+ return Object.keys(totals).reduce((sum,type)=>sum+(['untyped','dodge','circumstance'].includes(type)?totals[type].sum:totals[type].max),0);
+}
 function skillBreakdown(skill){
  const ability=result().abilities[skill.atributo];
  const rank=Number(skillRanks[skill.id]||0);
@@ -398,7 +423,7 @@ function skillBreakdown(skill){
  const sizeBonus=normalizeSkillName(skill.nome)==='esconder-se'?rules.sizeEffects(race.tamanho).hide:0;
  // A ficha inicial é de 1º nível: o máximo é 4 graduações, abaixo do limiar de 5 para sinergia.
  // A ficha salva calcula as sinergias quando o personagem alcançar esse limiar.
- const talents=alertnessSkillBonus(skill),synergy=0,equipment=0,other=familiarSkillBonus(skill);
+ const talents=alertnessSkillBonus(skill)+passiveFeatSkillBonus(skill),synergy=0,equipment=0,other=familiarSkillBonus(skill);
  return {rank,attribute,racial,sizeBonus,talents,synergy,equipment,other,total:rank+attribute+racial+sizeBonus+talents+synergy+equipment+other};
 }
 function skillTotal(skill){return skillBreakdown(skill).total;}
@@ -1086,7 +1111,7 @@ async function init(){
   client.from('srd_races').select('id,nome,ajustes_atributos,deslocamento,tamanho,habilidades_raciais').eq('id',raceId).maybeSingle(),
   client.from('srd_classes').select('id,nome,class_key,pericias_por_nivel,pericias_classe,bab_progression,dados_tecnicos').eq('id',classId).maybeSingle()
  ]);
- if(raceResult.error)throw raceResult.error;if(classResult.error)throw classResult.error;const [skillsResult,featsResult,spellsResult,languagesResult,spellMetadataResult]=await Promise.all([client.from('srd_skills').select('id,nome,atributo,treinada_apenas,penalidade_armadura,descricao,dados_tecnicos,source_status').eq('source_status','verified_srd').order('nome'),client.from('srd_feats').select('id,nome_pt,descricao_pt,requisitos,exige_parametro').order('nome_pt'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').contains('classes',['wizard']).order('circulo').order('nome_pt'),client.from('srd_languages').select('id,nome,is_secret,source_status').eq('source_status','official').order('nome'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').order('circulo').order('nome_pt')]);if(skillsResult.error)throw skillsResult.error;if(featsResult.error)throw featsResult.error;if(spellsResult.error)throw spellsResult.error;if(languagesResult.error)throw languagesResult.error;if(spellMetadataResult.error)throw spellMetadataResult.error;spellMetadataCatalog=(spellMetadataResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);languageCatalog=languagesResult.data||[];skillCatalog=skillsResult.data||[];featCatalog=(featsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);spellCatalog=(spellsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);
+ if(raceResult.error)throw raceResult.error;if(classResult.error)throw classResult.error;const [skillsResult,featsResult,spellsResult,languagesResult,spellMetadataResult]=await Promise.all([client.from('srd_skills').select('id,nome,atributo,treinada_apenas,penalidade_armadura,descricao,dados_tecnicos,source_status').eq('source_status','verified_srd').order('nome'),client.from('srd_feats').select('id,nome_pt,descricao_pt,requisitos,exige_parametro,mechanics').order('nome_pt'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').contains('classes',['wizard']).order('circulo').order('nome_pt'),client.from('srd_languages').select('id,nome,is_secret,source_status').eq('source_status','official').order('nome'),client.from('srd_spells').select('id,nome_pt,descricao_pt,nivel,circulo,escola,classes').order('circulo').order('nome_pt')]);if(skillsResult.error)throw skillsResult.error;if(featsResult.error)throw featsResult.error;if(spellsResult.error)throw spellsResult.error;if(languagesResult.error)throw languagesResult.error;if(spellMetadataResult.error)throw spellMetadataResult.error;spellMetadataCatalog=(spellMetadataResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);languageCatalog=languagesResult.data||[];skillCatalog=skillsResult.data||[];featCatalog=(featsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);spellCatalog=(spellsResult.data||[]).filter(item=>item.nome_pt&&item.descricao_pt);
  race=raceResult.data;klass=classResult.data;
  if(!race||!klass)throw new Error('Não foi possível recuperar a raça ou classe selecionada anteriormente.');
  if(klass.class_key!=='wizard')throw new Error('Este primeiro modelo de criação está preparado para a classe Mago.');
