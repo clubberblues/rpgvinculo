@@ -108,7 +108,7 @@ test('Mago universalista não recebe bônus condicional de especialista', () => 
 });
 
 test('a ficha soma sinergias universais e mostra as condicionais separadamente', () => {
-  assert.match(source, /computed=rank\+abilityMod\+classBonus\+racialBonus\+sizeBonus\+familiarSkillBonus\+specializationBonus\+synergyInfo\.total/);
+  assert.match(source, /computed=rank\+abilityMod\+classBonus\+racialBonus\+sizeBonus\+familiarSkillBonus\+specializationBonus\+featSkillBonus\+synergyInfo\.total/);
   assert.match(source, /Sinergias aplicadas:/);
   assert.match(source, /Sinergia condicional:/);
 });
