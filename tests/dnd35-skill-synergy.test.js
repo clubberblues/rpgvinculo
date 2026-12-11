@@ -156,7 +156,7 @@ test('bônus passivos de resistência, iniciativa, PV e penetração mágica sã
 });
 
 test('talentos condicionais de manobra e ataques adicionais aparecem sem executar ações', () => {
-  const state={sheet:{talentos:[{id:'srd35_feat_two_weapon_fighting'},{id:'srd35_feat_improved_two_weapon_fighting'},{id:'srd35_feat_rapid_shot'},{id:'srd35_feat_improved_grapple'},{id:'esquiva'}]}};
+  const state={sheet:{talentos:[{id:'srd35_feat_two_weapon_fighting'},{id:'srd35_feat_improved_two_weapon_fighting'},{id:'srd35_feat_rapid_shot'},{id:'srd35_feat_improved_grapple'},{id:'esquiva'},{id:'srd35_feat_mobility'},{id:'srd35_feat_improved_trip'},{id:'ataque_poderoso'},{id:'srd35_feat_stunning_fist'}]}};
   const sandbox={dnd35SavedFeatRecords:state=>state.sheet.talentos};
   vm.createContext(sandbox);
   vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
@@ -166,6 +166,10 @@ test('talentos condicionais de manobra e ataques adicionais aparecem sem executa
   assert.match(notes,/Tiro Rápido/);
   assert.match(notes,/Agarrar Aprimorado/);
   assert.match(notes,/Esquiva/);
+  assert.match(notes,/Mobilidade/);
+  assert.match(notes,/Derrubar Aprimorado/);
+  assert.match(notes,/Ataque Poderoso/);
+  assert.match(notes,/Punho Atordoante/);
 });
 
 test('IDs de perícias SRD em inglês são associados ao nome PT-BR da perícia', () => {
