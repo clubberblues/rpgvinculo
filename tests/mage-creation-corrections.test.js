@@ -513,7 +513,7 @@ test('bônus passivos de talentos alteram perícias da ficha sem duplicar Pronti
   sandbox.dnd35SavedFeatRecords = stateRecords => stateRecords.sheet.talentos;
   sandbox.dnd35Objeto = value => value || {};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource, 'dnd35SkillEffectTargetKey') + '\\n' + extractFunction(fichaSource, 'dnd35PassiveFeatSkillBonus') + '\\nglobalThis.bonus = dnd35PassiveFeatSkillBonus;', sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35SkillEffectTargetKey') + '\n' + extractFunction(fichaSource, 'dnd35PassiveFeatSkillBonus') + '\nglobalThis.bonus = dnd35PassiveFeatSkillBonus;', sandbox);
   assert.equal(sandbox.bonus(state,{id:'srd35_skill_tumble',nome:'Acrobacia'}),5);
   assert.equal(sandbox.bonus(state,{id:'srd35_skill_spot',nome:'Observar'}),0);
   state.identidade.familiar_alertness=false;
@@ -530,7 +530,7 @@ test('criação do Mago soma efeitos passivos estruturados de talentos às perí
     normalizeSkillName: normalize
   };
   vm.createContext(sandbox);
-  const code = extractFunction(mageSource,'skillEffectTargetKey') + '\\n' + extractFunction(mageSource,'passiveFeatSkillBonus');
-  vm.runInContext(code+'\\nglobalThis.bonus=passiveFeatSkillBonus;',sandbox);
+  const code = extractFunction(mageSource,'skillEffectTargetKey') + '\n' + extractFunction(mageSource,'passiveFeatSkillBonus');
+  vm.runInContext(code+'\nglobalThis.bonus=passiveFeatSkillBonus;',sandbox);
   assert.equal(sandbox.bonus({id:'srd35_skill_tumble',nome:'Acrobacia'}),5);
 });
