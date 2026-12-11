@@ -814,7 +814,7 @@ Consulta direta a `public.srd_feats` confirmou:
 ### Aplicações integradas à ficha ativa
 - **Iniciativa Aprimorada:** +4 no total de iniciativa.
 - **Fortitude Maior, Reflexos Rápidos e Vontade de Ferro:** +2 no respectivo teste de resistência.
-- **Tenacidade:** +3 PV por ocorrência do talento, somados ao PV atual e máximo exibidos; a ficha mantém o valor-base armazenado e deriva o bônus a partir da seleção do talento.
+- **Tenacidade:** +3 PV por ocorrência; o gatilho SQL `srd_apply_toughness_hp_delta` já persiste o ajuste em PV máximo e atual. A ficha inclui o bônus na prévia de criação, mas não o soma novamente aos valores já persistidos.
 - **Penetração Mágica e Penetração de Magia Maior:** +2 cada nos testes para superar resistência à magia; os bônus não tipados se acumulam.
 - **Agarrar Aprimorado:** +4 no valor de agarrar, além da anotação de que iniciar a manobra não provoca ataque de oportunidade.
 - **Perícias:** o resolvedor agora reconhece tanto o identificador SRD (ex.: `srd35_skill_jump`) quanto a perícia correspondente em PT-BR. Isso corrige a associação de bônus estruturados cujo campo `stat` ainda usa o ID original em inglês.
