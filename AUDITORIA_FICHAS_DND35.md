@@ -784,3 +784,19 @@ A classificação abaixo distingue o que deve alterar um número da ficha do que
 ### Próximo lote
 - Conferir e consolidar os modificadores de ataque/dano por arma escolhida e os efeitos condicionais de combate, sem executar ações nem decidir resultados narrativos.
 - Em seguida revisar CA/manobras, capacidades/metamagia e fechar a matriz de cobertura dos 110 talentos.
+
+
+## Modificadores de talentos por arma — lote 02 (2026-12-10)
+
+### Alterações aplicadas na main
+- A ficha consulta os efeitos estruturados parametrizados `weapon_attack:{parameter}` e `weapon_damage:{parameter}`.
+- Para cada arma registrada na tabela de ataques, a ficha compara o nome com a arma escolhida no talento e exibe separadamente os bônus correspondentes de ataque e dano.
+- O valor manual informado pelo jogador nos campos de ataque e dano não é sobrescrito; os bônus de talento aparecem como parcela separada para aplicação na rolagem livre.
+- Foram adicionadas notas situacionais para Tiro à Queima-Roupa (+1 ataque e dano à distância até 9 m) e Tiro Preciso (anula a penalidade de –4 contra oponente engajado em combate corpo a corpo). As notas não são somadas a valores permanentes.
+- Nenhuma ação de combate é executada automaticamente.
+
+### Validação
+- Teste específico cobre Foco em Arma (+1 no ataque) e Especialização em Arma (+2 no dano), confirmando que só afetam a arma escolhida.
+- Pipeline estático: **163 testes aprovados, 0 falhas**.
+- Validação estática: 25 blocos JavaScript em 16 páginas ativas; contrato de dados manuais aprovado.
+- A publicação do GitHub Pages referente a este lote ainda está em andamento no momento do checkpoint.
