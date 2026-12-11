@@ -763,3 +763,24 @@ A classificação abaixo distingue o que deve alterar um número da ficha do que
 - Terceiro: tratar talentos metamágicos e capacidades como registros e opções manuais, sem criar automação narrativa.
 - Quarto: executar testes funcionais com fichas reais e validar criação, salvamento, consulta e rolagens.
 - Esta auditoria não certifica o Mago nem afirma que todos os talentos estão implementados. Nenhuma alteração de banco ou de lógica de produção foi feita nesta etapa.
+
+
+## Implementação dos bônus passivos de perícia — lote 01 (2026-12-10)
+
+### Alterações aplicadas na main
+- As consultas do catálogo de talentos na criação do Mago e na ficha agora carregam também o campo `mechanics`.
+- Foi adicionado um resolvedor de bônus passivos de perícia que lê `mechanics.activation` e `mechanics.resolution.effects`, aceita efeitos `ready/implemented`, reconhece perícias por ID ou nome PT-BR e resolve parâmetros como `Foco em Perícia`.
+- O cálculo da ficha passou a somar esses bônus ao total da perícia, mostrando a parcela de talentos separadamente. A integração inclui especializações de Ofício e Profissão.
+- A criação do Mago usa o mesmo critério e persiste a parcela em `bonus_talentos` no detalhamento das perícias.
+- Efeitos condicionais não são somados sem contexto. Prontidão permanece no tratamento próprio já existente para não duplicar o +2 concedido pelo familiar a até 1,5 m.
+- Não foram alterados os dados dos 110 talentos nem as regras de rolagem livre/manual.
+
+### Testes e publicação
+- Adicionados testes para bônus direto (Acrobático), bônus parametrizado (Foco em Perícia) e não duplicidade de Prontidão com familiar.
+- Pipeline estático: **162 testes aprovados, 0 falhas**.
+- Validação estática: 25 blocos JavaScript em 16 páginas ativas; contrato de clique dos dados manuais aprovado.
+- Build do GitHub Pages aprovado; publicação final ainda em andamento no momento deste checkpoint.
+
+### Próximo lote
+- Conferir e consolidar os modificadores de ataque/dano por arma escolhida e os efeitos condicionais de combate, sem executar ações nem decidir resultados narrativos.
+- Em seguida revisar CA/manobras, capacidades/metamagia e fechar a matriz de cobertura dos 110 talentos.
