@@ -390,7 +390,7 @@ function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells(
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
 function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells();}
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
-function skillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function skillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
 function passiveFeatSkillBonus(skill){
  const totals={};
  featSelections.forEach(selection=>{
