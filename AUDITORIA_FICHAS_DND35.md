@@ -977,3 +977,42 @@ A criação do Mago foi conferida em dados reais e as divergências de idade mí
 
 ### Próximo lote
 Revisar os próximos 10 talentos pela ordem alfabética do catálogo, sem pular nem reclassificar talentos já tratados.
+
+
+## Auditoria de talentos — lote 02 (posições 11–20 de 110, ordem alfabética) — 2026-12-12
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos | Tratamento na ficha |
+|---|---|---|---|
+| 11 | Ataque Desarmado Aprimorado | Sem pré-requisitos; personagem é considerado armado quando ataca desarmado, pode causar dano letal ou não letal e não provoca ataque de oportunidade dos oponentes armados que estiver atacando desarmado. | Efeito de permissão/defesa condicional, exibido na ficha. Não é bônus numérico permanente. O Monge recebe automaticamente no 1º nível; a regra de concessão automática é mantida no fluxo próprio de classe. |
+| 12 | Ataque Giratório | DES 13, INT 13, Especialização em Combate, Esquiva, Mobilidade, Ataque em Movimento e BBA +4. Na ação de ataque total, faz um ataque com BBA total contra cada oponente ao alcance e abre mão dos ataques normais e extras de outras fontes. | Validador já interpreta atributos, BBA e talentos anteriores. A criação de 1º nível não libera a escolha quando o BBA +4 ainda não pode ser atingido. A ficha descreve a ação substitutiva; não executa ataques. |
+| 13 | Ataque Poderoso | FOR 13. Escolha uma penalidade para todos os ataques corpo a corpo até o início do próximo turno e some o mesmo valor ao dano; dano dobrado com arma de duas mãos; armas leves não recebem o bônus de dano, exceto ataques desarmados/naturais. | A ficha descreve limites, duração e exceções. Valor da penalidade permanece escolha manual; campos de ataque/dano não são sobrescritos. |
+| 14 | Ataque em Movimento | DES 13, Esquiva, Mobilidade e BBA +4. Permite mover pelo menos 1,5 m antes e depois do ataque corpo a corpo, sem exceder deslocamento; não pode usar com armadura pesada. O defensor atacado não recebe ataque de oportunidade pelo movimento, mas outras criaturas podem. | A ficha agora exibe todos esses limites e condições; deslocamento e ataque permanecem manuais. |
+| 15 | Ataque em Movimento Montado | Cavalgar 1 graduação e Combate Montado. Na investida, permite atacar e continuar em linha reta, até o dobro do deslocamento da montaria; personagem e montaria não provocam ataque de oportunidade do oponente atacado. | Validador verifica graduação e talento exigido; ficha descreve a condição, sem mover a montaria nem executar a ação. |
+| 16 | Atlético | Sem pré-requisitos; +2 em Escalar e Natação. | Dois efeitos passivos já estruturados e marcados `ready`; teste confirma +2 em ambas as perícias na ficha de consulta e na criação do Mago. |
+| 17 | Atropelar Aprimorado | FOR 13 e Ataque Poderoso. O alvo não pode escolher evitar o atropelamento e o personagem recebe +4 no teste de Força para derrubá-lo. O texto completo do benefício não remove o ataque de oportunidade inicial da manobra. | Pré-requisito é validado pelo vínculo com Ataque Poderoso e atributo FOR. A ficha apresenta o +4 e preserva a regra do ataque de oportunidade; a manobra continua manual. |
+| 18 | Atropelar Montado | Cavalgar 1 graduação e Combate Montado. O alvo não pode escolher evitar; a montaria faz o teste de Força da manobra usando o próprio modificador de tamanho; se derrubar o alvo, pode fazer um ataque de casco com +4 contra o alvo caído. | Validador confere Cavalgar e Combate Montado; a ficha registra o teste da montaria e o ataque de casco como condições manuais. |
+| 19 | Aumentar Magia | Sem pré-requisitos. Dobra o alcance apenas de magias com alcance curto, médio ou longo definido por distância; usa espaço um círculo acima. | Classificado como metamagia; ficha informa alcance elegível e ajuste de espaço. A aplicação à magia concreta permanece manual. |
+| 20 | Autossuficiente | Sem pré-requisitos; +2 em Cura e Sobrevivência. | Dois efeitos passivos já estruturados e marcados `ready`; teste confirma +2 em ambas as perícias na ficha de consulta e na criação do Mago. |
+
+### Implementação e classificação
+- Atualizadas as notas condicionais/metamágicas em `ficha.html` para explicar integralmente os efeitos de Ataque Desarmado Aprimorado, Ataque Giratório, Ataque Poderoso, Ataque em Movimento, Ataque em Movimento Montado, Atropelar Aprimorado, Atropelar Montado e Aumentar Magia.
+- A descrição de Atropelar Montado agora especifica que a montaria usa seu próprio teste de Força e modificador de tamanho, além do ataque de casco com +4 contra alvo caído.
+- Os dois talentos passivos (Atlético e Autossuficiente) permanecem `ready/passive`; suas quatro perícias foram cobertas tanto no resolvedor genérico da ficha quanto no cálculo da criação do Mago.
+- Os oito talentos de ação/condição/metamagia foram classificados no catálogo como `conditional` ou `metamagic`, mas permanecem `needs_review` e não receberam efeitos permanentes artificiais.
+- **Ataque Giratório:** o validador bloqueia o talento no fluxo de 1º nível enquanto BBA +4 não for possível; mesmo com os demais talentos e atributos, o Mago de 1º nível não pode selecioná-lo.
+- **Atropelar Aprimorado:** conferido o texto completo da regra; o talento não elimina o ataque de oportunidade que ocorre ao iniciar um atropelamento. A ficha não deve prometer essa imunidade.
+
+### Testes
+- Novos testes para bônus passivos de Atlético e Autossuficiente na ficha de consulta e no cálculo da criação do Mago.
+- Novos testes para a exibição das condições de ataque desarmado, ataque total, Ataque Poderoso, movimento, investida montada, atropelamento e metamagia.
+- Testes de pré-requisito para Ataque Poderoso, Ataque Giratório, Atropelar Aprimorado e Ataque em Movimento Montado.
+- Pipeline estático no commit `b88e4269aa99f409f6b92b08bed41a48bc0c4783`: **205 testes aprovados, 0 falhas**.
+- O build/deploy do GitHub Pages do commit dos testes finais ainda precisa ser confirmado após o fechamento deste checkpoint.
+
+### Resultado acumulado
+**20 de 110 talentos analisados.** Seis talentos dos dois primeiros lotes têm bônus passivos numéricos aplicados aos totais de perícia/combate da ficha (Acrobático, Afinidade com Animais, Agarrar Aprimorado, Aptidão Mágica, Atlético e Autossuficiente). Os demais foram classificados e têm seus requisitos e condições descritos; nenhuma ação de combate ou decisão narrativa foi automatizada.
+
+### Próximo lote
+Continuar pelas posições 21–30 da lista alfabética. Não considerar os 110 talentos concluídos até terminar cada lote, testar as integrações e atualizar esta auditoria.
