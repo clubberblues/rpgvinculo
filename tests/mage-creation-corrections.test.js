@@ -1650,13 +1650,14 @@ test('pré-requisitos de Encontrão Aprimorado e Especialização em Arma são r
     '\nglobalThis.check=featEligibility;',
     sandbox
   );
+  assert.equal(sandbox.check({id:'srd35_feat_heighten_spell',requisitos:{}},'').eligible,true);
   const bullRush={id:'srd35_feat_improved_bull_rush',requisitos:{for_min:13,feat_ids:['ataque_poderoso']}};
   assert.equal(sandbox.check(bullRush,'').eligible,true);
 
   sandbox.featSelections.push({id:'foco_em_arma',parameter:'Espada Longa'});
   const specialization={id:'srd35_feat_weapon_specialization',requisitos:{
     class_key_required:'fighter',class_level_min:4,feat_ids:['foco_em_arma'],
-    parameter_type:'weapon',feat_parameter_matches:['foco_em_arma'],weapon_proficiency_required:true
+    parameter_type:'weapon',feat_parameter_matches:['foco_em_arma'],weapon_proficiency_required:true,repeatable:true,repeatable_mode:'different_parameter'
   }};
   const atLevelOne=sandbox.check(specialization,'Espada Longa');
   assert.equal(atLevelOne.eligible,false);
@@ -1664,6 +1665,10 @@ test('pré-requisitos de Encontrão Aprimorado e Especialização em Arma são r
   specialization.requisitos.class_level_min=1;
   assert.equal(sandbox.check(specialization,'Espada Longa').eligible,true);
   assert.equal(sandbox.check(specialization,'Machado de Batalha').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_weapon_specialization',parameter:'Espada Longa'});
+  assert.equal(sandbox.check(specialization,'Espada Longa').eligible,false);
+  sandbox.featSelections.push({id:'foco_em_arma',parameter:'Machado de Batalha'});
+  assert.equal(sandbox.check(specialization,'Machado de Batalha').eligible,true);
 
   sandbox.klass.dados_tecnicos.proficiencias.armas=[];
   assert.ok(sandbox.check(specialization,'Espada Longa').reasons.some(reason=>reason.includes('Proficiência com Espada Longa')));
