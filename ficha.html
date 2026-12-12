@@ -2685,7 +2685,7 @@ function dnd35TranslateCatalogText(value){
   }
   function dnd35SpellDescriptionPt(sp){return String(sp&&sp.descricao_pt||'').trim();}
   function dnd35SpellDescriptionMetadata(spell,catalog,visited){
-    var source=String(spell&&spell.descricao_pt||'').replace(/\\r/g,''),lines=source.split('\\n').map(function(line){return line.trim();}),metadata={},body=[],first=true;
+    var source=String(spell&&spell.descricao_pt||'').replace(/\r/g,''),lines=source.split('\n').map(function(line){return line.trim();}),metadata={},body=[],first=true;
     var labels=[
       ['Componentes','Componentes'],['Componente','Componentes'],
       ['Tempo de Execução','Tempo de conjuração'],['Tempo de Conjuração','Tempo de conjuração'],
@@ -2707,9 +2707,9 @@ function dnd35TranslateCatalogText(value){
     if(seen.has(key))return {metadata:metadata,body:body,inheritedFrom:[]};
     seen.add(key);
     var opening=body.slice(0,3).join(' ');
-    var relation=opening.match(/funciona\\s+como\\s+(?:a\\s+magia\\s+)?([^.;]+?)(?:,\\s*exceto|,\\s*mas|;|\\.|$)/i);
+    var relation=opening.match(/funciona\s+como\s+(?:a\s+magia\s+)?([^.;]+?)(?:,\s*exceto|,\s*mas|;|\.|$)/i);
     if(!relation)return {metadata:metadata,body:body,inheritedFrom:[]};
-    var normalize=function(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();};
+    var normalize=function(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();};
     var reference=normalize(relation[1]),items=Array.isArray(catalog)?catalog:[];
     var base=items.filter(function(item){return item&&item.id!==spell.id&&item.nome_pt;}).slice().sort(function(a,b){return normalize(b.nome_pt).length-normalize(a.nome_pt).length;}).find(function(item){var name=normalize(item.nome_pt);return reference===name||reference.startsWith(name+' ')||reference.includes(name);});
     if(!base)return {metadata:metadata,body:body,inheritedFrom:[]};
