@@ -39,7 +39,7 @@
 ### Última validação automatizada registrada
 - Lote 15: workflow **Static validation** concluído com sucesso no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`: **246 testes aprovados, 0 falhas**.
 - Workflow **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
-- Deploy do GitHub Pages para a última alteração de código ainda precisa ser confirmado após o commit documental deste lote.
+- Deploy do GitHub Pages: sucesso no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`, que contém as alterações de código e testes do lote 15.
 - HEAD de código validado do lote 15: `01a2ee04ac8ed09119e7f36b5f905e138af83371`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
@@ -1637,7 +1637,7 @@ Prosseguir pela leitura das fontes SRD, conferir requisitos e exceções de clas
 
 - Atualizado `ficha.html` com notas de Persuasivo, Potencializar Magia e proficiências com armas/armaduras.
 - Atualizado `tests/mage-creation-corrections.test.js`: bônus de Persuasivo +2 em Enganação e Intimidação na criação e ficha salva; seleção de arma marcial e proficiências de armadura no resumo; bloqueio de Proficiência com Armadura (Média) sem Proficiência com Armadura (Leve); notas de todos os talentos.
-- Supabase: Persuasivo atualizado com ativação passiva e `engine_status=ready`; Potencializar Magia recebeu efeito metamá gico estruturado e permanece `needs_review`; Proficiência com Arma Marcial recebeu permissão parametrizada por arma; Proficiências com Armadura (Leve/Média) receberam permissões estruturadas e notas sobre concessões automáticas e pendências.
+- Supabase: Persuasivo atualizado com ativação passiva e `engine_status=ready`; Potencializar Magia recebeu efeito metamagico estruturado e permanece `needs_review`; Proficiência com Arma Marcial recebeu permissão parametrizada por arma; Proficiências com Armadura (Leve/Média) receberam permissões estruturadas e notas sobre concessões automáticas e pendências.
 - Contagem verificada no Supabase: 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`.
 - Achado transversal: `dnd35RenderSkills` aplica a penalidade de armadura às perícias marcadas com `penalidade_armadura`, mas não diferencia personagem proficiente de não proficiente nem aplica a penalidade a todas as perícias de movimento/ataques quando não proficiente. A correção deve ser tratada como pendência da integração de proficiências, sem presumir que a mera gravação do talento já aplica a regra completa.
 
@@ -1646,7 +1646,7 @@ Prosseguir pela leitura das fontes SRD, conferir requisitos e exceções de clas
 - Uma primeira execução revelou falhas nas novas asserções de VM/contagem/notas; corrigidos os escapes de quebra de linha, a comparação de arrays entre contextos e as expressões regulares. Não foram alteradas expectativas de regra para mascarar falhas.
 - **Static validation:** 246 testes aprovados, 0 falhas, no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`.
 - **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit de código `7208573b1349ffb7875c8620a0a757e3003acc8e`.
-- GitHub Pages: aguardando confirmação de publicação para o HEAD mais recente.
+- GitHub Pages: build e deploy concluídos com sucesso no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`.
 
 ### Resultado acumulado
 
