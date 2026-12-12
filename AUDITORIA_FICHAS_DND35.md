@@ -37,10 +37,10 @@
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 15: workflow **Static validation** concluído com sucesso no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`: **246 testes aprovados, 0 falhas**.
+- Lote 16: workflow **Static validation** concluído com sucesso no commit `9e51955747fa611ccb39ae51028c9815e11a50c9`: **250 testes aprovados, 0 falhas**. Quatro testes novos do lote 16 passaram.
 - Workflow **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
-- Deploy do GitHub Pages: sucesso no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`, que contém as alterações de código e testes do lote 15.
-- HEAD de código validado do lote 15: `01a2ee04ac8ed09119e7f36b5f905e138af83371`.
+- Deploy do GitHub Pages do lote 16: workflow em execução no commit `9e51955747fa611ccb39ae51028c9815e11a50c9`; confirmar conclusão antes de afirmar publicação.
+- HEAD de código/testes validado do lote 16: `9e51955747fa611ccb39ae51028c9815e11a50c9`. A alteração de ficha deste lote é apenas textual; o fluxo de criação já continha a lógica de Prontidão e proficiência pesada.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -1680,8 +1680,8 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A tentativa inicial de UPDATE apontou que `review_reason` é campo dentro de `mechanics`, não coluna independente; a atualização foi refeita corretamente e a consulta posterior confirmou os dados.
 
 ### Testes e publicação
-- Os testes adicionais foram escritos, mas ainda aguardam execução pelo workflow após o commit. Não declarar o lote validado por testes até o resultado do CI.
-- O último código validado antes deste lote continua sendo o lote 15; a publicação dos novos textos/testes depende do workflow de CI e deploy.
+- Static validation: **250 aprovados, 0 falhas** no commit `9e51955747fa611ccb39ae51028c9815e11a50c9`. A primeira execução falhou porque os testes novos concatenavam separadores de linha escapados incorretamente; corrigido no commit `9e51955747fa611ccb39ae51028c9815e11a50c9` e reexecutado com sucesso.
+- O código funcional de criação não precisou ser alterado neste lote: Prontidão e proficiência pesada já eram reconhecidas no fluxo do Mago. O arquivo `ficha.html` recebeu apenas descrições/observações adicionais.
 - Validação manual pendente: abrir ficha salva de Mago e conferir o +2 de Prontidão em Ouvir/Observar com familiar próximo; conferir apresentação das notas dos cinco talentos; não há automatização de ações de combate ou rastreamento.
 
 ### Próximo lote
