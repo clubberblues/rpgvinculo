@@ -5,7 +5,7 @@ BEGIN
   END IF;
 
   UPDATE public.srd_feats
-  SET requisitos=jsonb_set(coalesce(requisitos,'{}'::jsonb),'{repeatable}','true'::jsonb,true),
+  SET requisitos=jsonb_set(coalesce(requisitos,'{}'::jsonb),'{repeatable}','true'::jsonb,true)
   WHERE id='srd35_feat_spell_mastery'
     AND coalesce((requisitos->>'repeatable')::boolean,false)=false;
 END;
