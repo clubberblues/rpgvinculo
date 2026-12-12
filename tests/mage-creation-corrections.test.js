@@ -2819,6 +2819,24 @@ test('Talentos de resistência, saque, crítico e alcance exibem regras condicio
   }
 });
 
+test('Talentos de tiro e trespassar exibem limites e condições sem executar ataques', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_precise_shot', /elimina a penalidade padrão de –4/, /proximidade de tokens não basta/],
+    ['srd35_feat_improved_precise_shot', /ignoram o bônus na CA concedido aos alvos por qualquer cobertura que não seja total/, /Patrulheiro de 11º nível/],
+    ['srd35_feat_rapid_shot', /concede um ataque adicional com o maior BBA/, /todos os ataques dessa sequência sofrem −2/],
+    ['srd35_feat_cleave', /permite imediatamente um ataque adicional/, /uma vez por rodada/],
+    ['srd35_feat_great_cleave', /sem limite por rodada/, /sempre que derrubar outro oponente/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
