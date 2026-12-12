@@ -24,23 +24,22 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **40/110 talentos analisados individualmente** nos seis primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 36–40 (lote 06), documentado ao fim do arquivo.
-- Próximo lote, posições 41–45:
-  1. Desviar Flechas
-  2. Diligente
-  3. Disparo Múltiplo
-  4. Dispensar Materiais
-  5. Duro de Matar
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 06, Dedos Ágeis permanece `ready` porque seu bônus passivo já é resolvido; os outros quatro são condicionais e permanecem `needs_review`.
+- **45/110 talentos analisados individualmente** nos sete primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 41–45 (lote 07), documentado ao fim do arquivo.
+- Próximo lote, posições 46–50:
+  1. Elevar Magia
+  2. Encontrão Aprimorado
+  3. Enganador
+  4. Escrever Pergaminho
+  5. Especialização em Arma
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 07, Diligente permanece `ready` porque seus bônus passivos já são resolvidos; os outros quatro são condicionais e permanecem `needs_review`.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 06: workflow **Static validation** concluído com sucesso no commit `ee3a5774ff58358fe77ed15080b5d77e9e566fa1`: **215 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `5c794cbda39fe099c1714bf7044e5021bf634ccd`.
-- **Public pages smoke test**: sucesso no commit `5c794cbda39fe099c1714bf7044e5021bf634ccd`.
-- Build Android e deploy do GitHub Pages ainda devem ser conferidos para o HEAD mais recente; não declarar publicação concluída até os workflows atuais terminarem.
-- HEAD de trabalho após as correções/testes do lote 06: `ee3a5774ff58358fe77ed15080b5d77e9e566fa1`.
+- Lote 07: workflow **Static validation** concluído com sucesso no commit `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`: **218 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no mesmo commit `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`.
+- **Public pages smoke test**, build Android e deploy do GitHub Pages ainda estavam em andamento na última conferência; verificar antes de afirmar publicação completa.
+- HEAD de código validado do lote 07: `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,8 +53,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e o resultado final dos workflows de publicação/validação do lote 06.
-2. Continuar diretamente pelo lote de talentos 41–45 listado acima, sem reauditar os 40 anteriores.
+1. Conferir o estado atual da branch `main` e o resultado final dos workflows de publicação/validação do lote 07.
+2. Continuar diretamente pelo lote de talentos 46–50 listado acima, sem reauditar os 45 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1259,3 +1258,48 @@ Continuar pela ordem do catálogo, conferir pré-requisitos e texto no SRD 3.5, 
 5. Duro de Matar
 
 Continuar pela ordem do catálogo, conferir requisitos e benefícios no SRD 3.5, distinguir efeitos passivos de condições reativas e não automatizar ações de combate ou decisões narrativas.
+
+
+## Auditoria de talentos — lote 07 (posições 41–45; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 41 | Desviar Flechas | DES 13 e Ataque Desarmado Aprimorado. Uma vez por rodada, sem gastar ação, pode desviar um ataque de arma à distância que normalmente acertaria, anulando o dano. Exige consciência do ataque, não estar desprevenido e ter ao menos uma mão livre. Não funciona contra armas à distância excepcionalmente grandes nem ataques à distância gerados por efeitos de magia. Monge de 2º nível pode escolhê-lo como talento adicional mesmo sem pré-requisitos; guerreiro também pode escolhê-lo como talento adicional. | Requisitos de aquisição separados das condições de uso: mão livre/consciência/estado não desprevenido não viraram pré-requisitos. Reação condicional descrita; ficha não intercepta ataque nem toma decisão. Exceção do Monge documentada para seleção de talento adicional de classe. |
+| 42 | Diligente | Sem pré-requisitos. +2 em todos os testes de Avaliação e Decifrar Escrita. | Bônus passivo não tipado estruturado para os IDs de perícia `avaliacao` e `decifrar_escrita`. Os resolvedores de ficha salva e criação do Mago já aplicam o bônus aos totais sem alterar graduações; testes específicos confirmaram +2 em ambas e nenhum bônus em Acrobacia. Mantido `engine_status=ready`. |
+| 43 | Disparo Múltiplo | DES 17, Tiro Certeiro, Tiro Rápido e BBA +6. Como ação padrão, dispara duas flechas contra um único alvo a até 9,14 m usando uma única jogada de ataque com –4. A cada +5 de BBA acima de +6, acrescenta uma flecha, até quatro; cada flecha após a segunda acrescenta penalidade cumulativa de –2. Redução de dano/resistências são aplicadas por flecha; dano de precisão apenas uma vez e crítico apenas na primeira. Guerreiro pode escolhê-lo como talento adicional. Patrulheiro de 6º nível com estilo de arquearia é tratado como possuidor mesmo sem pré-requisitos, usando armadura leve ou nenhuma. | Requisitos estruturados e conferidos. Sequência de ataque permanece manual; não executar rolagem, disparos ou dano. Exceção de Patrulheiro documentada para regra de classe, sem conceder o talento a outras classes. Corrigida formatação e conversão de 30 pés para 9,14 m no texto PT-BR. |
+| 44 | Dispensar Materiais | Sem pré-requisitos. Permite conjurar magia com componente material de custo de até 1 PO sem o componente. Não remove ataques de oportunidade; componentes materiais acima de 1 PO continuam necessários. | Permissão condicional de conjuração; não altera componentes do catálogo de magias nem automatiza conjuração. |
+| 45 | Duro de Matar | Resistência como pré-requisito. Entre –1 e –9 PV, estabiliza automaticamente sem teste percentual para evitar perder 1 PV por rodada. Ao ficar com PV negativos, pode escolher imediatamente agir como incapacitado em vez de morrer; se não escolher, fica inconsciente. Enquanto incapacitado, pode realizar uma ação de movimento ou uma ação padrão por turno (não ambas), não pode fazer ação de rodada completa; ação padrão ou outra ação extenuante causa 1 PV de dano após concluída. Ao chegar a –10 PV, morre. | Estado de PV e decisão de continuar agindo permanecem manuais; a ficha explica consequências sem estabilizar, reduzir PV, selecionar ações ou decidir pelo jogador. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas completas para Desviar Flechas, Disparo Múltiplo, Diligente e Duro de Matar; a nota de Dispensar Materiais já existia e foi conferida.
+- Atualizado `tests/mage-creation-corrections.test.js` para validar Diligente nos resolvedores de ficha salva e criação do Mago; conferir que os dois bônus são +2 e não contaminam outras perícias; verificar os pré-requisitos de Desviar Flechas, Disparo Múltiplo e Duro de Matar; e validar as notas da ficha.
+- Confirmados os IDs de perícia usados por Diligente: `avaliacao` (Avaliação) e `decifrar_escrita` (Decifrar Escrita).
+- Mantido Diligente em `ready`; a justificativa do catálogo registra a integração efetiva e os testes específicos.
+- Atualizados os quatro registros condicionais em `public.srd_feats`: ativação, permissões/condições de uso, justificativas e `engine_status=needs_review`.
+- Disparo Múltiplo mantém DES 17, Tiro Certeiro, Tiro Rápido e BBA +6; não foi adicionado requisito de arma/equipamento extra. Exceção de Patrulheiro de 6º nível com estilo de arquearia foi documentada para o fluxo de classe.
+- Desviar Flechas mantém DES 13 e Ataque Desarmado Aprimorado; mão livre e estar ciente/não desprevenido são condições de uso, não requisitos de aquisição. Exceção de Monge de 2º nível documentada.
+- Corrigida a descrição de Disparo Múltiplo para quebras de linha reais e distância de 9,14 m. A descrição de Duro de Matar foi separada em seções para leitura.
+- Nenhum ataque, reação, dano, estado de PV ou decisão de conjuração foi automatizado. O único bônus aplicado automaticamente neste lote é Diligente nas duas perícias corretas.
+
+### Testes e validação
+
+- **Static validation:** 218 aprovados, 0 falhas, no commit `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`.
+- **Validate application JavaScript:** sucesso no mesmo commit.
+- Public pages smoke test, build Android e GitHub Pages ainda estavam em andamento na última conferência; conferir os resultados finais antes de declarar publicação completa.
+
+### Resultado acumulado
+
+**45 de 110 talentos analisados individualmente.** Neste lote, Diligente é o único talento que concede bônus passivos de perícia e já é resolvido automaticamente. Desviar Flechas, Disparo Múltiplo, Dispensar Materiais e Duro de Matar dependem de reação, ação, componente de magia ou estado/decisão narrativa e permanecem manuais.
+
+### Próximo lote — posições 46–50
+
+1. Elevar Magia
+2. Encontrão Aprimorado
+3. Enganador
+4. Escrever Pergaminho
+5. Especialização em Arma
+
+Continuar pela ordem do catálogo, conferir pré-requisitos e regras de metamagia/manobra/criação, testar bônus passivos e manter ações de combate e escolhas narrativas manuais.
