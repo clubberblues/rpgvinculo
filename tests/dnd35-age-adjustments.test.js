@@ -73,7 +73,7 @@ function ageInfoFor(filename, category, age) {
     extractFunction(source, 'ageRange'),
     extractFunction(source, 'ageInfo'),
     'globalThis.getAgeInfo = ageInfo;'
-  ].join('\\n');
+  ].join('\n');
   vm.runInContext(code, sandbox);
   return sandbox.getAgeInfo();
 }
