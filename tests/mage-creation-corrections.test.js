@@ -2582,6 +2582,7 @@ test('Acuidade com Arma mostra a troca de FOR por DES somente nas armas elegíve
   };
   for (const weapon of ['Adaga', 'Kukri', 'Machado de arremesso', 'Rapieira', 'Chicote', 'Corrente com cravos', 'Golpe desarmado']) {
     assert.match(sandbox.dnd35WeaponFeatBonuses(state, weapon).notes.join(' '), /use DES em vez de FOR/, weapon);
+    assert.match(sandbox.dnd35WeaponFeatBonuses(state, weapon).notes.join(' '), /penalidade de armadura/, weapon);
   }
   for (const weapon of ['Espada longa', 'Arco longo', 'Besta leve', 'Espada bastarda']) {
     assert.equal(sandbox.dnd35WeaponFeatBonuses(state, weapon).notes.length, 0, weapon);
