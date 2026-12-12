@@ -2480,3 +2480,89 @@ test('Lote 20: ficha explica proficiências simples, escudos, escudo de corpo e 
     'Vontade de Ferro: +2 em todos os testes de resistência de Vontade'
   ]) assert.ok(notes.some(note=>note.includes(phrase)),phrase);
 });
+
+test('Proficiência: armaduras e escudos do Mago aplicam penalidades e classes com concessão automática não são penalizadas', () => {
+  const sandbox={
+    window:{DND35RaceRules:{weaponProficient:()=>false}},
+    dnd35Norm:normalize,
+    dnd35FeatParamNorm:normalize,
+    dnd35ClassRuleKey:value=>({Mago:'wizard',Guerreiro:'fighter',Druida:'druid'}[value]||value),
+    dnd35ProficienciesForSheet:state=>state.proficiencies,
+    dnd35SavedFeatRecords:state=>state.feats||[],
+    dnd35ManualEquipmentState:state=>({protection:state.protection||[]}),
+    dnd35FindWeapon:()=>null,
+    dnd35WeaponProficiencyType:weapon=>({Adaga:'simple','Espada longa':'martial','Espada bastarda':'exotic'}[weapon.nome]||'')
+  };
+  vm.createContext(sandbox);
+  const source=[
+    'dnd35ManualProtectionProficiency','dnd35ManualProtectionPenaltyData',
+    'dnd35SkillArmorPenalty','dnd35WeaponProficiencyStatus',
+    'dnd35AttackProficiencyPenalty','dnd35AdjustedAttackBonus'
+  ].map(name=>extractFunction(fichaSource,name)).join('\\n')+
+  '\\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.penalties=dnd35ManualProtectionPenaltyData;globalThis.skillPenalty=dnd35SkillArmorPenalty;globalThis.weapon=dnd35WeaponProficiencyStatus;globalThis.attack=dnd35AttackProficiencyPenalty;globalThis.adjust=dnd35AdjustedAttackBonus;';
+  vm.runInContext(source,sandbox);
+  const mage={
+    classe:{class_key:'wizard',dados_tecnicos:{proficiencias:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão']}}},
+    proficiencies:{armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armaduras:[],escudos:[]},
+    feats:[],
+    protection:[
+      {tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'metal',penalidade_armadura:'2',equipado:true},
+      {tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal',penalidade_armadura:'1',equipado:true}
+    ]
+  };
+  assert.equal(sandbox.armor(mage,mage.protection[0]),false);
+  assert.equal(sandbox.armor(mage,mage.protection[1]),false);
+  assert.equal(sandbox.weapon(mage,'Adaga'),true);
+  assert.equal(sandbox.weapon(mage,'Espada longa'),false);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.penalties(mage))),{standard:3,nonproficient:3,unknown:0});
+  assert.equal(sandbox.skillPenalty(sandbox.penalties(mage),{nome:'Acrobacia',atributo:'DES',penalidade_armadura:true}),3);
+  assert.equal(sandbox.skillPenalty(sandbox.penalties(mage),{nome:'Cavalgar',atributo:'DES',penalidade_armadura:false}),3);
+  assert.equal(sandbox.skillPenalty(sandbox.penalties(mage),{nome:'Natação',atributo:'FOR',penalidade_armadura:true}),6);
+  assert.equal(sandbox.attack(mage,'Espada longa').total,7);
+  assert.equal(sandbox.adjust('+6/+1',7),'-1/-6');
+
+  const fighter={classe:{class_key:'fighter'},proficiencies:{armas:['Todas as armas simples e marciais'],armaduras:['Leves','Médias','Pesadas'],escudos:['Todos, inclusive escudo de corpo']},feats:[],protection:[
+    {tipo_protecao:'armadura',categoria_protecao:'pesada',penalidade_armadura:'6',equipado:true},
+    {tipo_protecao:'escudo',categoria_protecao:'corpo',penalidade_armadura:'10',equipado:true}
+  ]};
+  assert.equal(sandbox.armor(fighter,fighter.protection[0]),true);
+  assert.equal(sandbox.armor(fighter,fighter.protection[1]),true);
+  assert.equal(sandbox.penalties(fighter).nonproficient,0);
+  assert.equal(sandbox.attack(fighter,'Espada longa').total,0);
+
+  const druid={classe:{class_key:'druid'},proficiencies:{armas:[],armaduras:['Leves e médias não metálicas'],escudos:['Escudos de madeira, exceto escudo de corpo']},feats:[]};
+  assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'nao_metalica'}),true);
+  assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'media',material_protecao:'metal'}),false);
+  assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'madeira'}),true);
+  assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'corpo',material_protecao:'madeira'}),false);
+});
+
+test('Proficiência: talentos de armadura e escudo removem apenas as penalidades de não proficiência', () => {
+  const sandbox={
+    window:{DND35RaceRules:{weaponProficient:()=>false}},
+    dnd35Norm:normalize,
+    dnd35FeatParamNorm:normalize,
+    dnd35ClassRuleKey:()=> 'wizard',
+    dnd35ProficienciesForSheet:state=>state.proficiencies,
+    dnd35SavedFeatRecords:state=>state.feats||[],
+    dnd35ManualEquipmentState:state=>({protection:state.protection||[]}),
+    dnd35FindWeapon:()=>null,
+    dnd35WeaponProficiencyType:()=> ''
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(fichaSource,'dnd35ManualProtectionProficiency'),
+    extractFunction(fichaSource,'dnd35ManualProtectionPenaltyData')
+  ].join('\\n')+'\\nglobalThis.penalties=dnd35ManualProtectionPenaltyData;',sandbox);
+  const state={
+    classe:{class_key:'wizard'},
+    feats:[{id:'srd35_feat_armor_proficiency_light'},{id:'srd35_feat_shield_proficiency'}],
+    proficiencies:{armas:[],armaduras:['Armaduras leves'],escudos:['Escudos']},
+    protection:[
+      {tipo_protecao:'armadura',categoria_protecao:'leve',penalidade_armadura:2,equipado:true},
+      {tipo_protecao:'escudo',categoria_protecao:'comum',penalidade_armadura:1,equipado:true}
+    ]
+  };
+  assert.equal(sandbox.penalties(state).standard,3);
+  assert.equal(sandbox.penalties(state).nonproficient,0);
+});
