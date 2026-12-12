@@ -2788,7 +2788,7 @@ test('Talentos de metamagia, atordoamento, rastreamento e ações condicionais e
   vm.createContext(sandbox);
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
-    ['srd35_feat_empower_spell', /aumenta em 50% os efeitos variáveis e numéricos/, /ocupa espaço dois círculos acima/],
+    ['srd35_feat_empower_spell', /aumenta em 50% os efeitos variáveis e numéricos/, /Ocupa espaço dois círculos acima/],
     ['srd35_feat_stunning_fist', /Deve ser declarado antes do ataque/, /no máximo 1 por rodada/],
     ['srd35_feat_track', /terreno muito macio 5/, /metade da velocidade/],
     ['srd35_feat_rapid_reload', /Recarga passa a ação livre/, /ainda provocando ataque de oportunidade/],
