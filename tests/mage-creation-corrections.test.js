@@ -696,7 +696,7 @@ test('a ficha lista efeitos condicionais dos talentos sem convertê-los em bônu
   assert.equal(notes.length, ids.length);
   for (const phrase of [
     '+4 em testes de Concentração',
-    +4 no teste resistido de Força',
+    '+4 no teste resistido de Força',
     '+1 de bônus de escudo na CA',
     'dobra a margem de ameaça',
     'reduz pela metade as penalidades',
