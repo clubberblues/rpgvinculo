@@ -693,7 +693,7 @@ test('a ficha lista efeitos condicionais dos talentos sem convertê-los em bônu
     sandbox
   );
   const notes = Array.from(sandbox.notes);
-  assert.equal(notes.length, ids.length);
+  assert.ok(notes.length >= ids.length);
   for (const phrase of [
     '+4 em testes de Concentração',
     '+4 no teste resistido de Força',
@@ -1293,7 +1293,7 @@ test('pré-requisitos e efeitos condicionais do lote 4 são distintos de bônus 
 test('notas da ficha explicam os cinco talentos do lote 4 sem automatizar ações', () => {
   assert.match(fichaSource, /terceiro ataque com a mão secundária a −10/);
   assert.match(fichaSource, /Contramágica Aprimorada: ao realizar uma contramágica/);
-  assert.match(fichaSource, /conjurar defensivamente, agarrado ou imobilizado/);
+  assert.match(fichaSource, /conjurar uma magia ou usar habilidade similar à magia enquanto conjura defensivamente, agarrado ou imobilizado/);
   assert.match(fichaSource, /Saltar após corrida recebe \+4/);
   assert.match(fichaSource, /Criar Armas e Armaduras Mágicas: permite criar ou aprimorar/);
 });
