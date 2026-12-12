@@ -1070,3 +1070,43 @@ test('Aprimorar Invocação exige Foco em Magia especificamente em Conjuração'
   assert.deepEqual(Array.from(wrong),['Escolha Foco em Magia com a opção Conjuração.']);
   assert.deepEqual(Array.from(correct),[]);
 });
+
+test('pré-requisitos do lote 2 verificam os talentos encadeados e BBA', () => {
+  const sandbox={
+    klass:{bab_progression:'poor',class_key:'wizard'},
+    result:()=>({abilities:{FOR:{final:13},DES:{final:13},INT:{final:13},CON:{final:12},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[
+      {id:'ataque_poderoso',nome_pt:'Ataque Poderoso'},
+      {id:'srd35_feat_combat_expertise',nome_pt:'Especialização em Combate'},
+      {id:'esquiva',nome_pt:'Esquiva'},
+      {id:'srd35_feat_mobility',nome_pt:'Mobilidade'},
+      {id:'srd35_feat_spring_attack',nome_pt:'Ataque em Movimento'},
+      {id:'srd35_feat_mounted_combat',nome_pt:'Combate Montado'}
+    ],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:key=>key==='cavalgar'?1:0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
+  const powerAttack={id:'ataque_poderoso',requisitos:{for_min:13}};
+  assert.equal(sandbox.check(powerAttack,'').eligible,true);
+  const whirlwind={id:'srd35_feat_whirlwind_attack',requisitos:{bab_min:4,des_min:13,int_min:13,feat_ids:['srd35_feat_combat_expertise','esquiva','srd35_feat_mobility','srd35_feat_spring_attack']}};
+  assert.equal(sandbox.check(whirlwind,'').eligible,false);
+  sandbox.klass.bab_progression='good';
+  sandbox.featSelections.push({id:'srd35_feat_combat_expertise'},{id:'esquiva'},{id:'srd35_feat_mobility'},{id:'srd35_feat_spring_attack'});
+  assert.equal(sandbox.check(whirlwind,'').eligible,true);
+  const improvedOverrun={id:'srd35_feat_improved_overrun',requisitos:{for_min:13,feat_ids:['ataque_poderoso']}};
+  assert.equal(sandbox.check(improvedOverrun,'').eligible,false);
+  sandbox.featSelections.push({id:'ataque_poderoso'});
+  assert.equal(sandbox.check(improvedOverrun,'').eligible,true);
+  const mountedMove={id:'srd35_feat_ride_by_attack',requisitos:{skill_ranks:{cavalgar:1},feat_ids:['srd35_feat_mounted_combat']}};
+  assert.equal(sandbox.check(mountedMove,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_mounted_combat'});
+  assert.equal(sandbox.check(mountedMove,'').eligible,true);
+});
