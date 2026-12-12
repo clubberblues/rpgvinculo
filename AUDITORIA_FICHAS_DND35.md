@@ -29,6 +29,7 @@
 - Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado. Lote 18 concluído: Tenacidade, Tiro à Queima-Roupa, Tiro em Movimento, Tiro Longo e Tiro Preciso. Lote 19 concluído: Tiro Preciso Aprimorado, Tiro Rápido, Trespassar, Trespassar Maior e Usar Arma Exótica. Lote 20 concluído: Ágil (revisão retroativa), Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - **Auditoria individual dos 110 talentos concluída.** A conferência cruzada dos registros do Supabase identificou que Ágil havia sido omitido na primeira tabela do lote 01; foi auditado retroativamente no lote 20. Os quatro últimos registros na sequência do catálogo são Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
+- **Proficiências — primeira implementação transversal em andamento:** `ficha.html` agora calcula penalidades de armadura/escudo na ficha salva, aplica a penalidade de –4 por arma não proficiente quando a categoria é conhecida, soma as penalidades de armadura/escudo não proficientes nos ataques e mostra o bônus ajustado sem executar ataques. O registro manual de proteção ganhou classificação (armadura leve/média/pesada ou escudo comum/de corpo) e material para validar as exceções do Druida. Categorias ausentes são sinalizadas, sem adivinhar a regra. Ainda falta ampliar a cobertura de nomes/categorias de armas em ataques digitados manualmente e validar as 11 classes; não declarar esta frente concluída.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
@@ -1788,4 +1789,28 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 ### Próxima etapa do projeto
 - A auditoria individual dos 110 talentos está concluída. Não iniciar uma nova lista de talentos.
-- Prioridade seguinte: integrar e testar as penalidades por não proficiência em armas, armaduras e escudos; conferir concessões automáticas por classe; validar visualmente criação, salvamento, consulta e edição da ficha de Mago na aplicação publicada.
+- Prioridade imediata: terminar a classificação de armas para ataques digitados manualmente e ampliar os testes de proficiência para as 11 classes, incluindo exceções raciais/classe e talentos. Depois confirmar deploy e smoke test, e então validar manualmente criação, salvamento, reabertura e edição da ficha do Mago na aplicação publicada.
+
+## Implementação transversal de proficiências — 2026-12-12
+
+### Primeira entrega aplicada em `ficha.html`
+- A ficha calcula a proficiência da proteção equipada a partir da classe, talentos e exceções conhecidas. O formulário manual de proteção passou a registrar a categoria necessária para essa validação: armadura leve/média/pesada ou escudo comum/de corpo, além do material quando relevante.
+- Penalidade normal de armadura/escudo continua sendo aplicada às perícias que têm a marca de penalidade de armadura; Natação recebe o dobro. Quando a proteção equipada não é proficiente, a penalidade correspondente também alcança as demais perícias baseadas em FOR/DES. As penalidades de armadura e escudo não proficientes se acumulam.
+- Ataques: quando a arma é reconhecida e não há proficiência, a ficha mostra –4; armadura e escudo não proficientes acrescentam suas penalidades. Se o bônus-base foi informado, a ficha exibe o bônus ajustado, inclusive em sequências como `+6/+1`. Nenhuma rolagem, ataque, escolha de alvo ou ação de combate foi automatizada.
+- Mago, Guerreiro e Druida foram incluídos nos testes: Mago sem proficiência em armaduras/escudos; Guerreiro com proficiências automáticas inclusive escudo de corpo; Druida com armadura leve/média não metálica e escudos de madeira, sem extensão automática a armadura metálica ou escudo de corpo.
+- Proteção equipada sem categoria informada gera aviso; o sistema não inventa a categoria nem aplica penalidade de não proficiência sem os dados necessários.
+
+### Testes
+- `tests/mage-creation-corrections.test.js`: dois testes novos cobrem penalidades empilhadas, Natação em dobro, Cavalgar sob não proficiência, bônus ajustado de ataques, proficiências automáticas do Guerreiro, exceções do Druida e talentos de proficiência.
+- **Static validation: 257 testes aprovados, 0 falhas** no commit `a74e9c43e10e2e88d01a4019da43d954344eb2f5`.
+- **Validate application JavaScript:** sucesso no mesmo commit.
+- Na última consulta, Public pages smoke test, Build Android APK e deploy GitHub Pages ainda estavam em execução. Não declarar publicação concluída até os workflows terminarem.
+
+### Pendências que permanecem abertas
+1. Completar a identificação de categoria para armas digitadas manualmente em todas as classes. A classificação já reconhece proficiências nominais e categorias disponíveis no registro de arma; se o texto não permite determinar a categoria com segurança, a penalidade de –4 ainda não deve ser presumida.
+2. Expandir os testes de proficiências automáticas e exceções para as 11 classes, além de raças com proficiência racial.
+3. Após o deploy confirmado, validar manualmente no site a criação do Mago, salvamento, retorno à mesa, reabertura e edição da mesma ficha. A validação automatizada não substitui esse teste no navegador.
+
+### Commits
+- `ficha.html`: `a74e9c43e10e2e88d01a4019da43d954344eb2f5`.
+- `tests/mage-creation-corrections.test.js`: `c1cb38a4def1eeafeceab9c8810a1913a22550de`.
