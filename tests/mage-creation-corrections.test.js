@@ -2676,6 +2676,24 @@ test('Talentos de contramágica, corrida e criação de itens exibem regras para
   assert.match(fichaSource, /dnd35FeatConditionalCombatNotes\(state\)/);
 });
 
+test('Talentos de criação, Defesa com Duas Armas e Derrubar Aprimorado exibem regras manuais', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_craft_wondrous_item', /Criar Item Maravilhoso/, /1 dia por 1\.000 PO/],
+    ['srd35_feat_brew_potion', /Criar Poção/, /magia de 3º nível ou inferior/],
+    ['srd35_feat_craft_wand', /Criar Varinha/, /50 cargas/],
+    ['srd35_feat_two_weapon_defense', /Defesa com Duas Armas/, /\+1 de bônus de escudo na CA/],
+    ['srd35_feat_improved_trip', /Derrubar Aprimorado/, /\+4 no teste de Força/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
