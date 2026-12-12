@@ -871,3 +871,34 @@ A ficha Mago de 1º nível, raça Anão, foi comparada aos valores gravados no S
 
 ### Conclusão
 A criação do Mago foi conferida em dados reais e as divergências de idade mínima e formato das perícias foram corrigidas no código. **A validação integral ainda não terminou**: falta confirmar a suíte completa, o deploy mais recente e a consulta real da ficha reaberta. A auditoria dos 110 talentos também permanece em andamento.
+
+## Retomada da validação do Mago — talentos e persistência (2026-12-12)
+
+### Rota ativa preservada
+- A rota de criação do Mago continua sendo `criacao-mago.html` → `mage-creation-v2.js`. A ficha genérica `ficha.html` é a tela de consulta/edição depois da criação, não substitui o fluxo ativo.
+- A lista de talentos na criação ativa do Mago já apresenta o catálogo completo; não filtra as opções pela categoria SRD (`General`, `Item Creation`, `Metamagic`, `Special`). A elegibilidade depende dos pré-requisitos.
+- Uma correção separada foi feita em `ficha.html` e nas rotinas genéricas do banco para não confundir categoria de catálogo com elegibilidade de talento. Essa alteração genérica não foi contada como correção exclusiva da rota ativa do Mago.
+
+### Revalidação dos talentos do Mago
+- `confirmTalents()` continua validando a quantidade de escolhas e executando `selectedFeatEligibilityErrors()` antes de avançar.
+- Foram incluídos testes de regressão que executam a função real de confirmação:
+  - Acrobático, sem pré-requisitos, com um espaço de talento: avança para a etapa de características do Mago.
+  - Ataque Poderoso com FOR 10: não avança e mostra a exigência de FOR 13.
+- O salvamento final agora executa novamente `selectedFeatEligibilityErrors()`, para impedir que um talento cujo requisito deixou de ser atendido seja gravado depois de alterações posteriores na ficha.
+- A referência de cache em `criacao-mago.html` foi atualizada para `mage-creation-v2.js?v=20261212-feat-final-validation-02`.
+
+### Talentos: integração constatada
+- A consulta da ficha usa `dnd35PassiveFeatSkillBonus`, `dnd35PassiveFeatStatBonus`, `dnd35WeaponFeatBonuses`, `dnd35SpellDcBonuses` e as notas condicionais de combate. Esses resolvedores estão conectados à apresentação de perícias, PV, resistências, iniciativa, penetração mágica, CD de magias e linhas de ataque.
+- A criação ativa do Mago também soma os efeitos passivos estruturados de perícia na etapa de treino; Prontidão permanece tratada separadamente para evitar duplicação com o benefício condicional de familiar.
+- O catálogo atual tem 27 talentos com efeitos passivos estruturados em estado `ready`, 1 efeito passivo `implemented`, 5 registros passivos condicionais ainda em `needs_review` e 77 registros sem efeitos estruturados. Isso não significa que os 77 sejam todos bônus numéricos ausentes: incluem talentos de ação, manobra, permissão, criação de itens, metamagia e capacidades condicionais. Eles precisam ser classificados individualmente antes de liberar cálculo automático.
+- A ficha mantém ações, ataques adicionais, escolha de alvos, penalidades e decisões de combate sob controle do jogador/Mestre; a integração não executa ações automaticamente.
+
+### Validação automatizada desta rodada
+- Pipeline estático no commit `eb089290e1aac19b0d3512216fc61011a02746cd`: **179 testes aprovados, 0 falhas**.
+- A sintaxe da página e do script ativo do Mago passou.
+- A publicação GitHub Pages deste commit ainda precisa ser confirmada separadamente.
+- A simulação automatizada da função de confirmação não substitui o teste manual no navegador, logado: escolher um talento sem pré-requisito, avançar à etapa seguinte, concluir e conferir o registro na ficha reaberta.
+
+### Estado
+- A validação do Mago permanece **aberta**.
+- Próximas verificações: confirmar o deploy, repetir no navegador o avanço de etapa relatado pelo usuário, concluir uma ficha de teste e conferir a persistência/consulta de talentos e bônus; continuar a classificação individual dos 77 registros sem efeitos estruturados e dos cinco talentos condicionais.
