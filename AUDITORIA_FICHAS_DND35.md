@@ -33,7 +33,7 @@
   3. Proficiência com Arma Marcial
   4. Proficiência com Armadura (Leve)
   5. Proficiência com Armadura (Média)
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 13, todos os cinco talentos permanecem `needs_review`: Maestria em Magia precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; os três restantes são metamagias com escolha manual ainda não integrada.
+- Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. No lote 13, todos os cinco talentos permanecem `needs_review`: Maestria em Magia precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; os três restantes são metamagias com escolha manual ainda não integrada.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
