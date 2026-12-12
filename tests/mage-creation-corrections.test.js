@@ -2249,7 +2249,7 @@ test('Proficiências com arma marcial e armaduras são registradas corretamente 
   const sandbox={featSelections:[],normalizeSkillName:normalize};
   vm.createContext(sandbox);
   vm.runInContext(extractFunction(mageSource,'wizardFeatProficiencies')+'\nglobalThis.get=wizardFeatProficiencies;',sandbox);
-  assert.deepEqual(sandbox.get().armaduras,[]);
+  assert.equal(sandbox.get().armaduras.length,0);
   sandbox.featSelections=[
     {id:'srd35_feat_martial_weapon_proficiency',parameter:'Machado de batalha'},
     {id:'srd35_feat_armor_proficiency_light'},
