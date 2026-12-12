@@ -1016,3 +1016,47 @@ Revisar os próximos 10 talentos pela ordem alfabética do catálogo, sem pular 
 
 ### Próximo lote
 Continuar pelas posições 21–30 da lista alfabética. Não considerar os 110 talentos concluídos até terminar cada lote, testar as integrações e atualizar esta auditoria.
+
+
+## Auditoria de talentos — lote 03 (cinco talentos seguintes; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 21 | Bater com Escudo Aprimorado | Usar Escudos. Ao realizar um ataque com escudo, mantém o bônus de escudo na CA que normalmente seria perdido até o próximo turno. Não concede bônus de CA extra. | mechanics.activation.mode=conditional, gatilho when_performing_shield_bash. A ficha informa que o efeito só ocorre durante ataque com escudo e não aumenta a CA permanentemente. |
+| 22 | Combate Montado | Cavalgar 1 graduação. Uma vez por rodada, quando a montaria é atingida, o personagem pode tentar um teste de Cavalgar como reação; se o resultado superar a jogada de ataque do oponente, o acerto é negado. | mechanics.activation.mode=conditional, gatilho when_mount_is_hit_once_per_round. Pré-requisito de graduação é validado pelo criador. A ficha explica a reação e a comparação de resultados; não executa a rolagem. |
+| 23 | Combater às Cegas | Sem pré-requisitos. Permite repetir uma vez a chance de falha por ocultação em combate corpo a corpo; contra atacante invisível em corpo a corpo preserva o bônus de DES na CA e remove o +2 por invisibilidade. Reduz a penalidade de deslocamento por visibilidade ruim para 3/4 do normal, em vez de 1/2. Não funciona contra Piscar. | mechanics.activation.mode=conditional, gatilho para falha por ocultação/invisibilidade/visibilidade ruim. A ficha descreve todas as condições, sem converter o efeito em CA ou deslocamento permanente. |
+| 24 | Combater com Duas Armas | DES 15. Ao empunhar duas armas corpo a corpo, reduz em 2 a penalidade da mão principal e em 6 a da mão secundária. Base sem arma secundária leve: −6/−10; com arma secundária leve: −4/−8. Com o talento, os valores passam a −4/−4 e −2/−2, respectivamente. | mechanics.activation.mode=conditional, gatilho when_wielding_two_melee_weapons. Equipar duas armas é condição de uso, não pré-requisito para adquirir o talento. A ficha informa os números exatos; não executa os ataques. |
+| 25 | Combater com Duas Armas Aprimorado | DES 17, Combater com Duas Armas e BBA +6. Em um ataque total com duas armas, concede um segundo ataque com a mão secundária a −5, além do ataque secundário normal. | mechanics.activation.mode=conditional, gatilho full_attack_with_two_melee_weapons. O efeito extra_attack já está estruturado no catálogo; a ficha informa a sequência e a penalidade. Não cria nem executa ataques automaticamente. O Mago de 1º nível é corretamente bloqueado pelo BBA +6. |
+
+### Implementação e correções
+
+- Atualizadas as notas de ficha.html para explicar a perda de CA evitada por Bater com Escudo Aprimorado, a reação de Combate Montado, as exceções de Combater às Cegas e as penalidades exatas de Combater com Duas Armas.
+- O texto de Combater com Duas Armas Aprimorado agora deixa claro que o segundo ataque secundário ocorre somente dentro da ação de ataque total.
+- Atualizados mechanics.activation e review_reason dos cinco registros em public.srd_feats. Todos continuam needs_review, pois são efeitos condicionais de combate e não devem ser tratados como bônus permanentes ou ações automatizadas.
+- Confirmado que os requisitos de Combater com Duas Armas contêm apenas DES 15; a arma secundária/equipamento não é exigência para escolher o talento.
+- Confirmado que Combater com Duas Armas Aprimorado exige DES 17, o talento anterior e BBA +6; também não exige estar empunhando as armas no momento da aquisição.
+- A exceção de estilo de combate do Ranger (níveis 2/6 e armadura leve ou nenhuma) permanece uma regra de classe a conferir na auditoria específica do Ranger; não foi aplicada ao fluxo de criação do Mago.
+
+### Testes e validação
+
+- Teste das cinco descrições condicionais na ficha.
+- Teste dos pré-requisitos: Usar Escudos; Cavalgar 1 graduação; nenhum pré-requisito para Combater às Cegas; DES 15 para Combater com Duas Armas; DES 17, talento anterior e BBA +6 para a versão Aprimorada.
+- Pipeline estático no commit 84aea92ce65716c5177b34bb22d2ccf278daf0f3: 208 testes aprovados, 0 falhas.
+- Validação estática: 25 blocos JavaScript em 16 páginas ativas; contrato de rolagem manual aprovado.
+- Build do GitHub Pages aprovado. A etapa final de publicação ainda estava em execução neste checkpoint.
+
+### Resultado acumulado
+
+25 de 110 talentos analisados conforme o registro de progresso anterior. Neste lote, nenhum dos cinco talentos concede um bônus numérico permanente: quatro são efeitos condicionais de combate/defesa e um ajusta penalidades durante o uso de duas armas. Todos ficaram documentados e testados sem automatizar ações ou resultados narrativos.
+
+### Próximo lote de cinco
+
+1. Combater com Duas Armas Maior
+2. Conjuração em Combate
+3. Contramágica Aprimorada
+4. Corrida
+5. Criar Armas e Armaduras Mágicas
+
+Continuar por esses cinco registros, revisar suas regras e pré-requisitos, verificar se cada efeito pode ser aplicado a um campo da ficha e manter manual tudo o que depender de decisão ou execução do jogador/Mestre.
