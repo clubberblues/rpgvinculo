@@ -3085,6 +3085,12 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
 
   function dnd35WeaponProficiencyType(weapon,state){
     var details=dnd35Objeto(weapon&&weapon.detalhes),explicit=dnd35Norm(details.weapon_proficiency||''),group=dnd35Norm(details.weapon_group||''),name=String(weapon&&weapon.nome||''),normalizedName=dnd35FeatParamNorm(name),text=dnd35FeatParamNorm(name+' '+String(dnd35Objeto(details.campos_catalogo).descricao_origem||'')).replace(/\s+/g,'');
+    var simpleNames=['adaga','adaga de soco','azagaia','besta leve','besta pesada','bordao','clava','dardo','funda','golpe desarmado','lanca','lanca curta','lanca longa','maca leve','maca pesada','maca estrela','manopla','manopla com cravos','porrete'];
+    var martialNames=['alabarda','alfange','arco curto','arco curto composto','arco longo','arco longo composto','cassetete','cimitarra','clava grande','escudo leve','escudo leve com cravos','escudo pesado','escudo pesado com cravos','espada curta','espada grande','espada longa','foice grande','glaive','guisarme','kukri','lanca de montaria','machadinha','machado de arremesso','machado de batalha','machado grande','mangual','mangual pesado','martelo de guerra','martelo leve','picareta leve','picareta pesada','ranseur','rapieira','tridente'];
+    var exoticNames=['besta de mao','besta de repeticao leve','besta de repeticao pesada','bolas','chicote','corrente espinhosa','espada bastarda','espada de duas laminas','kama','machado de guerra anao','machado duplo orc','mangual duplo','martelo gancho gnomo','nunchaku','rede','sai','siangham','urgrosh anao'];
+    if(simpleNames.indexOf(normalizedName)>=0)return 'simple';
+    if(martialNames.indexOf(normalizedName)>=0)return 'martial';
+    if(exoticNames.indexOf(normalizedName)>=0||normalizedName.indexOf('shuriken')===0)return 'exotic';
     if(String(state&&state.raca&&state.raca.id)==='anao'&&['machado de guerra anao','urgrosh anao'].indexOf(normalizedName)>=0)return 'martial';
     if(explicit.indexOf('exotic')>=0)return 'exotic';
     if(explicit.indexOf('martial')>=0)return 'martial';
