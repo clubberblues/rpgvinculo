@@ -1448,3 +1448,99 @@ test('notas da ficha distinguem o bônus passivo de Dedos Ágeis dos benefícios
   assert.match(fichaSource,/não inclui armas naturais nem ataques desarmados/);
   assert.match(fichaSource,/Um monge de 6º nível pode escolhê-lo como talento adicional mesmo sem cumprir os pré-requisitos/);
 });
+
+
+test('Diligente aplica +2 passivo em Avaliação e Decifrar Escrita na ficha e na criação', () => {
+  const feat = {
+    id:'srd35_feat_diligent',
+    nome_pt:'Diligente',
+    mechanics:{
+      engine_status:'ready',
+      activation:{mode:'passive'},
+      resolution:{effects:[
+        {kind:'modifier',stat:'skill:avaliacao',value:2,bonus_type:'untyped'},
+        {kind:'modifier',stat:'skill:decifrar_escrita',value:2,bonus_type:'untyped'}
+      ]}
+    }
+  };
+
+  const sheetSandbox = {
+    dnd35SavedFeatRecords: state => state.sheet.talentos,
+    dnd35Objeto: value => value || {},
+    dnd35Norm: normalize
+  };
+  const state = {sheet:{talentos:[{id:feat.id}]},identidade:{},feats:[feat]};
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey') + '\\n' +
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus') +
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  assert.equal(sheetSandbox.bonus(state,{id:'avaliacao',nome:'Avaliação'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'decifrar_escrita',nome:'Decifrar Escrita'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_tumble',nome:'Acrobacia'}),0);
+
+  const mageSandbox = {featSelections:[{id:feat.id}],featCatalog:[feat],normalizeSkillName:normalize};
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey') + '\\n' +
+    extractFunction(mageSource,'passiveFeatSkillBonus') +
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  assert.equal(mageSandbox.bonus({id:'avaliacao',nome:'Avaliação'}),2);
+  assert.equal(mageSandbox.bonus({id:'decifrar_escrita',nome:'Decifrar Escrita'}),2);
+  assert.equal(mageSandbox.bonus({id:'srd35_skill_tumble',nome:'Acrobacia'}),0);
+});
+
+test('pré-requisitos dos talentos 41-45 respeitam atributos e dependências do SRD', () => {
+  const sandbox = {
+    klass:{bab_progression:'poor',class_key:'wizard'},
+    result:()=>({abilities:{FOR:{final:10},DES:{final:17},CON:{final:12},INT:{final:13},SAB:{final:12},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[
+      {id:'srd35_feat_improved_unarmed_strike',nome_pt:'Ataque Desarmado Aprimorado'},
+      {id:'srd35_feat_point_blank_shot',nome_pt:'Tiro Certeiro'},
+      {id:'srd35_feat_rapid_shot',nome_pt:'Tiro Rápido'},
+      {id:'srd35_feat_endurance',nome_pt:'Resistência'}
+    ],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+
+  assert.equal(sandbox.check({id:'srd35_feat_diligent',requisitos:{}},'').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_eschew_materials',requisitos:{}},'').eligible,true);
+
+  const deflectArrows={id:'srd35_feat_deflect_arrows',requisitos:{des_min:13,feat_ids:['srd35_feat_improved_unarmed_strike']}};
+  assert.equal(sandbox.check(deflectArrows,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_improved_unarmed_strike'});
+  assert.equal(sandbox.check(deflectArrows,'').eligible,true);
+
+  const manyshot={id:'srd35_feat_manyshot',requisitos:{des_min:17,bab_min:6,feat_ids:['srd35_feat_point_blank_shot','srd35_feat_rapid_shot']}};
+  assert.equal(sandbox.check(manyshot,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_point_blank_shot'},{id:'srd35_feat_rapid_shot'});
+  const blockedByBab=sandbox.check(manyshot,'');
+  assert.equal(blockedByBab.eligible,false);
+  assert.ok(blockedByBab.reasons.includes('Bônus Base de Ataque +6'));
+
+  const diehard={id:'srd35_feat_diehard',requisitos:{feat_ids:['srd35_feat_endurance']}};
+  assert.equal(sandbox.check(diehard,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_endurance'});
+  assert.equal(sandbox.check(diehard,'').eligible,true);
+});
+
+test('notas da ficha cobrem condições reativas, múltiplas flechas e estado negativo de Duro de Matar', () => {
+  assert.match(fichaSource,/Desviar Flechas: uma vez por rodada, sem gastar ação/);
+  assert.match(fichaSource,/Disparo Múltiplo: como ação padrão, dispara 2 flechas/);
+  assert.match(fichaSource,/Diligente: \+2 de bônus não tipado em Avaliação e Decifrar Escrita/);
+  assert.match(fichaSource,/Dispensar Materiais: permite conjurar sem componente material/);
+  assert.match(fichaSource,/Duro de Matar: entre −1 e −9 PV, você se estabiliza automaticamente/);
+});
