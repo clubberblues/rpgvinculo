@@ -2288,7 +2288,7 @@ test('Lote 16: Prontidão aplica bônus passivo e benefício condicional do fami
   const code=[
     extractFunction(mageSource,'characterHasAlertness'),
     extractFunction(mageSource,'alertnessSkillBonus')
-  ].join('\\n');
+  ].join('\n');
   vm.runInContext(code+'\\nglobalThis.bonus=alertnessSkillBonus;',sandbox);
   assert.equal(sandbox.bonus({nome:'Ouvir'}),0);
   sandbox.familiarConditions.withinArmReach=true;
@@ -2315,7 +2315,7 @@ test('Lote 16: Proficiência com Armadura Pesada registra os três graus e exige
   const code=[
     extractFunction(mageSource,'wizardFeatProficiencies'),
     extractFunction(mageSource,'featEligibility')
-  ].join('\\n');
+  ].join('\n');
   vm.runInContext(code+'\\nglobalThis.proficiencies=wizardFeatProficiencies;globalThis.check=featEligibility;',sandbox);
   const heavy={id:'srd35_feat_armor_proficiency_heavy',requisitos:{feat_ids:['srd35_feat_armor_proficiency_light','srd35_feat_armor_proficiency_medium']}};
   assert.equal(sandbox.check(heavy,'').eligible,false);
