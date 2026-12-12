@@ -1159,7 +1159,7 @@ test('pré-requisitos dos talentos do lote 3 distinguem aquisição de condiçã
     skillRankForRequirement:key=>Number(skillRanks[key]||0)
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
 
   const shieldBash={id:'srd35_feat_improved_shield_bash',requisitos:{feat_ids:['srd35_feat_shield_proficiency']}};
   assert.equal(sandbox.check(shieldBash,'').eligible,false);
@@ -1209,7 +1209,7 @@ test('pré-requisitos dos talentos do lote 3 distinguem aquisição de condiçã
     skillRankForRequirement:key=>Number(skillRanks[key]||0)
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
 
   const shieldBash={id:'srd35_feat_improved_shield_bash',requisitos:{feat_ids:['srd35_feat_shield_proficiency']}};
   assert.equal(sandbox.check(shieldBash,'').eligible,false);
