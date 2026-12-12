@@ -2765,6 +2765,24 @@ test('Talentos de finta, fabricação, investida montada e liderança exibem reg
   }
 });
 
+test('Talentos de metamagia, forma selvagem e mobilidade exibem condições sem automatizar conjuração', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_natural_spell', /Magia Natural/, /não permite falar/],
+    ['srd35_feat_still_spell', /Magia sem Gestos/, /espaço de magia um nível acima/],
+    ['srd35_feat_silent_spell', /Magia Silenciosa/, /Magias de bardo não podem/],
+    ['srd35_feat_maximize_spell', /Maximizar Magia/, /espaço de magia três níveis acima/],
+    ['srd35_feat_mobility', /Mobilidade/, /\+4 de bônus de esquiva na CA/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
