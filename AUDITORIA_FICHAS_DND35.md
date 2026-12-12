@@ -24,23 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **60/110 talentos analisados individualmente** nos dez primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 56–60 (lote 10), documentado ao fim do arquivo.
-- Próximo lote, posições 61–65:
-  1. Foco em Magia
-  2. Foco em Magia Maior
-  3. Foco em Perícia
-  4. Forjar Anel
-  5. Fortitude Maior
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 10, Foco em Arma e Foco em Arma Maior permanecem `ready` e somam +2 no ataque com a arma correspondente; os outros três são condicionais e permanecem `needs_review`.
+- **65/110 talentos analisados individualmente** nos onze primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 61–65 (lote 11), documentado ao fim do arquivo.
+- Próximo lote, posições 66–70:
+  1. Furtivo
+  2. Iniciativa Aprimorada
+  3. Investida Montada Poderosa
+  4. Investigador
+  5. Liderança
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 11, Foco em Magia, Foco em Magia Maior, Foco em Perícia e Fortitude Maior permanecem `ready`; Forjar Anel permanece `needs_review` por ser permissão condicional de criação.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 10: workflow **Static validation** concluído com sucesso no commit `011a4a112cbf54934a55915550faa8c027f51b23`: **229 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `b7f3c1fb9a5b04bb9f09bd0f7da514957be22ace`.
-- **Public pages smoke test**: sucesso no commit `b7f3c1fb9a5b04bb9f09bd0f7da514957be22ace`.
-- Deploy do GitHub Pages para o HEAD mais recente estava na fila; build Android ainda estava em andamento na última conferência.
-- HEAD de código validado do lote 10: `011a4a112cbf54934a55915550faa8c027f51b23`.
+- Lote 11: workflow **Static validation** concluído com sucesso no commit `28c23211c9bf0fef36146e149f94a2f15e10aa6e`: **234 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `dde8be5ccebbd923e1bf5ab43888d8189682b566`.
+- **Public pages smoke test**: sucesso no commit `dde8be5ccebbd923e1bf5ab43888d8189682b566`.
+- Deploy do GitHub Pages para o HEAD mais recente ainda estava em andamento; build Android também estava em andamento na última conferência.
+- HEAD de código validado do lote 11: `28c23211c9bf0fef36146e149f94a2f15e10aa6e`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,8 +54,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e o resultado final do deploy do GitHub Pages e do build Android do lote 10.
-2. Continuar diretamente pelo lote de talentos 61–65 listado acima, sem reauditar os 60 anteriores.
+1. Conferir o resultado final do deploy do GitHub Pages e do build Android do lote 11.
+2. Continuar diretamente pelo lote de talentos 66–70 listado acima, sem reauditar os 65 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1440,3 +1440,49 @@ Continuar pela ordem do catálogo, verificar capacidade especial, familiares per
 5. Fortitude Maior
 
 Continuar pela ordem do catálogo, verificar bônus de CD por escola, bônus de perícia, criação de anéis e resistência; testar passivos e não automatizar crafting ou decisões de combate.
+
+
+## Auditoria de talentos — lote 11 (posições 61–65; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 61 | Foco em Magia | Sem pré-requisitos. Escolhe uma escola; +1 na CD dos testes de resistência contra magias dessa escola. Pode ser escolhido várias vezes para escolas diferentes; não acumula na mesma. | O cálculo de CD nos cartões de magia do Mago já soma +1 para a escola escolhida. Mantido `engine_status=ready`; a aplicação nas fichas de outras classes conjuradoras aguarda validação dos respectivos cartões de magia. |
+| 62 | Foco em Magia Maior | Foco em Magia na mesma escola. +1 adicional na CD das magias dessa escola, acumulando com Foco em Magia (total +2). Pode ser escolhido várias vezes para escolas diferentes, sem acumular na mesma. | O cálculo de CD do Mago já soma +1 adicional quando ambos os talentos foram escolhidos para a mesma escola. Mantido `engine_status=ready`; outras classes conjuradoras ainda precisam de validação. |
+| 63 | Foco em Perícia | Sem pré-requisitos. +3 em testes da perícia escolhida; se possuir 10 ou mais graduações nela, o bônus aumenta para +6. Pode ser escolhido várias vezes para perícias diferentes; não acumula na mesma. | Corrigida descrição PT-BR e implementado limite dinâmico nos resolvedores da ficha salva e criação do Mago: +3 com até 9 graduações e +6 a partir de 10. Testes específicos confirmaram os dois limites. Mantido `engine_status=ready`. |
+| 64 | Forjar Anel | Nível de conjurador 12º. Permite criar anéis mágicos cujos pré-requisitos específicos sejam atendidos e reparar anéis quebrados que o personagem poderia criar. Criação: 1 dia por 1.000 PO, matérias-primas = metade do preço, XP = 1/25. Reparação custa metade do tempo, materiais e XP. Custos adicionais de componentes/XP também se aplicam. | Permissão condicional de criação/reparação; não há catálogo nem processo de crafting automático. Mantido `needs_review`. |
+| 65 | Fortitude Maior | Sem pré-requisitos. +2 em todos os testes de resistência de Fortitude. | Bônus passivo de +2 já aplicado pelo resolvedor da ficha ao total de Fortitude, sem alterar Constituição ou progressão da classe. Teste específico confirmou que não afeta Reflexos. Mantido `engine_status=ready`. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` e `mage-creation-v2.js` para que Foco em Perícia use as graduações atuais: valor-base +3 e valor +6 quando a perícia alcança 10 graduações.
+- Atualizado `tests/mage-creation-corrections.test.js`: teste de Foco em Perícia com 9 e 10 graduações nos dois resolvedores; CD de Foco em Magia e Foco em Magia Maior por escola; bônus de Fortitude Maior; pré-requisitos de Foco em Magia Maior e Forjar Anel.
+- Corrigida a descrição PT-BR de Foco em Perícia para incluir o aumento de +6 a partir de 10 graduações.
+- Foco em Magia e Foco em Magia Maior receberam `mechanics.activation=passive` e efeitos parametrizados por escola; os cartões de magia do Mago usam `dnd35SpellDcBonuses` para somar +1 e +1 quando os dois talentos são escolhidos para a mesma escola.
+- Foco em Perícia recebeu `rank_thresholds` no efeito: `minimum_ranks=10`, `value=6`; o resolvedor da ficha lê `state.sheet.pericias` e o resolvedor da criação consulta as graduações atuais.
+- Forjar Anel recebeu ativação e permissão condicional de criação/reparação com custos e tempos estruturados; não há execução automática.
+- Fortitude Maior mantém efeito passivo `stat=fortitude`, `value=2`; testes confirmaram que o bônus entra apenas no total de Fortitude.
+- Descrição de Foco em Magia Maior e Forjar Anel normalizada para quebras de linha reais.
+- Limitação registrada: o bônus de CD por escola está conectado aos cartões do Mago; as fichas/cartões de outras classes conjuradoras ainda precisam passar pela mesma validação quando forem implementados. Não afirmar cobertura universal ainda.
+
+### Testes e validação
+
+- **Static validation:** 234 aprovados, 0 falhas, no commit `28c23211c9bf0fef36146e149f94a2f15e10aa6e`.
+- **Validate application JavaScript:** sucesso no commit `dde8be5ccebbd923e1bf5ab43888d8189682b566`.
+- **Public pages smoke test:** sucesso no commit `dde8be5ccebbd923e1bf5ab43888d8189682b566`.
+- Deploy do GitHub Pages e build Android do HEAD mais recente ainda estavam em andamento na última conferência.
+
+### Resultado acumulado
+
+**65 de 110 talentos analisados individualmente.** Foco em Magia, Foco em Magia Maior, Foco em Perícia e Fortitude Maior têm efeitos passivos resolvidos (CD de magia do Mago, perícia com limiar dinâmico e Fortitude). Forjar Anel permanece uma permissão de criação manual.
+
+### Próximo lote — posições 66–70
+
+1. Furtivo
+2. Iniciativa Aprimorada
+3. Investida Montada Poderosa
+4. Investigador
+5. Liderança
+
+Continuar pela ordem do catálogo, verificar bônus de perícia/iniciativa, combate montado, habilidades de investigação e o sistema narrativo de Liderança; manter escolhas e efeitos condicionais sob controle manual.
