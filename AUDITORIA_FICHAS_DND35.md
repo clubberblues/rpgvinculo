@@ -24,23 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **80/110 talentos analisados individualmente** nos quatorze primeiros lotes registrados neste arquivo.
-- Último lote concluído: lote 14, documentado ao fim do arquivo.
-- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior.
+- **85/110 talentos analisados individualmente** nos quinze primeiros lotes registrados neste arquivo.
+- Último lote concluído: lote 15, documentado ao fim do arquivo.
+- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média).
 - Próximo lote, sequência do catálogo após os talentos já auditados:
-  1. Persuasivo
-  2. Potencializar Magia
-  3. Proficiência com Arma Marcial
-  4. Proficiência com Armadura (Leve)
-  5. Proficiência com Armadura (Média)
-- Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. No lote 13, todos os cinco talentos permanecem `needs_review`: Maestria em Magia precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; os três restantes são metamagias com escolha manual ainda não integrada.
+  1. Proficiência com Armadura (Pesada)
+  2. Prontidão
+  3. Punho Atordoante
+  4. Rastrear
+  5. Recarga Rápida
+- Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 14: workflow **Static validation** concluído com sucesso no HEAD `5d880f9c496c9a3f249cb37f97faa613f1805194`: **244 testes aprovados, 0 falhas**.
+- Lote 15: workflow **Static validation** concluído com sucesso no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`: **246 testes aprovados, 0 falhas**.
 - Workflow **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
-- Deploy do GitHub Pages: sucesso no HEAD `5d880f9c496c9a3f249cb37f97faa613f1805194`. Os workflows adicionais de smoke test e APK foram aprovados no commit funcional `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
-- HEAD de código validado do lote 14: `5d880f9c496c9a3f249cb37f97faa613f1805194`.
+- Deploy do GitHub Pages para a última alteração de código ainda precisa ser confirmado após o commit documental deste lote.
+- HEAD de código validado do lote 15: `01a2ee04ac8ed09119e7f36b5f905e138af83371`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -1619,3 +1619,45 @@ Continuar pela ordem do catálogo, conferir bônus de defesa/perícias e penetra
 5. Proficiência com Armadura (Média)
 
 Prosseguir pela leitura das fontes SRD, conferir requisitos e exceções de classe, e avaliar se cada benefício altera algum campo passivo da ficha ou apenas autoriza proficiência/metamagia. Não ampliar o escopo para automatizar ataques ou conjuração.
+
+
+## Auditoria de talentos — lote 15 (cinco talentos seguintes; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|
+| Persuasivo | Sem pré-requisitos. +2 em todos os testes de Blefar/Enganação e Intimidar. | Efeitos passivos estruturados para `skill:enganacao` e `skill:intimidacao`; adicionada nota à ficha e teste dos bônus nos resolvedores da criação e ficha salva. `engine_status=ready`. |
+| Potencializar Magia | Sem pré-requisitos. Aumenta em 50% todos os efeitos variáveis e numéricos; não afeta testes de resistência, jogadas resistidas ou magias sem variáveis aleatórias. Ocupa espaço de magia dois níveis acima. | Metamagia estruturada com multiplicador 1,5, exclusões e incremento de espaço +2. Escolha da magia, aplicação e espaço continuam manuais; não modificar a magia original nem o nível de conjurador. `engine_status=needs_review`. |
+| Proficiência com Arma Marcial | Sem pré-requisitos. Escolha uma arma marcial específica; pode ser escolhido várias vezes, cada vez para uma arma diferente. Permite realizar ataques normalmente com a arma escolhida. Bárbaros, guerreiros, paladinos e patrulheiros já têm todas as armas marciais; clérigo do domínio da Guerra recebe a arma favorita da divindade se marcial. | A criação já grava a arma selecionada em `proficiencias.armas`; a ficha salva recupera essa proficiência. Teste confirma a persistência no resumo de proficiências. Mantido `needs_review` até validar a remoção da penalidade de −4 em ataques com arma não proficiente no cálculo exibido. |
+| Proficiência com Armadura (Leve) | Sem pré-requisitos. Com proficiência, a penalidade de armadura aplica-se apenas a Equilíbrio, Escalar, Arte da Fuga, Esconder-se, Saltar, Mover-se Silenciosamente, Prestidigitação e Acrobacia. Sem proficiência, aplica-se também às jogadas de ataque e a todas as perícias que envolvem movimento, incluindo Cavalgar. Todas as classes exceto Mago, Feiticeiro e Monge recebem automaticamente. | O Mago não recebe automaticamente; a seleção é gravada e recuperada na lista de proficiências. A regra completa de penalidade para não proficientes ainda não está integrada aos ataques/perícias de movimento; manter `needs_review`. |
+| Proficiência com Armadura (Média) | Exige Proficiência com Armadura (Leve). Concede proficiência média e leve. Bárbaros, bardos, clérigos, druidas, guerreiros e paladinos recebem automaticamente; patrulheiros também têm proficiência média por classe. | A validação exige a proficiência leve antes de liberar a média; a ficha registra ambas. A integração completa das penalidades de não proficiência permanece pendente; manter `needs_review`. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas de Persuasivo, Potencializar Magia e proficiências com armas/armaduras.
+- Atualizado `tests/mage-creation-corrections.test.js`: bônus de Persuasivo +2 em Enganação e Intimidação na criação e ficha salva; seleção de arma marcial e proficiências de armadura no resumo; bloqueio de Proficiência com Armadura (Média) sem Proficiência com Armadura (Leve); notas de todos os talentos.
+- Supabase: Persuasivo atualizado com ativação passiva e `engine_status=ready`; Potencializar Magia recebeu efeito metamá gico estruturado e permanece `needs_review`; Proficiência com Arma Marcial recebeu permissão parametrizada por arma; Proficiências com Armadura (Leve/Média) receberam permissões estruturadas e notas sobre concessões automáticas e pendências.
+- Contagem verificada no Supabase: 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`.
+- Achado transversal: `dnd35RenderSkills` aplica a penalidade de armadura às perícias marcadas com `penalidade_armadura`, mas não diferencia personagem proficiente de não proficiente nem aplica a penalidade a todas as perícias de movimento/ataques quando não proficiente. A correção deve ser tratada como pendência da integração de proficiências, sem presumir que a mera gravação do talento já aplica a regra completa.
+
+### Testes e validação
+
+- Uma primeira execução revelou falhas nas novas asserções de VM/contagem/notas; corrigidos os escapes de quebra de linha, a comparação de arrays entre contextos e as expressões regulares. Não foram alteradas expectativas de regra para mascarar falhas.
+- **Static validation:** 246 testes aprovados, 0 falhas, no commit `01a2ee04ac8ed09119e7f36b5f905e138af83371`.
+- **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit de código `7208573b1349ffb7875c8620a0a757e3003acc8e`.
+- GitHub Pages: aguardando confirmação de publicação para o HEAD mais recente.
+
+### Resultado acumulado
+
+**85 de 110 talentos analisados individualmente.** Persuasivo está pronto como bônus passivo de perícia. Potencializar Magia continua metamagia manual. Os três talentos de proficiência têm seleção/registro descritos, mas permanecem `needs_review` até a integração completa da penalidade de não proficiência ser testada nos valores de ataque e perícias.
+
+### Próximo lote — cinco talentos seguintes
+
+1. Proficiência com Armadura (Pesada)
+2. Prontidão
+3. Punho Atordoante
+4. Rastrear
+5. Recarga Rápida
+
+Conferir os pré-requisitos e as exceções de classe/nível; em especial, verificar se Proficiência com Armadura (Pesada) depende da proficiência média e leve e quais classes a recebem automaticamente. Não automatizar ações de combate de Punho Atordoante nem rastreamento narrativo.
