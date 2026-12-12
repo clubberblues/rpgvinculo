@@ -358,7 +358,7 @@ test('lote 3 dos talentos descreve integralmente escudo, montaria, visão e duas
   ]}};
   const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
   const notes=sandbox.notes(state).join(' ');
   assert.match(notes,/Bater com Escudo Aprimorado.*não concede bônus de CA adicional/);
   assert.match(notes,/Combate Montado.*uma vez por rodada.*teste de Cavalgar/);
