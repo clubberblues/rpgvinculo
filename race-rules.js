@@ -16,7 +16,8 @@ function skill(r,n){const d=get(r),key=norm(n);return Number(d.skills[key])||0;}
 function save(r,kind,context){const s=get(r).saves,c=norm(context);let v=Number(s.all)||0;if(kind==='fortitude'&&/poison|veneno/.test(c))v+=Number(s.poison)||0;if(/magic|magia|spell/.test(c))v+=Number(s.magic)||0;if(/enchantment|encantamento/.test(c))v+=Number(s.enchantment)||0;if(/illusion|ilusao/.test(c))v+=Number(s.illusion)||0;if(/fear|medo/.test(c))v+=Number(s.fear)||0;return v;}
 function attack(r,target,weapon){const a=get(r).attacks,t=norm(target),w=norm(weapon);return (/(^| )orc(s)?( |$)/.test(t)?Number(a.orc)||0:0)+(/goblin|goblinoid/.test(t)?Number(a.goblinoid)||0:0)+(/kobold/.test(t)?Number(a.kobold)||0:0)+(/arremess|thrown/.test(w)?Number(a.thrown)||0:0)+(/funda|sling/.test(w)?Number(a.sling)||0:0);}
 function ac(r,target){return /giant|gigante/.test(norm(target))?Number(get(r).ac.giant)||0:0;}
-function weaponProficient(r,name){const raceId=id(r),w=norm(name);const lists={anao:['machado de guerra anao','urgrosh anao'],elfo:['espada longa','rapieira','arco longo','arco curto','arco longo composto','arco curto composto'],gnomo:['martelo gancho gnomo']};return (lists[raceId]||[]).some(function(x){return w===norm(x)||w.indexOf(norm(x))>=0;});}
+function weaponFamiliarity(r,name){const raceId=id(r),w=norm(name),lists={anao:['machado de guerra anao','urgrosh anao'],gnomo:['martelo gancho gnomo']};return (lists[raceId]||[]).some(function(x){return w===norm(x)||w.indexOf(norm(x))>=0;});}
+function weaponProficient(r,name){const raceId=id(r),w=norm(name),lists={elfo:['espada longa','rapieira','arco longo','arco curto','arco longo composto','arco curto composto']};return (lists[raceId]||[]).some(function(x){return w===norm(x)||w.indexOf(norm(x))>=0;});}
 function skillPoints(r,level){const c=get(r).conditional,l=Math.max(1,Number(level)||1);return (Number(c.bonusSkillFirst)||0)+(Number(c.bonusSkillPerLevel)||0)*Math.max(0,l-1);}
 
 function conditionalSkillNotes(r,n){
@@ -57,5 +58,5 @@ function conditionalSaveNotes(r){
 }
 
 function snapshot(r){const d=get(r);return {id:id(r),skills:d.skills,saves:d.saves,attacks:d.attacks,ac:d.ac,conditional:d.conditional,senses:d.senses,immunities:d.immunities,proficiencies:d.proficiencies};}
-root.DND35RaceRules=Object.freeze({data:DATA,normalize:norm,id,get,skill,save,attack,ac,weaponProficient,skillPoints,conditionalSkillNotes,conditionalSaveNotes,conditionalCombatNotes,conditionalTraitNotes,snapshot});
+root.DND35RaceRules=Object.freeze({data:DATA,normalize:norm,id,get,skill,save,attack,ac,weaponProficient,weaponFamiliarity,skillPoints,conditionalSkillNotes,conditionalSaveNotes,conditionalCombatNotes,conditionalTraitNotes,snapshot});
 })(typeof window!=='undefined'?window:globalThis);
