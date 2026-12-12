@@ -144,10 +144,10 @@ function renderReview(){
  const hero=reviewNode('div','sheet-hero');hero.append(portraitPanel,header);sheet.append(hero);
  const sizeInfo=size.label||race.tamanho||'Médio';
  const con=a.CON.modifier,dex=a.DES.modifier,intMod=a.INT.modifier,wis=a.SAB.modifier;
- const hp=Math.max(1,4+con)+familiarHitPointBonus();
+ const hp=Math.max(1,4+con)+familiarHitPointBonus()+passiveFeatModifier('hit_points');
  const stats=reviewSection('Combate e sobrevivência','Valores calculados para o personagem de 1º nível.');
  const statGrid=reviewNode('div','sheet-stat-grid');
- [['Pontos de vida',hp+' PV'],['Classe de Armadura',10+dex+size.ac],['Iniciativa',modifierLabel(dex)],['Deslocamento',String(race.deslocamento||'—')],['Fortitude',modifierLabel(con+racialSaveBonus('fortitude')+familiarSaveBonus('fortitude'))],['Reflexos',modifierLabel(dex+racialSaveBonus('reflexos')+familiarSaveBonus('reflexos'))],['Vontade',modifierLabel(2+wis+racialSaveBonus('vontade'))],['Bônus Base de Ataque','+0'],['Agarrar',modifierLabel(a.FOR.modifier+size.grapple)],['Tamanho',sizeInfo],['CD base de 1º círculo',a.INT.final>=11?11+intMod:'—'],['Pontos de perícia',skillPointsSpent()+'/'+skillBudgetTotal()]].forEach(([label,value])=>{const card=reviewNode('div','sheet-stat');card.append(reviewNode('small','',label),reviewNode('strong','',value));statGrid.append(card);});
+ [['Pontos de vida',hp+' PV'],['Classe de Armadura',10+dex+size.ac],['Iniciativa',modifierLabel(dex+passiveFeatModifier('initiative'))],['Deslocamento',String(race.deslocamento||'—')],['Fortitude',modifierLabel(con+racialSaveBonus('fortitude')+familiarSaveBonus('fortitude')+passiveFeatModifier('fortitude'))],['Reflexos',modifierLabel(dex+racialSaveBonus('reflexos')+familiarSaveBonus('reflexos')+passiveFeatModifier('reflex'))],['Vontade',modifierLabel(2+wis+racialSaveBonus('vontade')+passiveFeatModifier('will'))],['Penetração mágica',modifierLabel(passiveFeatModifier('spell_penetration'))],['Bônus Base de Ataque','+0'],['Agarrar',modifierLabel(a.FOR.modifier+size.grapple)],['Tamanho',sizeInfo],['CD base de 1º círculo',a.INT.final>=11?11+intMod:'—'],['Pontos de perícia',skillPointsSpent()+'/'+skillBudgetTotal()]].forEach(([label,value])=>{const card=reviewNode('div','sheet-stat');card.append(reviewNode('small','',label),reviewNode('strong','',value));statGrid.append(card);});
  stats.append(statGrid);sheet.append(stats);
  const attr=reviewSection('Atributos','Valor final e modificador.');
  const attrGrid=reviewNode('div','sheet-attribute-grid');
@@ -239,7 +239,7 @@ async function saveFinalCharacter(){
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:2,pacote:null,itens:[],ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,formula:'3d4 × 10',traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
-  const hp=Math.max(1,4+calc.abilities.CON.modifier)+familiarHitPointBonus();
+  const hp=Math.max(1,4+calc.abilities.CON.modifier)+familiarHitPointBonus()+passiveFeatModifier('hit_points');
   const {error:sheetError,data:sheetData}=await client.from('srd_character_sheets').update({
    atributos:Object.fromEntries(keys.map(key=>[key,calc.abilities[key].final])),
    pv_atual:hp,pv_max:hp,ouro:gold,talentos:[...featSelections.map(item=>item.id),...automaticClassFeatRecords().map(item=>item.id)],
@@ -424,6 +424,23 @@ function spellMasteryValidationErrors(){
  });
 }
 function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells()&&spellMasteryValidationErrors().length===0;}
+function passiveFeatModifier(stat){
+ const totals={};
+ featSelections.forEach(selection=>{
+  const feat=featCatalog.find(item=>String(item.id)===String(selection.id));if(!feat)return;
+  const mechanics=feat.mechanics||{};
+  if(!['ready','implemented'].includes(String(mechanics.engine_status||''))||!mechanics.activation||mechanics.activation.mode!=='passive')return;
+  const effects=mechanics.resolution&&Array.isArray(mechanics.resolution.effects)?mechanics.resolution.effects:[];
+  effects.forEach(effect=>{
+   if(!effect||effect.kind!=='modifier'||String(effect.stat||'')!==String(stat)||effect.conditions&&effect.conditions.length)return;
+   const value=Number(effect.value);if(!Number.isFinite(value))return;
+   const type=String(effect.bonus_type||'untyped');
+   if(!totals[type])totals[type]={sum:0,max:-Infinity};
+   totals[type].sum+=value;totals[type].max=Math.max(totals[type].max,value);
+  });
+ });
+ return Object.keys(totals).reduce((sum,type)=>sum+(['untyped','dodge','circumstance'].includes(type)?totals[type].sum:totals[type].max),0);
+}
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
 function skillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
 function passiveFeatSkillBonus(skill){
