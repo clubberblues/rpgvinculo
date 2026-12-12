@@ -534,3 +534,35 @@ test('criação do Mago soma efeitos passivos estruturados de talentos às perí
   vm.runInContext(code+'\nglobalThis.bonus=passiveFeatSkillBonus;',sandbox);
   assert.equal(sandbox.bonus({id:'srd35_skill_tumble',nome:'Acrobacia'}),5);
 });
+
+
+test('idade mínima do Mago segue a tabela racial de idade inicial do D&D 3.5', () => {
+  const sandbox = {
+    race: { nome: 'Anão' },
+    AGE_THRESHOLDS: {
+      'Humano':[15,35,53,70],
+      'Anão':[40,125,188,250],
+      'Elfo':[110,175,263,350],
+      'Gnomo':[40,100,150,200],
+      'Halfling':[20,50,75,100],
+      'Meio-elfo':[20,62,93,125],
+      'Meio-orc':[14,30,45,60]
+    },
+    WIZARD_STARTING_AGE_DICE: {
+      'Humano':2,'Anão':7,'Elfo':10,'Gnomo':9,'Halfling':4,'Meio-elfo':3,'Meio-orc':2
+    }
+  };
+  vm.createContext(sandbox);
+  const code = [
+    extractFunction(mageSource, 'raceAgeThresholds'),
+    extractFunction(mageSource, 'minimumStartingAge'),
+    extractFunction(mageSource, 'ageRange')
+  ].join('\n');
+  vm.runInContext(code + '\nglobalThis.range = ageRange;', sandbox);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.range('Adulto'))), {min:47,max:124});
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.range('Meia-idade'))), {min:125,max:187});
+  sandbox.race = { nome:'Humano' };
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.range('Adulto'))), {min:17,max:34});
+  sandbox.race = { nome:'Elfo' };
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.range('Adulto'))), {min:120,max:174});
+});
