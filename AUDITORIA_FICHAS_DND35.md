@@ -24,22 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **75/110 talentos analisados individualmente** nos treze primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 71–75 (lote 13), documentado ao fim do arquivo.
-- Próximo lote, posições 76–80:
-  1. Mobilidade
-  2. Mãos Leves
-  3. Negociador
-  4. Penetração Mágica
-  5. Penetração de Magia Maior
+- **80/110 talentos analisados individualmente** nos quatorze primeiros lotes registrados neste arquivo.
+- Último lote concluído: lote 14, documentado ao fim do arquivo.
+- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior.
+- Próximo lote, sequência do catálogo após os talentos já auditados:
+  1. Persuasivo
+  2. Potencializar Magia
+  3. Proficiência com Arma Marcial
+  4. Proficiência com Armadura (Leve)
+  5. Proficiência com Armadura (Média)
 - Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 13, todos os cinco talentos permanecem `needs_review`: Maestria em Magia precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; os três restantes são metamagias com escolha manual ainda não integrada.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 13: workflow **Static validation** concluído com sucesso no commit `4670a625396483281e68a05e1c628cd04ea34295`: **241 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `1ba55020516ea3f9e48e04e1e56956b201845734`.
-- **Public pages smoke test**, deploy do GitHub Pages e build Android para o HEAD mais recente ainda estavam em andamento na última conferência; verificar antes de declarar publicação completa.
-- HEAD de código validado do lote 13: `4670a625396483281e68a05e1c628cd04ea34295`.
+- Lote 14: workflow **Static validation** concluído com sucesso no HEAD `5d880f9c496c9a3f249cb37f97faa613f1805194`: **244 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
+- Deploy do GitHub Pages: sucesso no HEAD `5d880f9c496c9a3f249cb37f97faa613f1805194`. Os workflows adicionais de smoke test e APK foram aprovados no commit funcional `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
+- HEAD de código validado do lote 14: `5d880f9c496c9a3f249cb37f97faa613f1805194`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -53,8 +54,7 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o resultado final dos workflows de publicação/validação do lote 13.
-2. Continuar diretamente pelo lote de talentos 76–80 listado acima, sem reauditar os 75 anteriores.
+1. Continuar diretamente pelo lote de talentos seguinte listado acima, sem reauditar os 80 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1574,3 +1574,48 @@ Continuar pela ordem do catálogo, verificar benefícios de metamagia e conjura�
 5. Penetração de Magia Maior
 
 Continuar pela ordem do catálogo, conferir bônus de defesa/perícias e penetração de resistência à magia; manter ações e decisões manuais.
+
+
+## Auditoria de talentos — lote 14 (cinco talentos seguintes após o lote 13; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|
+| Mãos Leves | Sem pré-requisitos. +2 em Prestidigitação e Usar Cordas. | Bônus passivos aplicados automaticamente aos totais das duas perícias, sem alterar graduações. IDs conferidos: `prestidigitacao` e `srd35_skill_use_rope`. `engine_status=ready`. |
+| Negociador | Sem pré-requisitos. +2 em Diplomacia e Sentir Motivação. | Bônus passivos aplicados automaticamente aos totais das duas perícias, sem alterar graduações. IDs conferidos: `diplomacia` e `sentir_motivacao`. `engine_status=ready`. |
+| Mobilidade | DES 13 e Esquiva. +4 de bônus de esquiva na CA contra ataques de oportunidade provocados ao sair de uma área ameaçada ou mover-se dentro dela. Bônus de esquiva acumulam; perde-se quando o personagem perde o bônus de DES na CA. | Requisitos estruturados com DES 13 e talento Esquiva. Benefício condicional documentado; não aplicar +4 à CA geral/permanente nem automatizar ataque de oportunidade. `engine_status=needs_review`. |
+| Penetração Mágica | Sem pré-requisitos. +2 em testes de nível de conjurador (1d20 + nível de conjurador) para superar Resistência à Magia. | Efeito passivo `stat=spell_penetration`, +2. O resolvedor SQL `priv.srd_spell_penetration_feat_bonus(character_id)` soma os efeitos passivos dos talentos ativos e não altera o nível de conjurador para outros fins. `engine_status=ready`. |
+| Penetração de Magia Maior | Exige Penetração Mágica. +2 adicional nos testes de nível de conjurador para superar Resistência à Magia; acumula com Penetração Mágica, total +4. | Requisito estruturado por ID `srd35_feat_spell_penetration`; efeito passivo adicional +2 somado pelo mesmo resolvedor SQL. `engine_status=ready`. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas para os cinco talentos.
+- Atualizado `mage-creation-v2.js` para aplicar bônus passivos de Mãos Leves e Negociador aos totais das perícias na criação, sem alterar graduações.
+- Confirmados no catálogo os registros e IDs de Prestidigitação, Usar Cordas, Diplomacia e Sentir Motivação.
+- Confirmado o requisito de Mobilidade: DES 13 e Esquiva; a condição de +4 CA é exclusivamente contra ataques de oportunidade provocados por movimento.
+- Confirmados no Supabase os efeitos passivos `spell_penetration +2` de Penetração Mágica e Penetração de Magia Maior. O segundo exige o primeiro.
+- Inspecionada a definição de `priv.srd_spell_penetration_feat_bonus(text)`: agrega por talento os efeitos passivos ativos com `engine_status` ready/implemented, evitando somar duplicatas do mesmo talento e preservando o escopo do bônus em testes contra Resistência à Magia.
+- Não criar bônus permanente de CA para Mobilidade, nem modificar graduações ou nível de conjurador.
+
+### Testes e validação
+
+- Atualizado `tests/mage-creation-corrections.test.js` com testes dos bônus de Mãos Leves e Negociador na ficha e na criação; requisitos de Mobilidade e Penetração de Magia Maior; notas de Mobilidade e penetração.
+- Uma execução intermediária falhou por escapes de quebras de linha no teste; corrigido no commit `5d880f9c496c9a3f249cb37f97faa613f1805194`.
+- **Static validation:** 244 testes aprovados, 0 falhas, no HEAD `5d880f9c496c9a3f249cb37f97faa613f1805194`.
+- **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit funcional `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
+- **GitHub Pages build/deploy:** sucesso no HEAD `5d880f9c496c9a3f249cb37f97faa613f1805194`.
+
+### Resultado acumulado
+
+**80 de 110 talentos analisados individualmente.** Mãos Leves, Negociador, Penetração Mágica e Penetração de Magia Maior têm bônus passivos conectados aos totais/ao resolvedor apropriado. Mobilidade permanece condicional porque o +4 depende de um ataque de oportunidade provocado por movimento; não deve ser somado à CA geral.
+
+### Próximo lote — cinco talentos seguintes
+
+1. Persuasivo
+2. Potencializar Magia
+3. Proficiência com Arma Marcial
+4. Proficiência com Armadura (Leve)
+5. Proficiência com Armadura (Média)
+
+Prosseguir pela leitura das fontes SRD, conferir requisitos e exceções de classe, e avaliar se cada benefício altera algum campo passivo da ficha ou apenas autoriza proficiência/metamagia. Não ampliar o escopo para automatizar ataques ou conjuração.
