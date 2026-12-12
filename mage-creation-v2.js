@@ -400,6 +400,16 @@ function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells(
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
 function spellMasteryRecords(){return featSelections.filter(selection=>String(selection&&selection.id||'')==='srd35_feat_spell_mastery');}
 function spellMasterySpellIds(selection){return String(selection&&selection.parameter||'').split(/[,;\\n]/).map(value=>value.trim()).filter(Boolean);}
+function pruneSpellMasterySelections(){
+ const available=availableWizardSpells(),selected=new Set(selectedFirstLevelSpells());
+ const known=new Set(available.filter(spell=>Number(spell.circulo)===0||selected.has(String(spell.id))).map(spell=>String(spell.id)));
+ let changed=false;
+ spellMasteryRecords().forEach(selection=>{
+  const oldIds=spellMasterySpellIds(selection),next=oldIds.filter(id=>known.has(id));
+  if(next.length!==oldIds.length){selection.parameter=next.join(',');changed=true;}
+ });
+ return changed;
+}
 function spellMasteryValidationErrors(){
  const records=spellMasteryRecords();if(!records.length)return [];
  const required=Math.max(0,Math.floor(Number(result().abilities.INT.modifier)||0));
@@ -971,6 +981,7 @@ function showWizardFeaturesStage(){stage='wizard';els.identityStage.hidden=true;
 function advanceFromWizardFeatures(){const status=wizardChoiceStatus();if(!status.valid){showError(status.errors[0]||'Revise as escolhas do Mago antes de avançar.');return;}clearError();saveDraft();showSpellbookStage();}
 function renderSpellbook(){
  pruneSpellbookSelections();
+ if(pruneSpellMasterySelections())saveDraft();
  const root=document.getElementById('spellbook-catalog'),status=document.getElementById('spellbook-status'),effects=document.getElementById('spellbook-effects');
  if(!root||!status||!effects)return;
  const available=availableWizardSpells(),cantrips=available.filter(x=>Number(x.circulo)===0),first=available.filter(x=>Number(x.circulo)===1),required=requiredFirstLevelSpells(),selected=selectedFirstLevelSpells();
