@@ -24,23 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **90/110 talentos analisados individualmente** nos dezesseis primeiros lotes registrados neste arquivo.
-- Último lote concluído: lote 16, documentado ao fim do arquivo.
-- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida.
+- **95/110 talentos analisados individualmente** nos dezessete primeiros lotes registrados neste arquivo.
+- Último lote concluído: lote 17, documentado ao fim do arquivo.
+- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado.
 - Próximo lote, sequência do catálogo após os talentos já auditados:
-  1. Reflexos de Combate
-  2. Reflexos Rápidos
-  3. Resistência
-  4. Saque Rápido
-  5. Sucesso Decisivo Aprimorado
+  1. Tenacidade
+  2. Tiro à Queima-Roupa
+  3. Tiro em Movimento
+  4. Tiro Longo
+  5. Tiro Preciso
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 16: workflow **Static validation** concluído com sucesso no commit `9e51955747fa611ccb39ae51028c9815e11a50c9`: **250 testes aprovados, 0 falhas**. Quatro testes novos do lote 16 passaram.
-- Workflow **Validate application JavaScript**, **Public pages smoke test** e **Build Android APK**: sucesso no commit `c8041e0af1ebc306c09b991fee0dc5c80629dc2d`.
-- Deploy do GitHub Pages do lote 16: workflow em execução no commit `9e51955747fa611ccb39ae51028c9815e11a50c9`; confirmar conclusão antes de afirmar publicação.
-- HEAD de código/testes validado do lote 16: `9e51955747fa611ccb39ae51028c9815e11a50c9`. A alteração de ficha deste lote é apenas textual; o fluxo de criação já continha a lógica de Prontidão e proficiência pesada.
+- Lote 17: workflow **Static validation** concluído com sucesso no commit `4196de01b5d1e8f62d246c0775a9cbc29662592c`: **251 testes aprovados, 0 falhas**.
+- **Validate application JavaScript**: sucesso no commit funcional `8abab50726a9686f7109663b0dd6919195cf1acf`.
+- **Public pages smoke test**, **Build Android APK** e deploy do GitHub Pages ainda estavam em execução na última conferência; confirmar os resultados antes de declarar publicação concluída.
+- Commits do lote 17: ficha `8abab50726a9686f7109663b0dd6919195cf1acf`; teste corrigido/validado `4196de01b5d1e8f62d246c0775a9cbc29662592c`. Alterações da ficha foram notas de regras; sem automatizar ações de combate.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,7 +54,7 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Continuar diretamente pelo lote de talentos seguinte listado acima, sem reauditar os 90 anteriores.
+1. Continuar diretamente pelo lote 18 listado acima, sem reauditar os 95 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1690,3 +1690,32 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 3. Resistência
 4. Saque Rápido
 5. Sucesso Decisivo Aprimorado
+
+## Lote 17 — 2026-12-12 — 95/110 talentos analisados
+
+### Talentos conferidos individualmente
+1. **Reflexos de Combate** — sem pré-requisitos. Permite ataques de oportunidade adicionais por rodada em quantidade igual ao modificador de Destreza e permite ataques de oportunidade mesmo quando desprevenido. Não concede ataques adicionais quando o modificador de Destreza é zero ou negativo; não permite ao Ladino usar Oportunista mais de uma vez por rodada. **Status: needs_review**; é benefício condicional de combate e os ataques/contador continuam manuais.
+2. **Reflexos Rápidos** — sem pré-requisitos. +2 em todos os testes de resistência de Reflexos. **Status: ready**; bônus passivo estruturado no catálogo e aplicado pelo resolvedor de resistências. A ficha salva agora também explica a aplicação.
+3. **Resistência** — sem pré-requisitos. +4 apenas em testes específicos: Natação para resistir a dano não letal; Constituição para continuar correndo, marcha forçada, prender a respiração e evitar dano não letal por fome/sede; Fortitude para evitar dano não letal por calor/frio e resistir a dano por sufocamento. Permite dormir com armadura leve ou média sem ficar fatigado. Patrulheiro recebe automaticamente no 3º nível. **Status: needs_review**; os bônus são contextuais e não devem contaminar os totais gerais de perícia ou Fortitude.
+4. **Saque Rápido** — exige BBA +1. Sacar arma é ação livre; sacar arma escondida é ação de movimento; permite arremessar armas na cadência normal de ataques de um arco. **Status: needs_review**; pré-requisito BBA estruturado; economia de ações e ataques permanecem manuais.
+5. **Sucesso Decisivo Aprimorado** — exige proficiência com a arma escolhida e BBA +8. Dobra a margem de ameaça dessa arma; pode ser escolhido novamente para outra arma, mas não acumula com outros efeitos que ampliem a margem. **Status: needs_review**; parâmetros e pré-requisitos estão estruturados, mas a margem de ameaça deve ser aplicada somente à arma selecionada e o cálculo/execução de ataques continua manual.
+
+### Implementação e dados
+- `ficha.html`: adicionadas notas de Reflexos de Combate e Reflexos Rápidos; detalhada a limitação contextual de Resistência, o BBA de Saque Rápido e a arma específica de Sucesso Decisivo Aprimorado. Nenhum ataque, ação ou resultado de combate foi automatizado.
+- `tests/mage-creation-corrections.test.js`: novo teste de presença e precisão das cinco notas. Uma primeira execução falhou por quebra de linha escapada incorretamente e por uma asserção de texto que dependia da redação anterior; ambos corrigidos sem alterar as regras esperadas.
+- Supabase `public.srd_feats`: mechanics estruturado para Reflexos de Combate (permissões condicionais de ataques de oportunidade), Resistência (bônus contextuais +4 e permissão para dormir com armadura leve/média), Saque Rápido (ações de sacar arma e cadência de armas arremessadas) e Sucesso Decisivo Aprimorado (multiplicador de margem de ameaça para arma parametrizada). Todos permanecem `needs_review` por dependerem de contexto/ações manuais. Reflexos Rápidos já estava `ready`, sem alteração de status.
+- Consulta de verificação no Supabase confirmou os cinco registros, pré-requisitos, efeitos e estados. Bônus de Resistência não são aplicados ao total geral de Fortitude/Natação; não há falso bônus passivo.
+
+### Testes e publicação
+- **Static validation:** 251 testes aprovados, 0 falhas no commit `4196de01b5d1e8f62d246c0775a9cbc29662592c`.
+- **Validate application JavaScript:** sucesso no commit `8abab50726a9686f7109663b0dd6919195cf1acf`.
+- **Public pages smoke test**, **Build Android APK** e deploy do GitHub Pages estavam em execução na última conferência; registrar resultado final quando concluírem.
+- A validação automatizada não substitui conferir visualmente uma ficha salva na mesa.
+
+### Próximo lote — posições seguintes no catálogo
+1. Tenacidade
+2. Tiro à Queima-Roupa
+3. Tiro em Movimento
+4. Tiro Longo
+5. Tiro Preciso
+
