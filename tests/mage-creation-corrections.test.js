@@ -2366,7 +2366,7 @@ test('Lote 17: notas dos talentos distinguem bônus passivos de efeitos condicio
   vm.createContext(sandbox);
   vm.runInContext(
     extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
-    '\\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
     sandbox
   );
   const notes = Array.from(sandbox.notes);
