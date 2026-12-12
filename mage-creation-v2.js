@@ -213,6 +213,7 @@ async function saveFinalCharacter(){
   if(!wizardLanguagesAreValid())return reject('Confirme todos os idiomas adicionais exigidos pela Inteligência.');
   const choiceErrors=wizardChoiceErrors();if(choiceErrors.length)return reject('Revise as características do Mago: '+choiceErrors.join(' '));
   if(featSelections.length!==featSlotCount())return reject('Escolha todos os talentos disponíveis antes de salvar.');
+  const invalidFeats=selectedFeatEligibilityErrors();if(invalidFeats.length)return reject('Revise os pré-requisitos dos talentos: '+invalidFeats.map(item=>(item.feat?item.feat.nome_pt:'Talento')+' — '+item.reasons.join(' · ')).join(' | '));
   if(skillPointsSpent()!==skillBudgetTotal())return reject('Distribua todos os pontos de perícia antes de salvar.');
  }catch(validationError){return reject(validationError&&validationError.message?validationError.message:'Não foi possível validar a ficha.');}
  const button=document.getElementById('save-character-button');
