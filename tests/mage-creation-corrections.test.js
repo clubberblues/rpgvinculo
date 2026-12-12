@@ -2613,7 +2613,7 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
     extractFunction(fichaSource,'dnd35ManualProtectionProficiency'),
     extractFunction(fichaSource,'dnd35WeaponProficiencyType'),
     extractFunction(fichaSource,'dnd35WeaponProficiencyStatus')
-  ].join('\\n')+'\\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.weapon=dnd35WeaponProficiencyStatus;',sandbox);
+  ].join('\n')+'\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.weapon=dnd35WeaponProficiencyStatus;',sandbox);
   const classes={
     barbarian:{armaduras:['Leves','Médias'],escudos:['Todos, exceto escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,true,false],shield:[true,false],weapon:[true,true,false]},
     bard:{armaduras:['Leves'],escudos:['Todos, exceto escudo de corpo'],armas:['Armas simples','Espada longa','Rapieira','Porrete','Espada curta','Arco curto','Chicote'],armor:[true,false,false],shield:[true,false],weapon:[true,true,false]},
