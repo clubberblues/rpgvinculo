@@ -1680,3 +1680,103 @@ test('notas da ficha explicam Enganador, Elevar Magia, Escrever Pergaminho e Esp
   assert.match(fichaSource,/Escrever Pergaminho: permite criar pergaminhos de magias conhecidas/);
   assert.match(fichaSource,/Especialização em Arma: \+2 no dano com a arma escolhida/);
 });
+
+
+test('Especialização em Arma Maior soma +2 ao bônus de Especialização em Arma para a mesma arma', () => {
+  const weaponSpecialization={
+    id:'srd35_feat_weapon_specialization',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',value:2,bonus_type:'untyped',stat_template:'weapon_damage:{parameter}',parameter_source:'feat_parameter'}
+    ]}}
+  };
+  const greaterWeaponSpecialization={
+    id:'srd35_feat_greater_weapon_specialization',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',value:2,bonus_type:'untyped',stat_template:'weapon_damage:{parameter}',parameter_source:'feat_parameter'}
+    ]}}
+  };
+  const state={
+    sheet:{talentos:[
+      {id:weaponSpecialization.id,parametro:'Espada Longa'},
+      {id:greaterWeaponSpecialization.id,parametro:'Espada Longa'}
+    ]},
+    feats:[weaponSpecialization,greaterWeaponSpecialization]
+  };
+  const sandbox={
+    dnd35SavedFeatRecords:value=>value.sheet.talentos,
+    dnd35Objeto:value=>value||{},
+    dnd35SkillEffectTargetKey:normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
+  assert.equal(sandbox.bonus(state,'Espada Longa').damage,4);
+  assert.equal(sandbox.bonus(state,'Machado de Batalha').damage,0);
+  assert.equal(sandbox.bonus(state,'Espada Longa').attack,0);
+});
+
+test('pré-requisitos dos talentos 51-55 verificam classe, arma, atributo e habilidade especial', () => {
+  const sandbox={
+    klass:{class_key:'fighter',bab_progression:'good',dados_tecnicos:{proficiencias:{armas:['todas as armas simples e marciais']}}},
+    result:()=>({abilities:{FOR:{final:13},DES:{final:13},CON:{final:12},INT:{final:13},SAB:{final:10},CAR:{final:12}}}),
+    featSelections:[
+      {id:'foco_em_arma',parameter:'Espada Longa'},
+      {id:'srd35_feat_greater_weapon_focus',parameter:'Espada Longa'},
+      {id:'srd35_feat_weapon_specialization',parameter:'Espada Longa'}
+    ],
+    featCatalog:[
+      {id:'foco_em_arma',nome_pt:'Foco em Arma'},
+      {id:'srd35_feat_greater_weapon_focus',nome_pt:'Foco em Arma Maior'},
+      {id:'srd35_feat_weapon_specialization',nome_pt:'Especialização em Arma'}
+    ],
+    featParameterKey:normalize,
+    featParameterTypeErrors:()=>[],
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
+    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'specialAbilityRequirementLabel')+'\\n'+
+    extractFunction(mageSource,'specialAbilityRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'featEligibility')+
+    '\\nglobalThis.check=featEligibility;',
+    sandbox
+  );
+
+  const greaterSpec={id:'srd35_feat_greater_weapon_specialization',requisitos:{
+    class_key_required:'fighter',class_level_min:12,feat_ids:['foco_em_arma','srd35_feat_greater_weapon_focus','srd35_feat_weapon_specialization'],
+    parameter_type:'weapon',feat_parameter_matches:['foco_em_arma','srd35_feat_greater_weapon_focus','srd35_feat_weapon_specialization'],
+    weapon_proficiency_required:true,repeatable:true,repeatable_mode:'different_parameter'
+  }};
+  const atLevelOne=sandbox.check(greaterSpec,'Espada Longa');
+  assert.equal(atLevelOne.eligible,false);
+  assert.ok(atLevelOne.reasons.includes('Nível de classe 12'));
+  greaterSpec.requisitos.class_level_min=1;
+  assert.equal(sandbox.check(greaterSpec,'Espada Longa').eligible,true);
+  assert.equal(sandbox.check(greaterSpec,'Machado de Batalha').eligible,false);
+  sandbox.klass.dados_tecnicos.proficiencias.armas=[];
+  assert.ok(sandbox.check(greaterSpec,'Espada Longa').reasons.some(reason=>reason.includes('Proficiência com Espada Longa')));
+
+  sandbox.klass={class_key:'fighter',bab_progression:'good'};
+  assert.equal(sandbox.check({id:'srd35_feat_combat_expertise',requisitos:{int_min:13}},'').eligible,true);
+  sandbox.result=()=>({abilities:{FOR:{final:13},DES:{final:12},CON:{final:12},INT:{final:12},SAB:{final:10},CAR:{final:12}}});
+  assert.equal(sandbox.check({id:'srd35_feat_combat_expertise',requisitos:{int_min:13}},'').eligible,false);
+  assert.equal(sandbox.check({id:'esquiva',requisitos:{des_min:13}},'').eligible,false);
+  sandbox.result=()=>({abilities:{FOR:{final:13},DES:{final:13},CON:{final:12},INT:{final:13},SAB:{final:10},CAR:{final:12}}});
+  assert.equal(sandbox.check({id:'esquiva',requisitos:{des_min:13}},'').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_extend_spell',requisitos:{}},'').eligible,true);
+
+  const extraTurning={id:'srd35_feat_extra_turning',requisitos:{special_ability_required:'turn_or_rebuke_creatures',repeatable:true,repeatable_mode:'stacking'}};
+  sandbox.klass={class_key:'cleric',bab_progression:'poor'};
+  assert.equal(sandbox.check(extraTurning,'').eligible,true);
+  sandbox.featSelections.push({id:'srd35_feat_extra_turning'});
+  assert.equal(sandbox.check(extraTurning,'').eligible,true);
+  sandbox.klass={class_key:'wizard',bab_progression:'poor'};
+  assert.equal(sandbox.check(extraTurning,'').eligible,false);
+});
+
+test('notas da ficha explicam Especialização em Arma Maior, Esquiva e Expulsão Adicional', () => {
+  assert.match(fichaSource,/Especialização em Arma Maior: \+2 adicional no dano/);
+  assert.match(fichaSource,/Esquiva: \+1 de bônus de esquiva na CA contra um oponente escolhido/);
+  assert.match(fichaSource,/Expulsão Adicional: cada escolha concede \+4 usos por dia/);
+});
