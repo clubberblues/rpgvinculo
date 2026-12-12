@@ -24,19 +24,21 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **25/110 talentos analisados individualmente** nos três primeiros lotes registrados neste arquivo.
-- Próximo lote, posições 26–30:
-  1. Combater com Duas Armas Maior
-  2. Conjuração em Combate
-  3. Contramágica Aprimorada
-  4. Corrida
-  5. Criar Armas e Armaduras Mágicas
+- **30/110 talentos analisados individualmente** nos quatro primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 26–30 (lote 04), documentado ao fim do arquivo.
+- Próximo lote, posições 31–35:
+  1. Criar Bastão
+  2. Criar Cajado
+  3. Criar Item Maravilhoso
+  4. Criar Poção
+  5. Criar Varinha
+- Estado do catálogo após atualização: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. Esses estados não substituem a análise individual; os cinco talentos deste lote continuam `needs_review` porque seus efeitos são condicionais/permissões e não são executados pelo sistema.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Para o fechamento do lote 03, a suíte registrou **208 testes aprovados e 0 falhas** no commit `84aea92ce65716c5177b34bb22d2ccf278daf0f3`.
-- Build e deploy do código desse commit foram reportados como concluídos com sucesso. O registro de atualização documental posterior indicava o deploy ainda em andamento naquele momento.
-- Antes de afirmar que a publicação atual está sincronizada, conferir o último commit de `main` e o estado mais recente do GitHub Pages/Actions.
+- No lote 04, o workflow **Static validation** concluiu com sucesso no commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`: **210 testes aprovados, 0 falhas**.
+- O workflow **Validate application JavaScript** também concluiu com sucesso nesse commit.
+- No momento deste registro, o smoke test das páginas públicas, a compilação do APK Android e o build/deploy do GitHub Pages ainda estavam em andamento; conferir os resultados antes de afirmar publicação completa.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -50,8 +52,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e reler este checkpoint.
-2. Continuar diretamente pelo lote de talentos 26–30 listado acima, sem reauditar os 25 anteriores.
+1. Conferir o estado atual da branch `main` e o estado dos workflows de publicação/validação do commit mais recente.
+2. Continuar diretamente pelo lote de talentos 31–35 listado acima, sem reauditar os 30 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1119,3 +1121,48 @@ Continuar pelas posições 21–30 da lista alfabética. Não considerar os 110 
 5. Criar Armas e Armaduras Mágicas
 
 Continuar por esses cinco registros, revisar suas regras e pré-requisitos, verificar se cada efeito pode ser aplicado a um campo da ficha e manter manual tudo o que depender de decisão ou execução do jogador/Mestre.
+
+
+## Auditoria de talentos — lote 04 (posições 26–30; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 26 | Combater com Duas Armas Maior | DES 19, Combater com Duas Armas, Combater com Duas Armas Aprimorado e BBA +11. Concede o terceiro ataque com a mão secundária a −10 durante ataque total com duas armas. A exceção do Ranger de 11º nível com estilo de duas armas e armadura leve/nenhuma é uma regra de classe. | Removidos do JSON de requisitos os campos `equipment` e `conditions`: empunhar duas armas é condição de uso, não requisito para adquirir o talento. `mechanics.activation` é condicional a ataque total com duas armas; o efeito de ataque extra permanece descritivo/estruturado, sem executar ataque ou rolagem. |
+| 27 | Conjuração em Combate | Sem pré-requisitos. +4 em testes de Concentração para conjurar magia ou habilidade similar à magia na defensiva, ou enquanto agarrado ou imobilizado. | Classificado como condicional. A ficha esclarece que o +4 não é bônus geral da perícia e não altera o total permanente de Concentração. |
+| 28 | Contramágica Aprimorada | Sem pré-requisitos. Ao realizar contramágica, permite usar magia da mesma escola que seja um ou mais níveis acima da magia-alvo. | Classificado como permissão condicional. A ficha não prepara a ação, não escolhe magia e não executa contramágica. Corrigida a redação da nota da ficha para exigir pelo menos um nível acima; o catálogo já preservava corretamente “um ou mais níveis acima”. |
+| 29 | Corrida | Sem pré-requisitos. Deslocamento ×5 com armadura leve/média e carga até média; ×4 com armadura pesada ou carga pesada. +4 em Saltar após corrida e mantém o bônus de DES na CA durante a corrida. | Efeitos classificados como condicionais a correr e ao tipo de armadura/carga. A ficha explica multiplicadores, bônus de Saltar e retenção de DES na CA; não altera deslocamento, perícia ou CA permanentemente. |
+| 30 | Criar Armas e Armaduras Mágicas | Nível de conjurador 5º. Permite criar/aprimorar arma, armadura ou escudo mágico se cumprir os pré-requisitos específicos. Item-base obra-prima fornecido pelo criador; 1 dia por 1.000 PO em propriedades mágicas; materiais = metade do preço das propriedades; XP = 1/25. Reparar item elegível custa metade de tempo, materiais e XP. | Pré-requisito de nível de conjurador 5 já é interpretado por `featEligibility`; Mago de 1º nível é bloqueado corretamente. Classificado como permissão de criação condicional; não criar catálogo de itens, calcular custos automaticamente nem automatizar escolhas/crafting. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com explicações para os cinco talentos; texto de Combater com Duas Armas Maior especifica terceiro ataque secundário a −10.
+- Atualizado `tests/mage-creation-corrections.test.js` com cobertura dos pré-requisitos do lote 04 e presença das notas condicionais.
+- Atualizados os cinco registros em `public.srd_feats`: `mechanics.activation`, `mechanics.resolution`, `mechanics.review_reason` e `engine_status=needs_review`.
+- Em `srd35_feat_greater_two_weapon_fighting`, removidos `equipment` e `conditions` de `requisitos`; preservados DES 19, BBA +11 e os dois talentos exigidos.
+- Em `srd35_feat_craft_magic_arms_and_armor`, confirmado `caster_level_min=5`.
+- A exceção de estilo de duas armas do Ranger permanece pendente para a auditoria específica do Ranger; não foi aplicada ao Mago.
+- Os cinco talentos continuam `needs_review`: o catálogo e as notas foram classificados/documentados, mas os benefícios condicionais e permissões não são execução automática de jogo.
+
+### Testes e validação
+
+- Novos testes cobrem: bloqueio de Combater com Duas Armas Maior sem BBA +11 e sem os talentos anteriores; elegibilidade sem pré-requisitos para Conjuração em Combate, Contramágica Aprimorada e Corrida; bloqueio de Criar Armas e Armaduras Mágicas para Mago de 1º nível por nível de conjurador 5.
+- Primeira execução detectou duas falhas nas asserções de regressão; as expectativas foram corrigidas e a suíte foi executada novamente.
+- Workflow **Static validation**, commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`: **210 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no mesmo commit.
+- Smoke test das páginas públicas, build Android e GitHub Pages ainda estavam em andamento no instante do checkpoint; não declarar deploy concluído até conferir o resultado final.
+
+### Resultado acumulado
+
+**30 de 110 talentos analisados individualmente.** Neste lote, nenhum dos cinco talentos gera bônus permanente que deva ser somado aos totais da ficha. Dois concedem benefícios numéricos apenas em condições específicas (Conjuração em Combate e Corrida), dois concedem permissões/ações condicionais (Contramágica Aprimorada e criação de itens), e um concede ataque adicional durante uma sequência específica (Combater com Duas Armas Maior). Nenhuma rolagem, ação de combate ou decisão narrativa foi automatizada.
+
+### Próximo lote — posições 31–35
+
+1. Criar Bastão
+2. Criar Cajado
+3. Criar Item Maravilhoso
+4. Criar Poção
+5. Criar Varinha
+
+Continuar pela leitura das fontes SRD e dos cinco registros no banco. Conferir especialmente os níveis de conjurador exigidos e os custos/condições de criação, sem desenvolver fluxo de crafting fora do escopo da ficha.
