@@ -581,3 +581,92 @@ test('a criação do Mago persiste as chaves normalizadas de Ofício e Profissã
     {type:'profissao',key:'srd35_skill_profissao_astronomo',name:'Astrônomo'}
   ]);
 });
+
+test('confirmar talentos avança quando um talento sem pré-requisitos foi selecionado', () => {
+  const feat = {
+    id: 'srd35_feat_acrobatic',
+    nome_pt: 'Acrobático',
+    requisitos: { type: 'General', raw: '' },
+    exige_parametro: false
+  };
+  const sandbox = {
+    featSelections: [{ id: feat.id, parameter: '' }],
+    featCatalog: [feat],
+    klass: { class_key: 'wizard', bab_progression: 'poor' },
+    result: () => ({ abilities: {
+      FOR:{final:10}, DES:{final:10}, CON:{final:10},
+      INT:{final:14}, SAB:{final:10}, CAR:{final:10}
+    }}),
+    automaticClassFeatRecords: () => [],
+    featParameterPrerequisiteErrors: () => [],
+    weaponProficiencyRequirementMissing: () => '',
+    skillRankForRequirement: () => 0,
+    specialAbilityRequirementMissing: () => '',
+    featParameterTypeErrors: () => [],
+    normalizeSkillName: normalize,
+    featSlotCount: () => 1,
+    clearError() {},
+    saveDraft() {},
+    showWizardFeaturesStage() { this.stage = 'wizard'; },
+    showError(message) { this.error = message; }
+  };
+  vm.createContext(sandbox);
+  const code = [
+    extractFunction(mageSource, 'featParameterKey'),
+    extractFunction(mageSource, 'featEligibility'),
+    extractFunction(mageSource, 'selectedFeatEligibilityErrors'),
+    extractFunction(mageSource, 'confirmTalents')
+  ].join('\\n');
+  vm.runInContext(code + '\\nglobalThis.confirm = confirmTalents;', sandbox);
+  sandbox.confirm();
+  assert.equal(sandbox.stage, 'wizard');
+  assert.equal(sandbox.error, undefined);
+});
+
+test('confirmar talentos bloqueia seleção cujo pré-requisito deixou de ser atendido', () => {
+  const feat = {
+    id: 'ataque_poderoso',
+    nome_pt: 'Ataque Poderoso',
+    requisitos: { type: 'General', raw: 'For 13', for_min: 13 },
+    exige_parametro: false
+  };
+  const sandbox = {
+    featSelections: [{ id: feat.id, parameter: '' }],
+    featCatalog: [feat],
+    klass: { class_key: 'wizard', bab_progression: 'poor' },
+    result: () => ({ abilities: {
+      FOR:{final:10}, DES:{final:10}, CON:{final:10},
+      INT:{final:14}, SAB:{final:10}, CAR:{final:10}
+    }}),
+    automaticClassFeatRecords: () => [],
+    featParameterPrerequisiteErrors: () => [],
+    weaponProficiencyRequirementMissing: () => '',
+    skillRankForRequirement: () => 0,
+    specialAbilityRequirementMissing: () => '',
+    featParameterTypeErrors: () => [],
+    normalizeSkillName: normalize,
+    featSlotCount: () => 1,
+    clearError() {},
+    saveDraft() {},
+    showWizardFeaturesStage() { this.stage = 'wizard'; },
+    showError(message) { this.error = message; }
+  };
+  vm.createContext(sandbox);
+  const code = [
+    extractFunction(mageSource, 'featParameterKey'),
+    extractFunction(mageSource, 'featEligibility'),
+    extractFunction(mageSource, 'selectedFeatEligibilityErrors'),
+    extractFunction(mageSource, 'confirmTalents')
+  ].join('\\n');
+  vm.runInContext(code + '\\nglobalThis.confirm = confirmTalents;', sandbox);
+  sandbox.confirm();
+  assert.equal(sandbox.stage, undefined);
+  assert.match(sandbox.error, /Ataque Poderoso: Força 13/);
+});
+
+test('o salvamento final revalida os pré-requisitos de cada talento selecionado', () => {
+  assert.match(
+    mageSource,
+    /const invalidFeats=selectedFeatEligibilityErrors\(\);if\(invalidFeats\.length\)return reject\('Revise os pré-requisitos dos talentos:/
+  );
+});
