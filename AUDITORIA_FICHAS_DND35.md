@@ -1796,13 +1796,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 ### Primeira entrega aplicada em `ficha.html`
 - A ficha calcula a proficiência da proteção equipada a partir da classe, talentos e exceções conhecidas. O formulário manual de proteção passou a registrar a categoria necessária para essa validação: armadura leve/média/pesada ou escudo comum/de corpo, além do material quando relevante.
 - Penalidade normal de armadura/escudo continua sendo aplicada às perícias que têm a marca de penalidade de armadura; Natação recebe o dobro. Quando a proteção equipada não é proficiente, a penalidade correspondente também alcança as demais perícias baseadas em FOR/DES. As penalidades de armadura e escudo não proficientes se acumulam.
-- Ataques: quando a arma é reconhecida e não há proficiência, a ficha mostra –4; armadura e escudo não proficientes acrescentam suas penalidades. Se o bônus-base foi informado, a ficha exibe o bônus ajustado, inclusive em sequências como `+6/+1`. Nenhuma rolagem, ataque, escolha de alvo ou ação de combate foi automatizada.
+- Ataques: quando a arma é reconhecida e não há proficiência, a ficha mostra –4; armadura e escudo não proficientes acrescentam suas penalidades. Se o bônus-base foi informado, a ficha exibe o bônus ajustado, inclusive em sequências como `+6/+1`. Armas digitadas manualmente são classificadas pelos nomes PT-BR conhecidos (incluindo Foice como arma simples); nomes que não permitem identificar a categoria exibem aviso e não recebem penalidade presumida. Nenhuma rolagem, ataque, escolha de alvo ou ação de combate foi automatizada.
 - Mago, Guerreiro e Druida foram incluídos nos testes: Mago sem proficiência em armaduras/escudos; Guerreiro com proficiências automáticas inclusive escudo de corpo; Druida com armadura leve/média não metálica e escudos de madeira, sem extensão automática a armadura metálica ou escudo de corpo.
 - Proteção equipada sem categoria informada gera aviso; o sistema não inventa a categoria nem aplica penalidade de não proficiência sem os dados necessários.
 
 ### Testes
 - `tests/mage-creation-corrections.test.js`: dois testes novos cobrem penalidades empilhadas, Natação em dobro, Cavalgar sob não proficiência, bônus ajustado de ataques, proficiências automáticas do Guerreiro, exceções do Druida e talentos de proficiência.
-- **Static validation: 259 testes aprovados, 0 falhas** no commit `d28ada374ca4fcf97247d47ac466cfb6ccbe12e3`; cobertura de proficiência ampliada para as 11 classes.
+- **Static validation: 259 testes aprovados, 0 falhas** no commit `8ccb3d48fd8c403b329cbf3e2fbf6c8a1923116f`; cobertura de proficiência ampliada para as 11 classes e correção da categoria de Foice (arma simples).
 - **Validate application JavaScript e Public pages smoke test:** sucesso no commit funcional `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`.
 - Deploy GitHub Pages do commit mais recente ainda estava em execução; Build Android do código mais recente ainda não confirmado. Não declarar publicação concluída até os workflows terminarem.
 
