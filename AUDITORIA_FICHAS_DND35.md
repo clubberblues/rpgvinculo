@@ -838,30 +838,34 @@ Consulta direta a `public.srd_feats` confirmou:
 - Depois, testar a ficha ativa com personagens que possuam esses talentos e confirmar os valores após salvar, reabrir e editar.
 
 
-## Validação com ficha Mago real — primeira conferência de regras (2026-12-11)
 
-### Escopo do teste
-Foi examinada a ficha Mago de 1º nível criada no teste recente, raça Anão, comparando os valores persistidos no Supabase com as regras de criação e os cálculos da ficha ativa. Isto valida a criação e alguns resultados concretos; não certifica ainda todas as regras do Mago nem todos os 110 talentos.
+## Validação do fluxo ativo de criação do Mago — checkpoint (2026-12-12)
 
-### Regras confirmadas pelos dados persistidos
-- **Compra de atributos:** distribuição-base custa exatamente 25 pontos. Ajustes raciais aplicados: +2 CON e −2 CAR.
-- **Idade:** divergência encontrada. O registro salvo tem 40 anos, mas a idade mínima inicial de Anão Mago é 47 anos (adulto 40 + resultado mínimo de 7d6). O valor salvo não é válido pela regra de idade inicial.
-- **PV:** 6 PV = d4 máximo (4) + modificador de CON +2.
-- **Perícias:** 12 pontos disponíveis e 12 gastos, como esperado para Mago de 1º nível com INT 13: (2 + 1) × 4. Os três investimentos de 2 graduações fora de classe custaram 12 pontos no total.
-- **Perícias de classe:** o registro atual de srd_classes para Mago inclui Decifrar Escrita; a ficha persistida a marca como perícia de classe. Uma observação histórica anterior que indicava ausência dessa perícia está superada pelos dados atuais.
-- **Familiar:** Morcego concede +3 em Ouvir; Prontidão, com o familiar próximo, acrescenta +2 em Ouvir e Observar. Os totais salvos são compatíveis: Ouvir +6 e Observar +3.
-- **Idiomas:** Comum e Anão automáticos; Goblin como idioma adicional, permitido pelo modificador +1 de INT.
-- **Talentos:** Ataque Poderoso é compatível com FOR 13; Escrever Pergaminho foi concedido automaticamente pela classe.
-- **Grimório inicial:** 19 truques permitidos e 4 magias de 1º círculo. Para INT 13, a regra de 3 + modificador de INT resulta em 4 magias de 1º círculo. Nenhuma magia foi marcada como preparada, mantendo a decisão de preparação manual durante a campanha.
-- **Riqueza inicial:** rolagem registrada como 3d4 × 10 po, resultados 4, 1 e 4, total 90 po.
-- **CD de magia:** a ficha ativa contém o cálculo 10 + círculo + modificador de INT + bônus de talentos aplicáveis. Para os atributos deste teste e sem Foco em Magia, os valores esperados são CD 11 para truques e CD 12 para magias de 1º círculo. A fórmula foi conferida no código; a exibição visual de cada card ainda requer conferência na interface.
+### Rota de criação conferida
+O botão do grimório na mesa direciona a classe Mago para `criacao-mago.html`, que carrega `mage-creation-v2.js`. Esta é a rota usada no teste de criação. Ela é distinta do fluxo genérico de criação embutido em `ficha.html`; a auditoria desta etapa passou a considerar a rota efetivamente aberta pela mesa.
 
-### Pendências e achados
-- **Persistência da identidade física:** no registro salvo, sexo, altura e peso não aparecem em srd_character_sheets.identidade, embora sejam exigidos na etapa de criação, estejam presentes no payload de ficha.html e sejam validados pela função SQL atual antes de criar a ficha. Idade e tendência foram persistidas. A causa da divergência não foi localizada nesta conferência; é necessário reproduzir e rastrear o payload e a versão publicada antes de corrigir.
-- **Validação da idade:** a ficha existente registra 40 anos. O JavaScript atual da criação e a função SQL atual indicam mínimo de 47 anos para Anão Mago. A existência do registro com 40 anos é incompatível com essas validações atuais e sugere que o teste foi concluído por uma versão/rota anterior ou diferente; não foi possível atribuir a causa com as evidências disponíveis. A correção deve ser confirmada no fluxo publicado, não apenas no código-fonte.
-- **Bônus raciais condicionais do Anão:** race-rules.js define os bônus de +2 contra veneno, +2 contra magias/efeitos similares, +1 nos ataques contra orcs e goblinoides, +4 de esquiva na CA contra gigantes e +4 contra encontrão/rasteira quando firmemente no chão. A ficha ativa não chama os resolvedores contextuais conditionalSaveNotes, conditionalCombatNotes ou conditionalTraitNotes; os bônus não devem ser somados permanentemente, mas precisam estar acessíveis/apresentados como condicionais para consulta ou aplicação manual no contexto correto.
-- **Verificação de reabertura:** os dados de grimório, talentos, perícias e identidade precisam ser conferidos novamente depois de fechar e reabrir a ficha. A ausência dos três campos físicos já é um defeito de persistência observável no registro consultado.
-- **Cobertura dos talentos:** este teste valida apenas Ataque Poderoso e o talento de classe Escrever Pergaminho. Não substitui a auditoria individual dos 110 talentos nem confirma efeitos ainda classificados como needs_review.
+### Ficha real examinada
+A ficha Mago de 1º nível, raça Anão, foi comparada aos valores gravados no Supabase:
+- **Atributos:** valores finais FOR 13, DES 13, CON 14, INT 13, SAB 12, CAR 8; ajustes raciais +2 CON e −2 CAR. A distribuição-base corresponde aos 25 pontos de compra.
+- **PV:** 6, correspondentes ao d4 máximo (4) + modificador de CON +2.
+- **Perícias:** 12 pontos disponíveis e 12 gastos, conforme (2 + modificador de INT +1) × 4. A lista persistida contém as graduações e os totais detalhados.
+- **Familiar:** Morcego +3 em Ouvir; a proximidade de 1,5 m ativa Prontidão (+2 em Ouvir e Observar). Os totais salvos são Ouvir +6 e Observar +3.
+- **Idiomas:** Comum e Anão automáticos; Goblin adicional, compatível com o modificador +1 de INT.
+- **Talentos:** Ataque Poderoso foi aceito com FOR 13; Escrever Pergaminho foi adicionado automaticamente como característica de classe.
+- **Grimório:** 19 truques permitidos e 4 magias de 1º círculo, compatíveis com INT 13. A lista de preparadas permanece vazia, como definido para o fluxo durante a campanha.
+- **Riqueza:** 3d4 × 10 po; resultados 4, 1 e 4 = 90 po.
+- **Benefícios raciais condicionais:** o resumo de criação apresenta separadamente as condições do Anão, sem somá-las como bônus permanentes. A ficha de consulta também tem o painel de condições raciais.
 
-### Conclusão deste checkpoint
-A criação do Mago passou por uma primeira conferência de valores nucleares: atributos, PV, perícias, familiar, idiomas, grimório e ouro estão coerentes com os dados analisados. Foram identificadas duas divergências na própria ficha testada: idade inferior ao mínimo racial/classe e ausência de sexo/altura/peso no JSON persistido. **A ficha ainda não está certificada como integralmente correta.** Prioridades seguintes: rastrear a rota/versão que aceitou a idade de 40 anos e perdeu os campos físicos; integrar/apresentar os modificadores raciais condicionais sem transformá-los em bônus permanentes; concluir a reabertura/edição da ficha e continuar a matriz dos talentos.
+### Defeitos encontrados e correções aplicadas
+- **Idade inicial:** a ficha real registra 40 anos, categoria Adulto. O fluxo estava usando apenas o início da faixa etária racial. O D&D 3.5 exige idade mínima de raça + classe: para Anão Mago, 40 + mínimo de 7d6 = 47 anos. Fonte de referência: https://www.d20srd.org/srd/description.htm#age. Corrigido em `mage-creation-v2.js`: a faixa Adulto agora começa no mínimo de idade inicial específico do Mago para cada raça; para Anão, 47 anos. O endereço do script na página de criação foi atualizado para invalidar o cache.
+- **Perícias ao reabrir a ficha:** a criação do Mago grava `pericias` no formato detalhado `{versao, pontos_gastos, pontos_disponiveis, lista[]}`, enquanto a ficha genérica de consulta esperava um mapa simples de ID → graduações. Isso podia fazer a ficha reaberta exibir graduações zeradas mesmo com os dados detalhados salvos. Corrigido em `ficha.html`: o carregamento converte o formato detalhado para o mapa usado pela consulta e restaura especializações de Ofício/Profissão.
+- **Identidade física:** sexo, altura e peso não são solicitados pela rota ativa `criacao-mago.html`; portanto, a ausência desses campos no JSON dessa criação não é uma falha de persistência deste fluxo.
+
+### Testes e publicação
+- Adicionados testes de regressão para recuperar as graduações e especializações do registro detalhado do Mago.
+- Adicionado teste para a idade mínima de início por raça/classe (Anão Mago 47; Humano Mago 17; Elfo Mago 120).
+- A validação de sintaxe JavaScript passou. A suíte estática completa e a publicação final precisam ser confirmadas após o ajuste do teste compartilhado de idade.
+- Ainda é necessário abrir a ficha criada na mesa e verificar visualmente as graduações, os talentos e o grimório já carregados, além de continuar a auditoria individual de todos os 110 talentos.
+
+### Conclusão
+A criação do Mago foi conferida em dados reais e as divergências de idade mínima e formato das perícias foram corrigidas no código. **A validação integral ainda não terminou**: falta confirmar a suíte completa, o deploy mais recente e a consulta real da ficha reaberta. A auditoria dos 110 talentos também permanece em andamento.
