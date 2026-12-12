@@ -6,7 +6,7 @@
 ### Projeto e escopo
 - Repositório: `clubberblues/rpgvinculo`; branch de trabalho/publicação: `main`.
 - Banco Supabase de produção: projeto `grrgwxcagvvafdmzsmro`.
-- Objetivo em andamento: finalizar a auditoria e validação das fichas D&D 3.5, começando pelo Mago, e revisar individualmente os 110 talentos.
+- Objetivo em andamento: concluir a validação transversal das regras das fichas D&D 3.5 e validar manualmente o Mago. A auditoria individual dos 110 talentos já está concluída.
 - Preservar o modelo de ficha e o fluxo já estabelecidos. Não iniciar redesign nem ampliar o escopo do VTT.
 - Ataques, rolagens, reações, escolha de alvos e decisões narrativas continuam sob controle do jogador/Mestre. Aplicar automaticamente apenas efeitos passivos e cálculos objetivos que realmente alterem os valores da ficha.
 
@@ -29,7 +29,7 @@
 - Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado. Lote 18 concluído: Tenacidade, Tiro à Queima-Roupa, Tiro em Movimento, Tiro Longo e Tiro Preciso. Lote 19 concluído: Tiro Preciso Aprimorado, Tiro Rápido, Trespassar, Trespassar Maior e Usar Arma Exótica. Lote 20 concluído: Ágil (revisão retroativa), Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - **Auditoria individual dos 110 talentos concluída.** A conferência cruzada dos registros do Supabase identificou que Ágil havia sido omitido na primeira tabela do lote 01; foi auditado retroativamente no lote 20. Os quatro últimos registros na sequência do catálogo são Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
-- **Proficiências — primeira implementação transversal em andamento:** `ficha.html` agora calcula penalidades de armadura/escudo na ficha salva, aplica a penalidade de –4 por arma não proficiente quando a categoria é conhecida, soma as penalidades de armadura/escudo não proficientes nos ataques e mostra o bônus ajustado sem executar ataques. O registro manual de proteção ganhou classificação (armadura leve/média/pesada ou escudo comum/de corpo) e material para validar as exceções do Druida. Categorias ausentes são sinalizadas, sem adivinhar a regra. Ainda falta ampliar a cobertura de nomes/categorias de armas em ataques digitados manualmente e validar as 11 classes; não declarar esta frente concluída.
+- **Proficiências — primeira implementação transversal concluída e em ampliação:** `ficha.html` calcula penalidades de armadura/escudo na ficha salva, aplica –4 por arma não proficiente quando a categoria é conhecida, acumula penalidades de armadura/escudo não proficientes nos ataques e mostra o bônus ajustado sem executar ataques. O formulário manual de proteção registra categoria e material; categorias ausentes geram aviso. Nomes SRD comuns em português são classificados; armas desconhecidas geram aviso sem penalidade presumida. As 11 classes já têm cobertura automatizada (259 testes aprovados). Permanecem a ampliação das exceções raciais e talentos parametrizados, nomes de armas personalizados e a validação manual do Mago.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
@@ -52,8 +52,9 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Confirmar a conclusão do build Android, smoke test e deploy do GitHub Pages do lote 20. Depois, seguir para a revisão transversal das pendências de proficiência com armaduras/escudos/armas e a validação manual de criação, salvamento e reabertura do Mago.
-3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
+1. Confirmar a conclusão do deploy GitHub Pages do commit mais recente e do Build Android (a validação JS, o smoke test e os 259 testes já passaram).
+2. Ampliar a revisão das exceções raciais de proficiência e dos talentos parametrizados; verificar armas personalizadas fora do catálogo SRD.
+3. Depois do deploy, validar manualmente a criação do Mago, salvamento, retorno à mesa, reabertura e edição da mesma ficha. Registrar resultados neste checkpoint e no histórico.
 
 
 
