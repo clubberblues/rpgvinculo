@@ -2484,8 +2484,13 @@ function dnd35PassiveFeatStatBonus(state,stat){
  return Object.keys(totals).reduce(function(sum,type){return sum+(['untyped','dodge','circumstance'].indexOf(type)>=0?totals[type].sum:totals[type].max);},0);
 }
 function dnd35FeatConditionalCombatNotes(state){
- var ids=dnd35SavedFeatRecords(state).map(function(record){return String(record&&record.id||record||'');}),notes=[];
+ var records=dnd35SavedFeatRecords(state),ids=records.map(function(record){return String(record&&record.id||record||'');}),notes=[];
  function has(id){return ids.indexOf(id)>=0;}
+ records.filter(function(record){return String(record&&record.id||'')==='srd35_feat_spell_mastery';}).forEach(function(record,index){
+  var ids=String(record.parametro||record.parameter||'').split(/[,;\\n]/).map(function(id){return id.trim();}).filter(Boolean);
+  var names=ids.map(function(id){return (state.srdSpells||[]).find(function(spell){return String(spell.id)===id;});}).map(function(spell){return spell?dnd35SpellNamePt(spell):null;}).filter(Boolean);
+  notes.push('Maestria em Magia · escolha '+(index+1)+': pode preparar sem consultar o grimório '+(names.length?names.join(', '):'as magias registradas na seleção')+'.');
+ });
  if(has('srd35_feat_two_weapon_fighting'))notes.push('Combater com Duas Armas: reduz em 2 a penalidade da mão principal e em 6 a da mão secundária quando luta com duas armas corpo a corpo; a penalidade final depende de a arma secundária ser leve.');
  if(has('srd35_feat_improved_two_weapon_fighting'))notes.push('Combater com Duas Armas Aprimorado: permite um ataque adicional com a mão secundária a −5 em um ataque total.');
  if(has('srd35_feat_greater_two_weapon_fighting'))notes.push('Combater com Duas Armas Maior: permite outro ataque adicional com a mão secundária a −10 em um ataque total.');
