@@ -2588,6 +2588,8 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
   assert.equal(sandbox.type({nome:'Besta leve',detalhes:{}},medium),'simple');
   assert.equal(sandbox.type({nome:'Espada longa',detalhes:{}},medium),'martial');
   assert.equal(sandbox.type({nome:'Espada bastarda',detalhes:{}},medium),'exotic');
+  assert.equal(sandbox.type({nome:'Espada bastarda (duas mãos)',detalhes:{}},medium),'martial');
+  assert.equal(sandbox.type({nome:'Machado de guerra anão (duas mãos)',detalhes:{}},medium),'martial');
   assert.equal(sandbox.type({nome:'Foice',detalhes:{}},medium),'simple');
   assert.equal(sandbox.type({nome:'Corrente com cravos',detalhes:{}},medium),'exotic');
   assert.equal(sandbox.type({nome:'Armadura com cravos',detalhes:{}},medium),'martial');
@@ -2598,6 +2600,11 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
   assert.equal(sandbox.status(fighter,'Besta leve'),true);
   assert.equal(sandbox.status(fighter,'Espada longa'),true);
   assert.equal(sandbox.status(fighter,'Espada bastarda'),false);
+  assert.equal(sandbox.status(fighter,'Espada bastarda (duas mãos)'),true);
+  const wizard={raca:{id:'humano'},classe:{class_key:'wizard'},proficiencies:{armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão']}};
+  assert.equal(sandbox.status(wizard,'Espada bastarda (duas mãos)'),false);
+  const bastardFeat={raca:{id:'humano'},classe:{class_key:'wizard'},proficiencies:{armas:['Espada bastarda']}};
+  assert.equal(sandbox.status(bastardFeat,'Espada bastarda (duas mãos)'),true);
 });
 
 test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3.5', () => {
