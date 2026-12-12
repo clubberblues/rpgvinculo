@@ -1896,9 +1896,9 @@ test('Foco em Perícia aumenta de +3 para +6 ao alcançar 10 graduações na fic
   const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\n'+
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   const skill={id:'avaliacao',nome:'Avaliação'};
@@ -1915,9 +1915,9 @@ test('Foco em Perícia aumenta de +3 para +6 ao alcançar 10 graduações na fic
   };
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'skillEffectTargetKey')+'\n'+
     extractFunction(mageSource,'passiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   assert.equal(mageSandbox.bonus(skill),3);
@@ -1942,7 +1942,7 @@ test('Foco em Magia e Foco em Magia Maior somam CD somente na escola selecionada
     window:{DND35RaceRules:{get:()=>null}}
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource,'dnd35SpellDcBonuses')+'\\nglobalThis.bonus=dnd35SpellDcBonuses;',sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35SpellDcBonuses')+'\nglobalThis.bonus=dnd35SpellDcBonuses;',sandbox);
   assert.equal(sandbox.bonus(state,'illusion').total,2);
   assert.equal(sandbox.bonus(state,'conjuration').total,1);
   assert.equal(sandbox.bonus(state,'necromancy').total,0);
@@ -1955,7 +1955,7 @@ test('Fortitude Maior acrescenta +2 somente ao teste de Fortitude', () => {
   const state={sheet:{talentos:[{id:feat.id}]},feats:[feat]};
   const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{}};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource,'dnd35PassiveFeatStatBonus')+'\\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35PassiveFeatStatBonus')+'\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
   assert.equal(sandbox.bonus(state,'fortitude'),2);
   assert.equal(sandbox.bonus(state,'reflex'),0);
 });
@@ -1976,8 +1976,8 @@ test('pré-requisitos dos talentos 61-65 respeitam escola, graduações e nível
   };
   vm.createContext(sandbox);
   vm.runInContext(
-    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
-    extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\n'+
+    extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',
     sandbox
   );
   const greaterFocus={id:'srd35_feat_greater_spell_focus',requisitos:{feat_ids:['srd35_feat_spell_focus'],parameter_type:'spell_school',feat_parameter_matches:['srd35_feat_spell_focus'],repeatable:true,repeatable_mode:'different_parameter'}};
