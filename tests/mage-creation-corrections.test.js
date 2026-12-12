@@ -2652,4 +2652,45 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
   const druid={classe:{class_key:'druid'},proficiencies:classes.druid,feats:[]};
   assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'metal'}),false);
   assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal'}),false);
+});\n
+test('Proficiência: domínio da Guerra concede a arma predileta marcial da divindade ao Clérigo, mas não arma exótica', () => {
+  const norm = value => String(value || '').normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const sandbox = {
+    window: { DND35RaceRules: { weaponProficient: () => false } },
+    dnd35FeatParamNorm: norm,
+    dnd35Norm: norm,
+    dnd35ProficienciesForSheet: state => ({ armas: state.proficiencies.armas || [] }),
+    dnd35FindWeapon: () => null,
+    dnd35WeaponProficiencyType: weapon => ({
+      'Espada longa': 'martial',
+      'Espada bastarda': 'exotic'
+    }[weapon.nome] || ''),
+    dnd35ClassRuleKey: () => 'cleric'
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35WeaponProficiencyStatus') +
+    '\\nglobalThis.status = dnd35WeaponProficiencyStatus;',
+    sandbox
+  );
+  const base = {
+    classe: { class_key: 'cleric' },
+    raca: { id: 'humano' },
+    proficiencies: { armas: ['Armas simples'] },
+    domainChoices: [{ domain_id: 'war' }],
+    identidade: { cleric_deity_id: 'heironeous' },
+    deities: [{ deity_id: 'heironeous', favored_weapon: 'Espada longa' }]
+  };
+  assert.equal(sandbox.status(base, 'Espada longa'), true);
+  assert.equal(sandbox.status({ ...base, domainChoices: [{ domain_id: 'good' }] }, 'Espada longa'), false);
+  assert.equal(sandbox.status({
+    ...base,
+    deities: [{ deity_id: 'heironeous', favored_weapon: 'Espada bastarda' }]
+  }, 'Espada bastarda'), false, 'o domínio não concede proficiência exótica');
+  assert.equal(sandbox.status({
+    ...base,
+    identidade: { cleric_source: 'cause', cleric_deity_id: '' },
+    deities: []
+  }, 'Espada longa'), false, 'sem divindade não se presume arma predileta');
 });
