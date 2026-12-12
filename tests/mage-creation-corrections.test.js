@@ -2441,9 +2441,9 @@ test('Lote 20: Ágil aplica +2 nas duas perícias corretas na ficha salva e na c
   const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\n'+
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   assert.equal(sheetSandbox.bonus(state,{id:'fuga',nome:'Arte da Fuga'}),2);
@@ -2453,9 +2453,9 @@ test('Lote 20: Ágil aplica +2 nas duas perícias corretas na ficha salva e na c
   const mageSandbox={featSelections:[{id:feat.id}],featCatalog:[feat],normalizeSkillName:normalize};
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'skillEffectTargetKey')+'\n'+
     extractFunction(mageSource,'passiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   assert.equal(mageSandbox.bonus({id:'fuga',nome:'Arte da Fuga'}),2);
@@ -2469,7 +2469,7 @@ test('Lote 20: ficha explica proficiências simples, escudos, escudo de corpo e 
   vm.createContext(sandbox);
   vm.runInContext(
     extractFunction(fichaSource,'dnd35FeatConditionalCombatNotes')+
-    '\\nglobalThis.notes=dnd35FeatConditionalCombatNotes({});',
+    '\nglobalThis.notes=dnd35FeatConditionalCombatNotes({});',
     sandbox
   );
   const notes=Array.from(sandbox.notes);
