@@ -59,10 +59,10 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 ## Objetivo e limites
 - Auditar os 11 modelos já construídos, começando pelo **Mago**.
 - Conferir fidelidade às regras D&D 3.5 e se atributos/decisões atualizam os campos derivados.
-- Conferir criação, edição, carregamento e persistência.
-- **Não reconstruir fichas nem ampliar funcionalidades.**
-- **Não alterar código de produção durante a auditoria.** Registrar defeitos comprovados; correções ficam para etapa separada e pontual.
-- Diferenciar regras automatizadas de campos deliberadamente manuais/narrativos.
+- Conferir criação, edição, carregamento, consulta e persistência.
+- Preservar o modelo visual e os fluxos existentes; não reconstruir fichas nem ampliar funcionalidades sem necessidade comprovada.
+- Correções pontuais de defeitos confirmados fazem parte do trabalho quando necessárias para cumprir as regras e os requisitos já definidos; registrar cada alteração, teste e publicação.
+- Diferenciar regras automatizadas de campos deliberadamente manuais/narrativos. O checkpoint do início do arquivo define a prioridade e o modo de trabalho atuais.
 
 ## Como retomar
 1. Ler primeiro a seção **Estado atual para retomada** acima.
@@ -72,12 +72,14 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 5. Depois de cada lote, correção ou validação, atualizar o checkpoint do início e acrescentar evidências ao histórico.
 
 ## Fonte de verdade da auditoria
-- O fluxo D&D 3.5 atual está integrado em **`ficha.html`**, rota `ficha.html?ruleset=dnd35&char=...`. Esse arquivo contém criação e ficha em campanha.
-- `mage-sheet-app.js` e `archive/legacy-pages/ficha-original.html` são código legado/arquivado. Achados anteriores feitos apenas nesses arquivos **não devem ser atribuídos à ficha atual**.
-- `criacao-mago.html` e `mage-creation-v2.js` também representam um fluxo antigo separado; não são a referência principal para a auditoria da rota integrada atual.
-- O modelo ativo consulta e grava dados SRD no Supabase. A auditoria inclui o JavaScript da ficha e as funções SQL chamadas por ele.
+- A fonte ativa deve ser confirmada pela navegação real da mesa para cada classe; não presumir que todas as classes compartilham a mesma rota de criação.
+- Para o Mago, o fluxo de criação aberto pela mesa é `criacao-mago.html` → `mage-creation-v2.js`.
+- Após salvar, a consulta/edição da ficha ocorre em `ficha.html`. Auditar as duas etapas em conjunto, sem confundir criação com consulta.
+- `mage-sheet-app.js` e `archive/legacy-pages/ficha-original.html` são código legado/arquivado; achados feitos somente nesses arquivos não devem ser atribuídos à rota ativa.
+- O modelo ativo consulta e grava dados SRD no Supabase. A auditoria inclui os scripts ativos e as funções SQL efetivamente chamadas por cada rota.
 
-## Arquivos/objetos consultados
+## Arquivos/objetos consultados no início da auditoria (referência histórica)
+> Os SHAs e arquivos listados abaixo são o retrato de uma leitura anterior, não uma garantia de que ainda sejam os mais recentes. Sempre conferir o HEAD de `main` e as rotas ativas antes de trabalhar.
 - `ficha.html` — motor ativo de criação, cálculos, perícias, magias, equipamento e carregamento da ficha. SHA: `2c34ca23133752cdf0dcb61f37c1912617f3951a`.
 - `race-rules.js` — bônus raciais condicionais e de perícia. SHA: `61aa7ba12947126ed7ca14cf9ce14c301162046b`.
 - `character-creation-rules.js` — funções auxiliares compartilhadas e testes. SHA anterior: `04661a8466357fd6c9deb9937d401b40dc9dec76`.
@@ -86,7 +88,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - Banco: projeto Supabase `grrgwxcagvvafdmzsmro`; tabelas `srd_classes`, `srd_class_level_features`, `srd_skills`, `srd_races`, `srd_character_sheets`, `srd_character_equipment`, `srd_equipment`.
 - Funções SQL lidas: `finalizar_criacao_personagem_srd`, `criar_personagem_srd_completo`, `salvar_talentos_bonus_classe_inicial_srd`, `salvar_grimorio_srd`, `salvar_anotacoes_equipamento_srd`, `srd_calcular_ca_personagem_srd`, `srd35_deslocamento_personagem`.
 
-## Mago — estado da auditoria
+## Mago — estado inicial da auditoria (histórico)
+> Esta seção registra os primeiros achados. Alguns itens foram corrigidos ou reavaliados em seções datadas posteriores. Para saber o que permanece pendente, usar o checkpoint do início e os registros mais recentes; não tratar automaticamente todos os status antigos abaixo como atuais.
 
 ### Progressão de nível conferida
 - O avanço do Mago concede o talento geral nos níveis 3, 6, 9, 12, 15 e 18, além dos talentos adicionais de Mago nos níveis 5, 10, 15 e 20. A tela e a função SQL exigem a quantidade correta de escolhas.
