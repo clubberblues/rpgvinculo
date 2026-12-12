@@ -1880,3 +1880,122 @@ test('notas da ficha descrevem Expulsão Aprimorada, Familiar Aprimorado, Fintar
   assert.match(fichaSource,/Foco em Arma: \+1 nas jogadas de ataque com a arma escolhida/);
   assert.match(fichaSource,/Foco em Arma Maior: \+1 adicional nas jogadas de ataque/);
 });
+
+
+test('Foco em Perícia aumenta de +3 para +6 ao alcançar 10 graduações na ficha e na criação', () => {
+  const feat={
+    id:'srd35_feat_skill_focus',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat_template:'skill:{parameter}',parameter_source:'feat_parameter',value:3,bonus_type:'untyped',rank_thresholds:[{minimum_ranks:10,value:6}]}
+    ]}}
+  };
+  const state={
+    sheet:{talentos:[{id:feat.id,parametro:'Avaliação'}],pericias:{avaliacao:9}},
+    identidade:{},feats:[feat]
+  };
+  const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  const skill={id:'avaliacao',nome:'Avaliação'};
+  assert.equal(sheetSandbox.bonus(state,skill),3);
+  state.sheet.pericias.avaliacao=10;
+  assert.equal(sheetSandbox.bonus(state,skill),6);
+
+  let ranks=9;
+  const mageSandbox={
+    featSelections:[{id:feat.id,parameter:'Avaliação'}],
+    featCatalog:[feat],
+    normalizeSkillName:normalize,
+    skillRankForRequirement:()=>ranks
+  };
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'passiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  assert.equal(mageSandbox.bonus(skill),3);
+  ranks=10;
+  assert.equal(mageSandbox.bonus(skill),6);
+});
+
+test('Foco em Magia e Foco em Magia Maior somam CD somente na escola selecionada', () => {
+  const state={
+    sheet:{talentos:[
+      {id:'srd35_feat_spell_focus',parametro:'Ilusão'},
+      {id:'srd35_feat_greater_spell_focus',parametro:'Ilusão'},
+      {id:'srd35_feat_spell_focus',parametro:'Conjuração'},
+      {id:'srd35_feat_greater_spell_focus',parametro:'Necromancia'}
+    ]},
+    featPicks:[],raca:{id:'humano'}
+  };
+  const sandbox={
+    dnd35SavedFeatRecords:value=>value.sheet.talentos,
+    dnd35FeatParamNorm:normalize,
+    dnd35SpellSchoolNamePt:key=>({illusion:'Ilusão',conjuration:'Conjuração',necromancy:'Necromancia'}[key]||key),
+    window:{DND35RaceRules:{get:()=>null}}
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35SpellDcBonuses')+'\\nglobalThis.bonus=dnd35SpellDcBonuses;',sandbox);
+  assert.equal(sandbox.bonus(state,'illusion').total,2);
+  assert.equal(sandbox.bonus(state,'conjuration').total,1);
+  assert.equal(sandbox.bonus(state,'necromancy').total,0);
+});
+
+test('Fortitude Maior acrescenta +2 somente ao teste de Fortitude', () => {
+  const feat={id:'srd35_feat_great_fortitude',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+    {kind:'modifier',stat:'fortitude',value:2,bonus_type:'untyped'}
+  ]}}};
+  const state={sheet:{talentos:[{id:feat.id}]},feats:[feat]};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{}};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35PassiveFeatStatBonus')+'\\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  assert.equal(sandbox.bonus(state,'fortitude'),2);
+  assert.equal(sandbox.bonus(state,'reflex'),0);
+});
+
+test('pré-requisitos dos talentos 61-65 respeitam escola, graduações e nível de conjurador', () => {
+  const sandbox={
+    klass:{class_key:'wizard',bab_progression:'poor'},
+    result:()=>({abilities:{FOR:{final:8},DES:{final:8},CON:{final:8},INT:{final:16},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[{id:'srd35_feat_spell_focus',parameter:'Ilusão'}],
+    featCatalog:[{id:'srd35_feat_spell_focus',nome_pt:'Foco em Magia'}],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:undefined,
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
+    extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',
+    sandbox
+  );
+  const greaterFocus={id:'srd35_feat_greater_spell_focus',requisitos:{feat_ids:['srd35_feat_spell_focus'],parameter_type:'spell_school',feat_parameter_matches:['srd35_feat_spell_focus'],repeatable:true,repeatable_mode:'different_parameter'}};
+  assert.equal(sandbox.check(greaterFocus,'Ilusão').eligible,true);
+  assert.equal(sandbox.check(greaterFocus,'Evocação').eligible,false);
+  assert.equal(sandbox.check({id:'srd35_feat_spell_focus',requisitos:{}},'').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_skill_focus',requisitos:{}},'Avaliação').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_great_fortitude',requisitos:{}},'').eligible,true);
+  const forgeRing={id:'srd35_feat_forge_ring',requisitos:{caster_level_min:12}};
+  const forgeStatus=sandbox.check(forgeRing,'');
+  assert.equal(forgeStatus.eligible,false);
+  assert.ok(forgeStatus.reasons.includes('Nível de conjurador 12'));
+});
+
+test('notas da ficha explicam os cinco talentos 61-65', () => {
+  assert.match(fichaSource,/Foco em Magia: \+1 na CD de resistência/);
+  assert.match(fichaSource,/Foco em Magia Maior: \+1 adicional na CD/);
+  assert.match(fichaSource,/Foco em Perícia: \+3 nos testes da perícia escolhida/);
+  assert.match(fichaSource,/Forjar Anel: permite criar ou reparar anéis mágicos/);
+  assert.match(fichaSource,/Fortitude Maior: \+2 em todos os testes de resistência de Fortitude/);
+});
