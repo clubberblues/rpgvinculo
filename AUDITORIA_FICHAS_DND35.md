@@ -24,24 +24,22 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **50/110 talentos analisados individualmente** nos oito primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 46–50 (lote 08), documentado ao fim do arquivo.
-- Próximo lote, posições 51–55:
-  1. Especialização em Arma Maior
-  2. Especialização em Combate
-  3. Esquiva
-  4. Estender Magia
-  5. Expulsão Adicional
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 08, Enganador e Especialização em Arma permanecem `ready` porque seus bônus passivos já são resolvidos; os outros três são condicionais/metamágicos e permanecem `needs_review`.
+- **55/110 talentos analisados individualmente** nos nove primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 51–55 (lote 09), documentado ao fim do arquivo.
+- Próximo lote, posições 56–60:
+  1. Expulsão Aprimorada
+  2. Familiar Aprimorado
+  3. Fintar Aprimorado
+  4. Foco em Arma
+  5. Foco em Arma Maior
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 09, Especialização em Arma Maior permanece `ready` e soma seu +2 ao de Especialização em Arma; os outros quatro são condicionais/metamágicos e permanecem `needs_review`.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 08: workflow **Static validation** concluído com sucesso no commit `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`: **223 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `fcd5a7c4183eb5b2971a5431dc49201e01d043f1`.
-- **Public pages smoke test**: sucesso no commit `fcd5a7c4183eb5b2971a5431dc49201e01d043f1`.
-- Deploy do GitHub Pages: sucesso no commit `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`.
-- Build Android ainda estava em andamento na última conferência; verificar o resultado antes de afirmar que o APK foi concluído.
-- HEAD de código validado do lote 08: `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`.
+- Lote 09: workflow **Static validation** concluído com sucesso no commit `b4a5e2ef6c29338cca08c9e9e8b11d188350730e`: **226 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `c6f02362e72f52ae4b0bc76878b83b50496f445f`.
+- **Public pages smoke test**, build Android e deploy do GitHub Pages para o HEAD mais recente ainda estavam em andamento na última conferência; verificar antes de afirmar publicação completa.
+- HEAD de código validado do lote 09: `b4a5e2ef6c29338cca08c9e9e8b11d188350730e`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -55,8 +53,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e o resultado final do build Android do lote 08.
-2. Continuar diretamente pelo lote de talentos 51–55 listado acima, sem reauditar os 50 anteriores.
+1. Conferir o estado atual da branch `main` e os resultados finais dos workflows de publicação/validação do lote 09.
+2. Continuar diretamente pelo lote de talentos 56–60 listado acima, sem reauditar os 55 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1352,3 +1350,47 @@ Continuar pela ordem do catálogo, conferir pré-requisitos e regras de metamagi
 5. Expulsão Adicional
 
 Continuar pela ordem do catálogo, conferir pré-requisitos e efeitos de arma/defesa/metamagia/expulsão, testar efeitos passivos e manter ações e decisões narrativas manuais.
+
+
+## Auditoria de talentos — lote 09 (posições 51–55; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 51 | Especialização em Arma Maior | Proficiência com a arma escolhida, Foco em Arma Maior com a mesma arma, Foco em Arma com a mesma arma, Especialização em Arma com a mesma arma e guerreiro de 12º nível. +2 em todas as jogadas de dano com a arma escolhida; acumula com Especialização em Arma. Pode ser escolhido várias vezes para armas diferentes; não acumula consigo mesmo na mesma arma. | Bônus passivo de +2 já lido pelo resolvedor da ficha e somado ao de Especialização em Arma. Corrigido requisito ausente `weapon_proficiency_required=true`; testes confirmaram +4 total na arma que tem ambos os talentos, sem bônus em outras armas. Mantido `engine_status=ready`. |
+| 52 | Especialização em Combate | INT 13. Ao usar ação de ataque ou ataque total corpo a corpo, pode escolher penalidade de até –5 nos ataques e receber bônus de esquiva igual na CA; a penalidade não pode exceder o BBA. Os efeitos duram até a próxima ação. Guerreiro pode escolhê-lo como talento adicional. | Escolha condicional do jogador; ficha descreve o efeito, mas não altera ataque/CA automaticamente nem mantém a escolha como modificador permanente. |
+| 53 | Esquiva | DES 13. Durante uma ação, escolhe um oponente e recebe +1 de bônus de esquiva na CA contra ataques desse oponente. Pode escolher novo oponente em outra ação. Perde bônus de esquiva quando perde o bônus de DES na CA; bônus de esquiva acumulam. Guerreiro pode escolhê-lo como talento adicional. | Bônus de CA condicionado ao oponente escolhido; não é somado à CA base nem aplicado contra todos. Escolha permanece manual. |
+| 54 | Estender Magia | Sem pré-requisitos. Dobra a duração da magia, exceto duração de concentração, instantânea ou permanente. Ocupa espaço de magia um nível acima do nível real. | Metamagia; jogador escolhe quais magias preparar/conjurar com o talento. Não alterar duração nem espaço de magia automaticamente. |
+| 55 | Expulsão Adicional | Capacidade de expulsar ou repreender criaturas. Cada escolha concede +4 usos por dia a cada habilidade de expulsar/repreender que o personagem possua. Pode ser escolhido várias vezes e os efeitos se acumulam. | Corrigido o texto PT-BR que dizia incorretamente “fascinar” em vez de “repreender”. Requisito especial usa `turn_or_rebuke_creatures`; a ficha verifica Clérigo e Paladino (Paladino a partir do 4º nível). Como não há contador dedicado de usos de expulsão na ficha, o bônus fica documentado e manual, sem inventar contador ou consumir usos. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html`: notas de Especialização em Arma Maior, Especialização em Combate, Esquiva e Expulsão Adicional; nota de Estender Magia já existia e foi conferida.
+- Atualizado `tests/mage-creation-corrections.test.js`: soma de Especialização em Arma + Especialização em Arma Maior; pré-requisitos de arma/proficiência/Foco em Arma/Foco em Arma Maior/nível de guerreiro; INT 13 para Especialização em Combate; DES 13 para Esquiva; ausência de pré-requisito para Estender Magia; habilidade especial e repetibilidade acumulativa de Expulsão Adicional.
+- Especialização em Arma Maior: adicionada a exigência `weapon_proficiency_required=true`; preservados parâmetros de arma e correspondência da mesma opção em Foco em Arma, Foco em Arma Maior e Especialização em Arma. A ficha soma os bônus não tipados +2 e +2, exibindo +4 na linha de ataque correspondente.
+- Especialização em Combate: estruturada como escolha condicional que troca penalidade em ataque corpo a corpo por bônus de esquiva igual na CA, limitado por 5 e pelo BBA. Sem execução automática.
+- Esquiva: descrição PT-BR normalizada para quebras de linha reais; efeito condicional estruturado com alvo escolhido e regras de perda/acúmulo do bônus de esquiva.
+- Estender Magia: estruturada como metamagia com duração ×2, exceções e espaço de magia +1; sem automatizar preparação.
+- Expulsão Adicional: requisito textual corrigido para “capacidade de expulsar ou repreender criaturas”; descrição revisada para usar “repreender” corretamente. Estruturado +4 usos/dia por habilidade, cumulativo; permanece `needs_review` porque a ficha não possui contador de usos de expulsão.
+- Nenhum ataque, defesa, duração de magia ou uso de expulsão foi aplicado automaticamente.
+
+### Testes e validação
+
+- **Static validation:** 226 aprovados, 0 falhas, no commit `b4a5e2ef6c29338cca08c9e9e8b11d188350730e`.
+- **Validate application JavaScript:** sucesso no commit `c6f02362e72f52ae4b0bc76878b83b50496f445f`.
+- Public pages smoke test, build Android e GitHub Pages do HEAD mais recente ainda estavam em andamento na última conferência; atualizar quando concluírem.
+
+### Resultado acumulado
+
+**55 de 110 talentos analisados individualmente.** Neste lote, Especialização em Arma Maior é um bônus passivo já aplicado pelo resolvedor de dano. Especialização em Combate e Esquiva exigem escolha de combate; Estender Magia exige decisão de metamagia; Expulsão Adicional aumenta usos de habilidade, mas não há contador na ficha e o controle permanece manual.
+
+### Próximo lote — posições 56–60
+
+1. Expulsão Aprimorada
+2. Familiar Aprimorado
+3. Fintar Aprimorado
+4. Foco em Arma
+5. Foco em Arma Maior
+
+Continuar pela ordem do catálogo, verificar capacidade especial, familiares permitidos, manobra de fintar e bônus de ataque por arma; testar efeitos passivos e preservar as escolhas/ações manuais.
