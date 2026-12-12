@@ -864,7 +864,9 @@ A ficha Mago de 1º nível, raça Anão, foi comparada aos valores gravados no S
 ### Testes e publicação
 - Adicionados testes de regressão para recuperar as graduações e especializações do registro detalhado do Mago.
 - Adicionado teste para a idade mínima de início por raça/classe (Anão Mago 47; Humano Mago 17; Elfo Mago 120).
-- A validação de sintaxe JavaScript passou. A suíte estática completa e a publicação final precisam ser confirmadas após o ajuste do teste compartilhado de idade.
+- **Suíte estática: 171 testes aprovados, 0 falhas.**
+- Verificação de sintaxe JavaScript: aprovada.
+- Build do GitHub Pages: aprovado. O job de deploy da versão mais recente ainda estava em execução no momento deste checkpoint.
 - Ainda é necessário abrir a ficha criada na mesa e verificar visualmente as graduações, os talentos e o grimório já carregados, além de continuar a auditoria individual de todos os 110 talentos.
 
 ### Conclusão
