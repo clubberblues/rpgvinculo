@@ -2730,6 +2730,23 @@ test('Talentos de sobrevivência, metamagia, manobra e criação exibem condiç�
   }
 });
 
+test('Talentos de esquiva, metamagia e expulsão exibem bônus condicionais sem contadores automáticos', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['esquiva', /\+1 de bônus de esquiva na CA/, /Bônus de esquiva acumulam/],
+    ['srd35_feat_extend_spell', /dobra a duração/, /ocupa espaço um círculo acima/],
+    ['srd35_feat_extra_turning', /\+4 usos por dia/, /não mantém um contador de usos/],
+    ['srd35_feat_improved_turning', /\+1 nível na classe/, /Não aumenta os usos por dia/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
