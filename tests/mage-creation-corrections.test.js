@@ -1818,7 +1818,7 @@ test('pré-requisitos dos talentos 56-60 verificam habilidade especial, classe, 
   const sandbox={
     klass:{class_key:'fighter',bab_progression:'good',dados_tecnicos:{proficiencias:{armas:['todas as armas simples e marciais']}}},
     result:()=>({abilities:{FOR:{final:10},DES:{final:14},CON:{final:12},INT:{final:13},SAB:{final:10},CAR:{final:10}}}),
-    featSelections:[{id:'foco_em_arma',parameter:'Espada Longa'}],
+    featSelections:[],
     featCatalog:[{id:'foco_em_arma',nome_pt:'Foco em Arma'}],
     featParameterKey:normalize,
     featParameterTypeErrors:()=>[],
@@ -1838,7 +1838,11 @@ test('pré-requisitos dos talentos 56-60 verificam habilidade especial, classe, 
   const weaponFocus={id:'foco_em_arma',requisitos:{bab_min:1,parameter_type:'weapon',weapon_proficiency_required:true,repeatable:true,repeatable_mode:'different_parameter'}};
   assert.equal(sandbox.check(weaponFocus,'Espada Longa').eligible,true);
   assert.equal(sandbox.check(weaponFocus,'Machado de Batalha').eligible,true);
+  assert.notEqual(sandbox.weaponProficiencyRequirementMissing('Raio'),'');
+  sandbox.klass={class_key:'wizard',bab_progression:'poor'};
   assert.equal(sandbox.weaponProficiencyRequirementMissing('Raio'),'');
+  sandbox.klass={class_key:'fighter',bab_progression:'good',dados_tecnicos:{proficiencias:{armas:['todas as armas simples e marciais']}}};
+  sandbox.featSelections.push({id:'foco_em_arma',parameter:'Espada Longa'});
 
   const greaterFocus={id:'srd35_feat_greater_weapon_focus',requisitos:{
     class_key_required:'fighter',class_level_min:8,feat_ids:['foco_em_arma'],parameter_type:'weapon',
