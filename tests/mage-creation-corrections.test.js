@@ -2618,6 +2618,24 @@ test('Ataque Poderoso e Ataque Desarmado Aprimorado exibem condições sem autom
   assert.equal(sandbox.dnd35WeaponFeatBonuses(wizard, 'Golpe desarmado').notes.length, 0);
 });
 
+test('Bater com Escudo Aprimorado preserva o bônus de CA sem conceder CA extra', () => {
+  const sandbox = {
+    dnd35SavedFeatRecords: state => state.selectedFeats || [],
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {},
+    dnd35SkillEffectTargetKey: normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35WeaponFeatBonuses'), sandbox);
+  const state = {
+    selectedFeats: [{ id: 'srd35_feat_improved_shield_bash' }],
+    feats: []
+  };
+  const shieldNote = sandbox.dnd35WeaponFeatBonuses(state, 'Escudo leve com cravos').notes.join(' ');
+  assert.match(shieldNote, /mantém o bônus de escudo na CA/);
+  assert.match(shieldNote, /não concede CA adicional/);
+  assert.equal(sandbox.dnd35WeaponFeatBonuses(state, 'Espada longa').notes.length, 0);
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
