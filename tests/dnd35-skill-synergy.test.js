@@ -247,7 +247,7 @@ test('Afinidade com Animais e Aptidão Mágica aplicam seus bônus nas perícias
   const sandbox = {
     dnd35SavedFeatRecords: value => value.sheet.talentos,
     dnd35Objeto: value => value || {},
-    dnd35Norm: normalize
+    dnd35Norm: value => String(value || '').toLowerCase()
   };
   vm.createContext(sandbox);
   vm.runInContext([
