@@ -37,7 +37,7 @@
 - Lote 18: **252 testes aprovados, 0 falhas** no commit `a45c2f2ccb8e263c237e92167adbeb983d655a95`; Validate application JavaScript concluído com sucesso no commit `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`.
 - Lote 19: **253 testes aprovados, 0 falhas** no commit `794272d0231e422f45130ce0b0b48bb16b2293dd`; Validate application JavaScript e Public pages smoke test concluídos com sucesso no commit `cb9dd615be0dccfe9b347b50b95c530045b124a7`.
 - Lote 20: **255 testes aprovados, 0 falhas** no commit `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`; Validate application JavaScript concluído com sucesso no commit funcional `78c83572708a0a4d3e5991d6fd4a5b3153119597`.
-- **Validação transversal de proficiências:** 257 testes aprovados, 0 falhas; Validate application JavaScript, Public pages smoke test e deploy GitHub Pages concluídos com sucesso no commit `a74e9c43e10e2e88d01a4019da43d954344eb2f5`. **Build Android APK:** ainda em execução na última conferência para esse commit.
+- **Validação transversal de proficiências:** 258 testes aprovados, 0 falhas no commit de testes `907442513ebded5f130edbdbea6f14fdcec0509a`; Validate application JavaScript concluído com sucesso no commit funcional `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`. Public pages smoke test, deploy GitHub Pages e Build Android do último código estavam em execução na última conferência; confirmar antes de declarar publicação final.
 - Commits do lote 19: ficha `cb9dd615be0dccfe9b347b50b95c530045b124a7`; testes `794272d0231e422f45130ce0b0b48bb16b2293dd`. Commits do lote 20: ficha `78c83572708a0a4d3e5991d6fd4a5b3153119597`; testes `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
@@ -1802,9 +1802,9 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 ### Testes
 - `tests/mage-creation-corrections.test.js`: dois testes novos cobrem penalidades empilhadas, Natação em dobro, Cavalgar sob não proficiência, bônus ajustado de ataques, proficiências automáticas do Guerreiro, exceções do Druida e talentos de proficiência.
-- **Static validation: 257 testes aprovados, 0 falhas** no commit `a74e9c43e10e2e88d01a4019da43d954344eb2f5`.
-- **Validate application JavaScript:** sucesso no mesmo commit.
-- Na última consulta, Public pages smoke test, Build Android APK e deploy GitHub Pages ainda estavam em execução. Não declarar publicação concluída até os workflows terminarem.
+- **Static validation: 258 testes aprovados, 0 falhas** no commit `907442513ebded5f130edbdbea6f14fdcec0509a`.
+- **Validate application JavaScript:** sucesso no commit funcional `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`.
+- Na última consulta, Public pages smoke test, Build Android APK e deploy GitHub Pages do código mais recente ainda estavam em execução. Não declarar publicação concluída até os workflows terminarem.
 
 ### Pendências que permanecem abertas
 1. Completar a identificação de categoria para armas digitadas manualmente em todas as classes. A classificação já reconhece proficiências nominais e categorias disponíveis no registro de arma; se o texto não permite determinar a categoria com segurança, a penalidade de –4 ainda não deve ser presumida.
@@ -1812,5 +1812,5 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 3. Após o deploy confirmado, validar manualmente no site a criação do Mago, salvamento, retorno à mesa, reabertura e edição da mesma ficha. A validação automatizada não substitui esse teste no navegador.
 
 ### Commits
-- `ficha.html`: `a74e9c43e10e2e88d01a4019da43d954344eb2f5`.
-- `tests/mage-creation-corrections.test.js`: `c1cb38a4def1eeafeceab9c8810a1913a22550de`.
+- `ficha.html`: `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`.
+- `tests/mage-creation-corrections.test.js`: `907442513ebded5f130edbdbea6f14fdcec0509a`.
