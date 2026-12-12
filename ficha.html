@@ -2426,6 +2426,11 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -18%,#1a1e
     return '';
   }
   function dnd35FeatIsWeaponFocus(feat) { return /weapon focus|foco em arma/.test(dnd35Norm(feat && feat.nome)); }
+  function dnd35InitialFeatAllowed(feat,classKey){
+    var id=String(feat&&feat.id||'');
+    return !(classKey==='monk'&&id==='srd35_feat_improved_unarmed_strike')
+      && !(classKey==='wizard'&&id==='srd35_feat_scribe_scroll');
+  }
   function dnd35ReqNumber(value) { if (value == null || value === '') return null; var n = Number(value); return Number.isFinite(n) ? n : null; }
   function dnd35FeatParameterType(feat) { return String(dnd35Objeto(feat&&feat.requisitos).parameter_type||(String(feat&&feat.id)==='srd35_feat_spell_mastery'?'spell_list':'')); }
   function dnd35FeatParameterLabel(feat) { var type=dnd35FeatParameterType(feat);return ({weapon:'Arma escolhida',weapon_exotic:'Arma exótica escolhida',weapon_martial:'Arma marcial escolhida',crossbow:'Tipo de besta',spell_school:'Escola de magia',skill:'Perícia escolhida',spell_list:'Magias de Maestria',improved_familiar:'Familiar melhorado escolhido'}[type]||(dnd35FeatIsWeaponFocus(feat)?'Arma escolhida':'Parâmetro')); }
@@ -2864,7 +2869,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
  var count=dnd35IsHuman(state.raca)?2:1,picks=state.featPicks||[],html='';
  if(!creating){var list=dnd35SavedFeatRecords(state).filter(function(x){return !(x&&(['class_feature','recebido_automaticamente'].indexOf(String(x.origem||''))>=0));});if(!list.length)return '<p class="dnd35-readonly">Nenhum talento escolhido.</p>';return '<div class="dnd35-feat-collection">'+list.map(function(p){var f=state.feats.find(function(x){return String(x.id)===String(p&&p.id||p);}),parameter=String(p&&(p.parametro||p.parameter)||'').trim();return '<article class="dnd35-feat-owned"><strong>'+esc(f?dnd35FeatNamePt(f):'Talento')+'</strong>'+(parameter?'<small>Escolha: '+esc(parameter)+'</small>':'')+'<p>'+esc(f?dnd35FeatDescriptionPt(f):'Descrição não cadastrada.')+'</p></article>';}).join('')+'</div>';}
  var active=Math.max(0,Math.min(count-1,Number(state.activeFeatSlot)||0));state.activeFeatSlot=active;var current=picks[active]||{id:'',parametro:''},classKey=dnd35ClassRuleKey(state.classe&&(state.classe.class_key||state.classe.nome||state.classe.id));
- var options=state.feats.filter(function(f){var c=String(dnd35Objeto(f.requisitos).type||'General');return c==='General'&&!(classKey==='monk'&&String(f.id)==='srd35_feat_improved_unarmed_strike')&&!(classKey==='wizard'&&String(f.id)==='srd35_feat_scribe_scroll');}).sort(function(x,y){return dnd35FeatNamePt(x).localeCompare(dnd35FeatNamePt(y),'pt-BR');});
+ var options=state.feats.filter(function(f){return dnd35InitialFeatAllowed(f,classKey);}).sort(function(x,y){return dnd35FeatNamePt(x).localeCompare(dnd35FeatNamePt(y),'pt-BR');});
  html+='<div class="dnd35-feat-picker"><div class="dnd35-feat-slotbar"><span>Escolhendo:</span>'+Array.from({length:count},function(_,i){var f=state.feats.find(function(x){return picks[i]&&String(x.id)===String(picks[i].id);});return '<button type="button" data-feat-slot="'+i+'" class="'+(active===i?'active':'')+'">'+(i?'Talento adicional humano':'Talento principal')+(f?' · '+esc(dnd35FeatNamePt(f)):'')+'</button>';}).join('')+'</div><div class="dnd35-feat-grid">';
  options.forEach(function(f){var id=String(f.id),sel=String(current.id)===id,req=dnd35Objeto(f.requisitos),desc=dnd35FeatDescriptionPt(f)||'Descrição ainda não cadastrada em português.',pt=dnd35FeatParameterType(f),needs=!!(f.exige_parametro||pt||dnd35FeatIsWeaponFocus(f)),param=sel&&needs?'<div class="dnd35-feat-control"><label>'+esc(dnd35FeatParameterLabel(f))+'</label><input data-feat-param="'+active+'" value="'+esc(current.parametro||'')+'" maxlength="240"><small>'+esc(dnd35FeatParameterHint(f,attrs))+'</small></div>':'';var warnings=sel?dnd35FeatWarnings(f,attrs,state,active,current.parametro):[];html+='<article class="dnd35-feat-card dnd35-feat-flip '+(sel?'is-selected':'')+'"><div class="dnd35-feat-inner"><div class="dnd35-feat-face dnd35-feat-front"><header><h3>'+esc(dnd35FeatNamePt(f))+'</h3>'+(sel?'<span>Selecionado</span>':'')+'</header><div class="dnd35-feat-requirements"><b>Pré-requisitos:</b> '+esc((typeof req==='string'?req:req.raw)||'Nenhum')+'</div><button type="button" class="dnd35-feat-flip-action" data-feat-flip>Ver descrição ↻</button></div><div class="dnd35-feat-face dnd35-feat-back"><h3>'+esc(dnd35FeatNamePt(f))+'</h3><p>'+esc(desc)+'</p>'+param+(warnings.length?'<div class="dnd35-warning">'+warnings.map(esc).join(' ')+'</div>':'')+'<button type="button" data-feat-card-pick="'+esc(id)+'">'+(sel?'Talento escolhido':'Escolher talento')+'</button><button type="button" class="dnd35-feat-flip-action" data-feat-flip>Voltar ↻</button></div></div></article>';});
  return html+'</div></div>';
@@ -2944,7 +2949,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
   }
   function dnd35LevelupFeatAllowed(feat,type,nextLevel){
     var id=String(feat&&feat.id||''),req=dnd35Objeto(feat&&feat.requisitos),category=String(req.type||'General');
-    if(type==='general')return category==='General';
+    if(type==='general')return true;
     if(type==='wizard')return true;
     if(type==='monk')return nextLevel===1?['srd35_feat_improved_grapple','srd35_feat_stunning_fist'].indexOf(id)>=0:nextLevel===2?['reflexos_de_combate','srd35_feat_deflect_arrows'].indexOf(id)>=0:['srd35_feat_improved_disarm','srd35_feat_improved_trip'].indexOf(id)>=0;
     if(type==='fighter')return [
