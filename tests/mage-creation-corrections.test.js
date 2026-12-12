@@ -1188,3 +1188,53 @@ test('pré-requisitos dos talentos do lote 3 distinguem aquisição de condiçã
   assert.equal(blocked.eligible,false);
   assert.ok(blocked.reasons.includes('Bônus Base de Ataque +6'));
 });
+
+
+test('pré-requisitos dos talentos do lote 3 distinguem aquisição de condição de uso', () => {
+  const skillRanks={};
+  const sandbox={
+    klass:{bab_progression:'poor',class_key:'wizard'},
+    result:()=>({abilities:{FOR:{final:13},DES:{final:14},CON:{final:12},INT:{final:13},SAB:{final:12},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[
+      {id:'srd35_feat_shield_proficiency',nome_pt:'Usar Escudos'},
+      {id:'srd35_feat_two_weapon_fighting',nome_pt:'Combater com Duas Armas'}
+    ],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:key=>Number(skillRanks[key]||0)
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+
+  const shieldBash={id:'srd35_feat_improved_shield_bash',requisitos:{feat_ids:['srd35_feat_shield_proficiency']}};
+  assert.equal(sandbox.check(shieldBash,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_shield_proficiency'});
+  assert.equal(sandbox.check(shieldBash,'').eligible,true);
+
+  const mounted={id:'srd35_feat_mounted_combat',requisitos:{skill_ranks:{cavalgar:1}}};
+  assert.equal(sandbox.check(mounted,'').eligible,false);
+  skillRanks.cavalgar=1;
+  assert.equal(sandbox.check(mounted,'').eligible,true);
+
+  const blindFight={id:'srd35_feat_blind_fight',requisitos:{}};
+  assert.equal(sandbox.check(blindFight,'').eligible,true);
+
+  const twoWeapons={id:'srd35_feat_two_weapon_fighting',requisitos:{des_min:15}};
+  assert.equal(sandbox.check(twoWeapons,'').eligible,false);
+  sandbox.result=()=>({abilities:{FOR:{final:13},DES:{final:15},CON:{final:12},INT:{final:13},SAB:{final:12},CAR:{final:10}}});
+  assert.equal(sandbox.check(twoWeapons,'').eligible,true);
+  assert.equal(Object.hasOwn(twoWeapons.requisitos,'equipment'),false);
+  assert.equal(Object.hasOwn(twoWeapons.requisitos,'conditions'),false);
+
+  const improvedTwoWeapons={id:'srd35_feat_improved_two_weapon_fighting',requisitos:{des_min:17,bab_min:6,feat_ids:['srd35_feat_two_weapon_fighting']}};
+  sandbox.featSelections.push({id:'srd35_feat_two_weapon_fighting'});
+  sandbox.result=()=>({abilities:{FOR:{final:13},DES:{final:17},CON:{final:12},INT:{final:13},SAB:{final:12},CAR:{final:10}}});
+  const blocked=sandbox.check(improvedTwoWeapons,'');
+  assert.equal(blocked.eligible,false);
+  assert.ok(blocked.reasons.includes('Bônus Base de Ataque +6'));
+});
