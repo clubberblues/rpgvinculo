@@ -38,7 +38,7 @@
 ### Última validação automatizada registrada
 - No lote 04, o workflow **Static validation** concluiu com sucesso no commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`: **210 testes aprovados, 0 falhas**.
 - O workflow **Validate application JavaScript** também concluiu com sucesso nesse commit.
-- No momento deste registro, o smoke test das páginas públicas, a compilação do APK Android e o build/deploy do GitHub Pages ainda estavam em andamento; conferir os resultados antes de afirmar publicação completa.
+- Smoke test das páginas públicas: concluído com sucesso no commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`. Compilação do APK Android e build/deploy do GitHub Pages: ainda em andamento na última conferência; conferir o resultado final antes de afirmar publicação completa.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -1151,7 +1151,7 @@ Continuar por esses cinco registros, revisar suas regras e pré-requisitos, veri
 - Primeira execução detectou duas falhas nas asserções de regressão; as expectativas foram corrigidas e a suíte foi executada novamente.
 - Workflow **Static validation**, commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`: **210 testes aprovados, 0 falhas**.
 - Workflow **Validate application JavaScript**: sucesso no mesmo commit.
-- Smoke test das páginas públicas, build Android e GitHub Pages ainda estavam em andamento no instante do checkpoint; não declarar deploy concluído até conferir o resultado final.
+- Smoke test das páginas públicas: sucesso. Build Android e GitHub Pages ainda em andamento no instante do checkpoint; não declarar deploy concluído até conferir o resultado final.
 
 ### Resultado acumulado
 
