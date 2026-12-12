@@ -1314,7 +1314,7 @@ test('pré-requisitos dos cinco talentos de criação de itens são níveis de c
     skillRankForRequirement: () => 0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource, 'featEligibility') + '\\nglobalThis.check=featEligibility;', sandbox);
+  vm.runInContext(extractFunction(mageSource, 'featEligibility') + '\nglobalThis.check=featEligibility;', sandbox);
 
   const craftingFeats = [
     {id:'srd35_feat_craft_rod', nome:'Criar Bastão', casterLevel:9},
