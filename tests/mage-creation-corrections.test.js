@@ -1297,3 +1297,45 @@ test('notas da ficha explicam os cinco talentos do lote 4 sem automatizar açõe
   assert.match(fichaSource, /Saltar após corrida recebe \+4/);
   assert.match(fichaSource, /Criar Armas e Armaduras Mágicas: permite criar ou aprimorar/);
 });
+
+
+test('pré-requisitos dos cinco talentos de criação de itens são níveis de conjurador', () => {
+  const sandbox = {
+    klass: { bab_progression: 'poor', class_key: 'wizard' },
+    result: () => ({ abilities: { FOR:{final:10}, DES:{final:14}, CON:{final:12}, INT:{final:16}, SAB:{final:12}, CAR:{final:10} } }),
+    featSelections: [],
+    featCatalog: [],
+    automaticClassFeatRecords: () => [],
+    featParameterKey: normalize,
+    featParameterPrerequisiteErrors: () => [],
+    featParameterTypeErrors: () => [],
+    weaponProficiencyRequirementMissing: () => '',
+    specialAbilityRequirementMissing: () => '',
+    skillRankForRequirement: () => 0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource, 'featEligibility') + '\\nglobalThis.check=featEligibility;', sandbox);
+
+  const craftingFeats = [
+    {id:'srd35_feat_craft_rod', nome:'Criar Bastão', casterLevel:9},
+    {id:'srd35_feat_craft_staff', nome:'Criar Cajado', casterLevel:12},
+    {id:'srd35_feat_craft_wondrous_item', nome:'Criar Item Maravilhoso', casterLevel:3},
+    {id:'srd35_feat_brew_potion', nome:'Criar Poção', casterLevel:3},
+    {id:'srd35_feat_craft_wand', nome:'Criar Varinha', casterLevel:5}
+  ];
+
+  for (const feat of craftingFeats) {
+    const status = sandbox.check({id:feat.id, requisitos:{caster_level_min:feat.casterLevel}}, '');
+    assert.equal(status.eligible, false, feat.nome + ' não deve ser elegível para Mago de 1º nível');
+    assert.ok(status.reasons.includes('Nível de conjurador ' + feat.casterLevel), feat.nome + ' deve informar o nível de conjurador exigido');
+  }
+});
+
+test('ficha descreve os cinco talentos de criação sem automatizar fabricação ou cargas', () => {
+  assert.match(fichaSource, /Criar Bastão: permite criar bastões/);
+  assert.match(fichaSource, /Criar Cajado: permite criar cajados/);
+  assert.match(fichaSource, /Criar Item Maravilhoso: permite criar itens maravilhosos/);
+  assert.match(fichaSource, /Criar Poção: permite preparar, em 1 dia/);
+  assert.match(fichaSource, /Criar Varinha: permite criar varinhas/);
+  assert.match(fichaSource, /A ficha não fabrica varinhas nem controla cargas/);
+});
