@@ -2717,7 +2717,7 @@ test('Talentos de sobrevivência, metamagia, manobra e criação exibem condiç�
   vm.createContext(sandbox);
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
-    ['srd35_feat_diehard', /entre −1 e −9 PV/, /não toma essa decisão por você/],
+    ['srd35_feat_diehard', /entre −1 e −9 PV/, /nem toma essa decisão por você/],
     ['srd35_feat_heighten_spell', /Elevar Magia/, /CD e os efeitos que dependem do círculo usam o nível elevado/],
     ['srd35_feat_improved_bull_rush', /Encontrão Aprimorado/, /\+4 no teste resistido de FOR/],
     ['srd35_feat_scribe_scroll', /Escrever Pergaminho/, /Mago recebe este talento automaticamente no 1º nível/],
