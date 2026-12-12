@@ -2535,6 +2535,19 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('srd35_feat_improved_feint'))notes.push('Fintar Aprimorado: permite fintar em combate como ação de movimento, em vez de ação padrão.');
  if(has('srd35_feat_improved_counterspell'))notes.push('Contramágica Aprimorada: permite usar uma magia da mesma escola e de círculo pelo menos um nível superior ao da magia-alvo para realizar contramágica, sem exigir a magia exata.');
  if(has('srd35_feat_track'))notes.push('Rastrear: permite localizar e seguir rastros com testes de Sobrevivência; a velocidade e a penalidade do teste dependem do ritmo escolhido e das condições do terreno.');
+ if(has('srd35_feat_augment_summoning'))notes.push('Aprimorar Invocação: cada criatura que você conjurar com uma magia de invocação recebe +4 de bônus de aprimoramento em Força e Constituição durante toda a duração da magia. O bônus pertence à criatura invocada, não aos atributos do Mago.');
+ if(has('srd35_feat_eschew_materials'))notes.push('Dispensar Materiais: permite conjurar sem componente material cujo custo seja de até 1 PO. Componentes acima desse valor continuam necessários e a magia ainda provoca ataques de oportunidade normalmente.');
+ if(has('srd35_feat_diehard'))notes.push('Duro de Matar: quando seus PV ficam entre −1 e −9, você se estabiliza automaticamente e pode continuar agindo como se estivesse incapacitado; ações extenuantes ainda têm as consequências normais.');
+ if(has('srd35_feat_leadership'))notes.push('Liderança: permite atrair um companheiro e seguidores conforme seu nível e pontuação de Liderança. A escolha, os números e o comportamento são definidos com o Mestre; não são criados automaticamente.');
+ if(has('srd35_feat_quicken_spell'))notes.push('Acelerar Magia: uma magia acelerada pode ser conjurada como ação livre (no máximo uma por rodada) e ocupa espaço quatro círculos acima; magias com execução superior a uma rodada completa não podem ser aceleradas.');
+ if(has('srd35_feat_widen_spell'))notes.push('Ampliar Magia: dobra todas as medidas da área de explosão, emanação, linha ou dispersão; ocupa espaço três círculos acima.');
+ if(has('srd35_feat_enlarge_spell'))notes.push('Aumentar Magia: dobra o alcance curto, médio ou longo; ocupa espaço um círculo acima. Não altera alcances que não sejam definidos por essas distâncias.');
+ if(has('srd35_feat_heighten_spell'))notes.push('Elevar Magia: aumenta o círculo efetivo da magia até o máximo de 9º; a CD e os efeitos que dependem do círculo usam o nível elevado. O espaço usado corresponde ao círculo escolhido.');
+ if(has('srd35_feat_extend_spell'))notes.push('Estender Magia: dobra a duração; não afeta magias de concentração, instantâneas ou permanentes e ocupa espaço um círculo acima.');
+ if(has('srd35_feat_still_spell'))notes.push('Magia sem Gestos: permite conjurar sem componente somático; ocupa espaço um círculo acima.');
+ if(has('srd35_feat_silent_spell'))notes.push('Magia Silenciosa: permite conjurar sem componente verbal; ocupa espaço um círculo acima.');
+ if(has('srd35_feat_maximize_spell'))notes.push('Maximizar Magia: maximiza efeitos numéricos variáveis; não altera testes de resistência nem jogadas resistidas. Ocupa espaço três círculos acima.');
+ if(has('srd35_feat_empower_spell'))notes.push('Potencializar Magia: aumenta em 50% os efeitos numéricos variáveis; não altera testes de resistência nem jogadas resistidas. Ocupa espaço dois círculos acima.');
  return notes;
 }
 function dnd35WeaponFeatBonuses(state,weaponName){
