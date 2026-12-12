@@ -2498,8 +2498,8 @@ test('Proficiência: armaduras e escudos do Mago aplicam penalidades e classes c
     'dnd35ManualProtectionProficiency','dnd35ManualProtectionPenaltyData',
     'dnd35SkillArmorPenalty','dnd35WeaponProficiencyStatus',
     'dnd35AttackProficiencyPenalty','dnd35AdjustedAttackBonus'
-  ].map(name=>extractFunction(fichaSource,name)).join('\\n')+
-  '\\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.penalties=dnd35ManualProtectionPenaltyData;globalThis.skillPenalty=dnd35SkillArmorPenalty;globalThis.weapon=dnd35WeaponProficiencyStatus;globalThis.attack=dnd35AttackProficiencyPenalty;globalThis.adjust=dnd35AdjustedAttackBonus;';
+  ].map(name=>extractFunction(fichaSource,name)).join('\n')+
+  '\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.penalties=dnd35ManualProtectionPenaltyData;globalThis.skillPenalty=dnd35SkillArmorPenalty;globalThis.weapon=dnd35WeaponProficiencyStatus;globalThis.attack=dnd35AttackProficiencyPenalty;globalThis.adjust=dnd35AdjustedAttackBonus;';
   vm.runInContext(source,sandbox);
   const mage={
     classe:{class_key:'wizard',dados_tecnicos:{proficiencias:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão']}}},
@@ -2553,7 +2553,7 @@ test('Proficiência: talentos de armadura e escudo removem apenas as penalidades
   vm.runInContext([
     extractFunction(fichaSource,'dnd35ManualProtectionProficiency'),
     extractFunction(fichaSource,'dnd35ManualProtectionPenaltyData')
-  ].join('\\n')+'\\nglobalThis.penalties=dnd35ManualProtectionPenaltyData;',sandbox);
+  ].join('\n')+'\nglobalThis.penalties=dnd35ManualProtectionPenaltyData;',sandbox);
   const state={
     classe:{class_key:'wizard'},
     feats:[{id:'srd35_feat_armor_proficiency_light'},{id:'srd35_feat_shield_proficiency'}],
