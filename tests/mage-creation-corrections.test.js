@@ -2159,7 +2159,7 @@ test('metadados e notas de metamagia preservam exceções e níveis de espaço d
 });
 
 
-test('Mãos Leves e Negociador aplicam +2 nas quatro perícias corretas na ficha e na criação', () => {
+test('Mãos Leves, Negociador e Persuasivo aplicam +2 nas seis perícias corretas na ficha e na criação', () => {
   const feats=[
     {id:'srd35_feat_deft_hands',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
       {kind:'modifier',stat:'skill:prestidigitacao',value:2,bonus_type:'untyped'},
@@ -2168,6 +2168,10 @@ test('Mãos Leves e Negociador aplicam +2 nas quatro perícias corretas na ficha
     {id:'srd35_feat_negotiator',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
       {kind:'modifier',stat:'skill:diplomacia',value:2,bonus_type:'untyped'},
       {kind:'modifier',stat:'skill:sentir_motivacao',value:2,bonus_type:'untyped'}
+    ]}}}
+,    {id:'srd35_feat_persuasive',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:enganacao',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:intimidacao',value:2,bonus_type:'untyped'}
     ]}}}
   ];
   const records=feats.map(feat=>({id:feat.id}));
@@ -2180,7 +2184,7 @@ test('Mãos Leves e Negociador aplicam +2 nas quatro perícias corretas na ficha
     '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
-  for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao']){
+  for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao','enganacao','intimidacao']){
     assert.equal(sheetSandbox.bonus(state,{id,nome:id}),2);
   }
   assert.equal(sheetSandbox.bonus(state,{id:'avaliacao',nome:'Avaliação'}),0);
@@ -2233,4 +2237,38 @@ test('Mobilidade permanece bônus condicional e os bônus de penetração são s
   assert.match(fichaSource,/Negociador: \+2 em Diplomacia e Sentir Motivação/);
   assert.match(fichaSource,/Penetração Mágica: \+2 nos testes de nível de conjurador/);
   assert.match(fichaSource,/Penetração de Magia Maior: \+2 adicional nos testes/);
+});
+
+
+test('Proficiências com arma marcial e armaduras são registradas corretamente para o Mago', () => {
+  const sandbox={featSelections:[],normalizeSkillName:normalize};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'wizardFeatProficiencies')+'\\nglobalThis.get=wizardFeatProficiencies;',sandbox);
+  assert.deepEqual(sandbox.get().armaduras,[]);
+  sandbox.featSelections=[
+    {id:'srd35_feat_martial_weapon_proficiency',parameter:'Machado de batalha'},
+    {id:'srd35_feat_armor_proficiency_light'},
+    {id:'srd35_feat_armor_proficiency_medium'}
+  ];
+  const result=sandbox.get();
+  assert.ok(result.armas.includes('Machado de batalha'));
+  assert.ok(result.armaduras.includes('Armaduras leves'));
+  assert.ok(result.armaduras.includes('Armaduras médias'));
+  assert.equal(result.armaduras.filter(x=>x==='Armaduras leves').length,1);
+});
+
+test('Proficiência com Armadura Média exige Proficiência com Armadura Leve', () => {
+  const sandbox={
+    klass:{class_key:'wizard',bab_progression:'poor'},
+    result:()=>({abilities:{FOR:{final:8},DES:{final:8},CON:{final:8},INT:{final:16},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[],featCatalog:[],automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,featParameterPrerequisiteErrors:()=>[],featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=>'',specialAbilityRequirementMissing:()=>'',skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  const medium={id:'srd35_feat_armor_proficiency_medium',requisitos:{feat_ids:['srd35_feat_armor_proficiency_light']}};
+  assert.equal(sandbox.check(medium,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_armor_proficiency_light'});
+  assert.equal(sandbox.check(medium,'').eligible,true);
 });
