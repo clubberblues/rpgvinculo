@@ -47,6 +47,6 @@ test('all class creation pages load the isolated-draft script version', () => {
   ];
   for (const filename of pages) {
     const source = fs.readFileSync(path.join(root, filename), 'utf8');
-    assert.match(source, /creation-(?:v1|v2)\.js\?v=(?:20261208-independent-drafts-01|20261209-mage-finalization-03|20261209-age-rules-01|20261209-mage-feat-rules-04|20261209-mage-spell-gates-05|20261209-mage-corrections-01|20261210-mage-corrections-02|20261210-mage-corrections-03|20261210-mage-corrections-04|20261210-mage-corrections-06|20261210-mage-corrections-07|20261210-feat-skill-bonus-01|20261210-feat-passives-02|20261210-familiar-metric-01|20261209-feat-school-02|20261212-rule-validation-01|20261212-feat-final-validation-02|20261212-spell-mastery-03|20261212-spell-mastery-04)/, filename);
+    assert.match(source, /creation-(?:v1|v2)\.js\?v=(?:20261208-independent-drafts-01|20261209-mage-finalization-03|20261209-age-rules-01|20261209-mage-feat-rules-04|20261209-mage-spell-gates-05|20261209-mage-corrections-01|20261210-mage-corrections-02|20261210-mage-corrections-03|20261210-mage-corrections-04|20261210-mage-corrections-06|20261210-mage-corrections-07|20261210-feat-skill-bonus-01|20261210-feat-passives-02|20261210-familiar-metric-01|20261209-feat-school-02|20261212-rule-validation-01|20261212-feat-final-validation-02|20261212-spell-mastery-03|20261212-spell-mastery-04|20261212-passive-feat-modifiers-05)/, filename);
   }
 });
