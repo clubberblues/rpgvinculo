@@ -437,7 +437,8 @@ function passiveFeatModifier(stat){
   const effects=mechanics.resolution&&Array.isArray(mechanics.resolution.effects)?mechanics.resolution.effects:[];
   effects.forEach(effect=>{
    if(!effect||effect.kind!=='modifier'||String(effect.stat||'')!==String(stat)||effect.conditions&&effect.conditions.length)return;
-   const value=Number(effect.value);if(!Number.isFinite(value))return;
+   let value=Number(effect.value);if(!Number.isFinite(value))return;
+   if(Array.isArray(effect.rank_thresholds)&&effect.rank_thresholds.length){const rankCount=Number(skillRankForRequirement(skill.id)||0);effect.rank_thresholds.forEach(threshold=>{const minimum=Number(threshold&&threshold.minimum_ranks),candidate=Number(threshold&&threshold.value);if(Number.isFinite(minimum)&&rankCount>=minimum&&Number.isFinite(candidate))value=candidate;});}
    const type=String(effect.bonus_type||'untyped');
    if(!totals[type])totals[type]={sum:0,max:-Infinity};
    totals[type].sum+=value;totals[type].max=Math.max(totals[type].max,value);
