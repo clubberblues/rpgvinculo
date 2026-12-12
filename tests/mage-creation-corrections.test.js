@@ -1000,3 +1000,49 @@ test('a ficha usa proficiências combinadas na validação de armas', () => {
   );
   assert.match(fichaSource, /var profs=dnd35ProficienciesForSheet\(state\);/);
 });
+
+
+test('pré-requisitos do primeiro lote verificam BBA, atributos, talento anterior e graduação de perícia', () => {
+  const sandbox = {
+    klass:{bab_progression:'poor',class_key:'wizard'},
+    result:()=>({abilities:{FOR:{final:10},DES:{final:15},INT:{final:13}}}),
+    featSelections:[],
+    featCatalog:[
+      {id:'srd35_feat_improved_unarmed_strike',nome_pt:'Ataque Desarmado Aprimorado'},
+      {id:'srd35_feat_deflect_arrows',nome_pt:'Desviar Flechas'},
+      {id:'srd35_feat_mounted_combat',nome_pt:'Combate Montado'},
+      {id:'srd35_feat_spell_focus',nome_pt:'Foco em Magia'}
+    ],
+    skillRanks:{cavalgar:1},
+    allAllocatableSkills:()=>[{id:'cavalgar',nome:'Cavalgar'}],
+    normalizeSkillName:normalize,
+    featParameterKey:value=>normalize(value),
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    automaticClassFeatRecords:()=>[],
+    skillRankForRequirement:key=>Number(sandbox.skillRanks[key]||0)
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(mageSource,'featEligibility'),
+    'globalThis.canSelect = featEligibility;'
+  ].join('\\n'),sandbox);
+  const weaponFinesse={id:'srd35_feat_weapon_finesse',requisitos:{bab_min:1}};
+  assert.ok(sandbox.canSelect(weaponFinesse,'').reasons.includes('Bônus Base de Ataque +1'));
+  sandbox.klass.bab_progression='good';
+  assert.equal(sandbox.canSelect(weaponFinesse,'').eligible,true);
+  const improvedGrapple={id:'srd35_feat_improved_grapple',requisitos:{des_min:13,feat_ids:['srd35_feat_improved_unarmed_strike']}};
+  assert.ok(sandbox.canSelect(improvedGrapple,'').reasons.includes('Ataque Desarmado Aprimorado'));
+  sandbox.featSelections.push({id:'srd35_feat_improved_unarmed_strike'});
+  assert.equal(sandbox.canSelect(improvedGrapple,'').eligible,true);
+  const snatchArrows={id:'srd35_feat_snatch_arrows',requisitos:{des_min:15,feat_ids:['srd35_feat_deflect_arrows','srd35_feat_improved_unarmed_strike']}};
+  assert.ok(sandbox.canSelect(snatchArrows,'').reasons.includes('Desviar Flechas'));
+  sandbox.featSelections.push({id:'srd35_feat_deflect_arrows'});
+  assert.equal(sandbox.canSelect(snatchArrows,'').eligible,true);
+  const mountedArchery={id:'srd35_feat_mounted_archery',requisitos:{skill_ranks:{cavalgar:1},feat_ids:['srd35_feat_mounted_combat']}};
+  assert.equal(sandbox.canSelect(mountedArchery,'').eligible,true);
+  sandbox.skillRanks.cavalgar=0;
+  assert.ok(sandbox.canSelect(mountedArchery,'').reasons.includes('Graduações em Cavalgar 1'));
+});
