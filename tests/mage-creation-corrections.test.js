@@ -2572,7 +2572,7 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
     dnd35Objeto:value=>value||{},
     dnd35Norm:normalize,
     dnd35FeatParamNorm:normalize,
-    window:{DND35RaceRules:{weaponProficient:()=>false}},
+    window:{DND35RaceRules:{weaponProficient:()=>false,weaponFamiliarity:race=>race&&race.id==='anao'}},
     dnd35ProficienciesForSheet:state=>state.proficiencies,
     dnd35FindWeapon:()=>null
   };
