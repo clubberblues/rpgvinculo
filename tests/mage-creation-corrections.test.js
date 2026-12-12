@@ -708,7 +708,7 @@ const sheetMetadataSandbox = {};
 vm.createContext(sheetMetadataSandbox);
 vm.runInContext(
   extractFunction(fichaSource, 'dnd35SpellDescriptionMetadata') +
-  '\\nglobalThis.read = dnd35SpellDescriptionMetadata;',
+  '\nglobalThis.read = dnd35SpellDescriptionMetadata;',
   sheetMetadataSandbox
 );
 
@@ -728,7 +728,7 @@ test('ficha de consulta herda metadados técnicos de magias derivadas', () => {
       'Resistência à Magia: Não; veja texto',
       '',
       'Descrição-base.'
-    ].join('\\n')
+    ].join('\n')
   };
   const derived = {
     id: 'protection-chaos',
@@ -737,7 +737,7 @@ test('ficha de consulta herda metadados técnicos de magias derivadas', () => {
       'Abjuração [Ordeiro]',
       'Nível: Clérigo 1, Feiticeiro/Mago 1',
       'Esta magia funciona como proteção contra o mal, exceto que os bônus se aplicam contra criaturas caóticas.'
-    ].join('\\n')
+    ].join('\n')
   };
   const parts = sheetMetadataSandbox.read(derived, [base, derived]);
   assert.equal(parts.metadata['Alcance'], 'Toque');
@@ -753,7 +753,7 @@ test('o rótulo técnico de componente singular é reconhecido como Componentes'
   const parts = sheetMetadataSandbox.read({
     id: 'hold-portal',
     nome_pt: 'Trancar Portal',
-    descricao_pt: 'Abjuração\\nComponente: V\\nAlcance: Médio (30 m + 3 m/nível)'
+    descricao_pt: 'Abjuração\nComponente: V\nAlcance: Médio (30 m + 3 m/nível)'
   }, []);
   assert.equal(parts.metadata['Componentes'], 'V');
 });
