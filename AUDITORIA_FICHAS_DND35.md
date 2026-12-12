@@ -24,15 +24,15 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **85/110 talentos analisados individualmente** nos quinze primeiros lotes registrados neste arquivo.
-- Último lote concluído: lote 15, documentado ao fim do arquivo.
-- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média).
+- **90/110 talentos analisados individualmente** nos dezesseis primeiros lotes registrados neste arquivo.
+- Último lote concluído: lote 16, documentado ao fim do arquivo.
+- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida.
 - Próximo lote, sequência do catálogo após os talentos já auditados:
-  1. Proficiência com Armadura (Pesada)
-  2. Prontidão
-  3. Punho Atordoante
-  4. Rastrear
-  5. Recarga Rápida
+  1. Reflexos de Combate
+  2. Reflexos Rápidos
+  3. Resistência
+  4. Saque Rápido
+  5. Sucesso Decisivo Aprimorado
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
@@ -54,7 +54,7 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Continuar diretamente pelo lote de talentos seguinte listado acima, sem reauditar os 80 anteriores.
+1. Continuar diretamente pelo lote de talentos seguinte listado acima, sem reauditar os 90 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1661,3 +1661,32 @@ Prosseguir pela leitura das fontes SRD, conferir requisitos e exceções de clas
 5. Recarga Rápida
 
 Conferir os pré-requisitos e as exceções de classe/nível; em especial, verificar se Proficiência com Armadura (Pesada) depende da proficiência média e leve e quais classes a recebem automaticamente. Não automatizar ações de combate de Punho Atordoante nem rastreamento narrativo.
+
+
+## Lote 16 — 2026-12-12 — 90/110 talentos analisados
+
+### Talentos conferidos individualmente
+1. **Proficiência com Armadura (Pesada)** — exige Proficiência com Armadura (Leve) e (Média); concede proficiência nos três graus. Guerreiros, paladinos e clérigos recebem automaticamente. A ficha do Mago já reconhece a seleção e registra os três graus; a integração geral das penalidades por não proficiência continua pendente. **Status: needs_review**, sem declarar aplicação completa.
+2. **Prontidão** — não possui pré-requisitos; concede +2 em Ouvir e Observar. O mestre de familiar também recebe o benefício quando o familiar está a até 1,5 m. O fluxo ativo de criação do Mago já possui `alertnessSkillBonus`, que aplica o bônus do talento ou a condição do familiar, e o inclui no detalhamento das perícias. **Status do catálogo: ready**; requer confirmação visual em ficha salva/mesa.
+3. **Punho Atordoante** — exige DES 13, SAB 13, Ataque Desarmado Aprimorado e BBA +8. Deve ser declarado antes do ataque; só produz o teste de Fortitude após acerto com ataque desarmado. CD = 10 + metade do nível de personagem + modificador de SAB; 1 uso diário por quatro níveis (regra especial para monge), no máximo uma vez por rodada. Constructos, limos, plantas, mortos-vivos, incorpóreos e criaturas imunes a acertos críticos não podem ser atordoados. **Status: needs_review**; resolução/contador ficam manuais, sem automatizar combate.
+4. **Rastrear** — não possui pré-requisitos; permite seguir rastros com Sobrevivência mesmo quando a CD excede 10. CDs-base: terreno muito macio 5, macio 10, firme 15 e duro 20; há modificadores por tamanho, quantidade, tempo, chuva, neve e visibilidade. Deslocamento: metade da velocidade; velocidade normal com –5; até o dobro com –20. Repetição após falha: 1 hora ao ar livre ou 10 minutos em ambiente interno. Ranger recebe automaticamente; não rastreia criaturas sob Caminhar sem Deixar Rastros. **Status: needs_review**; é procedimento contextual de exploração, controlado pelo Mestre.
+5. **Recarga Rápida** — exige proficiência com o tipo de besta escolhido; escolha entre besta de mão, leve ou pesada e pode ser repetida para tipos diferentes. Recarga vira ação livre (mão/leve) ou ação de movimento (pesada), ainda provoca ataque de oportunidade; bestas de mão/leves permitem disparos em ataque total como arco. **Status: needs_review**; seleção de tipo e requisito de proficiência já estão estruturados; execução da ação permanece manual.
+
+### Implementação e arquivos
+- `ficha.html`: incluídas notas explicativas dos cinco talentos para consulta da ficha salva, preservando o modelo visual existente.
+- `tests/mage-creation-corrections.test.js`: adicionados testes para bônus de Prontidão/familiar, pré-requisitos e registro de proficiência pesada, restrições de Punho Atordoante e validação do parâmetro de Recarga Rápida.
+- Supabase `srd_feats`: mechanics estruturado para Proficiência com Armadura (Pesada), Punho Atordoante, Rastrear e Recarga Rápida; mantidos como `needs_review` porque os efeitos são permissões/ações manuais ou dependem da integração de penalidades. Prontidão já estava `ready` com bônus passivos estruturados.
+- Consulta de verificação confirmou os cinco registros, pré-requisitos, efeitos e status no catálogo.
+- A tentativa inicial de UPDATE apontou que `review_reason` é campo dentro de `mechanics`, não coluna independente; a atualização foi refeita corretamente e a consulta posterior confirmou os dados.
+
+### Testes e publicação
+- Os testes adicionais foram escritos, mas ainda aguardam execução pelo workflow após o commit. Não declarar o lote validado por testes até o resultado do CI.
+- O último código validado antes deste lote continua sendo o lote 15; a publicação dos novos textos/testes depende do workflow de CI e deploy.
+- Validação manual pendente: abrir ficha salva de Mago e conferir o +2 de Prontidão em Ouvir/Observar com familiar próximo; conferir apresentação das notas dos cinco talentos; não há automatização de ações de combate ou rastreamento.
+
+### Próximo lote
+1. Reflexos de Combate
+2. Reflexos Rápidos
+3. Resistência
+4. Saque Rápido
+5. Sucesso Decisivo Aprimorado
