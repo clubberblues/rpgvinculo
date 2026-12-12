@@ -2636,6 +2636,27 @@ test('Bater com Escudo Aprimorado preserva o bônus de CA sem conceder CA extra'
   assert.equal(sandbox.dnd35WeaponFeatBonuses(state, 'Espada longa').notes.length, 0);
 });
 
+test('Talentos condicionais de combate exibem regras sem automatizar ações ou sequências', () => {
+  const sandbox = {
+    dnd35SavedFeatRecords: state => state.selectedFeats || []
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_blind_fight', /repita uma vez a rolagem percentual/, /magia Piscar/],
+    ['srd35_feat_two_weapon_fighting', /reduz em 2 a penalidade da mão principal/, /−4\/−4/],
+    ['srd35_feat_improved_two_weapon_fighting', /segundo ataque com a mão secundária a −5/, /ataque total/],
+    ['srd35_feat_greater_two_weapon_fighting', /terceiro ataque com a mão secundária a −10/, /ataque total/],
+    ['srd35_feat_combat_casting', /\+4 em testes de Concentração/, /Não é bônus geral/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+  assert.match(fichaSource, /dnd35FeatConditionalCombatNotes\(state\)/);
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
