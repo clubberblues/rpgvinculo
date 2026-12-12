@@ -1666,7 +1666,7 @@ test('pré-requisitos de Encontrão Aprimorado e Especialização em Arma são r
   assert.equal(sandbox.check(specialization,'Machado de Batalha').eligible,false);
 
   sandbox.klass.dados_tecnicos.proficiencias.armas=[];
-  assert.ok(sandbox.check(specialization,'Espada Longa').reasons.some(reason=>reason.includes('Proficiência com espada longa')));
+  assert.ok(sandbox.check(specialization,'Espada Longa').reasons.some(reason=>reason.includes('Proficiência com Espada Longa')));
 });
 
 test('notas da ficha explicam Enganador, Elevar Magia, Escrever Pergaminho e Especialização em Arma', () => {
