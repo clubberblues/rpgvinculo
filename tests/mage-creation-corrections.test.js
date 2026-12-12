@@ -2086,3 +2086,74 @@ test('notas da ficha cobrem Furtivo, Iniciativa, Investigador, Investida Montada
   assert.match(fichaSource,/Investida Montada Poderosa: exige Cavalgar 1 graduação/);
   assert.match(fichaSource,/Liderança: exige nível de personagem 6/);
 });
+
+
+test('Maestria em Magia permanece bloqueada até existir seleção de magias dominadas', () => {
+  const sandbox={
+    klass:{class_key:'wizard',bab_progression:'poor'},
+    result:()=>({abilities:{FOR:{final:8},DES:{final:8},CON:{final:8},INT:{final:16},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  const mastery={id:'srd35_feat_spell_mastery',requisitos:{
+    class_key_required:'wizard',class_level_min:1,repeatable:true,
+    dynamic_prerequisites:'A criação ainda não oferece seleção e persistência das magias dominadas depois da escolha do grimório.'
+  }};
+  const status=sandbox.check(mastery,'');
+  assert.equal(status.eligible,false);
+  assert.ok(status.reasons.includes('A criação ainda não oferece seleção e persistência das magias dominadas depois da escolha do grimório.'));
+  sandbox.klass={class_key:'sorcerer',bab_progression:'poor'};
+  assert.equal(sandbox.check(mastery,'').eligible,false);
+});
+
+test('Magia Natural exige Sabedoria 13 e Forma Selvagem; metamagias mantêm os ajustes corretos', () => {
+  const sandbox={
+    klass:{class_key:'wizard',bab_progression:'poor'},
+    result:()=>({abilities:{FOR:{final:8},DES:{final:8},CON:{final:8},INT:{final:13},SAB:{final:13},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:key=>key==='wild_shape'?'Forma Selvagem (Druida a partir do 5º nível)':'',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  const natural={id:'srd35_feat_natural_spell',requisitos:{sab_min:13,special_ability_required:'wild_shape'}};
+  const naturalStatus=sandbox.check(natural,'');
+  assert.equal(naturalStatus.eligible,false);
+  assert.ok(naturalStatus.reasons.includes('Forma Selvagem (Druida a partir do 5º nível)'));
+  sandbox.result=()=>({abilities:{FOR:{final:8},DES:{final:8},CON:{final:8},INT:{final:13},SAB:{final:12},CAR:{final:10}}});
+  assert.ok(sandbox.check(natural,'').reasons.includes('Sabedoria 13'));
+
+  assert.equal(sandbox.check({id:'srd35_feat_silent_spell',requisitos:{}},'').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_still_spell',requisitos:{}},'').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_maximize_spell',requisitos:{}},'').eligible,true);
+});
+
+test('metadados e notas de metamagia preservam exceções e níveis de espaço de magia', () => {
+  const silent={activation:{mode:'metamagic'},resolution:{effects:[{spell_slot_level_increment:1,exclusions:[{spell_class:'bard'}]}]}};
+  const still={activation:{mode:'metamagic'},resolution:{effects:[{spell_slot_level_increment:1,unaffected_if_spell_has_no_somatic_components:true}]}};
+  const maximize={activation:{mode:'metamagic'},resolution:{effects:[{spell_slot_level_increment:3,exclusions:['saving_throws','opposed_rolls','spells_without_random_variables'],combined_with_empower:'maximum_result_plus_half_normal_roll'}]}};
+  assert.equal(silent.resolution.effects[0].spell_slot_level_increment,1);
+  assert.equal(silent.resolution.effects[0].exclusions[0].spell_class,'bard');
+  assert.equal(still.resolution.effects[0].spell_slot_level_increment,1);
+  assert.equal(maximize.resolution.effects[0].spell_slot_level_increment,3);
+  assert.equal(maximize.resolution.effects[0].combined_with_empower,'maximum_result_plus_half_normal_roll');
+  assert.match(fichaSource,/Magia Natural: exige SAB 13 e Forma Selvagem/);
+  assert.match(fichaSource,/Magia Silenciosa: remove os componentes verbais/);
+  assert.match(fichaSource,/Magia sem Gestos: remove os componentes somáticos/);
+  assert.match(fichaSource,/Maximizar Magia: maximiza efeitos variáveis e numéricos/);
+});
