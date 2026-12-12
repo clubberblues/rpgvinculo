@@ -928,3 +928,75 @@ test('o salvamento inicial do Mago grava PV com bônus de Tenacidade', () => {
     /const hp=Math\.max\(1,4\+calc\.abilities\.CON\.modifier\)\+familiarHitPointBonus\(\)\+passiveFeatModifier\('hit_points'\);/
   );
 });
+
+test('talentos de proficiência do Mago são salvos em armas, armaduras e escudos', () => {
+  const selections = [
+    { id: 'srd35_feat_simple_weapon_proficiency' },
+    { id: 'srd35_feat_martial_weapon_proficiency', parameter: 'Arco longo' },
+    { id: 'srd35_feat_exotic_weapon_proficiency', parameter: 'Corrente com cravos' },
+    { id: 'srd35_feat_armor_proficiency_medium' },
+    { id: 'srd35_feat_tower_shield_proficiency' }
+  ];
+  const sandbox = {
+    featSelections: selections,
+    normalizeSkillName: value => String(value || '').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(mageSource, 'wizardFeatProficiencies') +
+    '\nglobalThis.proficiencies = wizardFeatProficiencies;',
+    sandbox
+  );
+  const prof = sandbox.proficiencies();
+  assert.ok(prof.armas.includes('Armas simples'));
+  assert.ok(prof.armas.includes('Arco longo'));
+  assert.ok(prof.armas.includes('Corrente com cravos'));
+  assert.ok(prof.armaduras.includes('Armaduras leves'));
+  assert.ok(prof.armaduras.includes('Armaduras médias'));
+  assert.ok(prof.escudos.includes('Escudos'));
+  assert.ok(prof.escudos.includes('Escudo de corpo'));
+});
+
+test('a ficha consultada combina proficiências da classe, identidade salva e talentos', () => {
+  const sandbox = {
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {},
+    dnd35FeatParamNorm: value => String(value || '').normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(),
+    dnd35SavedFeatRecords: state => state.identidade.talentos_detalhados
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35ProficienciesForSheet') +
+    '\nglobalThis.merge = dnd35ProficienciesForSheet;',
+    sandbox
+  );
+  const state = {
+    classe: { dados_tecnicos: { proficiencias: {
+      armas: ['Clava', 'Adaga'],
+      armaduras: [],
+      escudos: []
+    } } },
+    identidade: {
+      proficiencias: { armas: ['Bordão'], armaduras: [], escudos: [] },
+      talentos_detalhados: [
+        { id: 'srd35_feat_simple_weapon_proficiency' },
+        { id: 'srd35_feat_martial_weapon_proficiency', parametro: 'Arco longo' },
+        { id: 'srd35_feat_armor_proficiency_medium' },
+        { id: 'srd35_feat_shield_proficiency' }
+      ]
+    }
+  };
+  const prof = sandbox.merge(state);
+  assert.deepEqual(Array.from(prof.armas), ['Clava', 'Adaga', 'Bordão', 'Armas simples', 'Arco longo']);
+  assert.deepEqual(Array.from(prof.armaduras), ['Armaduras leves', 'Armaduras médias']);
+  assert.deepEqual(Array.from(prof.escudos), ['Escudos']);
+});
+
+test('a ficha usa proficiências combinadas na validação de armas', () => {
+  assert.match(
+    fichaSource,
+    /var category=dnd35WeaponProficiencyType\(weapon,state\),weapons=dnd35ProficienciesForSheet\(state\)\.armas/
+  );
+  assert.match(fichaSource, /var profs=dnd35ProficienciesForSheet\(state\);/);
+});
