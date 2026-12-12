@@ -2694,6 +2694,24 @@ test('Talentos de criação, Defesa com Duas Armas e Derrubar Aprimorado exibem 
   }
 });
 
+test('Manobras e permissões condicionais exibem regras sem automatizar reações ou ataques', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_improved_disarm', /\+4 na jogada de ataque resistida para desarmar/, /não provoca ataque de oportunidade/],
+    ['srd35_feat_improved_sunder', /\+4 na jogada de ataque contra esse objeto/, /não provoca ataque de oportunidade/],
+    ['srd35_feat_deflect_arrows', /uma vez por rodada, sem gastar ação/, /uma mão livre/],
+    ['srd35_feat_manyshot', /dispara 2 flechas/, /uma única jogada de ataque com –4/],
+    ['srd35_feat_eschew_materials', /componente material cujo custo seja de até 1 PO/, /a magia ainda provoca ataques de oportunidade/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
