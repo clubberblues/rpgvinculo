@@ -170,12 +170,12 @@ function renderReview(){
  if(!featGrid.children.length)featGrid.append(reviewNode('p','sheet-muted','Nenhum talento selecionado.'));
  feats.append(featGrid);sheet.append(feats);
  const proficiencies=wizardFeatProficiencies(),profSection=reviewSection('Proficiências','Inclui as proficiências da classe e as concedidas pelos talentos escolhidos.');
- const profGrid=reviewNode('div','sheet-card-grid');
+ const featProfGrid=reviewNode('div','sheet-card-grid');
  [['Armas',proficiencies.armas],['Armaduras',proficiencies.armaduras],['Escudos',proficiencies.escudos]].forEach(([label,values])=>{
   const card=reviewNode('article','sheet-detail-card');card.append(reviewNode('strong','',label),reviewNode('p','',values.length?values.join(', '):'Nenhuma proficiência adicional concedida por talento.'));
-  profGrid.append(card);
+  featProfGrid.append(card);
  });
- profSection.append(profGrid);sheet.append(profSection);
+ profSection.append(featProfGrid);sheet.append(profSection);
  const wizard=reviewSection('Características do Mago','Especialização, escolas proibidas e familiar arcano.');
  const special=wizardSpecializationBenefits(),familiar=wizardFamiliar(wizardFeatures.familiar);
  const wizardGrid=reviewNode('div','sheet-card-grid');
@@ -186,10 +186,7 @@ function renderReview(){
  const alertness=characterHasAlertness()?'Prontidão concedida pelo talento':(familiar&&familiarConditions.withinArmReach?'Prontidão ativa: familiar a até 1,5 m':'Prontidão inativa');
  wizardGrid.append(reviewNode('p','sheet-muted',alertness+(familiar&&familiarConditions.withinMile?' · Familiar a até 1.609 m.':' · Familiar fora do alcance de 1.609 m.')));
  wizard.append(wizardGrid);sheet.append(wizard);
- const prof=reviewSection('Proficiências do Mago','Treinamento concedido pela classe.');
- const profGrid=reviewNode('div','sheet-card-grid');
- profGrid.append(reviewNode('article','sheet-detail-card','Armas: clava, adaga, besta leve, besta pesada e bordão.'),reviewNode('article','sheet-detail-card','Armaduras: nenhuma.'),reviewNode('article','sheet-detail-card','Escudos: nenhum. O Mago não possui treinamento para usar armaduras ou escudos sem as penalidades correspondentes.'));
- prof.append(profGrid);sheet.append(prof);
+
  const spells=reviewSection('Grimório','Magias conhecidas. A preparação será definida durante a campanha.');
  const spellGrid=reviewNode('div','sheet-spell-grid');
  const known=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).concat(selectedFirstLevelSpells().map(id=>spellCatalog.find(spell=>spell.id===id)).filter(Boolean));
