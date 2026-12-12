@@ -1023,7 +1023,7 @@ test('pré-requisitos dos dez primeiros talentos são avaliados com os valores d
     skillRankForRequirement:key=>Number(skillRanks[key]||0)
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
 
   const weaponFinesse={id:'srd35_feat_weapon_finesse',requisitos:{bab_min:1}};
   assert.equal(sandbox.check(weaponFinesse,'').eligible,false);
