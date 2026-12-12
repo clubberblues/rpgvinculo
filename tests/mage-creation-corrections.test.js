@@ -2783,6 +2783,24 @@ test('Talentos de metamagia, forma selvagem e mobilidade exibem condições sem 
   }
 });
 
+test('Talentos de metamagia, atordoamento, rastreamento e ações condicionais exibem regras manuais', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_empower_spell', /aumenta em 50% os efeitos numéricos variáveis/, /ocupa espaço dois círculos acima/],
+    ['srd35_feat_stunning_fist', /Deve ser declarado antes do ataque/, /no máximo 1 por rodada/],
+    ['srd35_feat_track', /terreno muito macio 5/, /metade da velocidade/],
+    ['srd35_feat_rapid_reload', /Recarga passa a ação livre/, /ainda provocando ataque de oportunidade/],
+    ['reflexos_de_combate', /ataques de oportunidade adicionais por rodada/, /mesmo quando estiver desprevenido/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
