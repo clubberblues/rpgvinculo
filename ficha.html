@@ -2508,6 +2508,28 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('srd35_feat_mounted_combat'))notes.push('Combate Montado: uma vez por rodada, permite tentar anular um golpe contra a montaria com um teste de Cavalgar.');
  if(has('srd35_feat_stunning_fist'))notes.push('Punho Atordoante: declare antes do ataque; se acertar e causar dano, o alvo faz Fortitude CD 10 + metade do nível do personagem + modificador de SAB. A frequência depende do nível e da classe.');
  if(has('srd35_feat_improved_unarmed_strike'))notes.push('Ataque Desarmado Aprimorado: não provoca ataques de oportunidade ao atacar desarmado e permite escolher dano letal ou não letal.');
+ if(has('srd35_feat_combat_casting'))notes.push('Conjuração em Combate: +4 em testes de Concentração para conjurar na defensiva ou enquanto estiver agarrado ou imobilizado; não é bônus geral de Concentração.');
+ if(has('srd35_feat_endurance'))notes.push('Resistência: +4 em testes de Natação para resistir a dano não letal, testes de CON para corrida prolongada, marcha forçada, prender a respiração, fome e sede, e testes de Fortitude contra calor, frio e sufocamento; aplique apenas nessas situações.');
+ if(has('srd35_feat_run'))notes.push('Corrida: deslocamento de corrida passa a 5 vezes o deslocamento normal (ou 4 vezes com armadura pesada/carga pesada); salto após corrida recebe +4, e você mantém o bônus de DES na CA.');
+ if(has('srd35_feat_two_weapon_defense'))notes.push('Defesa com Duas Armas: ao empunhar duas armas ou arma dupla, recebe +1 de bônus de escudo na CA; o bônus passa a +2 ao lutar defensivamente ou usar defesa total.');
+ if(has('srd35_feat_improved_overrun'))notes.push('Atropelar Aprimorado: o alvo não pode escolher evitar o atropelamento e você recebe +4 no teste de FOR para derrubá-lo.');
+ if(has('srd35_feat_improved_sunder'))notes.push('Despedaçar Aprimorado: não provoca ataque de oportunidade ao atacar objeto empunhado ou carregado por outro personagem e recebe +4 na jogada de ataque contra esse objeto.');
+ if(has('srd35_feat_improved_shield_bash'))notes.push('Bater com Escudo Aprimorado: mantém o bônus de escudo na CA ao realizar um ataque com escudo.');
+ if(has('srd35_feat_blind_fight'))notes.push('Combater às Cegas: ao errar por ocultação, pode repetir uma vez a rolagem percentual de falha; contra atacante invisível em combate corpo a corpo, preserva o bônus de DES na CA e remove o bônus usual de +2 do atacante.');
+ if(has('srd35_feat_deflect_arrows'))notes.push('Desviar Flechas: uma vez por rodada, pode desviar um ataque de arma à distância que acertaria você, desde que tenha uma mão livre.');
+ if(has('srd35_feat_snatch_arrows'))notes.push('Agarrar Flechas: ao usar Desviar Flechas, pode agarrar a arma arremessada em vez de apenas desviá-la; pode arremessá-la de volta imediatamente ou guardá-la.');
+ if(has('srd35_feat_mounted_archery'))notes.push('Arqueria Montada: reduz pela metade as penalidades de ataques à distância enquanto montado (−2 em vez de −4 com movimento duplo; −4 em vez de −8 correndo).');
+ if(has('srd35_feat_ride_by_attack'))notes.push('Ataque em Movimento Montado: durante uma investida montada, pode atacar e continuar o movimento em linha reta; o deslocamento total não excede o dobro do deslocamento da montaria.');
+ if(has('srd35_feat_trample'))notes.push('Atropelar Montado: o alvo não pode escolher evitar o atropelamento; se cair, a montaria pode fazer um ataque de casco com +4 contra o alvo caído.');
+ if(has('srd35_feat_spirited_charge'))notes.push('Investida Montada Poderosa: em uma investida montada, causa dano dobrado com arma corpo a corpo ou triplicado com lança.');
+ if(has('srd35_feat_far_shot'))notes.push('Tiro Longo: aumenta o incremento de alcance em 50% para armas de projétil e dobra o incremento para armas arremessadas.');
+ if(has('srd35_feat_improved_critical'))notes.push('Sucesso Decisivo Aprimorado: dobra a margem de ameaça de sucesso decisivo da arma escolhida; não acumula com outros efeitos que ampliem essa margem.');
+ if(has('srd35_feat_improved_precise_shot'))notes.push('Tiro Preciso Aprimorado: ignora bônus de CA de cobertura inferior a total e chance de falha por ocultação inferior a total; ao atacar um oponente em agarramento, permite escolher qual envolvido atingir.');
+ if(has('srd35_feat_quick_draw'))notes.push('Saque Rápido: sacar arma é ação livre; sacar arma escondida é ação de movimento, e permite arremessar armas na sequência normal de ataques.');
+ if(has('srd35_feat_rapid_reload'))notes.push('Recarga Rápida: reduz a recarga da besta escolhida para ação livre (mão/leve) ou ação de movimento (pesada); recarregar ainda pode provocar ataque de oportunidade.');
+ if(has('srd35_feat_improved_feint'))notes.push('Fintar Aprimorado: permite fintar em combate como ação de movimento, em vez de ação padrão.');
+ if(has('srd35_feat_improved_counterspell'))notes.push('Contramágica Aprimorada: permite usar uma magia da mesma escola e de círculo igual ou superior para realizar contramágica, sem exigir a magia exata.');
+ if(has('srd35_feat_track'))notes.push('Rastrear: permite localizar e seguir rastros com testes de Sobrevivência; a velocidade e a penalidade do teste dependem do ritmo escolhido e das condições do terreno.');
  return notes;
 }
 function dnd35WeaponFeatBonuses(state,weaponName){
