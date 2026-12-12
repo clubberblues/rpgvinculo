@@ -24,23 +24,20 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **100/110 talentos analisados individualmente** nos dezoito primeiros lotes registrados neste arquivo.
-- Último lote concluído: lote 18, documentado ao fim do arquivo.
-- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado. Lote 18 concluído: Tenacidade, Tiro à Queima-Roupa, Tiro em Movimento, Tiro Longo e Tiro Preciso.
-- Próximo lote, sequência do catálogo após os talentos já auditados:
-  1. Tiro Preciso Aprimorado
-  2. Tiro Rápido
-  3. Trespassar
-  4. Trespassar Maior
-  5. Usar Arma Exótica
+- **110/110 talentos analisados individualmente**. Lotes 19 e 20 concluídos; o lote 20 inclui a revisão retroativa de Ágil, que havia ficado fora da primeira tabela do lote 01.
+- Último lote concluído: lote 20, documentado ao fim do arquivo.
+- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado. Lote 18 concluído: Tenacidade, Tiro à Queima-Roupa, Tiro em Movimento, Tiro Longo e Tiro Preciso. Lote 19 concluído: Tiro Preciso Aprimorado, Tiro Rápido, Trespassar, Trespassar Maior e Usar Arma Exótica. Lote 20 concluído: Ágil (revisão retroativa), Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
+- **Auditoria individual dos 110 talentos concluída.** A conferência cruzada dos registros do Supabase identificou que Ágil havia sido omitido na primeira tabela do lote 01; foi auditado retroativamente no lote 20. Os quatro últimos registros na sequência do catálogo são Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 17: **251 testes aprovados, 0 falhas** no commit `4196de01b5d1e8f62d246c0775a9cbc29662592c`; Validate application JavaScript, Public pages smoke test e deploy do GitHub Pages concluídos com sucesso. Build Android do commit funcional anterior permaneceu em execução.
-- Lote 18: **252 testes aprovados, 0 falhas** no commit `a45c2f2ccb8e263c237e92167adbeb983d655a95`; **Validate application JavaScript** concluído com sucesso no commit funcional `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`.
-- No último acompanhamento, Public pages smoke test e Build Android APK do commit `d34a6fd79be6a298ae3ba7f0165303233f5d11cc` e deploy GitHub Pages do commit `a45c2f2ccb8e263c237e92167adbeb983d655a95` ainda estavam em execução; confirmar conclusão antes de declarar publicação final.
-- Commits do lote 18: ficha `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`; testes `a45c2f2ccb8e263c237e92167adbeb983d655a95`.
+- Lote 17: **251 testes aprovados, 0 falhas** no commit `4196de01b5d1e8f62d246c0775a9cbc29662592c`; Validate application JavaScript, Public pages smoke test e deploy GitHub Pages concluídos com sucesso.
+- Lote 18: **252 testes aprovados, 0 falhas** no commit `a45c2f2ccb8e263c237e92167adbeb983d655a95`; Validate application JavaScript concluído com sucesso no commit `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`.
+- Lote 19: **253 testes aprovados, 0 falhas** no commit `794272d0231e422f45130ce0b0b48bb16b2293dd`; Validate application JavaScript e Public pages smoke test concluídos com sucesso no commit `cb9dd615be0dccfe9b347b50b95c530045b124a7`.
+- Lote 20: **255 testes aprovados, 0 falhas** no commit `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`; Validate application JavaScript concluído com sucesso no commit funcional `78c83572708a0a4d3e5991d6fd4a5b3153119597`.
+- No último acompanhamento, Public pages smoke test e Build Android APK do commit `78c83572708a0a4d3e5991d6fd4a5b3153119597` e deploy GitHub Pages do commit `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce` ainda estavam em execução; confirmar conclusão antes de declarar publicação final.
+- Commits do lote 19: ficha `cb9dd615be0dccfe9b347b50b95c530045b124a7`; testes `794272d0231e422f45130ce0b0b48bb16b2293dd`. Commits do lote 20: ficha `78c83572708a0a4d3e5991d6fd4a5b3153119597`; testes `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,7 +51,7 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Continuar diretamente pelo lote 19 listado acima, sem reauditar os 100 anteriores.
+1. Confirmar a conclusão do build Android, smoke test e deploy do GitHub Pages do lote 20. Depois, seguir para a revisão transversal das pendências de proficiência com armaduras/escudos/armas e a validação manual de criação, salvamento e reabertura do Mago.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1748,3 +1745,47 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 4. Trespassar Maior
 5. Usar Arma Exótica
 
+## Lote 19 — 2026-12-12 — cinco talentos (posições seguintes após Tiro Preciso)
+
+### Talentos conferidos individualmente
+1. **Tiro Preciso Aprimorado** — exige DES 19, Tiro à Queima-Roupa, Tiro Preciso e BBA +11. Ataques à distância ignoram bônus de CA de cobertura inferior a total e chance de falha por ocultação inferior a total; contra um alvo em agarramento, o atacante escolhe qual envolvido atingir. Cobertura total e ocultação total continuam valendo. Patrulheiro de 11º nível com estilo de combate à distância recebe o benefício sem pré-requisitos enquanto usa armadura leve ou nenhuma. **Status: needs_review**; efeitos condicionais estruturados, mas contexto de cobertura/ocultação/agarramento e exceção de classe não são automatizados.
+2. **Tiro Rápido** — exige DES 13 e Tiro à Queima-Roupa. Em ação de ataque total com arma à distância, concede um ataque adicional com o maior BBA e aplica –2 a todos os ataques da sequência. Patrulheiro de 2º nível com estilo de combate à distância recebe o benefício sem pré-requisitos quando usa armadura leve ou nenhuma. **Status: needs_review**; sequência e modificadores continuam sob controle do jogador/Mestre.
+3. **Trespassar** — exige FOR 13 e Ataque Poderoso. Ao derrubar um oponente com ataque corpo a corpo, permite imediatamente um ataque adicional contra outro alvo ao alcance, com a mesma arma e o mesmo bônus de ataque; não permite passo de ajuste de 1,5 m antes do ataque adicional e só pode ocorrer uma vez por rodada. **Status: needs_review**; gatilho depende do resultado narrativo/combate e permanece manual.
+4. **Trespassar Maior** — exige FOR 13, Ataque Poderoso, Trespassar e BBA +4. Funciona como Trespassar, mas remove o limite de uma vez por rodada; cada ataque adicional ainda exige derrubar outro oponente e ter outro alvo ao alcance. **Status: needs_review**; cadeia de ataques permanece manual.
+5. **Usar Arma Exótica** — exige BBA +1 e escolha de uma arma exótica; pode ser escolhido novamente para armas diferentes. Espada bastarda e machado de guerra anão também exigem FOR 13. Concede proficiência apenas com a arma escolhida. **Status: needs_review**; parâmetro, repetibilidade e FOR condicional estruturados, mas a penalidade geral de –4 por não proficiência ainda precisa ser integrada aos ataques exibidos.
+
+### Implementação e dados
+- `ficha.html`: detalhadas as condições e exceções de Tiro Preciso Aprimorado, Tiro Rápido, Trespassar, Trespassar Maior e Usar Arma Exótica.
+- `tests/mage-creation-corrections.test.js`: novo teste para notas dos cinco talentos, incluindo requisitos, sequência de ataques e proficiência exótica.
+- Supabase `public.srd_feats`: Tiro Preciso Aprimorado recebeu permissões condicionais para cobertura/ocultação e escolha de alvo em agarramento, preservando a exceção de Patrulheiro de 11º nível; Tiro Rápido teve registrada a exceção de Patrulheiro de 2º nível com estilo de arquearia; Trespassar e Trespassar Maior receberam efeitos condicionais de ataque adicional; Usar Arma Exótica recebeu permissão parametrizada por arma. Os cinco permanecem `needs_review` porque dependem de contexto, ação manual ou integração da penalidade de não proficiência.
+- Os requisitos existentes foram conferidos: Tiro Preciso Aprimorado (DES 19, talentos anteriores, BBA +11); Tiro Rápido (DES 13 e Tiro à Queima-Roupa); Trespassar (FOR 13 e Ataque Poderoso); Trespassar Maior (FOR 13, Ataque Poderoso, Trespassar e BBA +4); Usar Arma Exótica (BBA +1 e FOR 13 apenas para espada bastarda/machado de guerra anão).
+
+### Testes e publicação
+- **Static validation:** 253 testes aprovados, 0 falhas no commit `794272d0231e422f45130ce0b0b48bb16b2293dd`.
+- **Validate application JavaScript** e **Public pages smoke test:** sucesso no commit funcional `cb9dd615be0dccfe9b347b50b95c530045b124a7`.
+- Build Android e deploy GitHub Pages foram acompanhados junto com o lote 20; ver checkpoint para o estado mais recente.
+
+## Lote 20 — 2026-12-12 — conclusão dos 110 talentos
+
+### Talentos conferidos individualmente
+1. **Ágil** — sem pré-requisitos. +2 em Equilíbrio e Arte da Fuga. **Status: ready**; bônus passivos já estruturados para `srd35_skill_balance` e `fuga`, e a validação agora confirma +2 nas duas perícias na criação e na ficha salva, sem alterar graduações. **Correção retroativa:** o talento constava no catálogo de 110, mas havia sido omitido da primeira tabela do lote 01; incluído nesta conferência para fechar a cobertura integral.
+2. **Usar Armas Simples** — sem pré-requisitos. Concede proficiência com todas as armas simples. Bárbaro, Bardo, Clérigo, Feiticeiro, Guerreiro, Ladino, Paladino e Patrulheiro recebem automaticamente; Druida, Monge e Mago não. **Status: needs_review**; permissão de proficiência registrada, mas penalidade de –4 por não proficiência ainda depende da integração geral dos ataques.
+3. **Usar Escudo de Corpo** — exige Usar Escudos. Concede proficiência com escudo de corpo; Guerreiro recebe automaticamente como talento adicional de classe. **Status: needs_review**; pré-requisito e concessão automática registrados; penalidade de escudo para não proficientes continua pendente.
+4. **Usar Escudos** — sem pré-requisitos. Concede proficiência com todos os escudos. Bárbaro, Bardo, Clérigo, Druida, Guerreiro, Paladino e Patrulheiro recebem automaticamente. Sem proficiência, a penalidade de armadura do escudo aplica-se às jogadas de ataque e às perícias que envolvem movimento, incluindo Cavalgar. **Status: needs_review**; concessões e permissões estruturadas, mas penalidade geral ainda não integrada.
+5. **Vontade de Ferro** — sem pré-requisitos. +2 em todos os testes de resistência de Vontade. **Status: ready**; bônus passivo estruturado e aplicado pelo resolvedor de resistências.
+
+### Implementação e dados
+- `ficha.html`: adicionadas notas de Ágil, Usar Armas Simples, Usar Escudos, Usar Escudo de Corpo e Vontade de Ferro; explicadas concessões automáticas por classe e limitações de proficiência.
+- `tests/mage-creation-corrections.test.js`: testes adicionados para confirmar +2 de Ágil em Arte da Fuga e Equilíbrio na ficha salva e na criação, sem bônus em Acrobacia; notas dos quatro talentos restantes verificadas.
+- Supabase `public.srd_feats`: Usar Armas Simples, Usar Escudos e Usar Escudo de Corpo receberam permissões estruturadas e as exceções automáticas de classe. Permanecem `needs_review` até a integração das penalidades por não proficiência. Ágil e Vontade de Ferro permanecem `ready` com bônus passivos.
+- Conferência cruzada final entre os 110 registros de `public.srd_feats` e as entradas de auditoria: todos os 110 talentos estão agora individualmente registrados; nenhum registro ficou sem revisão.
+
+### Testes e publicação
+- **Static validation:** 255 testes aprovados, 0 falhas no commit `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`.
+- **Validate application JavaScript:** sucesso no commit funcional `78c83572708a0a4d3e5991d6fd4a5b3153119597`.
+- No último acompanhamento, **Public pages smoke test**, **Build Android APK** e deploy GitHub Pages ainda estavam em execução; confirmar a conclusão antes de declarar publicação final.
+- A validação automatizada não substitui a confirmação manual da ficha salva na mesa.
+
+### Próxima etapa do projeto
+- A auditoria individual dos 110 talentos está concluída. Não iniciar uma nova lista de talentos.
+- Prioridade seguinte: integrar e testar as penalidades por não proficiência em armas, armaduras e escudos; conferir concessões automáticas por classe; validar visualmente criação, salvamento, consulta e edição da ficha de Mago na aplicação publicada.
