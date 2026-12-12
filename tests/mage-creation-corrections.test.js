@@ -2663,7 +2663,7 @@ test('Talentos de contramágica, corrida e criação de itens exibem regras para
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
     ['srd35_feat_improved_counterspell', /mesma escola/, /pelo menos um nível acima/],
-    ['srd35_feat_run', /cinco vezes seu deslocamento/, /mantém seu bônus de Destreza na Classe de Armadura/],
+    ['srd35_feat_run', /5 vezes o deslocamento normal/, /mantém o bônus de DES na CA/],
     ['srd35_feat_craft_magic_arms_and_armor', /Criar Armas e Armaduras Mágicas/, /1 dia por 1\.000 PO/],
     ['srd35_feat_craft_rod', /Criar Bastão/, /metade do preço/],
     ['srd35_feat_craft_staff', /Criar Cajado/, /50 cargas/]
