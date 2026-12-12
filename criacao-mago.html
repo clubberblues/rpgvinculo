@@ -353,6 +353,15 @@ body.feat-detail-open{overflow:hidden}
 .sheet-detail-card{line-height:1.55;overflow-wrap:anywhere}
 .feat-card-prereq,.feat-card-benefit{white-space:normal;overflow-wrap:anywhere;line-height:1.55}
 
+
+.spellbook-mastery-section{margin-top:14px;padding:14px;border:1px solid rgba(196,164,106,.45);border-radius:10px;background:linear-gradient(145deg,rgba(196,164,106,.09),rgba(15,18,18,.55))}
+.spellbook-mastery-section h4{margin:0 0 6px;color:var(--gold2);font:700 13px Cinzel,Georgia,serif;letter-spacing:.05em}
+.spellbook-mastery-section>p{margin:0 0 12px;color:var(--muted);line-height:1.5}
+.spellbook-mastery-choice{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.16)}
+.spellbook-mastery-choice>strong{display:block;margin-bottom:8px;color:var(--gold2);font-size:13px}
+.spellbook-mastery-option{display:flex;align-items:center;gap:9px;padding:7px 3px;border-top:1px solid rgba(255,255,255,.055);color:var(--text);cursor:pointer}
+.spellbook-mastery-option input{accent-color:var(--gold);width:16px;height:16px;flex:0 0 auto}
+.spellbook-mastery-option:has(input:disabled:not(:checked)){opacity:.55;cursor:not-allowed}
 </style>
 <style id="vinculo-sheet-layout-fix">
 .sheet-stat-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))!important;gap:12px!important;align-items:stretch}
