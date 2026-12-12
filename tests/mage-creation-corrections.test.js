@@ -1238,3 +1238,62 @@ test('pré-requisitos dos talentos do lote 3 distinguem aquisição de condiçã
   assert.equal(blocked.eligible,false);
   assert.ok(blocked.reasons.includes('Bônus Base de Ataque +6'));
 });
+
+
+test('pré-requisitos e efeitos condicionais do lote 4 são distintos de bônus permanentes', () => {
+  const sandbox = {
+    klass: { bab_progression: 'poor', class_key: 'wizard' },
+    result: () => ({ abilities: { FOR:{final:10}, DES:{final:19}, CON:{final:12}, INT:{final:13}, SAB:{final:12}, CAR:{final:10} } }),
+    featSelections: [],
+    featCatalog: [
+      {id:'srd35_feat_two_weapon_fighting',nome_pt:'Combater com Duas Armas'},
+      {id:'srd35_feat_improved_two_weapon_fighting',nome_pt:'Combater com Duas Armas Aprimorado'}
+    ],
+    automaticClassFeatRecords: () => [],
+    featParameterKey: normalize,
+    featParameterPrerequisiteErrors: () => [],
+    featParameterTypeErrors: () => [],
+    weaponProficiencyRequirementMissing: () => '',
+    specialAbilityRequirementMissing: () => '',
+    skillRankForRequirement: () => 0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource, 'featEligibility') + '\nglobalThis.check=featEligibility;', sandbox);
+
+  const greaterTwoWeapons = {id:'srd35_feat_greater_two_weapon_fighting', requisitos:{
+    des_min:19, bab_min:11,
+    feat_ids:['srd35_feat_two_weapon_fighting','srd35_feat_improved_two_weapon_fighting']
+  }};
+  const blocked = sandbox.check(greaterTwoWeapons, '');
+  assert.equal(blocked.eligible, false);
+  assert.ok(blocked.reasons.includes('Bônus Base de Ataque +11'));
+  assert.ok(blocked.reasons.includes('Combater com Duas Armas'));
+  sandbox.featSelections.push(
+    {id:'srd35_feat_two_weapon_fighting'},
+    {id:'srd35_feat_improved_two_weapon_fighting'}
+  );
+  assert.equal(sandbox.check(greaterTwoWeapons, '').eligible, false);
+  assert.ok(sandbox.check(greaterTwoWeapons, '').reasons.includes('Bônus Base de Ataque +11'));
+
+  const combatCasting = {id:'srd35_feat_combat_casting', requisitos:{}};
+  const improvedCounterspell = {id:'srd35_feat_improved_counterspell', requisitos:{}};
+  const run = {id:'srd35_feat_run', requisitos:{}};
+  assert.equal(sandbox.check(combatCasting, '').eligible, true);
+  assert.equal(sandbox.check(improvedCounterspell, '').eligible, true);
+  assert.equal(sandbox.check(run, '').eligible, true);
+
+  const craftMagicArms = {id:'srd35_feat_craft_magic_arms_and_armor', requisitos:{caster_level_min:5}};
+  const wizardLevelOne = sandbox.check(craftMagicArms, '');
+  assert.equal(wizardLevelOne.eligible, false);
+  assert.ok(wizardLevelOne.reasons.includes('Nível de conjurador 5'));
+  assert.equal(Object.hasOwn(greaterTwoWeapons.requisitos, 'equipment'), false);
+  assert.equal(Object.hasOwn(greaterTwoWeapons.requisitos, 'conditions'), false);
+});
+
+test('notas da ficha explicam os cinco talentos do lote 4 sem automatizar ações', () => {
+  assert.match(fichaSource, /terceiro ataque com a mão secundária a −10/);
+  assert.match(fichaSource, /Contramágica Aprimorada: ao realizar uma contramágica/);
+  assert.match(fichaSource, /conjurar defensivamente, agarrado ou imobilizado/);
+  assert.match(fichaSource, /Saltar após corrida recebe \+4/);
+  assert.match(fichaSource, /Criar Armas e Armaduras Mágicas: permite criar ou aprimorar/);
+});
