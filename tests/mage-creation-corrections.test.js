@@ -2379,3 +2379,28 @@ test('Lote 17: notas dos talentos distinguem bônus passivos de efeitos condicio
     'Sucesso Decisivo Aprimorado: escolha uma arma proficiente'
   ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
 });
+
+test('Lote 18: Tenacidade e talentos de tiro exibem alcance, requisitos e efeitos condicionais corretos', () => {
+  const ids = [
+    'tenacidade',
+    'srd35_feat_point_blank_shot',
+    'srd35_feat_shot_on_the_run',
+    'srd35_feat_far_shot',
+    'srd35_feat_precise_shot'
+  ];
+  const sandbox = { dnd35SavedFeatRecords: () => ids.map(id => ({ id })) };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
+    '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    sandbox
+  );
+  const notes = Array.from(sandbox.notes);
+  for (const phrase of [
+    'Tenacidade: +3 PV máximos por escolha',
+    'Tiro à Queima-Roupa: +1 nas jogadas de ataque e dano',
+    'Tiro em Movimento: exige DES 13, Esquiva, Mobilidade',
+    'Tiro Longo: aumenta o incremento de alcance em 50%',
+    'Tiro Preciso: elimina a penalidade padrão de –4'
+  ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
+});
