@@ -2747,6 +2747,24 @@ test('Talentos de esquiva, metamagia e expulsão exibem bônus condicionais sem 
   }
 });
 
+test('Talentos de finta, fabricação, investida montada e liderança exibem regras manuais', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_improved_feint', /Fintar Aprimorado/, /ação de movimento/],
+    ['srd35_feat_forge_ring', /Forjar Anel/, /não executa fabricação/],
+    ['srd35_feat_spirited_charge', /Investida Montada Poderosa/, /triplica o dano da lança/],
+    ['srd35_feat_leadership', /Liderança/, /Mestre define os PdMs/],
+    ['srd35_feat_spell_mastery', /Maestria em Magia/, /seleção dessas magias ainda não está disponível/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
