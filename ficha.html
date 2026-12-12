@@ -2510,6 +2510,11 @@ function dnd35PassiveFeatStatBonus(state,stat){
 function dnd35FeatConditionalCombatNotes(state){
  var records=dnd35SavedFeatRecords(state),ids=records.map(function(record){return String(record&&record.id||record||'');}),notes=[];
  function has(id){return ids.indexOf(id)>=0;}
+ if(has('srd35_feat_spell_focus'))notes.push('Foco em Magia: +1 na CD de resistência das magias da escola escolhida. Pode ser escolhido para escolas diferentes, sem acumular na mesma; o bônus aparece no cartão das magias do Mago.');
+ if(has('srd35_feat_greater_spell_focus'))notes.push('Foco em Magia Maior: +1 adicional na CD das magias da escola escolhida, acumulando com Foco em Magia (total +2). Exige Foco em Magia com a mesma escola.');
+ if(has('srd35_feat_skill_focus'))notes.push('Foco em Perícia: +3 nos testes da perícia escolhida; quando você tiver 10 ou mais graduações nela, o bônus aumenta para +6. O total é recalculado conforme suas graduações.');
+ if(has('srd35_feat_forge_ring'))notes.push('Forjar Anel: permite criar ou reparar anéis mágicos cujos pré-requisitos você cumpra. Criação: 1 dia por 1.000 PO, metade do preço em materiais e XP igual a 1/25 do preço-base; reparação custa metade do tempo, materiais e XP. A ficha registra a permissão, mas não executa fabricação.');
+ if(has('srd35_feat_great_fortitude'))notes.push('Fortitude Maior: +2 em todos os testes de resistência de Fortitude; o bônus já é somado automaticamente ao total.');
  records.filter(function(record){return String(record&&record.id||'')==='srd35_feat_spell_mastery';}).forEach(function(record,index){
   var ids=String(record.parametro||record.parameter||'').split(/[,;\n]/).map(function(id){return id.trim();}).filter(Boolean);
   var names=ids.map(function(id){return (state.srdSpells||[]).find(function(spell){return String(spell.id)===id;});}).map(function(spell){return spell?dnd35SpellNamePt(spell):null;}).filter(Boolean);
