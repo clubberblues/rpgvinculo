@@ -2609,6 +2609,7 @@ test('Talentos de proficiência de arma aplicam o alcance exato escolhido na fic
 
 test('Talentos de proficiência com armaduras e escudos removem as penalidades somente nos graus concedidos', () => {
   const sandbox = {
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {},
     dnd35Norm: normalize,
     dnd35FeatParamNorm: normalize,
     dnd35SavedFeatRecords: state => state.identidade.talentos_detalhados || [],
