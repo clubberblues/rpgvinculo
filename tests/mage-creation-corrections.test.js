@@ -842,3 +842,31 @@ test('a ficha reaberta identifica as magias escolhidas em cada Maestria em Magia
   assert.match(notes[0], /Armadura Arcana, Mísseis Mágicos/);
   assert.match(notes[1], /Ler Magias/);
 });
+
+test('ficha reaberta apresenta efeitos de invocação, materiais e talentos metamágicos', () => {
+  const ids = [
+    'srd35_feat_augment_summoning','srd35_feat_eschew_materials','srd35_feat_diehard',
+    'srd35_feat_leadership','srd35_feat_quicken_spell','srd35_feat_widen_spell',
+    'srd35_feat_enlarge_spell','srd35_feat_heighten_spell','srd35_feat_extend_spell',
+    'srd35_feat_still_spell','srd35_feat_silent_spell','srd35_feat_maximize_spell',
+    'srd35_feat_empower_spell'
+  ];
+  const sandbox = { dnd35SavedFeatRecords: () => ids.map(id => ({ id })) };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
+    '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    sandbox
+  );
+  const notes = Array.from(sandbox.notes);
+  assert.equal(notes.length, ids.length);
+  for (const phrase of [
+    '+4 de bônus de aprimoramento em Força e Constituição',
+    'até 1 PO',
+    'se estabiliza automaticamente',
+    'ação livre',
+    'dobra todas as medidas',
+    'círculo efetivo',
+    'aumenta em 50%'
+  ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
+});
