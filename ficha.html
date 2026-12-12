@@ -2510,10 +2510,14 @@ function dnd35PassiveFeatStatBonus(state,stat){
 function dnd35FeatConditionalCombatNotes(state){
  var records=dnd35SavedFeatRecords(state),ids=records.map(function(record){return String(record&&record.id||record||'');}),notes=[];
  function has(id){return ids.indexOf(id)>=0;}
+ if(has('srd35_feat_deft_hands'))notes.push('Mãos Leves: +2 em Prestidigitação e Usar Cordas. Os bônus são somados automaticamente aos totais das duas perícias, sem alterar graduações.');
+ if(has('srd35_feat_negotiator'))notes.push('Negociador: +2 em Diplomacia e Sentir Motivação. Os bônus são somados automaticamente aos totais das duas perícias, sem alterar graduações.');
  if(has('srd35_feat_stealthy'))notes.push('Furtivo: +2 em Esconder-se e Mover-se Silenciosamente. Os bônus são somados automaticamente aos totais das duas perícias, sem alterar graduações.');
  if(has('iniciativa_aprimorada'))notes.push('Iniciativa Aprimorada: +4 nos testes de iniciativa; o bônus é aplicado automaticamente ao resultado.');
  if(has('srd35_feat_investigator'))notes.push('Investigador: +2 em Obter Informação e Procurar. Os bônus são somados automaticamente aos totais das duas perícias, sem alterar graduações.');
  if(has('srd35_feat_natural_spell'))notes.push('Magia Natural: exige SAB 13 e Forma Selvagem. Permite conjurar nessa forma usando ruídos/gestos como componentes verbais/somáticos e componentes materiais/focos incorporados; não permite falar nem usar itens mágicos incompatíveis com a forma.');
+ if(has('srd35_feat_spell_penetration'))notes.push('Penetração Mágica: +2 nos testes de nível de conjurador para superar Resistência à Magia.');
+ if(has('srd35_feat_greater_spell_penetration'))notes.push('Penetração de Magia Maior: +2 adicional nos testes para superar Resistência à Magia; acumula com Penetração Mágica, totalizando +4. O servidor soma os dois bônus sem alterar o nível de conjurador para outros fins.');
  if(has('srd35_feat_spell_focus'))notes.push('Foco em Magia: +1 na CD de resistência das magias da escola escolhida. Pode ser escolhido para escolas diferentes, sem acumular na mesma; o bônus aparece no cartão das magias do Mago.');
  if(has('srd35_feat_greater_spell_focus'))notes.push('Foco em Magia Maior: +1 adicional na CD das magias da escola escolhida, acumulando com Foco em Magia (total +2). Exige Foco em Magia com a mesma escola.');
  if(has('srd35_feat_skill_focus'))notes.push('Foco em Perícia: +3 nos testes da perícia escolhida; quando você tiver 10 ou mais graduações nela, o bônus aumenta para +6. O total é recalculado conforme suas graduações.');
@@ -2534,7 +2538,7 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('srd35_feat_combat_expertise'))notes.push('Especialização em Combate: ao usar a ação de ataque ou ataque total corpo a corpo, você pode escolher penalidade de até −5 nos ataques e receber o mesmo valor como bônus de esquiva na CA, limitado pelo BBA. Os efeitos duram até sua próxima ação; a escolha é manual.');
  if(has('esquiva'))notes.push('Esquiva: +1 de bônus de esquiva na CA contra um oponente escolhido durante sua ação. Pode trocar o alvo em outra ação; perde o bônus se perder o bônus de Destreza na CA. Bônus de esquiva acumulam.');
  if(has('reflexos_de_combate'))notes.push('Reflexos de Combate: permite ataques de oportunidade adicionais em número igual ao modificador de DES e ataques de oportunidade mesmo quando desprevenido.');
- if(has('srd35_feat_mobility'))notes.push('Mobilidade: +4 de esquiva na CA contra ataques de oportunidade provocados ao sair ou se mover dentro de área ameaçada.');
+ if(has('srd35_feat_mobility'))notes.push('Mobilidade: exige DES 13 e Esquiva. +4 de bônus de esquiva na CA contra ataques de oportunidade provocados ao sair ou se mover dentro de área ameaçada. Não é bônus permanente na CA e é perdido quando você perde o bônus de Destreza na CA.');
  if(has('srd35_feat_improved_trip'))notes.push('Derrubar Aprimorado: +4 no teste de Força para derrubar; não provoca ataque de oportunidade ao tentar derrubar desarmado e concede um ataque corpo a corpo imediato se a manobra funcionar. Um monge de 6º nível pode escolhê-lo como talento adicional mesmo sem cumprir os pré-requisitos.');
  if(has('srd35_feat_improved_disarm'))notes.push('Desarmar Aprimorado: +4 na jogada de ataque resistida para desarmar; não provoca ataque de oportunidade e o oponente não tem chance de desarmá-lo em resposta. Um monge de 6º nível pode escolhê-lo como talento adicional mesmo sem cumprir os pré-requisitos.');
  if(has('foco_em_arma'))notes.push('Foco em Arma: +1 nas jogadas de ataque com a arma escolhida. A linha dessa arma exibe o bônus; pode ser escolhido para armas diferentes, sem acumular na mesma.');
