@@ -24,22 +24,24 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **45/110 talentos analisados individualmente** nos sete primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 41–45 (lote 07), documentado ao fim do arquivo.
-- Próximo lote, posições 46–50:
-  1. Elevar Magia
-  2. Encontrão Aprimorado
-  3. Enganador
-  4. Escrever Pergaminho
-  5. Especialização em Arma
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 07, Diligente permanece `ready` porque seus bônus passivos já são resolvidos; os outros quatro são condicionais e permanecem `needs_review`.
+- **50/110 talentos analisados individualmente** nos oito primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 46–50 (lote 08), documentado ao fim do arquivo.
+- Próximo lote, posições 51–55:
+  1. Especialização em Arma Maior
+  2. Especialização em Combate
+  3. Esquiva
+  4. Estender Magia
+  5. Expulsão Adicional
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 08, Enganador e Especialização em Arma permanecem `ready` porque seus bônus passivos já são resolvidos; os outros três são condicionais/metamágicos e permanecem `needs_review`.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 07: workflow **Static validation** concluído com sucesso no commit `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`: **218 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no mesmo commit `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`.
-- **Public pages smoke test**, build Android e deploy do GitHub Pages ainda estavam em andamento na última conferência; verificar antes de afirmar publicação completa.
-- HEAD de código validado do lote 07: `14bdd6d7b41a9fc8b1ec9ae2b868ee4822857150`.
+- Lote 08: workflow **Static validation** concluído com sucesso no commit `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`: **223 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `fcd5a7c4183eb5b2971a5431dc49201e01d043f1`.
+- **Public pages smoke test**: sucesso no commit `fcd5a7c4183eb5b2971a5431dc49201e01d043f1`.
+- Deploy do GitHub Pages: sucesso no commit `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`.
+- Build Android ainda estava em andamento na última conferência; verificar o resultado antes de afirmar que o APK foi concluído.
+- HEAD de código validado do lote 08: `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -53,8 +55,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e o resultado final dos workflows de publicação/validação do lote 07.
-2. Continuar diretamente pelo lote de talentos 46–50 listado acima, sem reauditar os 45 anteriores.
+1. Conferir o estado atual da branch `main` e o resultado final do build Android do lote 08.
+2. Continuar diretamente pelo lote de talentos 51–55 listado acima, sem reauditar os 50 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1303,3 +1305,50 @@ Continuar pela ordem do catálogo, conferir requisitos e benefícios no SRD 3.5,
 5. Especialização em Arma
 
 Continuar pela ordem do catálogo, conferir pré-requisitos e regras de metamagia/manobra/criação, testar bônus passivos e manter ações de combate e escolhas narrativas manuais.
+
+
+## Auditoria de talentos — lote 08 (posições 46–50; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 46 | Elevar Magia | Sem pré-requisitos. Eleva o nível efetivo da magia escolhida até o máximo de 9º. Diferentemente de outras metamagias, o nível efetivo realmente aumenta; CD e demais efeitos dependentes do nível usam o nível elevado. A magia ocupa espaço de magia do nível efetivo. | Metamagia descrita e estruturada como escolha do jogador; não elevar magias automaticamente nem alterar grimório/preparação narrativa. |
+| 47 | Encontrão Aprimorado | FOR 13 e Ataque Poderoso. Ao realizar encontrão, não provoca ataque de oportunidade do defensor e recebe +4 no teste resistido de Força para empurrá-lo. Guerreiro pode escolhê-lo como talento adicional. | Manobra condicional; não realizar encontrão nem aplicar +4 a testes de Força comuns. |
+| 48 | Enganador | Sem pré-requisitos. +2 em todos os testes de Disfarce e Falsificação. | Bônus passivo não tipado estruturado nos IDs `disfarce` e `srd35_skill_forgery`; os resolvedores de ficha salva e criação aplicam +2 aos totais sem alterar graduações. Testes confirmaram +2 em ambos e nenhum bônus em Avaliação. Mantido `engine_status=ready`. |
+| 49 | Escrever Pergaminho | Nível de conjurador 1º. Permite criar pergaminho de qualquer magia conhecida. Preço-base = nível da magia × nível de conjurador × 25 PO; tempo = 1 dia por 1.000 PO (mínimo 1 dia); XP = 1/25; matérias-primas = metade do preço. Componentes materiais caros e custos em XP da magia são pagos adicionalmente. Magias de 0º nível contam como 1/2 nível para o preço. | Permissão condicional, sem fabricação automática. O Mago recebe o talento automaticamente no 1º nível; o fluxo de criação registra o talento automático sem consumir escolha normal. Para outras classes conjuradoras, continua selecionável quando o nível de conjurador exigido é atendido. |
+| 50 | Especialização em Arma | Proficiência com a arma escolhida, Foco em Arma com a mesma arma e guerreiro de 4º nível. +2 em todas as jogadas de dano com a arma escolhida. Pode ser escolhido várias vezes para armas diferentes; os efeitos não se acumulam na mesma arma. Ataque desarmado e agarrar também podem ser escolhidos para os fins do talento. Guerreiro pode escolhê-lo como talento adicional. | Bônus passivo de +2 no dano, resolvido por `dnd35WeaponFeatBonuses` e exibido na linha da arma correspondente, separado do campo manual. Corrigido requisito ausente `weapon_proficiency_required=true`; a escolha precisa coincidir com o parâmetro de Foco em Arma. Mantido `engine_status=ready`. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas de Enganador, Escrever Pergaminho e Especialização em Arma. Elevar Magia e Encontrão Aprimorado já tinham notas e foram conferidos.
+- Atualizado `tests/mage-creation-corrections.test.js` para verificar Enganador em ficha salva e criação; Especialização em Arma no cálculo de dano por arma; Escrever Pergaminho automático para Mago e seleção normal por outro conjurador; pré-requisitos de Encontrão Aprimorado/Especialização; proficiência, correspondência da arma com Foco em Arma e repetibilidade para armas diferentes.
+- Enganador: confirmados os alvos `disfarce` (Disfarce) e `srd35_skill_forgery` (Falsificação); bônus +2 automático nas duas perícias.
+- Especialização em Arma: corrigido requisito ausente `weapon_proficiency_required=true`. Mantidos `class_key_required=fighter`, `class_level_min=4`, Foco em Arma com a mesma arma, `repeatable=true` e `repeatable_mode=different_parameter`. O teste confirmou +2 de dano somente para a arma selecionada, sem bônus no ataque ou em outra arma.
+- Escrever Pergaminho: requisitos mantêm nível de conjurador 1. O código da criação do Mago já concede o talento automaticamente ao Mago de 1º nível e inclui o ID no salvamento; testes confirmaram que o Mago não o escolhe novamente e outro conjurador de 1º nível pode selecioná-lo. O mecanismo de crafting continua não automatizado.
+- Atualizados os registros em `public.srd_feats`: Elevar Magia como metamagia; Encontrão Aprimorado como manobra condicional; Escrever Pergaminho como permissão condicional de criação. Os três permanecem `needs_review` por não executarem ações/metamagia/crafting.
+- Enganador e Especialização em Arma permanecem `ready` porque os efeitos passivos já são resolvidos pelo código e receberam testes específicos.
+- Elevar Magia não recebeu requisito inventado; a diferença para outras metamagias (nível efetivo realmente elevado) ficou explícita. Não automatizar aumento de CD ou escolha de espaço de magia fora da decisão de preparação do jogador.
+- Nenhuma manobra, conjuração ou fabricação foi executada automaticamente.
+
+### Testes e validação
+
+- **Static validation:** 223 aprovados, 0 falhas, no commit `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`.
+- **Validate application JavaScript:** sucesso no commit `fcd5a7c4183eb5b2971a5431dc49201e01d043f1`.
+- **Public pages smoke test:** sucesso no commit `fcd5a7c4183eb5b2971a5431dc49201e01d043f1`.
+- **GitHub Pages deploy:** sucesso no commit `b8854d8ec74dd33f3bc097d93200fd20d0f9cd00`.
+- Build Android ainda estava em andamento na última conferência.
+
+### Resultado acumulado
+
+**50 de 110 talentos analisados individualmente.** Neste lote, Enganador e Especialização em Arma têm efeitos passivos resolvidos automaticamente (perícias e dano da arma escolhida). Escrever Pergaminho é concedido automaticamente ao Mago no 1º nível, mas a fabricação permanece manual/narrativa. Elevar Magia e Encontrão Aprimorado também permanecem decisões/ações manuais.
+
+### Próximo lote — posições 51–55
+
+1. Especialização em Arma Maior
+2. Especialização em Combate
+3. Esquiva
+4. Estender Magia
+5. Expulsão Adicional
+
+Continuar pela ordem do catálogo, conferir pré-requisitos e efeitos de arma/defesa/metamagia/expulsão, testar efeitos passivos e manter ações e decisões narrativas manuais.
