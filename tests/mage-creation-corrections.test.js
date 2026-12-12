@@ -2765,7 +2765,7 @@ test('Talentos de finta, fabricação, investida montada e liderança exibem reg
     ['srd35_feat_forge_ring', /Forjar Anel/, /não executa fabricação/],
     ['srd35_feat_spirited_charge', /Investida Montada Poderosa/, /triplica o dano da lança/],
     ['srd35_feat_leadership', /Liderança/, /Mestre define os PdMs/],
-    ['srd35_feat_spell_mastery', /Maestria em Magia/, /seleção dessas magias ainda não está disponível/]
+    ['srd35_feat_spell_mastery', /Maestria em Magia/, /não prepara magias automaticamente/]
   ];
   for (const [id, first, second] of cases) {
     const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
