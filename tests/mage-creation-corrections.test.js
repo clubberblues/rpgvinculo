@@ -757,3 +757,62 @@ test('o rótulo técnico de componente singular é reconhecido como Componentes'
   }, []);
   assert.equal(parts.metadata['Componentes'], 'V');
 });
+
+const masterySandbox = {
+  featSelections: [],
+  result: () => ({ abilities: { INT: { modifier: 2 } } }),
+  availableWizardSpells: () => [
+    { id: 'cantrip-a', nome_pt: 'Ler Magias', circulo: 0 },
+    { id: 'spell-one', nome_pt: 'Armadura Arcana', circulo: 1 },
+    { id: 'spell-two', nome_pt: 'Mísseis Mágicos', circulo: 1 }
+  ],
+  selectedFirstLevelSpells: () => ['spell-one', 'spell-two'],
+  requiredFirstLevelSpells: () => 2
+};
+vm.createContext(masterySandbox);
+const masteryFunctions = [
+  'spellMasteryRecords',
+  'spellMasterySpellIds',
+  'pruneSpellMasterySelections',
+  'spellMasteryValidationErrors',
+  'spellbookIsValid'
+].map(name => extractFunction(mageSource, name)).join('\n');
+vm.runInContext(masteryFunctions + '\nglobalThis.validate = spellMasteryValidationErrors; globalThis.prune = pruneSpellMasterySelections; globalThis.isValid = spellbookIsValid;', masterySandbox);
+
+test('Maestria em Magia exige uma quantidade igual ao modificador de Inteligência', () => {
+  masterySandbox.featSelections = [{ id: 'srd35_feat_spell_mastery', parameter: 'cantrip-a,spell-one' }];
+  assert.deepEqual(Array.from(masterySandbox.validate()), []);
+  assert.equal(masterySandbox.isValid(), true);
+  masterySandbox.featSelections[0].parameter = 'spell-one';
+  assert.ok(masterySandbox.validate().some(error => /exatamente 2 magia/.test(error)));
+  assert.equal(masterySandbox.isValid(), false);
+});
+
+test('cada ocorrência de Maestria em Magia mantém sua própria escolha de magias', () => {
+  masterySandbox.featSelections = [
+    { id: 'srd35_feat_spell_mastery', parameter: 'cantrip-a,spell-one' },
+    { id: 'srd35_feat_spell_mastery', parameter: 'spell-one,spell-two' }
+  ];
+  assert.deepEqual(Array.from(masterySandbox.validate()), []);
+});
+
+test('Maestria em Magia rejeita duplicatas e magias fora do grimório', () => {
+  masterySandbox.featSelections = [{ id: 'srd35_feat_spell_mastery', parameter: 'spell-one,spell-one' }];
+  assert.ok(masterySandbox.validate().some(error => /Não repita/.test(error)));
+  masterySandbox.featSelections = [{ id: 'srd35_feat_spell_mastery', parameter: 'spell-one,unknown-spell' }];
+  assert.ok(masterySandbox.validate().some(error => /já registrados no grimório/.test(error)));
+});
+
+test('Maestria em Magia remove escolhas que deixaram de pertencer ao grimório', () => {
+  masterySandbox.featSelections = [{ id: 'srd35_feat_spell_mastery', parameter: 'cantrip-a,spell-one' }];
+  masterySandbox.selectedFirstLevelSpells = () => [];
+  assert.equal(masterySandbox.prune(), true);
+  assert.equal(masterySandbox.featSelections[0].parameter, 'cantrip-a');
+  masterySandbox.selectedFirstLevelSpells = () => ['spell-one', 'spell-two'];
+});
+
+test('a etapa do grimório apresenta a seleção individual de cada Maestria em Magia', () => {
+  assert.match(mageSource, /Para cada ocorrência do talento, escolha/);
+  assert.match(mageSource, /spellbook-mastery-choice/);
+  assert.match(mageSource, /selection\.parameter=next\.join\(','\)/);
+});
