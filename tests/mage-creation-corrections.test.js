@@ -1021,3 +1021,26 @@ test('pré-requisitos do primeiro lote interpretam BBA, talentos anteriores e gr
   sandbox.skillRanks.cavalgar=0;
   assert.equal(sandbox.rank('ride'),0);
 });
+
+
+test('Aprimorar Invocação exige Foco em Magia especificamente em Conjuração', () => {
+  const sandbox = {
+    normalizeSkillName: normalize,
+    featCatalog: [{id:'srd35_feat_spell_focus',nome_pt:'Foco em Magia'}]
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(mageSource,'featParameterKey'),
+    extractFunction(mageSource,'featParameterPrerequisiteErrors'),
+    'globalThis.check = featParameterPrerequisiteErrors;'
+  ].join('\n'),sandbox);
+  const requirement={feat_parameters:{srd35_feat_spell_focus:'conjuration'}};
+  const wrong=sandbox.check(requirement,'',[
+    {id:'srd35_feat_spell_focus',parameter:'Ilusão'}
+  ]);
+  const correct=sandbox.check(requirement,'',[
+    {id:'srd35_feat_spell_focus',parameter:'Conjuração'}
+  ]);
+  assert.deepEqual(Array.from(wrong),['Escolha Foco em Magia com a opção Conjuração.']);
+  assert.deepEqual(Array.from(correct),[]);
+});
