@@ -1338,4 +1338,6 @@ test('ficha descreve os cinco talentos de criação sem automatizar fabricação
   assert.match(fichaSource, /Criar Poção: permite preparar, em 1 dia/);
   assert.match(fichaSource, /Criar Varinha: permite criar varinhas/);
   assert.match(fichaSource, /A ficha não fabrica varinhas nem controla cargas/);
+  assert.match(fichaSource, /Magias de 0º nível contam como 1\/2 nível no cálculo do preço/);
+  assert.match(fichaSource, /Regra geral de criação de itens mágicos: exige acesso a laboratório ou oficina mágica/);
 });
