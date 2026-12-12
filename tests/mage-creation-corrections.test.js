@@ -2017,9 +2017,9 @@ test('Furtivo e Investigador aplicam +2 nas quatro perícias corretas na ficha e
   const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\n'+
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   for(const id of ['esconder_se','mover_silenciosamente','srd35_skill_gather_information','procurar']){
@@ -2030,9 +2030,9 @@ test('Furtivo e Investigador aplicam +2 nas quatro perícias corretas na ficha e
   const mageSandbox={featSelections:records,featCatalog:feats,normalizeSkillName:normalize,skillRankForRequirement:()=>0};
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'skillEffectTargetKey')+'\n'+
     extractFunction(mageSource,'passiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   for(const id of ['esconder_se','mover_silenciosamente','srd35_skill_gather_information','procurar']){
@@ -2048,7 +2048,7 @@ test('Iniciativa Aprimorada aplica +4 somente ao total de iniciativa', () => {
   const state={sheet:{talentos:[{id:feat.id}]},feats:[feat]};
   const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{}};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource,'dnd35PassiveFeatStatBonus')+'\\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35PassiveFeatStatBonus')+'\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
   assert.equal(sandbox.bonus(state,'initiative'),4);
   assert.equal(sandbox.bonus(state,'fortitude'),0);
 });
@@ -2068,7 +2068,7 @@ test('Investida Montada Poderosa e Liderança respeitam pré-requisitos e não a
     skillRankForRequirement:key=>key==='cavalgar'?1:0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const spirited={id:'srd35_feat_spirited_charge',requisitos:{skill_ranks:{cavalgar:1},feat_ids:['combate_montado','ataque_em_movimento_montado']}};
   assert.equal(sandbox.check(spirited,'').eligible,false);
   sandbox.featSelections.push({id:'combate_montado'},{id:'ataque_em_movimento_montado'});
