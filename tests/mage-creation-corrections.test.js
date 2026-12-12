@@ -1472,9 +1472,9 @@ test('Diligente aplica +2 passivo em Avaliação e Decifrar Escrita na ficha e n
   const state = {sheet:{talentos:[{id:feat.id}]},identidade:{},feats:[feat]};
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey') + '\\n' +
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey') + '\n' +
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus') +
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   assert.equal(sheetSandbox.bonus(state,{id:'avaliacao',nome:'Avaliação'}),2);
@@ -1484,9 +1484,9 @@ test('Diligente aplica +2 passivo em Avaliação e Decifrar Escrita na ficha e n
   const mageSandbox = {featSelections:[{id:feat.id}],featCatalog:[feat],normalizeSkillName:normalize};
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey') + '\\n' +
+    extractFunction(mageSource,'skillEffectTargetKey') + '\n' +
     extractFunction(mageSource,'passiveFeatSkillBonus') +
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   assert.equal(mageSandbox.bonus({id:'avaliacao',nome:'Avaliação'}),2);
@@ -1514,7 +1514,7 @@ test('pré-requisitos dos talentos 41-45 respeitam atributos e dependências do 
     skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
 
   assert.equal(sandbox.check({id:'srd35_feat_diligent',requisitos:{}},'').eligible,true);
   assert.equal(sandbox.check({id:'srd35_feat_eschew_materials',requisitos:{}},'').eligible,true);
