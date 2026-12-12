@@ -2340,6 +2340,35 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -18%,#1a1e
     var seen = Object.create(null);
     return (rows || []).filter(function(row) { var id = String(row && row.id != null ? row.id : ''); if (!id || seen[id]) return false; seen[id] = true; return true; });
   }
+  function dnd35NormalizePersistedSkillData(sheet) {
+    if (!sheet || typeof sheet !== 'object') return sheet;
+    var raw = dnd35Objeto(sheet.pericias);
+    if (!Array.isArray(raw.lista)) return sheet;
+    var ranks = Object.create(null);
+    var identity = dnd35Objeto(sheet.identidade);
+    var specs = Array.isArray(identity.skill_specializations) ? identity.skill_specializations.slice() : [];
+    raw.lista.forEach(function(entry) {
+      if (!entry || entry.id == null || String(entry.id).trim() === '') return;
+      var id = String(entry.id), rank = Number(entry.graduacoes);
+      if (!Number.isFinite(rank) || rank < 0) rank = 0;
+      var specialized = id.match(/^special:(oficio|profissao):([a-z0-9_-]+)$/i);
+      if (specialized) {
+        var type = specialized[1].toLowerCase();
+        var key = 'srd35_skill_' + type + '_' + specialized[2].replace(/-/g, '_');
+        ranks[key] = rank;
+        var nameMatch = String(entry.nome || '').match(/^[^(]*\((.*)\)$/);
+        var name = nameMatch ? nameMatch[1].trim() : specialized[2].replace(/[-_]+/g, ' ');
+        if (!specs.some(function(spec) { return spec && String(spec.key) === key; })) {
+          specs.push({type:type,key:key,name:name});
+        }
+      } else {
+        ranks[id] = rank;
+      }
+    });
+    var nextIdentity = Object.assign({}, identity);
+    if (specs.length) nextIdentity.skill_specializations = specs;
+    return Object.assign({}, sheet, {pericias:ranks,identidade:nextIdentity});
+  }
   function dnd35IsHuman(race) { return dnd35Norm((race && race.id) + ' ' + (race && race.nome)).indexOf('humano') >= 0; }
   function dnd35SkillMap(state) {
     var classNames = dnd35Objeto(state.classe).pericias_classe;
@@ -4014,6 +4043,7 @@ function dnd35LanguageNormalize(value){
     }).subscribe();
   }
   async function carregarFichaSRD35(characterId,sheet) {
+    sheet = dnd35NormalizePersistedSkillData(sheet);
     if(!Object.prototype.hasOwnProperty.call(sheet,'pericias')||!Object.prototype.hasOwnProperty.call(sheet,'talentos')||!Object.prototype.hasOwnProperty.call(sheet,'idiomas_conhecidos')) throw new Error('Migração SRD pendente: faltam as colunas srd_character_sheets.pericias e/ou talentos. Aplique a migração SRD antes de abrir esta ficha.');
     var results=await Promise.all([sb.from('characters').select('*').eq('id',characterId).single(),sb.from('srd_races').select('*').eq('id',String(sheet.raca_id)).single(),sb.from('srd_classes').select('*').eq('id',String(sheet.classe_id)).single(),carregarCatalogosSRD35()]);
     if(results[0].error)throw new Error('Personagem: '+results[0].error.message);
