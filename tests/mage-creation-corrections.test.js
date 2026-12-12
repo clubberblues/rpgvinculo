@@ -2175,9 +2175,9 @@ test('Mãos Leves e Negociador aplicam +2 nas quatro perícias corretas na ficha
   const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\n'+
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao']){
@@ -2188,9 +2188,9 @@ test('Mãos Leves e Negociador aplicam +2 nas quatro perícias corretas na ficha
   const mageSandbox={featSelections:records,featCatalog:feats,normalizeSkillName:normalize,skillRankForRequirement:()=>0};
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'skillEffectTargetKey')+'\n'+
     extractFunction(mageSource,'passiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao']){
@@ -2214,7 +2214,7 @@ test('Mobilidade exige DES 13 e Esquiva; Penetração de Magia Maior exige Penet
     skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const mobility={id:'srd35_feat_mobility',requisitos:{des_min:13,feat_ids:['esquiva']}};
   assert.equal(sandbox.check(mobility,'').eligible,false);
   sandbox.featSelections.push({id:'esquiva'});
