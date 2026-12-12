@@ -2594,7 +2594,8 @@ test('Ataque Poderoso e Ataque Desarmado Aprimorado exibem condições sem autom
   const sandbox = {
     dnd35SavedFeatRecords: state => state.selectedFeats || [],
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
-    dnd35SkillEffectTargetKey: normalize
+    dnd35SkillEffectTargetKey: normalize,
+    dnd35ClassRuleKey: value => String(value || '')
   };
   vm.createContext(sandbox);
   vm.runInContext(extractFunction(fichaSource, 'dnd35WeaponFeatBonuses'), sandbox);
@@ -2611,6 +2612,10 @@ test('Ataque Poderoso e Ataque Desarmado Aprimorado exibem condições sem autom
   assert.match(sandbox.dnd35WeaponFeatBonuses(unarmed, 'Golpe desarmado').notes.join(' '), /considerado armado/);
   assert.match(sandbox.dnd35WeaponFeatBonuses(unarmed, 'Golpe desarmado').notes.join(' '), /dano letal ou não letal/);
   assert.equal(sandbox.dnd35WeaponFeatBonuses(unarmed, 'Adaga').notes.length, 0);
+  const monk = { classe: { class_key: 'monk' }, selectedFeats: [], feats: [] };
+  assert.match(sandbox.dnd35WeaponFeatBonuses(monk, 'Golpe desarmado').notes.join(' '), /considerado armado/);
+  const wizard = { classe: { class_key: 'wizard' }, selectedFeats: [], feats: [] };
+  assert.equal(sandbox.dnd35WeaponFeatBonuses(wizard, 'Golpe desarmado').notes.length, 0);
 });
 
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
