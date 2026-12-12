@@ -2623,7 +2623,7 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
     monk:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Clava','Besta leve','Besta pesada','Adaga','Machadinha','Azagaia','Kama','Nunchaku','Bordão','Sai','Shuriken','Siangham','Funda'],armor:[false,false,false],shield:[false,false],weapon:[true,false,false]},
     paladin:{armaduras:['Leves','Médias','Pesadas'],escudos:['Todos, inclusive escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,true,true],shield:[true,true],weapon:[true,true,false]},
     ranger:{armaduras:['Leves'],escudos:['Todos, exceto escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,false,false],shield:[true,false],weapon:[true,true,false]},
-    rogue:{armaduras:['Leves'],escudos:['Nenhum'],armas:['Armas simples','Besta de mão','Rapieira','Porrete','Arco curto','Espada curta'],armor:[true,false,false],shield:[false,false],weapon:[true,true,false]},
+    rogue:{armaduras:['Leves'],escudos:['Nenhum'],armas:['Armas simples','Besta de mão','Rapieira','Porrete','Arco curto','Espada curta'],armor:[true,false,false],shield:[false,false],weapon:[true,false,false]},
     sorcerer:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Armas simples'],armor:[false,false,false],shield:[false,false],weapon:[true,false,false]},
     wizard:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armor:[false,false,false],shield:[false,false],weapon:[true,false,false]}
   };
@@ -2641,6 +2641,9 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
     assert.equal(sandbox.weapon(state,'Espada longa'),p.weapon[1],key+' arma marcial');
     assert.equal(sandbox.weapon(state,'Espada bastarda'),p.weapon[2],key+' arma exótica');
   });
+  const rogue={classe:{class_key:'rogue'},proficiencies:classes.rogue,feats:[]};
+  assert.equal(sandbox.weapon(rogue,'Rapieira'),true);
+  assert.equal(sandbox.weapon(rogue,'Espada curta'),true);
   const druid={classe:{class_key:'druid'},proficiencies:classes.druid,feats:[]};
   assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'metal'}),false);
   assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal'}),false);
