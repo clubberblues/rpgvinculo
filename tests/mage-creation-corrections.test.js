@@ -2595,3 +2595,53 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
   assert.equal(sandbox.status(fighter,'Espada longa'),true);
   assert.equal(sandbox.status(fighter,'Espada bastarda'),false);
 });
+
+test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3.5', () => {
+  const sandbox={
+    window:{DND35RaceRules:{weaponProficient:()=>false}},
+    dnd35Norm:normalize,
+    dnd35FeatParamNorm:normalize,
+    dnd35Objeto:value=>value||{},
+    dnd35ClassRuleKey:value=>String(value||''),
+    dnd35ProficienciesForSheet:state=>state.proficiencies,
+    dnd35SavedFeatRecords:state=>state.feats||[],
+    dnd35ManualEquipmentState:state=>({protection:state.protection||[]}),
+    dnd35FindWeapon:()=>null
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(fichaSource,'dnd35ManualProtectionProficiency'),
+    extractFunction(fichaSource,'dnd35WeaponProficiencyType'),
+    extractFunction(fichaSource,'dnd35WeaponProficiencyStatus')
+  ].join('\\n')+'\\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.weapon=dnd35WeaponProficiencyStatus;',sandbox);
+  const classes={
+    barbarian:{armaduras:['Leves','Médias'],escudos:['Todos, exceto escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,true,false],shield:[true,false],weapon:[true,true,false]},
+    bard:{armaduras:['Leves'],escudos:['Todos, exceto escudo de corpo'],armas:['Armas simples','Espada longa','Rapieira','Porrete','Espada curta','Arco curto','Chicote'],armor:[true,false,false],shield:[true,false],weapon:[true,true,false]},
+    cleric:{armaduras:['Leves','Médias','Pesadas'],escudos:['Todos, inclusive escudo de corpo'],armas:['Armas simples','Arma favorecida'],armor:[true,true,true],shield:[true,true],weapon:[true,false,false]},
+    druid:{armaduras:['Leves e médias não metálicas'],escudos:['Escudos de madeira, exceto escudo de corpo'],armas:['Clava','Adaga','Dardo','Bordão','Cimitarra','Foice','Lança curta','Funda','Lança'],armor:[true,true,false],shield:[true,false],weapon:[true,false,false]},
+    fighter:{armaduras:['Leves','Médias','Pesadas'],escudos:['Todos, inclusive escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,true,true],shield:[true,true],weapon:[true,true,false]},
+    monk:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Clava','Besta leve','Besta pesada','Adaga','Machadinha','Azagaia','Kama','Nunchaku','Bordão','Sai','Shuriken','Siangham','Funda'],armor:[false,false,false],shield:[false,false],weapon:[true,false,false]},
+    paladin:{armaduras:['Leves','Médias','Pesadas'],escudos:['Todos, inclusive escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,true,true],shield:[true,true],weapon:[true,true,false]},
+    ranger:{armaduras:['Leves'],escudos:['Todos, exceto escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,false,false],shield:[true,false],weapon:[true,true,false]},
+    rogue:{armaduras:['Leves'],escudos:['Nenhum'],armas:['Armas simples','Besta de mão','Rapieira','Porrete','Arco curto','Espada curta'],armor:[true,false,false],shield:[false,false],weapon:[true,true,false]},
+    sorcerer:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Armas simples'],armor:[false,false,false],shield:[false,false],weapon:[true,false,false]},
+    wizard:{armaduras:['Nenhuma'],escudos:['Nenhum'],armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armor:[false,false,false],shield:[false,false],weapon:[true,false,false]}
+  };
+  Object.entries(classes).forEach(([key,p])=>{
+    const state={classe:{class_key:key},proficiencies:p,feats:[]};
+    const material=key==='druid'?'nao_metalica':'metal';
+    ['leve','media','pesada'].forEach((category,index)=>{
+      assert.equal(sandbox.armor(state,{tipo_protecao:'armadura',categoria_protecao:category,material_protecao:material}),p.armor[index],key+' '+category);
+    });
+    ['comum','corpo'].forEach((category,index)=>{
+      const shieldMaterial=key==='druid'?'madeira':'metal';
+      assert.equal(sandbox.armor(state,{tipo_protecao:'escudo',categoria_protecao:category,material_protecao:shieldMaterial}),p.shield[index],key+' '+category);
+    });
+    assert.equal(sandbox.weapon(state,'Adaga'),p.weapon[0],key+' arma simples');
+    assert.equal(sandbox.weapon(state,'Espada longa'),p.weapon[1],key+' arma marcial');
+    assert.equal(sandbox.weapon(state,'Espada bastarda'),p.weapon[2],key+' arma exótica');
+  });
+  const druid={classe:{class_key:'druid'},proficiencies:classes.druid,feats:[]};
+  assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'metal'}),false);
+  assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal'}),false);
+});
