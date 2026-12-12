@@ -2513,6 +2513,7 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('srd35_feat_stealthy'))notes.push('Furtivo: +2 em Esconder-se e Mover-se Silenciosamente. Os bônus são somados automaticamente aos totais das duas perícias, sem alterar graduações.');
  if(has('iniciativa_aprimorada'))notes.push('Iniciativa Aprimorada: +4 nos testes de iniciativa; o bônus é aplicado automaticamente ao resultado.');
  if(has('srd35_feat_investigator'))notes.push('Investigador: +2 em Obter Informação e Procurar. Os bônus são somados automaticamente aos totais das duas perícias, sem alterar graduações.');
+ if(has('srd35_feat_natural_spell'))notes.push('Magia Natural: exige SAB 13 e Forma Selvagem. Permite conjurar nessa forma usando ruídos/gestos como componentes verbais/somáticos e componentes materiais/focos incorporados; não permite falar nem usar itens mágicos incompatíveis com a forma.');
  if(has('srd35_feat_spell_focus'))notes.push('Foco em Magia: +1 na CD de resistência das magias da escola escolhida. Pode ser escolhido para escolas diferentes, sem acumular na mesma; o bônus aparece no cartão das magias do Mago.');
  if(has('srd35_feat_greater_spell_focus'))notes.push('Foco em Magia Maior: +1 adicional na CD das magias da escola escolhida, acumulando com Foco em Magia (total +2). Exige Foco em Magia com a mesma escola.');
  if(has('srd35_feat_skill_focus'))notes.push('Foco em Perícia: +3 nos testes da perícia escolhida; quando você tiver 10 ou mais graduações nela, o bônus aumenta para +6. O total é recalculado conforme suas graduações.');
@@ -2521,7 +2522,7 @@ function dnd35FeatConditionalCombatNotes(state){
  records.filter(function(record){return String(record&&record.id||'')==='srd35_feat_spell_mastery';}).forEach(function(record,index){
   var ids=String(record.parametro||record.parameter||'').split(/[,;\n]/).map(function(id){return id.trim();}).filter(Boolean);
   var names=ids.map(function(id){return (state.srdSpells||[]).find(function(spell){return String(spell.id)===id;});}).map(function(spell){return spell?dnd35SpellNamePt(spell):null;}).filter(Boolean);
-  notes.push('Maestria em Magia · escolha '+(index+1)+': pode preparar sem consultar o grimório '+(names.length?names.join(', '):'as magias registradas na seleção')+'.');
+  notes.push(names.length?'Maestria em Magia · escolha '+(index+1)+': pode preparar sem consultar o grimório '+names.join(', ')+'.':'Maestria em Magia: permite preparar magias dominadas sem consultar o grimório, mas a seleção dessas magias ainda não está disponível no fluxo atual.');
  });
  if(has('srd35_feat_two_weapon_fighting'))notes.push('Combater com Duas Armas: quando empunha duas armas corpo a corpo, reduz em 2 a penalidade da mão principal e em 6 a da mão secundária. Sem o talento, as penalidades são −6/−10; arma secundária leve reduz para −4/−8. Com o talento, ficam −4/−4 (arma secundária não leve) ou −2/−2 (arma secundária leve). O talento não acrescenta uma penalidade ou bônus fora dessa situação.');
  if(has('srd35_feat_improved_two_weapon_fighting'))notes.push('Combater com Duas Armas Aprimorado: durante um ataque total usando duas armas, concede um segundo ataque com a mão secundária a −5, além do ataque secundário normal. Não cria uma ação de ataque fora da sequência de ataque total.');
@@ -2601,9 +2602,9 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('srd35_feat_improved_familiar'))notes.push('Familiar Aprimorado: permite escolher familiares de listas não padrão, conforme nível de conjurador arcano, tipo/subtipo e tendência compatível (até um passo em cada eixo). As opções SRD incluem criaturas a partir do 3º, 5º e 7º níveis. A ficha ainda não oferece catálogo nem valida a compatibilidade; não selecione até essa etapa ser implementada.');
  if(has('srd35_feat_extra_turning'))notes.push('Expulsão Adicional: cada escolha concede +4 usos por dia a cada habilidade de expulsar ou repreender criaturas que você possua. Pode ser escolhido várias vezes e os bônus se acumulam. A ficha não mantém um contador de usos nem os consome automaticamente.');
  if(has('srd35_feat_extend_spell'))notes.push('Estender Magia: dobra a duração; não afeta magias de concentração, instantâneas ou permanentes e ocupa espaço um círculo acima.');
- if(has('srd35_feat_still_spell'))notes.push('Magia sem Gestos: permite conjurar sem componente somático; ocupa espaço um círculo acima.');
- if(has('srd35_feat_silent_spell'))notes.push('Magia Silenciosa: permite conjurar sem componente verbal; ocupa espaço um círculo acima.');
- if(has('srd35_feat_maximize_spell'))notes.push('Maximizar Magia: maximiza efeitos numéricos variáveis; não altera testes de resistência nem jogadas resistidas. Ocupa espaço três círculos acima.');
+ if(has('srd35_feat_still_spell'))notes.push('Magia sem Gestos: remove os componentes somáticos da magia e ocupa espaço um círculo acima. Magias sem componente somático não são afetadas; a escolha de metamagia permanece manual.');
+ if(has('srd35_feat_silent_spell'))notes.push('Magia Silenciosa: remove os componentes verbais da magia e ocupa espaço um círculo acima. Não pode ser aplicada a magias de Bardo; a escolha de metamagia permanece manual.');
+ if(has('srd35_feat_maximize_spell'))notes.push('Maximizar Magia: maximiza efeitos variáveis e numéricos, mas não testes de resistência, jogadas resistidas ou magias sem variáveis aleatórias. Ocupa espaço três círculos acima. Com Potencializar Magia, aplica resultado máximo + metade do resultado normal.');
  if(has('srd35_feat_empower_spell'))notes.push('Potencializar Magia: aumenta em 50% os efeitos numéricos variáveis; não altera testes de resistência nem jogadas resistidas. Ocupa espaço dois círculos acima.');
  return notes;
 }
