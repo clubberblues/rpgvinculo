@@ -902,3 +902,35 @@ A criação do Mago foi conferida em dados reais e as divergências de idade mí
 ### Estado
 - A validação do Mago permanece **aberta**.
 - Próximas verificações: confirmar o deploy, repetir no navegador o avanço de etapa relatado pelo usuário, concluir uma ficha de teste e conferir a persistência/consulta de talentos e bônus; continuar a classificação individual dos 77 registros sem efeitos estruturados e dos cinco talentos condicionais.
+
+## Retomada da auditoria do Mago — Maestria em Magia e talentos (2026-12-12)
+
+### Maestria em Magia integrada à criação
+- Catálogo: `srd35_feat_spell_mastery` agora permite múltiplas escolhas do talento (`requisitos.repeatable=true`), conforme a regra “cada vez que escolher este talento”.
+- A etapa do grimório, depois da seleção de talentos e das características de classe, apresenta uma lista própria para cada ocorrência do talento.
+- Para cada ocorrência, exige exatamente uma quantidade de magias igual ao modificador de Inteligência. As opções são limitadas a truques automáticos e magias de 1º círculo efetivamente selecionadas para o grimório.
+- Não permite repetir a mesma magia dentro de uma ocorrência, nem selecionar uma magia que não esteja no grimório. Ao remover do grimório uma magia que estava dominada, a referência obsoleta é removida e salva.
+- A validação é repetida ao avançar da etapa e no salvamento final.
+- Os IDs selecionados são persistidos em `talentos_detalhados[].parametro`; na ficha de consulta/reabertura, as magias escolhidas aparecem pelo nome em português.
+- Cache da rota ativa atualizado para `mage-creation-v2.js?v=20261212-spell-mastery-04`.
+
+### Inventário dos talentos sem efeitos estruturados
+- A consulta ao catálogo confirmou 110 talentos. O subconjunto sem `mechanics.resolution.effects` não pode ser tratado como 77 bônus numéricos ausentes: inclui talentos metamágicos, criação de itens, proficiências, manobras, ações e benefícios que dependem da narrativa.
+- Além dos lembretes condicionais de combate já registrados, a ficha agora informa os efeitos de Aprimorar Invocação (bônus nas criaturas conjuradas), Dispensar Materiais, Duro de Matar, Liderança e os principais talentos metamágicos (Acelerar, Ampliar, Aumentar, Elevar, Estender, Magia sem Gestos, Magia Silenciosa, Maximizar e Potencializar).
+- Os bônus numéricos passivos continuam ligados aos resolvedores da ficha quando estruturados; CD de Foco em Magia e Foco em Magia Maior, por exemplo, são aplicados aos cards de magia. Efeitos situacionais e escolhas de combate permanecem informativos/manuais, sem automatizar ações do jogador.
+- A classificação detalhada de todos os 110 talentos continua aberta; ainda é necessário confrontar cada benefício e pré-requisito com seu comportamento de ficha, sem considerar a mera existência de uma descrição como prova de integração automática.
+
+### Magias e campos técnicos
+- Catálogo: 607/607 magias com nome e descrição em português; 378 incluem Mago.
+- A checagem dos campos técnicos diretos não encontrou outra lacuna em magias de Mago que não fosse coberta por uma magia-base. Geas/Missão e Trancar Portal foram corrigidas no banco e verificadas.
+- A ficha de consulta agora extrai metadados técnicos da descrição em português e os herda de uma magia-base referenciada por “funciona como”, respeitando campos que a magia derivada substitui.
+
+### Validação automatizada desta rodada
+- Pipeline estático no commit `1a3fc7ae0a89e38fb67daa6242179b0cda1ac5f4`: **189 testes aprovados, 0 falhas**.
+- Validação de sintaxe do script ativo do Mago, teste público de Pages e validação estática da rodada anterior passaram.
+- Publicação de Pages para este checkpoint ainda precisa de confirmação final.
+- A validação prática no navegador, com sessão autenticada, continua pendente: selecionar Maestria em Magia, escolher magias, salvar, reabrir a ficha e confirmar a lista persistida.
+
+### Estado
+- O Mago permanece **em validação, não concluído**.
+- Próximos itens: confirmar o deploy do checkpoint; teste manual da criação e reabertura; terminar a classificação individual dos talentos e corrigir qualquer benefício aplicável à ficha que ainda não esteja integrado.
