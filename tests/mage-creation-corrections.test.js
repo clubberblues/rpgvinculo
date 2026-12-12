@@ -2157,3 +2157,80 @@ test('metadados e notas de metamagia preservam exceções e níveis de espaço d
   assert.match(fichaSource,/Magia sem Gestos: remove os componentes somáticos/);
   assert.match(fichaSource,/Maximizar Magia: maximiza efeitos variáveis e numéricos/);
 });
+
+
+test('Mãos Leves e Negociador aplicam +2 nas quatro perícias corretas na ficha e na criação', () => {
+  const feats=[
+    {id:'srd35_feat_deft_hands',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:prestidigitacao',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:srd35_skill_use_rope',value:2,bonus_type:'untyped'}
+    ]}}},
+    {id:'srd35_feat_negotiator',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:diplomacia',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:sentir_motivacao',value:2,bonus_type:'untyped'}
+    ]}}}
+  ];
+  const records=feats.map(feat=>({id:feat.id}));
+  const state={sheet:{talentos:records,pericias:{}},identidade:{},feats};
+  const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao']){
+    assert.equal(sheetSandbox.bonus(state,{id,nome:id}),2);
+  }
+  assert.equal(sheetSandbox.bonus(state,{id:'avaliacao',nome:'Avaliação'}),0);
+
+  const mageSandbox={featSelections:records,featCatalog:feats,normalizeSkillName:normalize,skillRankForRequirement:()=>0};
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'passiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao']){
+    assert.equal(mageSandbox.bonus({id,nome:id}),2);
+  }
+  assert.equal(mageSandbox.bonus({id:'avaliacao',nome:'Avaliação'}),0);
+});
+
+test('Mobilidade exige DES 13 e Esquiva; Penetração de Magia Maior exige Penetração Mágica', () => {
+  const sandbox={
+    klass:{class_key:'wizard',bab_progression:'poor'},
+    result:()=>({abilities:{FOR:{final:8},DES:{final:13},CON:{final:8},INT:{final:16},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  const mobility={id:'srd35_feat_mobility',requisitos:{des_min:13,feat_ids:['esquiva']}};
+  assert.equal(sandbox.check(mobility,'').eligible,false);
+  sandbox.featSelections.push({id:'esquiva'});
+  assert.equal(sandbox.check(mobility,'').eligible,true);
+
+  const spellPenetration={id:'srd35_feat_spell_penetration',requisitos:{}};
+  assert.equal(sandbox.check(spellPenetration,'').eligible,true);
+  sandbox.featSelections.push({id:'srd35_feat_spell_penetration'});
+  const greater={id:'srd35_feat_greater_spell_penetration',requisitos:{feat_ids:['srd35_feat_spell_penetration']}};
+  assert.equal(sandbox.check(greater,'').eligible,true);
+});
+
+test('Mobilidade permanece bônus condicional e os bônus de penetração são somados pelo resolvedor do servidor', () => {
+  assert.match(fichaSource,/Mobilidade: exige DES 13 e Esquiva/);
+  assert.match(fichaSource,/Mãos Leves: \+2 em Prestidigitação e Usar Cordas/);
+  assert.match(fichaSource,/Negociador: \+2 em Diplomacia e Sentir Motivação/);
+  assert.match(fichaSource,/Penetração Mágica: \+2 nos testes de nível de conjurador/);
+  assert.match(fichaSource,/Penetração de Magia Maior: \+2 adicional nos testes/);
+});
