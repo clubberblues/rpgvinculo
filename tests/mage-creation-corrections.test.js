@@ -2837,6 +2837,31 @@ test('Talentos de tiro e trespassar exibem limites e condições sem executar at
   }
 });
 
+test('Talentos manuais de metamagia, montaria e manobras exibem as regras sem automatizar ações', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_quicken_spell', /ação livre/, /no máximo uma magia por rodada/],
+    ['srd35_feat_snatch_arrows', /uma vez por rodada/, /mão livre/],
+    ['srd35_feat_widen_spell', /dobra as medidas numéricas/, /ocupa espaço três círculos acima/],
+    ['srd35_feat_augment_summoning', /\+4 de bônus de aprimoramento em FOR e CON/, /criatura invocada/],
+    ['srd35_feat_mounted_archery', /reduz pela metade/, /movimento duplo/],
+    ['srd35_feat_spring_attack', /mover antes e depois do ataque/, /armadura pesada/],
+    ['srd35_feat_ride_by_attack', /continuar em linha reta/, /dobro do deslocamento da montaria/],
+    ['srd35_feat_whirlwind_attack', /um ataque corpo a corpo com BBA total contra cada oponente/, /abre mão dos ataques normais/],
+    ['srd35_feat_improved_overrun', /alvo não pode escolher evitar/, /\+4 no teste de FOR/],
+    ['srd35_feat_trample', /ataque de casco/, /\+4 contra alvo caído/],
+    ['srd35_feat_enlarge_spell', /dobra as medidas numéricas da área/, /ocupa espaço três círculos acima/],
+    ['srd35_feat_mounted_combat', /uma vez por rodada/, /teste de Cavalgar/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
