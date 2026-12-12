@@ -1341,3 +1341,110 @@ test('ficha descreve os cinco talentos de criação sem automatizar fabricação
   assert.match(fichaSource, /Magias de 0º nível contam como 1\/2 nível no cálculo do preço/);
   assert.match(fichaSource, /Regra geral de criação de itens mágicos: exige acesso a laboratório ou oficina mágica/);
 });
+
+
+test('Dedos Ágeis aplica +2 passivo somente em Operar Mecanismo e Abrir Fechaduras', () => {
+  const feat = {
+    id:'srd35_feat_nimble_fingers',
+    nome_pt:'Dedos Ágeis',
+    mechanics:{
+      engine_status:'ready',
+      activation:{mode:'passive'},
+      resolution:{effects:[
+        {kind:'modifier',stat:'skill:srd35_skill_disable_device',value:2,bonus_type:'untyped'},
+        {kind:'modifier',stat:'skill:srd35_skill_open_lock',value:2,bonus_type:'untyped'}
+      ]}
+    }
+  };
+
+  const sheetSandbox = {
+    dnd35SavedFeatRecords: state => state.sheet.talentos,
+    dnd35Objeto: value => value || {},
+    dnd35Norm: normalize
+  };
+  const state = {
+    sheet:{talentos:[{id:feat.id}]},
+    identidade:{},
+    feats:[feat]
+  };
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey') + '\\n' +
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus') +
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_disable_device',nome:'Operar Mecanismo'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_open_lock',nome:'Abrir Fechaduras'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_tumble',nome:'Acrobacia'}),0);
+
+  const mageSandbox = {
+    featSelections:[{id:feat.id}],
+    featCatalog:[feat],
+    normalizeSkillName:normalize
+  };
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey') + '\\n' +
+    extractFunction(mageSource,'passiveFeatSkillBonus') +
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  assert.equal(mageSandbox.bonus({id:'srd35_skill_disable_device',nome:'Operar Mecanismo'}),2);
+  assert.equal(mageSandbox.bonus({id:'srd35_skill_open_lock',nome:'Abrir Fechaduras'}),2);
+  assert.equal(mageSandbox.bonus({id:'srd35_skill_tumble',nome:'Acrobacia'}),0);
+});
+
+test('pré-requisitos dos talentos 37-40 verificam atributos e talentos anteriores, não equipamento ou BBA', () => {
+  const sandbox = {
+    klass:{bab_progression:'poor',class_key:'wizard'},
+    result:()=>({abilities:{FOR:{final:13},DES:{final:15},CON:{final:12},INT:{final:13},SAB:{final:12},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[
+      {id:'srd35_feat_two_weapon_fighting',nome_pt:'Combater com Duas Armas'},
+      {id:'srd35_feat_combat_expertise',nome_pt:'Especialização em Combate'},
+      {id:'ataque_poderoso',nome_pt:'Ataque Poderoso'}
+    ],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+
+  const nimbleFingers={id:'srd35_feat_nimble_fingers',requisitos:{}};
+  assert.equal(sandbox.check(nimbleFingers,'').eligible,true);
+
+  const twoWeaponDefense={id:'srd35_feat_two_weapon_defense',requisitos:{des_min:15,feat_ids:['srd35_feat_two_weapon_fighting']}};
+  assert.equal(sandbox.check(twoWeaponDefense,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_two_weapon_fighting'});
+  assert.equal(sandbox.check(twoWeaponDefense,'').eligible,true);
+  assert.equal(Object.hasOwn(twoWeaponDefense.requisitos,'equipment'),false);
+  assert.equal(Object.hasOwn(twoWeaponDefense.requisitos,'conditions'),false);
+
+  const improvedTrip={id:'srd35_feat_improved_trip',requisitos:{int_min:13,feat_ids:['srd35_feat_combat_expertise']}};
+  const improvedDisarm={id:'srd35_feat_improved_disarm',requisitos:{int_min:13,feat_ids:['srd35_feat_combat_expertise']}};
+  assert.equal(sandbox.check(improvedTrip,'').eligible,false);
+  assert.equal(sandbox.check(improvedDisarm,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_combat_expertise'});
+  assert.equal(sandbox.check(improvedTrip,'').eligible,true);
+  assert.equal(sandbox.check(improvedDisarm,'').eligible,true);
+
+  const improvedSunder={id:'srd35_feat_improved_sunder',requisitos:{for_min:13,feat_ids:['ataque_poderoso']}};
+  assert.equal(sandbox.check(improvedSunder,'').eligible,false);
+  sandbox.featSelections.push({id:'ataque_poderoso'});
+  assert.equal(sandbox.check(improvedSunder,'').eligible,true);
+  for(const feat of [twoWeaponDefense,improvedTrip,improvedDisarm,improvedSunder]) {
+    assert.equal(Object.hasOwn(feat.requisitos,'bab_min'),false);
+  }
+});
+
+test('notas da ficha distinguem o bônus passivo de Dedos Ágeis dos benefícios condicionais do lote 06', () => {
+  assert.match(fichaSource,/Dedos Ágeis: \+2 de bônus não tipado em Operar Mecanismo e Abrir Fechaduras/);
+  assert.match(fichaSource,/não inclui armas naturais nem ataques desarmados/);
+  assert.match(fichaSource,/Um monge de 6º nível pode escolhê-lo como talento adicional mesmo sem cumprir os pré-requisitos/);
+});
