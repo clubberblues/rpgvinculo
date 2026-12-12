@@ -24,21 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **30/110 talentos analisados individualmente** nos quatro primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 26–30 (lote 04), documentado ao fim do arquivo.
-- Próximo lote, posições 31–35:
-  1. Criar Bastão
-  2. Criar Cajado
-  3. Criar Item Maravilhoso
-  4. Criar Poção
-  5. Criar Varinha
-- Estado do catálogo após atualização: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. Esses estados não substituem a análise individual; os cinco talentos deste lote continuam `needs_review` porque seus efeitos são condicionais/permissões e não são executados pelo sistema.
+- **35/110 talentos analisados individualmente** nos cinco primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 31–35 (lote 05), documentado ao fim do arquivo.
+- Próximo lote, posições 36–40:
+  1. Dedos Ágeis
+  2. Defesa com Duas Armas
+  3. Derrubar Aprimorado
+  4. Desarmar Aprimorado
+  5. Despedaçar Aprimorado
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. Os cinco talentos do lote 05 permanecem `needs_review`: concedem permissões condicionais de criação de itens, não execução automática de crafting.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- No lote 04, o workflow **Static validation** concluiu com sucesso no commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`: **210 testes aprovados, 0 falhas**.
-- O workflow **Validate application JavaScript** também concluiu com sucesso nesse commit.
-- Smoke test das páginas públicas: concluído com sucesso no commit `5edec4d5b701f41109259d9bc7d309bbd15cff52`. Compilação do APK Android e build/deploy do GitHub Pages: ainda em andamento na última conferência; conferir o resultado final antes de afirmar publicação completa.
+- Lote 05: workflow **Static validation** concluído com sucesso no commit `e4e961b3241a2be63352b02bcde7a9f9fcee71ef`: **212 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `80c97d6e5676c1ea23cf648493875dd1bf05858f`.
+- **Public pages smoke test**: sucesso no commit `80c97d6e5676c1ea23cf648493875dd1bf05858f`.
+- Build Android e deploy do GitHub Pages ainda devem ser conferidos para o HEAD mais recente; não declarar publicação concluída até o workflow atual terminar.
+- HEAD de trabalho após as correções do lote 05: `9f4ae8ad0314c8ded99851a54a1e8d66672654b0`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -52,8 +54,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e o estado dos workflows de publicação/validação do commit mais recente.
-2. Continuar diretamente pelo lote de talentos 31–35 listado acima, sem reauditar os 30 anteriores.
+1. Conferir o estado atual da branch `main` e o resultado final dos workflows de publicação/validação do lote 05.
+2. Continuar diretamente pelo lote de talentos 36–40 listado acima, sem reauditar os 35 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1166,3 +1168,48 @@ Continuar por esses cinco registros, revisar suas regras e pré-requisitos, veri
 5. Criar Varinha
 
 Continuar pela leitura das fontes SRD e dos cinco registros no banco. Conferir especialmente os níveis de conjurador exigidos e os custos/condições de criação, sem desenvolver fluxo de crafting fora do escopo da ficha.
+
+
+## Auditoria de talentos — lote 05 (posições 31–35; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 31 | Criar Bastão | Nível de conjurador 9º. Permite criar bastões cujos pré-requisitos específicos sejam atendidos. Tempo: 1 dia por 1.000 PO do preço-base; XP = 1/25; matérias-primas = metade do preço. Componentes materiais e XP adicionais podem ser exigidos pela descrição do bastão. | Permissão condicional de criação; sem bônus permanente, catálogo, cálculo ou execução automática. |
+| 32 | Criar Cajado | Nível de conjurador 12º. Permite criar cajados cujos pré-requisitos específicos sejam atendidos. Um cajado novo tem 50 cargas. Tempo: 1 dia por 1.000 PO; XP = 1/25; matérias-primas = metade do preço. Custos adicionais podem ser exigidos. | Permissão condicional; a ficha informa as 50 cargas iniciais, mas não fabrica cajados nem controla cargas. |
+| 33 | Criar Item Maravilhoso | Nível de conjurador 3º. Permite criar itens maravilhosos cujos pré-requisitos sejam atendidos e reparar itens quebrados que o personagem poderia criar. Criação: 1 dia por 1.000 PO; XP = 1/25; matérias-primas = metade do preço. Reparação: metade do tempo, materiais e XP; custos extras também se aplicam. | Permissão condicional de criação/reparação; sem fluxo de crafting, catálogo ou cálculo automático. |
+| 34 | Criar Poção | Nível de conjurador 3º. Permite preparar em 1 dia poções de magias conhecidas de 3º nível ou inferior que tenham como alvo uma ou mais criaturas. O criador escolhe o nível de conjurador, suficiente para conjurar a magia e não superior ao próprio nível. Preço-base = nível da magia × nível de conjurador × 50 PO; XP = 1/25; matérias-primas = metade. Componentes materiais e custos de XP da magia também são pagos. Quem bebe é o alvo; o criador faz as escolhas normais da magia. | Permissão condicional; corrigida a codificação de quebras de linha no texto PT-BR. Incluída a regra geral de que magia de 0º nível conta como 1/2 nível no cálculo do preço. Sem fabricação automática. |
+| 35 | Criar Varinha | Nível de conjurador 5º. Permite criar varinhas de magias conhecidas de 4º nível ou inferior. Uma varinha nova tem 50 cargas. Preço-base = nível de conjurador × nível da magia × 750 PO; tempo = 1 dia por 1.000 PO; XP = 1/25; matérias-primas = metade do preço. Componentes materiais e custos de XP da magia são multiplicados por 50. Magias de 0º nível contam como 1/2 nível no cálculo do preço. | Permissão condicional; a ficha informa limite de magia, custos e 50 cargas iniciais, sem fabricar varinhas nem controlar consumo de cargas. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas contextuais para os cinco talentos e uma nota geral sobre acesso a laboratório/oficina mágica e ferramentas especiais.
+- Atualizado `tests/mage-creation-corrections.test.js` para validar os cinco pré-requisitos de nível de conjurador, bloqueio correto para Mago de 1º nível e presença das notas sem automatizar fabricação.
+- Atualizados em `public.srd_feats` os cinco registros: `mechanics.activation` condicional com `action_type=item_creation`, `mechanics.resolution.effects` com `kind=permission`, justificativa de revisão e `engine_status=needs_review`.
+- Confirmados os níveis de conjurador nos requisitos: Bastão 9, Cajado 12, Item Maravilhoso 3, Poção 3 e Varinha 5. Nenhum pré-requisito de classe ou BBA foi acrescentado.
+- Corrigida a descrição PT-BR de Criar Poção, que continha sequências literais de barra-n em vez de quebras de linha.
+- Acrescentada às descrições e notas de Poção/Varinha a regra SRD para magias de 0º nível (contam como 1/2 nível no preço).
+- Nenhum dos cinco talentos altera atributos, perícias, CA, ataques ou outros totais permanentes da ficha. A criação depende de item específico, pré-requisitos adicionais e decisões do jogador/Mestre; não criar sistema de fabricação.
+- A regra geral de criação de itens pressupõe acesso a laboratório/oficina mágica, ferramentas especiais e ao menos um dia de trabalho, salvo circunstâncias incomuns.
+
+### Testes e validação
+
+- **Static validation:** 212 aprovados, 0 falhas, no commit `e4e961b3241a2be63352b02bcde7a9f9fcee71ef`.
+- **Validate application JavaScript:** sucesso no commit `80c97d6e5676c1ea23cf648493875dd1bf05858f`.
+- **Public pages smoke test:** sucesso no commit `80c97d6e5676c1ea23cf648493875dd1bf05858f`.
+- Build Android e GitHub Pages do HEAD mais recente estavam em andamento na última conferência; atualizar este checkpoint se os workflows terminarem antes da próxima retomada.
+
+### Resultado acumulado
+
+**35 de 110 talentos analisados individualmente.** Neste lote, todos os cinco talentos são permissões de criação de itens mágicos, não modificadores permanentes. Os níveis de conjurador foram conferidos e os efeitos foram documentados sem automatizar fabricação, custos, escolha de item, gasto de XP ou consumo de cargas.
+
+### Próximo lote — posições 36–40
+
+1. Dedos Ágeis
+2. Defesa com Duas Armas
+3. Derrubar Aprimorado
+4. Desarmar Aprimorado
+5. Despedaçar Aprimorado
+
+Continuar pela ordem do catálogo, conferir pré-requisitos e texto no SRD 3.5, identificar efeitos condicionais versus passivos e só alterar a ficha quando houver efeito objetivo que caiba no escopo.
