@@ -162,7 +162,7 @@ test('talentos condicionais de manobra e ataques adicionais aparecem sem executa
   vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
   const notes=sandbox.notes(state).join(' ');
   assert.match(notes,/penalidade da mão principal/);
-  assert.match(notes,/ataque adicional com a mão secundária/);
+  assert.match(notes,/segundo ataque com a mão secundária/);
   assert.match(notes,/Tiro Rápido/);
   assert.match(notes,/Agarrar Aprimorado/);
   assert.match(notes,/Esquiva/);
