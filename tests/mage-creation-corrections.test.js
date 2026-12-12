@@ -2566,3 +2566,32 @@ test('Proficiência: talentos de armadura e escudo removem apenas as penalidades
   assert.equal(sandbox.penalties(state).standard,3);
   assert.equal(sandbox.penalties(state).nonproficient,0);
 });
+
+test('Proficiência: classifica nomes de armas do catálogo em português e respeita exceção racial do anão', () => {
+  const sandbox={
+    dnd35Objeto:value=>value||{},
+    dnd35Norm:normalize,
+    dnd35FeatParamNorm:normalize,
+    window:{DND35RaceRules:{weaponProficient:()=>false}},
+    dnd35ProficienciesForSheet:state=>state.proficiencies,
+    dnd35FindWeapon:()=>null
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35WeaponProficiencyType')+'\\n'+
+    extractFunction(fichaSource,'dnd35WeaponProficiencyStatus')+
+    '\\nglobalThis.type=dnd35WeaponProficiencyType;globalThis.status=dnd35WeaponProficiencyStatus;',
+    sandbox
+  );
+  const medium={raca:{id:'humano'}};
+  assert.equal(sandbox.type({nome:'Besta leve',detalhes:{}},medium),'simple');
+  assert.equal(sandbox.type({nome:'Espada longa',detalhes:{}},medium),'martial');
+  assert.equal(sandbox.type({nome:'Espada bastarda',detalhes:{}},medium),'exotic');
+  assert.equal(sandbox.type({nome:'Foice',detalhes:{}},medium),'');
+  assert.equal(sandbox.type({nome:'Machado de guerra anão',detalhes:{}},medium),'exotic');
+  assert.equal(sandbox.type({nome:'Machado de guerra anão',detalhes:{}},{raca:{id:'anao'}}),'martial');
+  const fighter={raca:{id:'humano'},classe:{class_key:'fighter'},proficiencies:{armas:['Todas as armas simples e marciais']}};
+  assert.equal(sandbox.status(fighter,'Besta leve'),true);
+  assert.equal(sandbox.status(fighter,'Espada longa'),true);
+  assert.equal(sandbox.status(fighter,'Espada bastarda'),false);
+});
