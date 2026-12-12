@@ -2578,9 +2578,9 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
   };
   vm.createContext(sandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35WeaponProficiencyType')+'\\n'+
+    extractFunction(fichaSource,'dnd35WeaponProficiencyType')+'\n'+
     extractFunction(fichaSource,'dnd35WeaponProficiencyStatus')+
-    '\\nglobalThis.type=dnd35WeaponProficiencyType;globalThis.status=dnd35WeaponProficiencyStatus;',
+    '\nglobalThis.type=dnd35WeaponProficiencyType;globalThis.status=dnd35WeaponProficiencyStatus;',
     sandbox
   );
   const medium={raca:{id:'humano'}};
