@@ -689,7 +689,7 @@ test('a ficha lista efeitos condicionais dos talentos sem convertê-los em bônu
   vm.createContext(sandbox);
   vm.runInContext(
     extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
-    '\\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
     sandbox
   );
   const notes = Array.from(sandbox.notes);
