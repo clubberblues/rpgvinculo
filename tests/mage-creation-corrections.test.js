@@ -703,3 +703,57 @@ test('a ficha lista efeitos condicionais dos talentos sem convertê-los em bônu
     'dobra o incremento'
   ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
 });
+
+const sheetMetadataSandbox = {};
+vm.createContext(sheetMetadataSandbox);
+vm.runInContext(
+  extractFunction(fichaSource, 'dnd35SpellDescriptionMetadata') +
+  '\\nglobalThis.read = dnd35SpellDescriptionMetadata;',
+  sheetMetadataSandbox
+);
+
+test('ficha de consulta herda metadados técnicos de magias derivadas', () => {
+  const base = {
+    id: 'protection-evil',
+    nome_pt: 'Proteção contra o Mal',
+    descricao_pt: [
+      'Abjuração [Bem]',
+      'Nível: Clérigo 1, Feiticeiro/Mago 1',
+      'Componentes: V, S, M/FD',
+      'Tempo de Execução: 1 ação padrão',
+      'Alcance: Toque',
+      'Alvo: Criatura tocada',
+      'Duração: 1 min./nível (D)',
+      'Teste de Resistência: Vontade anula (inofensiva)',
+      'Resistência à Magia: Não; veja texto',
+      '',
+      'Descrição-base.'
+    ].join('\\n')
+  };
+  const derived = {
+    id: 'protection-chaos',
+    nome_pt: 'Proteção contra o Caos',
+    descricao_pt: [
+      'Abjuração [Ordeiro]',
+      'Nível: Clérigo 1, Feiticeiro/Mago 1',
+      'Esta magia funciona como proteção contra o mal, exceto que os bônus se aplicam contra criaturas caóticas.'
+    ].join('\\n')
+  };
+  const parts = sheetMetadataSandbox.read(derived, [base, derived]);
+  assert.equal(parts.metadata['Alcance'], 'Toque');
+  assert.equal(parts.metadata['Duração'], '1 min./nível (D)');
+  assert.equal(parts.metadata['Componentes'], 'V, S, M/FD');
+  assert.equal(parts.metadata['Teste de resistência'], 'Vontade anula (inofensiva)');
+  assert.equal(parts.metadata['Resistência à magia'], 'Não; veja texto');
+  assert.deepEqual(Array.from(parts.inheritedFrom), ['Proteção contra o Mal']);
+  assert.match(parts.body.join(' '), /criaturas caóticas/);
+});
+
+test('o rótulo técnico de componente singular é reconhecido como Componentes', () => {
+  const parts = sheetMetadataSandbox.read({
+    id: 'hold-portal',
+    nome_pt: 'Trancar Portal',
+    descricao_pt: 'Abjuração\\nComponente: V\\nAlcance: Médio (30 m + 3 m/nível)'
+  }, []);
+  assert.equal(parts.metadata['Componentes'], 'V');
+});
