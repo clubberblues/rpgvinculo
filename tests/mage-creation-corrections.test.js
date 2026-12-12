@@ -648,6 +648,7 @@ test('confirmar talentos bloqueia seleção cujo pré-requisito deixou de ser at
     featSlotCount: () => 1,
     clearError() {},
     saveDraft() {},
+    renderTalents() {},
     showWizardFeaturesStage: () => { sandbox.stage = 'wizard'; },
     showError: message => { sandbox.error = message; }
   };
