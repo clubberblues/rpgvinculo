@@ -3101,15 +3101,8 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
     if(group.indexOf('simple')>=0)return 'simple';
     if(text.indexOf('sunblade')>=0||text.indexOf('luckblade')>=0)return 'martial';
     if(['bastardsword','twobladedsword','orcdoubleaxe','dwarvenwaraxe','waraxe','urgrosh','spikedchain','handcrossbow','repeatingcrossbow','direflail','gnomehookedhammer','kama','nunchaku','sai','shuriken','siangham','bolas','net','whip'].some(function(token){return text.indexOf(token)>=0;}))return 'exotic';
-    var simplePt=['adaga','adaga de soco','azagaia','besta leve','besta pesada','bordao','clava','dardo','funda','lanca','lanca curta','maça leve','maca leve','maça pesada','maca pesada','manopla','manopla com cravos','porrete','bastao','foice'];
-    var martialPt=['alabarda','arco curto','arco curto composto','arco longo','arco longo composto','cimitarra','espada curta','espada longa','espada grande','florete','glaive','guisarme','lanca de cavalaria','lanca longa','machado de batalha','machado grande','machadinha','mangual','mangual pesado','martelo de guerra','picareta leve','picareta pesada','rapieira','tridente','foice longa','sabre'];
-    var exoticPt=['bolas','besta de mao','besta de repeticao','chicote','corrente com cravos','espada bastarda','espada de duas laminas','machado de guerra anao','machado duplo orc','martelo gancho gnomo','nunchaku','rede','sai','siangham','shuriken','urgrosh anao','kama','mangual duplo'];
-    if(exoticPt.indexOf(normalizedName)>=0)return 'exotic';
-    if(simplePt.indexOf(normalizedName)>=0)return 'simple';
-    if(martialPt.indexOf(normalizedName)>=0)return 'martial';
     if(['dagger','javelin','heavymace','lightmace','mace','heavycrossbow','lightcrossbow','crossbow','club','dart','gauntlet','lighthammer','morningstar','quarterstaff','sickle','spear','longspear','shortspear','sling','bolt','arrow','unarmedstrike'].some(function(token){return text.indexOf(token)>=0;}))return 'simple';
     if(['battleaxe','longsword','greatsword','greataxe','warhammer','rapier','scimitar','trident','longbow','shortbow','glaive','halberd','flail','guisarme','ranseur','lance','falchion','kukri','handaxe','throwingaxe','heavypick','lightpick','shortsword','sap'].some(function(token){return text.indexOf(token)>=0;}))return 'martial';
-    if(String(state&&state.raca&&state.raca.id)==='anao'&&['machado de guerra anao','urgrosh anao'].indexOf(dnd35FeatParamNorm(name))>=0)return 'martial';
     return '';
   }
   function dnd35FindWeapon(state,weaponName){
