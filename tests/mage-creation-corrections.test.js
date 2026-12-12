@@ -2712,6 +2712,24 @@ test('Manobras e permissões condicionais exibem regras sem automatizar reaçõe
   }
 });
 
+test('Talentos de sobrevivência, metamagia, manobra e criação exibem condições manuais', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_diehard', /entre −1 e −9 PV/, /não toma essa decisão por você/],
+    ['srd35_feat_heighten_spell', /Elevar Magia/, /CD e os efeitos que dependem do círculo usam o nível elevado/],
+    ['srd35_feat_improved_bull_rush', /Encontrão Aprimorado/, /\+4 no teste resistido de Força/],
+    ['srd35_feat_scribe_scroll', /Escrever Pergaminho/, /Mago recebe este talento automaticamente no 1º nível/],
+    ['srd35_feat_combat_expertise', /Especialização em Combate/, /bônus de esquiva na CA/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
