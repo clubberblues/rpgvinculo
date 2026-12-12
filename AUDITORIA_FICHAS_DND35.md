@@ -24,23 +24,22 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **65/110 talentos analisados individualmente** nos onze primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 61–65 (lote 11), documentado ao fim do arquivo.
-- Próximo lote, posições 66–70:
-  1. Furtivo
-  2. Iniciativa Aprimorada
-  3. Investida Montada Poderosa
-  4. Investigador
-  5. Liderança
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 11, Foco em Magia, Foco em Magia Maior, Foco em Perícia e Fortitude Maior permanecem `ready`; Forjar Anel permanece `needs_review` por ser permissão condicional de criação.
+- **70/110 talentos analisados individualmente** nos doze primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 66–70 (lote 12), documentado ao fim do arquivo.
+- Próximo lote, posições 71–75:
+  1. Maestria em Magia
+  2. Magia Natural
+  3. Magia Silenciosa
+  4. Magia sem Gestos
+  5. Maximizar Magia
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 12, Furtivo e Investigador permanecem `ready`, Iniciativa Aprimorada permanece `implemented`, e Investida Montada Poderosa/Liderança permanecem `needs_review` por dependerem de ações e decisões manuais.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 11: workflow **Static validation** concluído com sucesso no commit `28c23211c9bf0fef36146e149f94a2f15e10aa6e`: **234 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `dde8be5ccebbd923e1bf5ab43888d8189682b566`.
-- **Public pages smoke test**: sucesso no commit `dde8be5ccebbd923e1bf5ab43888d8189682b566`.
-- Deploy do GitHub Pages para o HEAD mais recente ainda estava em andamento; build Android também estava em andamento na última conferência.
-- HEAD de código validado do lote 11: `28c23211c9bf0fef36146e149f94a2f15e10aa6e`.
+- Lote 12: workflow **Static validation** concluído com sucesso no commit `db15690929f4ca1666370ff334d3dcdddd886ae2`: **238 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `393744906b0f8fe070af439d599e21603225cf0e`.
+- **Public pages smoke test** e deploy do GitHub Pages para o HEAD mais recente estavam em andamento na última conferência; build Android também permanece em andamento.
+- HEAD de código validado do lote 12: `db15690929f4ca1666370ff334d3dcdddd886ae2`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,8 +53,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o resultado final do deploy do GitHub Pages e do build Android do lote 11.
-2. Continuar diretamente pelo lote de talentos 66–70 listado acima, sem reauditar os 65 anteriores.
+1. Conferir o resultado final do smoke test, deploy do GitHub Pages e build Android do lote 12.
+2. Continuar diretamente pelo lote de talentos 71–75 listado acima, sem reauditar os 70 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1486,3 +1485,47 @@ Continuar pela ordem do catálogo, verificar bônus de CD por escola, bônus de 
 5. Liderança
 
 Continuar pela ordem do catálogo, verificar bônus de perícia/iniciativa, combate montado, habilidades de investigação e o sistema narrativo de Liderança; manter escolhas e efeitos condicionais sob controle manual.
+
+
+## Auditoria de talentos — lote 12 (posições 66–70; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 66 | Furtivo | Sem pré-requisitos. +2 em Esconder-se e Mover-se Silenciosamente. | Bônus passivos aplicados automaticamente aos totais das duas perícias, sem alterar graduações. Corrigida a descrição PT-BR de “Furtividade” para o nome da perícia SRD “Mover-se Silenciosamente”. Mantido `engine_status=ready`. |
+| 67 | Iniciativa Aprimorada | Sem pré-requisitos. +4 nos testes de iniciativa. | Bônus já implementado no resolvedor de iniciativa; teste confirmou +4 apenas em iniciativa. Mantido `engine_status=implemented`. |
+| 68 | Investida Montada Poderosa | Cavalgar 1 graduação, Combate Montado e Ataque em Movimento Montado. Durante investida montada, dobra o dano com arma corpo a corpo ou triplica com lança. | Requisitos e multiplicadores estruturados; só se aplicam durante investida montada. Não executar investida nem multiplicar dano manualmente. Mantido `needs_review`. Corrigido o nome do pré-requisito para “Ataque em Movimento Montado”. |
+| 69 | Investigador | Sem pré-requisitos. +2 em Obter Informação e Procurar. | Bônus passivos aplicados automaticamente aos totais das duas perícias, sem alterar graduações. Mantido `engine_status=ready`. |
+| 70 | Liderança | Nível de personagem 6º. Permite atrair aliado e seguidores conforme pontuação de Liderança (nível + modificador de Carisma + modificadores de reputação/condição) e tabela SRD. Aliado deve estar pelo menos dois níveis abaixo do líder; seguidores costumam estar cinco ou mais níveis abaixo. | Regra estruturada como permissão narrativa. O Mestre/jogador decide PdMs, quantidade, tendência, classe, comportamento e XP; a ficha não cria personagens, distribui XP ou controla seguidores. Mantido `needs_review`. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas de Furtivo, Iniciativa Aprimorada, Investigador, Investida Montada Poderosa e Liderança.
+- Atualizados os testes em `tests/mage-creation-corrections.test.js`: bônus de Furtivo/Investigador nos resolvedores da ficha e criação; +4 de Iniciativa Aprimorada; pré-requisitos de Investida Montada Poderosa; nível mínimo de Liderança; validação das notas.
+- Furtivo: confirmados IDs `esconder_se` e `mover_silenciosamente`; testes específicos confirmaram +2 em ambas e nenhum bônus em Avaliação.
+- Investigador: confirmados IDs `srd35_skill_gather_information` (Obter Informação) e `procurar`; testes específicos confirmaram +2 em ambas e nenhum bônus em Avaliação.
+- Iniciativa Aprimorada: mantido efeito `stat=initiative`, `value=4`, `engine_status=implemented`; teste confirmou que o bônus não contamina Fortitude.
+- Investida Montada Poderosa: ativação condicional durante investida montada, com dano ×2 para arma corpo a corpo e ×3 para lança; requisitos de Cavalgar, Combate Montado e Ataque em Movimento Montado confirmados. A palavra “Investida Montada” foi corrigida no pré-requisito para “Ataque em Movimento Montado”.
+- Liderança: ativação condicional e permissão de recrutamento estruturadas; não automatizar pontuação final, criação de PdMs, tabela, XP ou comportamento.
+- Furtivo e Investigador permanecem `ready` porque seus bônus passivos são resolvidos em ficha e criação. Investida Montada Poderosa e Liderança permanecem `needs_review` por dependerem de ações/decisões narrativas.
+
+### Testes e validação
+
+- **Static validation:** 238 aprovados, 0 falhas, no commit `db15690929f4ca1666370ff334d3dcdddd886ae2`.
+- **Validate application JavaScript:** sucesso no commit `393744906b0f8fe070af439d599e21603225cf0e`.
+- Public pages smoke test e deploy do GitHub Pages para o HEAD mais recente ainda estavam em andamento na última conferência; build Android também permanece em andamento.
+
+### Resultado acumulado
+
+**70 de 110 talentos analisados individualmente.** Furtivo e Investigador são bônus passivos de perícia já resolvidos; Iniciativa Aprimorada está implementado; Investida Montada Poderosa e Liderança continuam sob controle manual.
+
+### Próximo lote — posições 71–75
+
+1. Maestria em Magia
+2. Magia Natural
+3. Magia Silenciosa
+4. Magia sem Gestos
+5. Maximizar Magia
+
+Continuar pela ordem do catálogo, verificar benefícios de metamagia e conjuração, requisitos de forma selvagem e aplicação dos talentos sem automatizar escolhas de magia.
