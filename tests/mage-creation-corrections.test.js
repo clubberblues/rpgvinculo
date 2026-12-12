@@ -2567,6 +2567,28 @@ test('Proficiência: talentos de armadura e escudo removem apenas as penalidades
   assert.equal(sandbox.penalties(state).nonproficient,0);
 });
 
+test('Acuidade com Arma mostra a troca de FOR por DES somente nas armas elegíveis', () => {
+  const sandbox = {
+    dnd35SavedFeatRecords: state => state.selectedFeats || [],
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {},
+    dnd35FeatParamNorm: normalize,
+    dnd35SkillEffectTargetKey: normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35WeaponFeatBonuses'), sandbox);
+  const state = {
+    selectedFeats: [{ id: 'srd35_feat_weapon_finesse' }],
+    feats: [{ id: 'srd35_feat_weapon_finesse', mechanics: { activation: { mode: 'conditional' }, resolution: { effects: [] } } }]
+  };
+  for (const weapon of ['Adaga', 'Kukri', 'Machado de arremesso', 'Rapieira', 'Chicote', 'Corrente com cravos', 'Golpe desarmado']) {
+    assert.match(sandbox.dnd35WeaponFeatBonuses(state, weapon).notes.join(' '), /use DES em vez de FOR/, weapon);
+  }
+  for (const weapon of ['Espada longa', 'Arco longo', 'Besta leve', 'Espada bastarda']) {
+    assert.equal(sandbox.dnd35WeaponFeatBonuses(state, weapon).notes.length, 0, weapon);
+  }
+  assert.match(fichaSource, /weaponBonuses\.notes/);
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
