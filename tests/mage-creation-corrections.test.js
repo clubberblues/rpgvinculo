@@ -2852,7 +2852,7 @@ test('Talentos manuais de metamagia, montaria e manobras exibem as regras sem au
     ['srd35_feat_whirlwind_attack', /um ataque corpo a corpo com BBA total contra cada oponente/, /abre mão dos ataques normais/],
     ['srd35_feat_improved_overrun', /alvo não pode escolher evitar/, /\+4 no teste resistido de Força/],
     ['srd35_feat_trample', /ataque de casco/, /\+4 contra oponentes caídos/],
-    ['srd35_feat_enlarge_spell', /dobra as medidas numéricas da área/, /ocupa espaço três círculos acima/],
+    ['srd35_feat_enlarge_spell', /dobra o alcance curto, médio ou longo/, /ocupa espaço três círculos acima/],
     ['srd35_feat_mounted_combat', /uma vez por rodada/, /teste de Cavalgar/]
   ];
   for (const [id, first, second] of cases) {
