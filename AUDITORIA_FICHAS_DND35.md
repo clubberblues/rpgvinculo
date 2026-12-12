@@ -24,22 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **55/110 talentos analisados individualmente** nos nove primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 51–55 (lote 09), documentado ao fim do arquivo.
-- Próximo lote, posições 56–60:
-  1. Expulsão Aprimorada
-  2. Familiar Aprimorado
-  3. Fintar Aprimorado
-  4. Foco em Arma
-  5. Foco em Arma Maior
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 09, Especialização em Arma Maior permanece `ready` e soma seu +2 ao de Especialização em Arma; os outros quatro são condicionais/metamágicos e permanecem `needs_review`.
+- **60/110 talentos analisados individualmente** nos dez primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 56–60 (lote 10), documentado ao fim do arquivo.
+- Próximo lote, posições 61–65:
+  1. Foco em Magia
+  2. Foco em Magia Maior
+  3. Foco em Perícia
+  4. Forjar Anel
+  5. Fortitude Maior
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 10, Foco em Arma e Foco em Arma Maior permanecem `ready` e somam +2 no ataque com a arma correspondente; os outros três são condicionais e permanecem `needs_review`.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 09: workflow **Static validation** concluído com sucesso no commit `b4a5e2ef6c29338cca08c9e9e8b11d188350730e`: **226 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `c6f02362e72f52ae4b0bc76878b83b50496f445f`.
-- **Public pages smoke test**, build Android e deploy do GitHub Pages para o HEAD mais recente ainda estavam em andamento na última conferência; verificar antes de afirmar publicação completa.
-- HEAD de código validado do lote 09: `b4a5e2ef6c29338cca08c9e9e8b11d188350730e`.
+- Lote 10: workflow **Static validation** concluído com sucesso no commit `011a4a112cbf54934a55915550faa8c027f51b23`: **229 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `b7f3c1fb9a5b04bb9f09bd0f7da514957be22ace`.
+- **Public pages smoke test**: sucesso no commit `b7f3c1fb9a5b04bb9f09bd0f7da514957be22ace`.
+- Deploy do GitHub Pages para o HEAD mais recente estava na fila; build Android ainda estava em andamento na última conferência.
+- HEAD de código validado do lote 10: `011a4a112cbf54934a55915550faa8c027f51b23`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -53,8 +54,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e os resultados finais dos workflows de publicação/validação do lote 09.
-2. Continuar diretamente pelo lote de talentos 56–60 listado acima, sem reauditar os 55 anteriores.
+1. Conferir o estado atual da branch `main` e o resultado final do deploy do GitHub Pages e do build Android do lote 10.
+2. Continuar diretamente pelo lote de talentos 61–65 listado acima, sem reauditar os 60 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1394,3 +1395,48 @@ Continuar pela ordem do catálogo, conferir pré-requisitos e efeitos de arma/de
 5. Foco em Arma Maior
 
 Continuar pela ordem do catálogo, verificar capacidade especial, familiares permitidos, manobra de fintar e bônus de ataque por arma; testar efeitos passivos e preservar as escolhas/ações manuais.
+
+
+## Auditoria de talentos — lote 10 (posições 56–60; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 56 | Expulsão Aprimorada | Capacidade de expulsar ou repreender criaturas. Ao usar essa capacidade, conta como se tivesse +1 nível na classe que concede a habilidade para determinar os efeitos da expulsão/repreensão. | Corrigido o texto de requisito que misturava “fascinar” com “repreender”. Efeito condicional estruturado; não altera nível geral nem usos/dia, e a ficha não calcula a expulsão. |
+| 57 | Familiar Aprimorado | Capacidade de adquirir familiar, tendência compatível (até um passo em cada eixo) e nível de conjurador arcano suficiente. A lista SRD inclui opções a partir do 3º, 5º e 7º níveis; exemplos incluem lagarto chocante, stirge, trabalhador formiano, diabrete, pseudodragão, quasit, falcão celestial, víbora miúda abissal, elementais pequenos, homúnculo e mephit do gelo. | Permissão condicional estruturada, mas continua bloqueado: identidade já armazena tendência, porém a ficha não valida compatibilidade nem oferece catálogo/seleção estruturada dos familiares aprimorados. Não liberar a escolha até essa verificação e o catálogo existirem. |
+| 58 | Fintar Aprimorado | INT 13 e Especialização em Combate. Permite realizar teste de Blefar para fintar em combate como ação de movimento, em vez de ação padrão. Guerreiro pode escolhê-lo como talento adicional. | Manobra condicional descrita; não realiza teste de Blefar, não escolhe alvo e não executa fintas automaticamente. |
+| 59 | Foco em Arma | Proficiência com a arma escolhida e BBA +1. +1 em todas as jogadas de ataque com a arma escolhida. Pode ser escolhido várias vezes para armas diferentes, sem acumular na mesma. Também pode escolher ataque desarmado, agarrar ou raio (se conjurador). | Bônus passivo +1 no ataque, aplicado pelo resolvedor à linha da arma correspondente. Proficiência e BBA +1 permanecem requisitos. O validador reconhece raio para conjuradores arcanos/divinos suportados. Mantido `engine_status=ready`. |
+| 60 | Foco em Arma Maior | Proficiência com a arma escolhida, Foco em Arma com a mesma arma e guerreiro de 8º nível. +1 em todas as jogadas de ataque com a arma escolhida, acumulando com Foco em Arma. Pode ser escolhido várias vezes para armas diferentes, sem acumular na mesma. | Corrigido requisito ausente `weapon_proficiency_required=true`. Bônus passivo +1 soma ao de Foco em Arma, totalizando +2 na linha da arma escolhida. Mantido `engine_status=ready`. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html` com notas de Expulsão Aprimorada, Familiar Aprimorado, Fintar Aprimorado, Foco em Arma e Foco em Arma Maior.
+- Atualizado `tests/mage-creation-corrections.test.js`: soma +2 de ataque com Foco em Arma e Foco em Arma Maior; seleção de arma/proficiência; BBA +1; classe e nível de guerreiro 8; correspondência de arma com Foco em Arma; suporte a raio para conjuradores; habilidade especial de expulsar/repreender; pré-requisitos de Fintar Aprimorado e Familiar Aprimorado.
+- Expulsão Aprimorada: requisito textual corrigido para “habilidade de expulsar ou repreender criaturas”; estruturado +1 nível efetivo apenas para determinar efeitos da habilidade, sem usos adicionais.
+- Familiar Aprimorado: a tendência do personagem já é armazenada em `identity.alignment` e persistida como `tendencia`. A justificativa e o requisito dinâmico foram corrigidos para indicar a limitação real: falta validação de compatibilidade e catálogo estruturado dos familiares aprimorados. O bloqueio permanece intencional.
+- Fintar Aprimorado: ativação condicional como ação de movimento; descrições com quebras de linha reais.
+- Foco em Arma Maior: corrigido `weapon_proficiency_required=true`, mantendo Foco em Arma com a mesma opção e guerreiro nível 8.
+- Foco em Arma e Foco em Arma Maior: bônus passivos +1 cada são somados pelo resolvedor `dnd35WeaponFeatBonuses`; testes confirmaram +2 na arma escolhida, 0 em outra arma e nenhum bônus de dano.
+- Nenhum nível de personagem, uso de expulsão, familiar, manobra ou ataque é alterado automaticamente.
+
+### Testes e validação
+
+- **Static validation:** 229 aprovados, 0 falhas, no commit `011a4a112cbf54934a55915550faa8c027f51b23`.
+- **Validate application JavaScript:** sucesso no commit `b7f3c1fb9a5b04bb9f09bd0f7da514957be22ace`.
+- **Public pages smoke test:** sucesso no commit `b7f3c1fb9a5b04bb9f09bd0f7da514957be22ace`.
+- Deploy do GitHub Pages para o HEAD mais recente estava na fila; build Android ainda estava em andamento na última conferência.
+
+### Resultado acumulado
+
+**60 de 110 talentos analisados individualmente.** Neste lote, Foco em Arma e Foco em Arma Maior são bônus passivos de ataque já resolvidos na linha da arma. Expulsão Aprimorada, Familiar Aprimorado e Fintar Aprimorado permanecem condicionais; Familiar Aprimorado está bloqueado até haver validação de tendência e catálogo de opções.
+
+### Próximo lote — posições 61–65
+
+1. Foco em Magia
+2. Foco em Magia Maior
+3. Foco em Perícia
+4. Forjar Anel
+5. Fortitude Maior
+
+Continuar pela ordem do catálogo, verificar bônus de CD por escola, bônus de perícia, criação de anéis e resistência; testar passivos e não automatizar crafting ou decisões de combate.
