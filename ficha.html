@@ -2499,7 +2499,7 @@ function dnd35WeaponProficiencyStatus(state,weaponName){
  if(!name)return null;
  if(race)return true;
  if(proficiencies.some(function(item){return dnd35FeatParamNorm(item)===name;}))return true;
- var weapon=dnd35FindWeapon(state,weaponName)||{nome:weaponName,detalhes:{}},category=dnd35WeaponProficiencyType(weapon,state),normalized=proficiencies.map(function(x){return dnd35Norm(x).replace(/\\s+/g,'');});
+ var weapon=dnd35FindWeapon(state,weaponName)||{nome:weaponName,detalhes:{}},category=dnd35WeaponProficiencyType(weapon,state),normalized=proficiencies.map(function(x){return dnd35Norm(x).replace(/\s+/g,'');});
  if(category==='simple'&&normalized.some(function(x){return x==='armassimples'||x==='todasasarmassimplesemarciais';}))return true;
  if((category==='simple'||category==='martial')&&normalized.indexOf('todasasarmassimplesemarciais')>=0)return true;
  if(category==='exotic'||category==='martial'||category==='simple')return false;
@@ -2513,7 +2513,7 @@ function dnd35AttackProficiencyPenalty(state,weaponName){
 }
 function dnd35AdjustedAttackBonus(value,penalty){
  if(!penalty)return String(value||'');
- return String(value||'').split('/').map(function(part){var match=part.trim().match(/^([+-]?\\d+)/);if(!match)return part;var adjusted=Number(match[1])-penalty;return part.replace(match[1],(adjusted>=0?'+':'')+adjusted);}).join('/');
+ return String(value||'').split('/').map(function(part){var match=part.trim().match(/^([+-]?\d+)/);if(!match)return part;var adjusted=Number(match[1])-penalty;return part.replace(match[1],(adjusted>=0?'+':'')+adjusted);}).join('/');
 }
 function dnd35HasFeatParameter(records,id,parameter){var target=dnd35FeatParamNorm(parameter);return Array.isArray(records)&&records.some(function(item){return String(item&&item.id||item)===String(id)&&dnd35FeatParamNorm(item&&(item.parametro||item.parameter)||'')===target;});}
 function dnd35SkillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
@@ -2780,8 +2780,8 @@ function dnd35TranslateCatalogText(value){
   }
     function dnd35HighlightRulesText(value){
     var safe=esc(String(value||''));
-    return safe.replace(/\\b\\d+d\\d+(?:\\s*[+−-]\\s*\\d+)?\\b/gi,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
-      .replace(/(?<![\\w>])(?:\\+\\d+|−\\d+|\\-\\d+)(?![\\w<])/g,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
+    return safe.replace(/\\b\d+d\d+(?:\s*[+−-]\s*\d+)?\\b/gi,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
+      .replace(/(?<![\\w>])(?:\\+\d+|−\d+|\\-\d+)(?![\\w<])/g,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
       .replace(/\\b(?:dano|cura|pontos de vida|PV|níveis negativos|rodadas|alvos|criaturas)\\b/gi,'<span class="dnd35-rule-term">  function dnd35FeatNamePt(feat){</span>');
   }
   function dnd35FeatNamePt(feat){return String(feat&&feat.nome_pt||'Talento sem nome').trim();}
@@ -3084,7 +3084,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
 }
 
   function dnd35WeaponProficiencyType(weapon,state){
-    var details=dnd35Objeto(weapon&&weapon.detalhes),explicit=dnd35Norm(details.weapon_proficiency||''),group=dnd35Norm(details.weapon_group||''),name=String(weapon&&weapon.nome||''),normalizedName=dnd35FeatParamNorm(name),text=dnd35FeatParamNorm(name+' '+String(dnd35Objeto(details.campos_catalogo).descricao_origem||'')).replace(/\\s+/g,'');
+    var details=dnd35Objeto(weapon&&weapon.detalhes),explicit=dnd35Norm(details.weapon_proficiency||''),group=dnd35Norm(details.weapon_group||''),name=String(weapon&&weapon.nome||''),normalizedName=dnd35FeatParamNorm(name),text=dnd35FeatParamNorm(name+' '+String(dnd35Objeto(details.campos_catalogo).descricao_origem||'')).replace(/\s+/g,'');
     if(String(state&&state.raca&&state.raca.id)==='anao'&&['machado de guerra anao','urgrosh anao'].indexOf(normalizedName)>=0)return 'martial';
     if(explicit.indexOf('exotic')>=0)return 'exotic';
     if(explicit.indexOf('martial')>=0)return 'martial';
