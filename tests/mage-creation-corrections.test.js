@@ -2103,7 +2103,7 @@ test('Maestria em Magia permanece bloqueada até existir seleção de magias dom
     skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const mastery={id:'srd35_feat_spell_mastery',requisitos:{
     class_key_required:'wizard',class_level_min:1,repeatable:true,
     dynamic_prerequisites:'A criação ainda não oferece seleção e persistência das magias dominadas depois da escolha do grimório.'
@@ -2130,7 +2130,7 @@ test('Magia Natural exige Sabedoria 13 e Forma Selvagem; metamagias mantêm os a
     skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const natural={id:'srd35_feat_natural_spell',requisitos:{sab_min:13,special_ability_required:'wild_shape'}};
   const naturalStatus=sandbox.check(natural,'');
   assert.equal(naturalStatus.eligible,false);
