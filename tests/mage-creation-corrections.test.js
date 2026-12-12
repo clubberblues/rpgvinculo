@@ -2612,8 +2612,9 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
   vm.runInContext([
     extractFunction(fichaSource,'dnd35ManualProtectionProficiency'),
     extractFunction(fichaSource,'dnd35WeaponProficiencyType'),
-    extractFunction(fichaSource,'dnd35WeaponProficiencyStatus')
-  ].join('\n')+'\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.weapon=dnd35WeaponProficiencyStatus;',sandbox);
+    extractFunction(fichaSource,'dnd35WeaponProficiencyStatus'),
+    extractFunction(fichaSource,'dnd35AttackProficiencyPenalty')
+  ].join('\n')+'\nglobalThis.armor=dnd35ManualProtectionProficiency;globalThis.weapon=dnd35WeaponProficiencyStatus;globalThis.attack=dnd35AttackProficiencyPenalty;',sandbox);
   const classes={
     barbarian:{armaduras:['Leves','Médias'],escudos:['Todos, exceto escudo de corpo'],armas:['Todas as armas simples e marciais'],armor:[true,true,false],shield:[true,false],weapon:[true,true,false]},
     bard:{armaduras:['Leves'],escudos:['Todos, exceto escudo de corpo'],armas:['Armas simples','Espada longa','Rapieira','Porrete','Espada curta','Arco curto','Chicote'],armor:[true,false,false],shield:[true,false],weapon:[true,true,false]},
@@ -2644,6 +2645,9 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
   const rogue={classe:{class_key:'rogue'},proficiencies:classes.rogue,feats:[]};
   assert.equal(sandbox.weapon(rogue,'Rapieira'),true);
   assert.equal(sandbox.weapon(rogue,'Espada curta'),true);
+  const fighter={classe:{class_key:'fighter'},proficiencies:classes.fighter,feats:[],protection:[]};
+  assert.equal(sandbox.weapon(fighter,'Foice'),null);
+  assert.equal(sandbox.attack(fighter,'Foice').unknownWeapon,true);
   const druid={classe:{class_key:'druid'},proficiencies:classes.druid,feats:[]};
   assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'metal'}),false);
   assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal'}),false);
