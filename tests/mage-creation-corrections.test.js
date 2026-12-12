@@ -2353,3 +2353,29 @@ test('Lote 16: Recarga Rápida valida tipo de besta e proficiência escolhida', 
   assert.ok(sandbox.check({parameter_type:'crossbow'},'Arco longo',{}).length>0);
   assert.ok(sandbox.check({parameter_type:'crossbow'},'Besta de mão',{}).length>0);
 });
+
+test('Lote 17: notas dos talentos distinguem bônus passivos de efeitos condicionais e ações manuais', () => {
+  const ids = [
+    'reflexos_de_combate',
+    'srd35_feat_lightning_reflexes',
+    'srd35_feat_endurance',
+    'srd35_feat_quick_draw',
+    'srd35_feat_improved_critical'
+  ];
+  const sandbox = { dnd35SavedFeatRecords: () => ids.map(id => ({ id })) };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
+    '\\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    sandbox
+  );
+  const notes = Array.from(sandbox.notes);
+  for (const phrase of [
+    'Reflexos de Combate: permite realizar ataques de oportunidade adicionais',
+    'Reflexos Rápidos: +2 em todos os testes de resistência de Reflexos',
+    'Resistência: +4 somente em testes de Natação',
+    'Não concede +4 geral em Fortitude',
+    'Saque Rápido: exige BBA +1',
+    'Sucesso Decisivo Aprimorado: escolha uma arma proficiente'
+  ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
+});
