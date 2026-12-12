@@ -1559,9 +1559,9 @@ test('Enganador aplica +2 passivo em Disfarce e Falsificação na ficha e na cri
   const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\n'+
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   assert.equal(sheetSandbox.bonus(state,{id:'disfarce',nome:'Disfarce'}),2);
@@ -1571,9 +1571,9 @@ test('Enganador aplica +2 passivo em Disfarce e Falsificação na ficha e na cri
   const mageSandbox={featSelections:[{id:feat.id}],featCatalog:[feat],normalizeSkillName:normalize};
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'skillEffectTargetKey')+'\n'+
     extractFunction(mageSource,'passiveFeatSkillBonus')+
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   assert.equal(mageSandbox.bonus({id:'disfarce',nome:'Disfarce'}),2);
@@ -1598,7 +1598,7 @@ test('Especialização em Arma exibe +2 de dano apenas na arma escolhida', () =>
     dnd35SkillEffectTargetKey:normalize
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
   assert.equal(sandbox.bonus(state,'Espada Longa').damage,2);
   assert.equal(sandbox.bonus(state,'Machado de Batalha').damage,0);
   assert.equal(sandbox.bonus(state,'Espada Longa').attack,0);
@@ -1619,7 +1619,7 @@ test('Escrever Pergaminho é concedido automaticamente ao Mago e não consome es
     skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'automaticClassFeatRecords')+'\\n'+extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'automaticClassFeatRecords')+'\n'+extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const granted=sandbox.automaticClassFeatRecords();
   assert.deepEqual(Array.from(granted,x=>x.id),['srd35_feat_scribe_scroll']);
   const blocked=sandbox.check({id:'srd35_feat_scribe_scroll',requisitos:{caster_level_min:1}},'');
@@ -1644,10 +1644,10 @@ test('pré-requisitos de Encontrão Aprimorado e Especialização em Arma são r
   };
   vm.createContext(sandbox);
   vm.runInContext(
-    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
-    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\n'+
+    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\n'+
     extractFunction(mageSource,'featEligibility')+
-    '\\nglobalThis.check=featEligibility;',
+    '\nglobalThis.check=featEligibility;',
     sandbox
   );
   const bullRush={id:'srd35_feat_improved_bull_rush',requisitos:{for_min:13,feat_ids:['ataque_poderoso']}};
