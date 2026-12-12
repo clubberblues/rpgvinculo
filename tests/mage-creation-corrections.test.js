@@ -607,8 +607,8 @@ test('confirmar talentos avança quando um talento sem pré-requisitos foi selec
     featSlotCount: () => 1,
     clearError() {},
     saveDraft() {},
-    showWizardFeaturesStage() { this.stage = 'wizard'; },
-    showError(message) { this.error = message; }
+    showWizardFeaturesStage: () => { sandbox.stage = 'wizard'; },
+    showError: message => { sandbox.error = message; }
   };
   vm.createContext(sandbox);
   const code = [
@@ -616,8 +616,8 @@ test('confirmar talentos avança quando um talento sem pré-requisitos foi selec
     extractFunction(mageSource, 'featEligibility'),
     extractFunction(mageSource, 'selectedFeatEligibilityErrors'),
     extractFunction(mageSource, 'confirmTalents')
-  ].join('\\n');
-  vm.runInContext(code + '\\nglobalThis.confirm = confirmTalents;', sandbox);
+  ].join('\n');
+  vm.runInContext(code + '\nglobalThis.confirm = confirmTalents;', sandbox);
   sandbox.confirm();
   assert.equal(sandbox.stage, 'wizard');
   assert.equal(sandbox.error, undefined);
@@ -648,8 +648,8 @@ test('confirmar talentos bloqueia seleção cujo pré-requisito deixou de ser at
     featSlotCount: () => 1,
     clearError() {},
     saveDraft() {},
-    showWizardFeaturesStage() { this.stage = 'wizard'; },
-    showError(message) { this.error = message; }
+    showWizardFeaturesStage: () => { sandbox.stage = 'wizard'; },
+    showError: message => { sandbox.error = message; }
   };
   vm.createContext(sandbox);
   const code = [
@@ -657,8 +657,8 @@ test('confirmar talentos bloqueia seleção cujo pré-requisito deixou de ser at
     extractFunction(mageSource, 'featEligibility'),
     extractFunction(mageSource, 'selectedFeatEligibilityErrors'),
     extractFunction(mageSource, 'confirmTalents')
-  ].join('\\n');
-  vm.runInContext(code + '\\nglobalThis.confirm = confirmTalents;', sandbox);
+  ].join('\n');
+  vm.runInContext(code + '\nglobalThis.confirm = confirmTalents;', sandbox);
   sandbox.confirm();
   assert.equal(sandbox.stage, undefined);
   assert.match(sandbox.error, /Ataque Poderoso: Força 13/);
