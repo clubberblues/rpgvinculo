@@ -2197,7 +2197,7 @@ test('Mãos Leves, Negociador e Persuasivo aplicam +2 nas seis perícias correta
     '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
-  for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao']){
+  for(const id of ['prestidigitacao','srd35_skill_use_rope','diplomacia','sentir_motivacao','enganacao','intimidacao']){
     assert.equal(mageSandbox.bonus({id,nome:id}),2);
   }
   assert.equal(mageSandbox.bonus({id:'avaliacao',nome:'Avaliação'}),0);
