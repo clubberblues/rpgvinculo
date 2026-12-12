@@ -1999,3 +1999,90 @@ test('notas da ficha explicam os cinco talentos 61-65', () => {
   assert.match(fichaSource,/Forjar Anel: permite criar ou reparar anéis mágicos/);
   assert.match(fichaSource,/Fortitude Maior: \+2 em todos os testes de resistência de Fortitude/);
 });
+
+
+test('Furtivo e Investigador aplicam +2 nas quatro perícias corretas na ficha e na criação', () => {
+  const feats=[
+    {id:'srd35_feat_stealthy',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:esconder_se',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:mover_silenciosamente',value:2,bonus_type:'untyped'}
+    ]}}},
+    {id:'srd35_feat_investigator',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:srd35_skill_gather_information',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:procurar',value:2,bonus_type:'untyped'}
+    ]}}}
+  ];
+  const records=feats.map(feat=>({id:feat.id}));
+  const state={sheet:{talentos:records,pericias:{}},identidade:{},feats};
+  const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  for(const id of ['esconder_se','mover_silenciosamente','srd35_skill_gather_information','procurar']){
+    assert.equal(sheetSandbox.bonus(state,{id,nome:id}),2);
+  }
+  assert.equal(sheetSandbox.bonus(state,{id:'avaliacao',nome:'Avaliação'}),0);
+
+  const mageSandbox={featSelections:records,featCatalog:feats,normalizeSkillName:normalize,skillRankForRequirement:()=>0};
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'passiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  for(const id of ['esconder_se','mover_silenciosamente','srd35_skill_gather_information','procurar']){
+    assert.equal(mageSandbox.bonus({id,nome:id}),2);
+  }
+  assert.equal(mageSandbox.bonus({id:'avaliacao',nome:'Avaliação'}),0);
+});
+
+test('Iniciativa Aprimorada aplica +4 somente ao total de iniciativa', () => {
+  const feat={id:'iniciativa_aprimorada',mechanics:{engine_status:'implemented',activation:{mode:'passive'},resolution:{effects:[
+    {kind:'modifier',stat:'initiative',value:4,bonus_type:'untyped'}
+  ]}}};
+  const state={sheet:{talentos:[{id:feat.id}]},feats:[feat]};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{}};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35PassiveFeatStatBonus')+'\\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  assert.equal(sandbox.bonus(state,'initiative'),4);
+  assert.equal(sandbox.bonus(state,'fortitude'),0);
+});
+
+test('Investida Montada Poderosa e Liderança respeitam pré-requisitos e não automatizam decisões', () => {
+  const sandbox={
+    klass:{class_key:'fighter',bab_progression:'good'},
+    result:()=>({abilities:{FOR:{final:12},DES:{final:12},CON:{final:12},INT:{final:10},SAB:{final:10},CAR:{final:14}}}),
+    featSelections:[],
+    featCatalog:[],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:key=>key==='cavalgar'?1:0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  const spirited={id:'srd35_feat_spirited_charge',requisitos:{skill_ranks:{cavalgar:1},feat_ids:['combate_montado','ataque_em_movimento_montado']}};
+  assert.equal(sandbox.check(spirited,'').eligible,false);
+  sandbox.featSelections.push({id:'combate_montado'},{id:'ataque_em_movimento_montado'});
+  assert.equal(sandbox.check(spirited,'').eligible,true);
+  const leadership={id:'srd35_feat_leadership',requisitos:{character_level_min:6}};
+  const status=sandbox.check(leadership,'');
+  assert.equal(status.eligible,false);
+  assert.ok(status.reasons.includes('Nível de personagem 6'));
+});
+
+test('notas da ficha cobrem Furtivo, Iniciativa, Investigador, Investida Montada e Liderança', () => {
+  assert.match(fichaSource,/Furtivo: \+2 em Esconder-se e Mover-se Silenciosamente/);
+  assert.match(fichaSource,/Iniciativa Aprimorada: \+4 nos testes de iniciativa/);
+  assert.match(fichaSource,/Investigador: \+2 em Obter Informação e Procurar/);
+  assert.match(fichaSource,/Investida Montada Poderosa: exige Cavalgar 1 graduação/);
+  assert.match(fichaSource,/Liderança: exige nível de personagem 6/);
+});
