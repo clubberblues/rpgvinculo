@@ -210,6 +210,7 @@ async function saveFinalCharacter(){
   if(!identity.name||identity.name.trim().length<2||identity.name.trim().length>40)return reject('Informe um nome entre 2 e 40 caracteres.');
   if(!result().complete)return reject('A distribuição de atributos precisa estar completa.');
   if(!spellbookIsValid())return reject('Revise a seleção de magias do grimório.');
+  const spellMasteryErrors=spellMasteryValidationErrors();if(spellMasteryErrors.length)return reject('Revise Maestria em Magia: '+spellMasteryErrors.join(' '));
   if(!wizardLanguagesAreValid())return reject('Confirme todos os idiomas adicionais exigidos pela Inteligência.');
   const choiceErrors=wizardChoiceErrors();if(choiceErrors.length)return reject('Revise as características do Mago: '+choiceErrors.join(' '));
   if(featSelections.length!==featSlotCount())return reject('Escolha todos os talentos disponíveis antes de salvar.');
@@ -397,7 +398,22 @@ function availableWizardSpells(){spellCatalog=uniqueSpellCatalog(spellCatalog);
 function requiredFirstLevelSpells(){const intelligence=Number(result().abilities.INT.final||0);return intelligence<11?0:3+Math.max(0,Number(result().abilities.INT.modifier||0));}
 function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells().filter(spell=>Number(spell.circulo)===1).map(spell=>spell.id));spellbookSelections=spellbookSelections.filter(id=>allowed.has(id));}
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
-function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells();}
+function spellMasteryRecords(){return featSelections.filter(selection=>String(selection&&selection.id||'')==='srd35_feat_spell_mastery');}
+function spellMasterySpellIds(selection){return String(selection&&selection.parameter||'').split(/[,;\\n]/).map(value=>value.trim()).filter(Boolean);}
+function spellMasteryValidationErrors(){
+ const records=spellMasteryRecords();if(!records.length)return [];
+ const required=Math.max(0,Math.floor(Number(result().abilities.INT.modifier)||0));
+ const available=availableWizardSpells(),selected=new Set(selectedFirstLevelSpells());
+ const known=new Set(available.filter(spell=>Number(spell.circulo)===0||selected.has(String(spell.id))).map(spell=>String(spell.id)));
+ return records.flatMap((selection,index)=>{
+  const ids=spellMasterySpellIds(selection),errors=[];
+  if(ids.length!==required)errors.push('Escolha exatamente '+required+' magia(s) conhecida(s) para a ocorrência '+(index+1)+' de Maestria em Magia (atualmente '+ids.length+').');
+  if(new Set(ids).size!==ids.length)errors.push('Não repita a mesma magia na mesma escolha de Maestria em Magia.');
+  if(ids.some(id=>!known.has(id)))errors.push('Maestria em Magia só pode incluir truques ou magias de 1º círculo já registrados no grimório.');
+  return errors;
+ });
+}
+function spellbookIsValid(){return selectedFirstLevelSpells().length===requiredFirstLevelSpells()&&spellMasteryValidationErrors().length===0;}
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
 function skillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
 function passiveFeatSkillBonus(skill){
@@ -960,11 +976,44 @@ function renderSpellbook(){
  const available=availableWizardSpells(),cantrips=available.filter(x=>Number(x.circulo)===0),first=available.filter(x=>Number(x.circulo)===1),required=requiredFirstLevelSpells(),selected=selectedFirstLevelSpells();
  const query=normalizeSkillName(document.getElementById('spellbook-search')?.value||'');
  const intelligence=Number(result().abilities.INT.final||0);const abilityNote=intelligence<10?' Inteligência 10 é necessária para magias de 0º círculo e 11 para magias de 1º círculo.':intelligence<11?' Inteligência 11 é necessária para aprender, preparar ou conjurar magias de 1º círculo.':'';
- status.textContent='Magias de 0º círculo: '+cantrips.length+' incluídas automaticamente. Magias de 1º círculo: '+selected.length+' de '+required+' escolhidas.'+abilityNote;els.continue.disabled=selected.length!==required;
+ status.textContent='Magias de 0º círculo: '+cantrips.length+' incluídas automaticamente. Magias de 1º círculo: '+selected.length+' de '+required+' escolhidas.'+abilityNote;els.continue.disabled=!spellbookIsValid();
  effects.replaceChildren();
+
+ const mastery=spellMasteryRecords();
+ if(mastery.length){
+  const requiredMastery=Math.max(0,Math.floor(Number(result().abilities.INT.modifier)||0));
+  const knownMasterySpells=available.filter(spell=>Number(spell.circulo)===0||selected.includes(String(spell.id)));
+  const section=document.createElement('section');section.className='spellbook-mastery-section';
+  const heading=document.createElement('h4');heading.textContent='Maestria em Magia';section.append(heading);
+  const intro=document.createElement('p');intro.textContent=requiredMastery>0?'Para cada ocorrência do talento, escolha '+requiredMastery+' magia(s) que já conhece. Depois, poderá prepará-las sem consultar o grimório.':'Seu modificador de Inteligência é +0; nenhuma magia precisa ser escolhida para este talento.';section.append(intro);
+  mastery.forEach((selection,index)=>{
+   const group=document.createElement('div');group.className='spellbook-mastery-choice';
+   const label=document.createElement('strong');label.textContent='Escolha '+(index+1)+' · '+spellMasterySpellIds(selection).length+'/'+requiredMastery+' magias';group.append(label);
+   if(requiredMastery>0){
+    knownMasterySpells.forEach(spell=>{
+     const id=String(spell.id),chosen=spellMasterySpellIds(selection),checked=chosen.includes(id);
+     const row=document.createElement('label');row.className='spellbook-mastery-option';
+     const input=document.createElement('input');input.type='checkbox';input.checked=checked;input.disabled=!checked&&chosen.length>=requiredMastery;
+     input.addEventListener('change',()=>{
+      const current=spellMasterySpellIds(selection);
+      const next=input.checked?current.concat(id):current.filter(value=>value!==id);
+      if(next.length>requiredMastery){input.checked=false;return;}
+      selection.parameter=next.join(',');saveDraft();renderSpellbook();
+     });
+     const name=document.createElement('span');name.textContent=spell.nome_pt+' · '+(Number(spell.circulo)===0?'Truque':'1º círculo');
+     row.append(input,name);group.append(row);
+    });
+    if(!knownMasterySpells.length){const empty=document.createElement('p');empty.textContent='Escolha primeiro as magias conhecidas do grimório.';group.append(empty);}
+   }
+   section.append(group);
+  });
+  effects.append(section);
+ }
  const special=wizardSpecializationBenefits(),effect=document.createElement('p');
  effect.textContent=special.school?'Especialização em '+special.school.name+': '+(special.extraSlotsAtLevel1?'+1 espaço de magia de 1º círculo, reservado para uma magia dessa escola. ':'Sem espaço adicional de 1º círculo enquanto sua Inteligência não permitir conjurá-lo. ')+'Você também recebe +2 em Identificar Magia ao aprender magias dela.':'Mago generalista: sem espaço adicional de especialização ou bônus de aprendizagem.';
  effects.append(effect);
+ const masteryErrors=spellMasteryValidationErrors();
+ if(masteryErrors.length){const warning=document.createElement('p');warning.className='wizard-validation is-pending';warning.textContent=masteryErrors[0];effects.append(warning);}
  const groups=[{title:'Círculo 0 — incluídas automaticamente',items:cantrips},{title:'Círculo 1 — escolha '+required+' magias',items:first}];
  root.replaceChildren();
  groups.forEach(group=>{
@@ -1131,7 +1180,7 @@ async function init(){
  if(identity.portrait&&!identity.portrait.dataUrl){const stored=await readStoredPortrait();if(stored)identity.portrait.dataUrl=await blobToDataUrl(stored);}els.loading.hidden=true;els.panel.hidden=false;setupPortraitTools();render();
  document.getElementById('budget-caption').textContent='PONTOS UTILIZADOS';if(savedStage==='talents')showTalentsStage();else if(savedStage==='skills')showSkillsStage();else if(savedStage==='wizard')showWizardFeaturesStage();else if(savedStage==='spellbook')showSpellbookStage();else if(savedStage==='equipment')showEquipmentStage();else if(savedStage==='review')showReview();else if(savedStage==='attributes')editAttributes();else showIdentity();
 }
-els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();else if(stage==='wizard')advanceFromWizardFeatures();else if(stage==='spellbook'){if(!spellbookIsValid()){showError('Escolha exatamente '+requiredFirstLevelSpells()+' magias de 1º círculo para avançar.');return;}clearError();saveDraft();showEquipmentStage();}else if(stage==='equipment')confirmEquipment();});
+els.continue.addEventListener('click',()=>{if(stage==='identity')saveIdentity();else if(stage==='attributes')confirmAttributes();else if(stage==='skills')confirmSkills();else if(stage==='talents')confirmTalents();else if(stage==='wizard')advanceFromWizardFeatures();else if(stage==='spellbook'){if(!spellbookIsValid()){const masteryErrors=spellMasteryValidationErrors();showError(masteryErrors.length?masteryErrors.join(' '):'Escolha exatamente '+requiredFirstLevelSpells()+' magias de 1º círculo para avançar.');return;}clearError();saveDraft();showEquipmentStage();}else if(stage==='equipment')confirmEquipment();});
 els.back.addEventListener('click',()=>{if(stage==='attributes')showIdentity();else if(stage==='skills')editAttributes();else if(stage==='talents')showSkillsStage();else if(stage==='wizard')showTalentsStage();else if(stage==='spellbook')showWizardFeaturesStage();else if(stage==='equipment')showSpellbookStage();else if(stage==='review')showEquipmentStage();});
 ['name','alignment','age','age-category'].forEach(key=>{const field=document.getElementById('identity-'+key);field.addEventListener('input',()=>{clearError();readIdentity();if(key==='age-category')updateAgeControls();if(stage==='identity'){els.continue.disabled=false;els.continue.textContent='Avançar para atributos';}if(stage==='attributes')render();saveDraft();});field.addEventListener('change',()=>{if(key==='age-category')updateAgeControls();readIdentity();saveDraft();});});
 document.getElementById('spellbook-search').addEventListener('input',renderSpellbook);document.getElementById('equipment-roll-gold').addEventListener('click',rollWizardStartingGold);document.getElementById('equipment-outfit').addEventListener('change',event=>{equipment.outfit=event.target.value;equipmentConfirmed=false;renderEquipment();saveDraft();});
