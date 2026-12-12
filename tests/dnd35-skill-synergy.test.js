@@ -227,3 +227,70 @@ test('a normalização mantém fichas que já usam o mapa antigo de graduações
   const saved = {pericias:{acrobacia:2,concentracao:4},identidade:{}};
   assert.equal(sandbox.normalize(saved), saved);
 });
+
+
+test('Afinidade com Animais e Aptidão Mágica aplicam seus bônus nas perícias corretas', () => {
+  const state = {
+    sheet:{talentos:[{id:'srd35_feat_animal_affinity'},{id:'srd35_feat_magical_aptitude'}]},
+    identidade:{},
+    feats:[
+      {id:'srd35_feat_animal_affinity',nome_pt:'Afinidade com Animais',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+        {kind:'modifier',stat:'skill:adestrar_animais',value:2,bonus_type:'untyped'},
+        {kind:'modifier',stat:'skill:cavalgar',value:2,bonus_type:'untyped'}
+      ]}}},
+      {id:'srd35_feat_magical_aptitude',nome_pt:'Aptidão Mágica',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+        {kind:'modifier',stat:'skill:srd35_skill_spellcraft',value:2,bonus_type:'untyped'},
+        {kind:'modifier',stat:'skill:usar_instrumento_magico',value:2,bonus_type:'untyped'}
+      ]}}}
+    ]
+  };
+  const sandbox = {
+    dnd35SavedFeatRecords: value => value.sheet.talentos,
+    dnd35Objeto: value => value || {},
+    dnd35Norm: value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction('dnd35SkillEffectTargetKey'),
+    extractFunction('dnd35PassiveFeatSkillBonus'),
+    'globalThis.bonus = dnd35PassiveFeatSkillBonus;'
+  ].join('\\n'), sandbox);
+  assert.equal(sandbox.bonus(state,{id:'adestrar_animais',nome:'Adestrar Animais'}),2);
+  assert.equal(sandbox.bonus(state,{id:'cavalgar',nome:'Cavalgar'}),2);
+  assert.equal(sandbox.bonus(state,{id:'srd35_skill_spellcraft',nome:'Identificar Magia'}),2);
+  assert.equal(sandbox.bonus(state,{id:'usar_instrumento_magico',nome:'Usar Instrumento Mágico'}),2);
+});
+
+test('Agarrar Aprimorado aplica +4 por meio do resolvedor genérico de efeitos passivos', () => {
+  const state={sheet:{talentos:[{id:'srd35_feat_improved_grapple'}]},identidade:{},feats:[
+    {id:'srd35_feat_improved_grapple',nome_pt:'Agarrar Aprimorado',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[{kind:'modifier',stat:'grapple',value:4,bonus_type:'untyped'}]}}}
+  ]};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{}};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35PassiveFeatStatBonus')+'\\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  assert.equal(sandbox.bonus(state,'grapple'),4);
+  assert.equal(sandbox.bonus({sheet:{talentos:[]},feats:[]},'grapple'),0);
+});
+
+test('notas do primeiro lote explicam todas as condições especiais de combate e magia', () => {
+  const state={sheet:{talentos:[
+    {id:'srd35_feat_weapon_finesse'},
+    {id:'srd35_feat_snatch_arrows'},
+    {id:'srd35_feat_quicken_spell'},
+    {id:'srd35_feat_widen_spell'},
+    {id:'srd35_feat_augment_summoning'},
+    {id:'srd35_feat_mounted_archery'}
+  ]}};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  const notes=sandbox.notes(state).join(' ');
+  assert.match(notes,/Armas naturais sempre contam como leves/);
+  assert.match(notes,/penalidade de armadura do escudo/);
+  assert.match(notes,/pelo menos uma mão livre/);
+  assert.match(notes,/magias lançadas espontaneamente/);
+  assert.match(notes,/quatro círculos acima/);
+  assert.match(notes,/dobra.*medidas|dobra todas as medidas/i);
+  assert.match(notes,/Força e Constituição/);
+  assert.match(notes,/−2 em vez de −4/);
+});
