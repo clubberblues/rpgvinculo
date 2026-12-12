@@ -24,23 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **35/110 talentos analisados individualmente** nos cinco primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 31–35 (lote 05), documentado ao fim do arquivo.
-- Próximo lote, posições 36–40:
-  1. Dedos Ágeis
-  2. Defesa com Duas Armas
-  3. Derrubar Aprimorado
-  4. Desarmar Aprimorado
-  5. Despedaçar Aprimorado
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. Os cinco talentos do lote 05 permanecem `needs_review`: concedem permissões condicionais de criação de itens, não execução automática de crafting.
+- **40/110 talentos analisados individualmente** nos seis primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 36–40 (lote 06), documentado ao fim do arquivo.
+- Próximo lote, posições 41–45:
+  1. Desviar Flechas
+  2. Diligente
+  3. Disparo Múltiplo
+  4. Dispensar Materiais
+  5. Duro de Matar
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 06, Dedos Ágeis permanece `ready` porque seu bônus passivo já é resolvido; os outros quatro são condicionais e permanecem `needs_review`.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 05: workflow **Static validation** concluído com sucesso no commit `e4e961b3241a2be63352b02bcde7a9f9fcee71ef`: **212 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `80c97d6e5676c1ea23cf648493875dd1bf05858f`.
-- **Public pages smoke test**: sucesso no commit `80c97d6e5676c1ea23cf648493875dd1bf05858f`.
-- Build Android e deploy do GitHub Pages ainda devem ser conferidos para o HEAD mais recente; não declarar publicação concluída até o workflow atual terminar.
-- HEAD de trabalho após as correções do lote 05: `9f4ae8ad0314c8ded99851a54a1e8d66672654b0`.
+- Lote 06: workflow **Static validation** concluído com sucesso no commit `ee3a5774ff58358fe77ed15080b5d77e9e566fa1`: **215 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `5c794cbda39fe099c1714bf7044e5021bf634ccd`.
+- **Public pages smoke test**: sucesso no commit `5c794cbda39fe099c1714bf7044e5021bf634ccd`.
+- Build Android e deploy do GitHub Pages ainda devem ser conferidos para o HEAD mais recente; não declarar publicação concluída até os workflows atuais terminarem.
+- HEAD de trabalho após as correções/testes do lote 06: `ee3a5774ff58358fe77ed15080b5d77e9e566fa1`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,8 +54,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o estado atual da branch `main` e o resultado final dos workflows de publicação/validação do lote 05.
-2. Continuar diretamente pelo lote de talentos 36–40 listado acima, sem reauditar os 35 anteriores.
+1. Conferir o estado atual da branch `main` e o resultado final dos workflows de publicação/validação do lote 06.
+2. Continuar diretamente pelo lote de talentos 41–45 listado acima, sem reauditar os 40 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1213,3 +1213,49 @@ Continuar pela leitura das fontes SRD e dos cinco registros no banco. Conferir e
 5. Despedaçar Aprimorado
 
 Continuar pela ordem do catálogo, conferir pré-requisitos e texto no SRD 3.5, identificar efeitos condicionais versus passivos e só alterar a ficha quando houver efeito objetivo que caiba no escopo.
+
+
+## Auditoria de talentos — lote 06 (posições 36–40; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 36 | Dedos Ágeis | Sem pré-requisitos. +2 em todos os testes de Operar Mecanismo e Abrir Fechaduras. | Bônus passivo não tipado estruturado nos dois IDs corretos de perícia. O resolvedor de ficha salva e o resolvedor de criação já aplicam o bônus aos totais sem alterar graduações; teste específico confirmou +2 em cada perícia e 0 em Acrobacia. Mantido `engine_status=ready`. |
+| 37 | Defesa com Duas Armas | DES 15 e Combater com Duas Armas. Ao empunhar duas armas ou arma dupla (não inclui armas naturais nem ataques desarmados), +1 de bônus de escudo na CA; aumenta para +2 ao lutar defensivamente ou usar defesa total. | Requisitos mantidos apenas como DES 15 e talento anterior; empunhar duas armas é condição de uso, não requisito de aquisição. Efeito estruturado como bônus de escudo condicional, sem somar à CA automaticamente porque equipamento e modo de combate são situacionais. |
+| 38 | Derrubar Aprimorado | INT 13 e Especialização em Combate. Não provoca ataque de oportunidade ao tentar derrubar enquanto desarmado; +4 no teste de Força para derrubar; ao derrubar em combate corpo a corpo, permite ataque corpo a corpo imediato contra o alvo. Um monge de 6º nível pode escolhê-lo como talento adicional mesmo sem pré-requisitos; guerreiro também pode escolhê-lo como talento adicional. | Manobra condicional; bônus e ataque extra permanecem explicativos/estruturados, sem executar manobra ou ataque. A exceção de monge de 6º nível foi documentada; não é concessão automática e não foi aplicada ao fluxo inicial do Mago. |
+| 39 | Desarmar Aprimorado | INT 13 e Especialização em Combate. Não provoca ataque de oportunidade ao tentar desarmar; o oponente não tem chance de desarmá-lo em resposta; +4 na jogada de ataque resistida para desarmar. Monge de 6º nível pode escolhê-lo como talento adicional mesmo sem pré-requisitos; guerreiro também pode escolhê-lo como talento adicional. | Manobra condicional, sem executar rolagem ou desarme. Exceção de monge documentada para futura seleção de talento adicional de classe; não é concessão automática nem bypass genérico de pré-requisitos. |
+| 40 | Despedaçar Aprimorado | FOR 13 e Ataque Poderoso. Ao atacar objeto segurado ou carregado por outro personagem, não provoca ataque de oportunidade e recebe +4 na jogada de ataque contra o objeto. | Requisito estruturado com FOR 13 e o ID real de Ataque Poderoso (`ataque_poderoso`); sem BBA mínimo. +4 só se aplica ao ataque contra o objeto, não a ataques comuns. Manobra permanece manual. |
+
+### Implementação e dados
+
+- Atualizado `ficha.html`: nota de Dedos Ágeis explica o bônus passivo nas duas perícias; nota de Defesa com Duas Armas agora explicita que armas naturais e ataques desarmados não contam e que o bônus é condicional; notas de Derrubar/Desarmar Aprimorado incluem as exceções de monge de 6º nível.
+- Atualizado `tests/mage-creation-corrections.test.js` com testes dos dois resolvedores (ficha salva e criação do Mago) para Dedos Ágeis; elegibilidade de Defesa com Duas Armas, Derrubar Aprimorado, Desarmar Aprimorado e Despedaçar Aprimorado; e verificação das notas.
+- Confirmados no catálogo os IDs de perícia `srd35_skill_disable_device` (Operar Mecanismo) e `srd35_skill_open_lock` (Abrir Fechaduras).
+- Mantido Dedos Ágeis em `ready`; seu bônus passivo é efetivamente resolvido pelo código existente e coberto por testes específicos.
+- Atualizados os outros quatro registros em `public.srd_feats`: ativação condicional, efeitos estruturados (`modifier`, `permission`, `extra_attack` quando aplicável), justificativas e `engine_status=needs_review`.
+- Corrigida a formatação de quebras de linha de Derrubar Aprimorado e Despedaçar Aprimorado; reorganizadas as seções de Desarmar Aprimorado.
+- Nenhum requisito de equipamento foi incluído em Defesa com Duas Armas; nenhum BBA foi inventado para os talentos do lote.
+- Exceções de seleção do Monge no 6º nível para Derrubar/Desarmar Aprimorado foram documentadas. A interface atual de criação inicial nível 1 não possui o fluxo de escolha de talentos adicionais por progressão de classe; implementar essa exceção ficará vinculado à etapa de progressão/seleção de talentos de classe, sem liberar os talentos a personagens que não atendam à exceção.
+- Não houve alteração de CA, ataque, dano ou resultados de manobras automaticamente. O único bônus aplicado automaticamente neste lote é Dedos Ágeis nas duas perícias correspondentes.
+
+### Testes e validação
+
+- **Static validation:** 215 aprovados, 0 falhas, no commit `ee3a5774ff58358fe77ed15080b5d77e9e566fa1`.
+- **Validate application JavaScript:** sucesso no commit `5c794cbda39fe099c1714bf7044e5021bf634ccd`.
+- **Public pages smoke test:** sucesso no commit `5c794cbda39fe099c1714bf7044e5021bf634ccd`.
+- Build Android e deploy do GitHub Pages do HEAD atualizado ainda estavam em andamento na última conferência; verificar antes de afirmar publicação concluída.
+
+### Resultado acumulado
+
+**40 de 110 talentos analisados individualmente.** Neste lote, Dedos Ágeis é o único talento com bônus passivo que a ficha já consegue aplicar corretamente aos totais de perícia. Os outros quatro dependem de equipamento ou de manobras/estados de combate e permanecem sob decisão manual do jogador/Mestre.
+
+### Próximo lote — posições 41–45
+
+1. Desviar Flechas
+2. Diligente
+3. Disparo Múltiplo
+4. Dispensar Materiais
+5. Duro de Matar
+
+Continuar pela ordem do catálogo, conferir requisitos e benefícios no SRD 3.5, distinguir efeitos passivos de condições reativas e não automatizar ações de combate ou decisões narrativas.
