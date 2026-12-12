@@ -1028,7 +1028,7 @@ test('pré-requisitos do primeiro lote verificam BBA, atributos, talento anterio
   vm.runInContext([
     extractFunction(mageSource,'featEligibility'),
     'globalThis.canSelect = featEligibility;'
-  ].join('\\n'),sandbox);
+  ].join('\n'),sandbox);
   const weaponFinesse={id:'srd35_feat_weapon_finesse',requisitos:{bab_min:1}};
   assert.ok(sandbox.canSelect(weaponFinesse,'').reasons.includes('Bônus Base de Ataque +1'));
   sandbox.klass.bab_progression='good';
