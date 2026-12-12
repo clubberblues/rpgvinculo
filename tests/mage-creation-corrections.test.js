@@ -1292,7 +1292,7 @@ test('pré-requisitos e efeitos condicionais do lote 4 são distintos de bônus 
 
 test('notas da ficha explicam os cinco talentos do lote 4 sem automatizar ações', () => {
   assert.match(fichaSource, /terceiro ataque com a mão secundária a −10/);
-  assert.match(fichaSource, /Contramágica Aprimorada: ao realizar uma contramágica/);
+  assert.match(fichaSource, /Contramágica Aprimorada: permite usar qualquer magia da mesma escola/);
   assert.match(fichaSource, /conjurar uma magia ou usar habilidade similar à magia enquanto conjura defensivamente, agarrado ou imobilizado/);
   assert.match(fichaSource, /Saltar após corrida recebe \+4/);
   assert.match(fichaSource, /Criar Armas e Armaduras Mágicas: permite criar ou aprimorar/);
@@ -2662,7 +2662,7 @@ test('Talentos de contramágica, corrida e criação de itens exibem regras para
   vm.createContext(sandbox);
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
-    ['srd35_feat_improved_counterspell', /mesma escola/, /pelo menos um nível acima/],
+    ['srd35_feat_improved_counterspell', /mesma escola/, /nível pelo menos um acima/],
     ['srd35_feat_run', /5 vezes o deslocamento normal/, /mantém o bônus de DES na CA/],
     ['srd35_feat_craft_magic_arms_and_armor', /Criar Armas e Armaduras Mágicas/, /1 dia por 1\.000 PO/],
     ['srd35_feat_craft_rod', /Criar Bastão/, /metade do preço/],
