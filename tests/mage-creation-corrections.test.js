@@ -2587,7 +2587,7 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
   assert.equal(sandbox.type({nome:'Besta leve',detalhes:{}},medium),'simple');
   assert.equal(sandbox.type({nome:'Espada longa',detalhes:{}},medium),'martial');
   assert.equal(sandbox.type({nome:'Espada bastarda',detalhes:{}},medium),'exotic');
-  assert.equal(sandbox.type({nome:'Foice',detalhes:{}},medium),'');
+  assert.equal(sandbox.type({nome:'Foice',detalhes:{}},medium),'simple');
   assert.equal(sandbox.type({nome:'Machado de guerra anão',detalhes:{}},medium),'exotic');
   assert.equal(sandbox.type({nome:'Machado de guerra anão',detalhes:{}},{raca:{id:'anao'}}),'martial');
   const fighter={raca:{id:'humano'},classe:{class_key:'fighter'},proficiencies:{armas:['Todas as armas simples e marciais']}};
