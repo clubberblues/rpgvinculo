@@ -2780,7 +2780,7 @@ function dnd35TranslateCatalogText(value){
   }
     function dnd35HighlightRulesText(value){
     var safe=esc(String(value||''));
-    return safe.replace(/\\b\d+d\d+(?:\s*[+−-]\s*\d+)?\\b/gi,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
+    return safe.replace(/\\b\\d+d\\d+(?:\\s*[+−-]\\s*\\d+)?\\b/gi,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
       .replace(/(?<![\\w>])(?:\\+\d+|−\d+|\\-\d+)(?![\\w<])/g,'<mark class="dnd35-rule-highlight">  function dnd35FeatNamePt(feat){</mark>')
       .replace(/\\b(?:dano|cura|pontos de vida|PV|níveis negativos|rodadas|alvos|criaturas)\\b/gi,'<span class="dnd35-rule-term">  function dnd35FeatNamePt(feat){</span>');
   }
