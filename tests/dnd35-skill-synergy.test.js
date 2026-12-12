@@ -294,3 +294,47 @@ test('notas do primeiro lote explicam todas as condições especiais de combate 
   assert.match(notes,/Força e Constituição/);
   assert.match(notes,/−2 em vez de −4/);
 });
+
+test('talentos do lote 2 descrevem corretamente movimento, ataque total e manobras', () => {
+  const state={sheet:{talentos:[
+    {id:'srd35_feat_improved_unarmed_strike'},{id:'srd35_feat_whirlwind_attack'},
+    {id:'ataque_poderoso'},{id:'srd35_feat_spring_attack'},{id:'srd35_feat_ride_by_attack'},
+    {id:'srd35_feat_improved_overrun'},{id:'srd35_feat_trample'},{id:'srd35_feat_enlarge_spell'}
+  ]}};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  const notes=sandbox.notes(state).join(' ');
+  assert.match(notes,/oponentes armados que estiver atacando desarmado/);
+  assert.match(notes,/dano letal ou não letal/);
+  assert.match(notes,/ação de ataque total.*cada oponente/);
+  assert.match(notes,/ataques adicionais ou bônus/);
+  assert.match(notes,/até o início do seu próximo turno/);
+  assert.match(notes,/arma leve não recebe o bônus de dano/);
+  assert.match(notes,/1,5 m antes e depois/);
+  assert.match(notes,/armadura pesada/);
+  assert.match(notes,/oponente atacado/);
+  assert.match(notes,/ataque de oportunidade inicial da manobra/);
+  assert.match(notes,/ataque de casco/);
+  assert.match(notes,/Aumentar Magia/);
+});
+
+test('Atlético e Autossuficiente aplicam bônus passivos em Escalar, Natação, Cura e Sobrevivência', () => {
+  const state={sheet:{talentos:[{id:'srd35_feat_athletic'},{id:'srd35_feat_self_sufficient'}]},identidade:{},feats:[
+    {id:'srd35_feat_athletic',nome_pt:'Atlético',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:escalar',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:natacao',value:2,bonus_type:'untyped'}
+    ]}}},
+    {id:'srd35_feat_self_sufficient',nome_pt:'Autossuficiente',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:cura',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:sobrevivencia',value:2,bonus_type:'untyped'}
+    ]}}}
+  ]};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+  vm.createContext(sandbox);
+  vm.runInContext([extractFunction('dnd35SkillEffectTargetKey'),extractFunction('dnd35PassiveFeatSkillBonus'),'globalThis.bonus=dnd35PassiveFeatSkillBonus;'].join('\n'),sandbox);
+  assert.equal(sandbox.bonus(state,{id:'escalar',nome:'Escalar'}),2);
+  assert.equal(sandbox.bonus(state,{id:'natacao',nome:'Natação'}),2);
+  assert.equal(sandbox.bonus(state,{id:'cura',nome:'Cura'}),2);
+  assert.equal(sandbox.bonus(state,{id:'sobrevivencia',nome:'Sobrevivência'}),2);
+});
