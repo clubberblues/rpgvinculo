@@ -2611,6 +2611,7 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
   vm.createContext(sandbox);
   vm.runInContext([
     extractFunction(fichaSource,'dnd35ManualProtectionProficiency'),
+    extractFunction(fichaSource,'dnd35ManualProtectionPenaltyData'),
     extractFunction(fichaSource,'dnd35WeaponProficiencyType'),
     extractFunction(fichaSource,'dnd35WeaponProficiencyStatus'),
     extractFunction(fichaSource,'dnd35AttackProficiencyPenalty')
