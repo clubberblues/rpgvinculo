@@ -1544,3 +1544,134 @@ test('notas da ficha cobrem condições reativas, múltiplas flechas e estado ne
   assert.match(fichaSource,/Dispensar Materiais: permite conjurar sem componente material/);
   assert.match(fichaSource,/Duro de Matar: entre −1 e −9 PV, você se estabiliza automaticamente/);
 });
+
+
+test('Enganador aplica +2 passivo em Disfarce e Falsificação na ficha e na criação', () => {
+  const feat = {
+    id:'srd35_feat_deceitful',
+    nome_pt:'Enganador',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',stat:'skill:disfarce',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:srd35_skill_forgery',value:2,bonus_type:'untyped'}
+    ]}}
+  };
+  const state={sheet:{talentos:[{id:feat.id}]},identidade:{},feats:[feat]};
+  const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  assert.equal(sheetSandbox.bonus(state,{id:'disfarce',nome:'Disfarce'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_forgery',nome:'Falsificação'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'avaliacao',nome:'Avaliação'}),0);
+
+  const mageSandbox={featSelections:[{id:feat.id}],featCatalog:[feat],normalizeSkillName:normalize};
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'passiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  assert.equal(mageSandbox.bonus({id:'disfarce',nome:'Disfarce'}),2);
+  assert.equal(mageSandbox.bonus({id:'srd35_skill_forgery',nome:'Falsificação'}),2);
+  assert.equal(mageSandbox.bonus({id:'avaliacao',nome:'Avaliação'}),0);
+});
+
+test('Especialização em Arma exibe +2 de dano apenas na arma escolhida', () => {
+  const feat={
+    id:'srd35_feat_weapon_specialization',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',value:2,bonus_type:'untyped',stat_template:'weapon_damage:{parameter}',parameter_source:'feat_parameter'}
+    ]}}
+  };
+  const state={
+    sheet:{talentos:[{id:feat.id,parametro:'Espada Longa'}]},
+    feats:[feat]
+  };
+  const sandbox={
+    dnd35SavedFeatRecords:value=>value.sheet.talentos,
+    dnd35Objeto:value=>value||{},
+    dnd35SkillEffectTargetKey:normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
+  assert.equal(sandbox.bonus(state,'Espada Longa').damage,2);
+  assert.equal(sandbox.bonus(state,'Machado de Batalha').damage,0);
+  assert.equal(sandbox.bonus(state,'Espada Longa').attack,0);
+});
+
+test('Escrever Pergaminho é concedido automaticamente ao Mago e não consome escolha normal', () => {
+  const sandbox={
+    klass:{class_key:'wizard',bab_progression:'poor'},
+    result:()=>({abilities:{FOR:{final:8},DES:{final:8},CON:{final:8},INT:{final:16},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[],
+    featCatalog:[{id:'srd35_feat_scribe_scroll',nome_pt:'Escrever Pergaminho'}],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterPrerequisiteErrors:()=>[],
+    featParameterTypeErrors:()=>[],
+    weaponProficiencyRequirementMissing:()=> '',
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource,'automaticClassFeatRecords')+'\\n'+extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  const granted=sandbox.automaticClassFeatRecords();
+  assert.deepEqual(Array.from(granted,x=>x.id),['srd35_feat_scribe_scroll']);
+  const blocked=sandbox.check({id:'srd35_feat_scribe_scroll',requisitos:{caster_level_min:1}},'');
+  assert.equal(blocked.eligible,false);
+  assert.ok(blocked.reasons.includes('Este talento é concedido automaticamente pela classe e não precisa ser escolhido.'));
+  sandbox.klass={class_key:'cleric',bab_progression:'poor'};
+  assert.deepEqual(Array.from(sandbox.automaticClassFeatRecords()),[]);
+  assert.equal(sandbox.check({id:'srd35_feat_scribe_scroll',requisitos:{caster_level_min:1}},'').eligible,true);
+});
+
+test('pré-requisitos de Encontrão Aprimorado e Especialização em Arma são respeitados', () => {
+  const sandbox={
+    klass:{class_key:'fighter',bab_progression:'good',dados_tecnicos:{proficiencias:{armas:['todas as armas simples e marciais']}}},
+    result:()=>({abilities:{FOR:{final:13},DES:{final:14},CON:{final:12},INT:{final:10},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[{id:'ataque_poderoso'}],
+    featCatalog:[{id:'foco_em_arma',nome_pt:'Foco em Arma'}],
+    automaticClassFeatRecords:()=>[],
+    featParameterKey:normalize,
+    featParameterTypeErrors:()=>[],
+    specialAbilityRequirementMissing:()=> '',
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
+    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'featEligibility')+
+    '\\nglobalThis.check=featEligibility;',
+    sandbox
+  );
+  const bullRush={id:'srd35_feat_improved_bull_rush',requisitos:{for_min:13,feat_ids:['ataque_poderoso']}};
+  assert.equal(sandbox.check(bullRush,'').eligible,true);
+
+  sandbox.featSelections.push({id:'foco_em_arma',parameter:'Espada Longa'});
+  const specialization={id:'srd35_feat_weapon_specialization',requisitos:{
+    class_key_required:'fighter',class_level_min:4,feat_ids:['foco_em_arma'],
+    parameter_type:'weapon',feat_parameter_matches:['foco_em_arma'],weapon_proficiency_required:true
+  }};
+  const atLevelOne=sandbox.check(specialization,'Espada Longa');
+  assert.equal(atLevelOne.eligible,false);
+  assert.ok(atLevelOne.reasons.includes('Nível de classe 4'));
+  specialization.requisitos.class_level_min=1;
+  assert.equal(sandbox.check(specialization,'Espada Longa').eligible,true);
+  assert.equal(sandbox.check(specialization,'Machado de Batalha').eligible,false);
+
+  sandbox.klass.dados_tecnicos.proficiencias.armas=[];
+  assert.ok(sandbox.check(specialization,'Espada Longa').reasons.some(reason=>reason.includes('Proficiência com espada longa')));
+});
+
+test('notas da ficha explicam Enganador, Elevar Magia, Escrever Pergaminho e Especialização em Arma', () => {
+  assert.match(fichaSource,/Enganador: \+2 de bônus não tipado em Disfarce e Falsificação/);
+  assert.match(fichaSource,/Elevar Magia: aumenta o círculo efetivo da magia até o máximo de 9º/);
+  assert.match(fichaSource,/Escrever Pergaminho: permite criar pergaminhos de magias conhecidas/);
+  assert.match(fichaSource,/Especialização em Arma: \+2 no dano com a arma escolhida/);
+});
