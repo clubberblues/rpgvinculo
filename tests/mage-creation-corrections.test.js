@@ -1808,7 +1808,7 @@ test('Foco em Arma e Foco em Arma Maior somam +2 no ataque somente com a arma es
     dnd35SkillEffectTargetKey:normalize
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
   assert.equal(sandbox.bonus(state,'Espada Longa').attack,2);
   assert.equal(sandbox.bonus(state,'Machado de Batalha').attack,0);
   assert.equal(sandbox.bonus(state,'Espada Longa').damage,0);
@@ -1826,12 +1826,12 @@ test('pré-requisitos dos talentos 56-60 verificam habilidade especial, classe, 
   };
   vm.createContext(sandbox);
   vm.runInContext(
-    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
-    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\\n'+
-    extractFunction(mageSource,'specialAbilityRequirementLabel')+'\\n'+
-    extractFunction(mageSource,'specialAbilityRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\n'+
+    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\n'+
+    extractFunction(mageSource,'specialAbilityRequirementLabel')+'\n'+
+    extractFunction(mageSource,'specialAbilityRequirementMissing')+'\n'+
     extractFunction(mageSource,'featEligibility')+
-    '\\nglobalThis.check=featEligibility;',
+    '\nglobalThis.check=featEligibility;',
     sandbox
   );
 
