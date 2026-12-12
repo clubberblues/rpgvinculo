@@ -346,3 +346,23 @@ test('Atropelar Montado usa a Força e o tamanho da montaria para a manobra', ()
   vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
   assert.match(sandbox.notes(state).join(' '),/montaria faz o teste de Força.*próprio modificador de tamanho/);
 });
+
+
+test('lote 3 dos talentos descreve integralmente escudo, montaria, visão e duas armas', () => {
+  const state={sheet:{talentos:[
+    {id:'srd35_feat_improved_shield_bash'},
+    {id:'srd35_feat_mounted_combat'},
+    {id:'srd35_feat_blind_fight'},
+    {id:'srd35_feat_two_weapon_fighting'},
+    {id:'srd35_feat_improved_two_weapon_fighting'}
+  ]}};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  const notes=sandbox.notes(state).join(' ');
+  assert.match(notes,/Bater com Escudo Aprimorado.*não concede bônus de CA adicional/);
+  assert.match(notes,/Combate Montado.*uma vez por rodada.*teste de Cavalgar/);
+  assert.match(notes,/Combater às Cegas.*repita uma vez.*Piscar/);
+  assert.match(notes,/Combater com Duas Armas.*−6\/−10.*−4\/−8.*−2\/−2/);
+  assert.match(notes,/Combater com Duas Armas Aprimorado.*segundo ataque.*mão secundária a −5/);
+});
