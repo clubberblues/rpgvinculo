@@ -24,23 +24,23 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **95/110 talentos analisados individualmente** nos dezessete primeiros lotes registrados neste arquivo.
-- Último lote concluído: lote 17, documentado ao fim do arquivo.
-- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado.
+- **100/110 talentos analisados individualmente** nos dezoito primeiros lotes registrados neste arquivo.
+- Último lote concluído: lote 18, documentado ao fim do arquivo.
+- Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado. Lote 18 concluído: Tenacidade, Tiro à Queima-Roupa, Tiro em Movimento, Tiro Longo e Tiro Preciso.
 - Próximo lote, sequência do catálogo após os talentos já auditados:
-  1. Tenacidade
-  2. Tiro à Queima-Roupa
-  3. Tiro em Movimento
-  4. Tiro Longo
-  5. Tiro Preciso
+  1. Tiro Preciso Aprimorado
+  2. Tiro Rápido
+  3. Trespassar
+  4. Trespassar Maior
+  5. Usar Arma Exótica
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 17: workflow **Static validation** concluído com sucesso no commit `4196de01b5d1e8f62d246c0775a9cbc29662592c`: **251 testes aprovados, 0 falhas**.
-- **Validate application JavaScript**: sucesso no commit funcional `8abab50726a9686f7109663b0dd6919195cf1acf`.
-- **Public pages smoke test**, **Build Android APK** e deploy do GitHub Pages ainda estavam em execução na última conferência; confirmar os resultados antes de declarar publicação concluída.
-- Commits do lote 17: ficha `8abab50726a9686f7109663b0dd6919195cf1acf`; teste corrigido/validado `4196de01b5d1e8f62d246c0775a9cbc29662592c`. Alterações da ficha foram notas de regras; sem automatizar ações de combate.
+- Lote 17: **251 testes aprovados, 0 falhas** no commit `4196de01b5d1e8f62d246c0775a9cbc29662592c`; Validate application JavaScript, Public pages smoke test e deploy do GitHub Pages concluídos com sucesso. Build Android do commit funcional anterior permaneceu em execução.
+- Lote 18: **252 testes aprovados, 0 falhas** no commit `a45c2f2ccb8e263c237e92167adbeb983d655a95`; **Validate application JavaScript** concluído com sucesso no commit funcional `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`.
+- No último acompanhamento, Public pages smoke test e Build Android APK do commit `d34a6fd79be6a298ae3ba7f0165303233f5d11cc` e deploy GitHub Pages do commit `a45c2f2ccb8e263c237e92167adbeb983d655a95` ainda estavam em execução; confirmar conclusão antes de declarar publicação final.
+- Commits do lote 18: ficha `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`; testes `a45c2f2ccb8e263c237e92167adbeb983d655a95`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -54,7 +54,7 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Continuar diretamente pelo lote 18 listado acima, sem reauditar os 95 anteriores.
+1. Continuar diretamente pelo lote 19 listado acima, sem reauditar os 100 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1718,4 +1718,33 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 3. Tiro em Movimento
 4. Tiro Longo
 5. Tiro Preciso
+
+## Lote 18 — 2026-12-12 — 100/110 talentos analisados
+
+### Talentos conferidos individualmente
+1. **Tenacidade** — sem pré-requisitos. Concede +3 PV máximos por escolha e pode ser selecionado várias vezes; os efeitos se acumulam. **Status: ready**; bônus passivo integrado à criação e à ficha salva, e o trigger de banco atualiza PV máximos por cópia (testes transacionais prévios confirmaram +3 e +6 PV para uma e duas cópias).
+2. **Tiro à Queima-Roupa** — sem pré-requisitos. +1 nas jogadas de ataque e dano com armas à distância contra alvos a até 9 m. **Status: ready**; efeitos condicionais já estruturados e resolvidos pelo servidor apenas quando o alvo está dentro do alcance. Não converter em bônus global.
+3. **Tiro em Movimento** — exige DES 13, Esquiva, Mobilidade, Tiro à Queima-Roupa e BBA +4. Ao usar a ação de ataque com arma à distância, permite mover antes e depois do ataque, desde que a distância total não exceda o deslocamento. **Status: needs_review**; é uma permissão de sequência de ações e permanece manual, incluindo movimento e ataques de oportunidade.
+4. **Tiro Longo** — exige Tiro à Queima-Roupa. Aumenta em 50% o incremento de alcance de armas de projétil e dobra o incremento de armas arremessadas. **Status: needs_review**; alcance depende do tipo de arma e permanece anotação/manual até existir cálculo contextual confiável.
+5. **Tiro Preciso** — exige Tiro à Queima-Roupa. Remove a penalidade padrão de –4 ao atacar à distância um oponente engajado em combate corpo a corpo. **Status: needs_review**; o efeito condicional +4 está estruturado, mas a mesa ainda não dispõe de estado confiável de engajamento do alvo. Não inferir engajamento apenas pela proximidade dos tokens.
+
+### Implementação e dados
+- `ficha.html`: incluídas notas para Tenacidade, Tiro à Queima-Roupa e Tiro Preciso; detalhado o requisito/uso de Tiro em Movimento. A nota existente de Tiro Longo foi mantida.
+- `tests/mage-creation-corrections.test.js`: adicionado teste para presença e precisão das cinco notas; cobertura de Tenacidade e bônus condicionais já existente foi preservada.
+- Supabase `public.srd_feats`: Tiro Longo recebeu efeitos estruturados para incremento de alcance de armas de projétil (×1,5) e arremessadas (×2), mantendo `needs_review`; Tiro em Movimento recebeu permissão estruturada para movimento antes/depois do ataque, com limite de deslocamento e regras normais de ataques de oportunidade, mantendo `needs_review`.
+- Tenacidade permanece `ready` com +3 PV por cópia e repetibilidade acumulativa. Tiro à Queima-Roupa permanece `ready` com +1 ataque/dano a até 9 m. Tiro Preciso permanece `needs_review` até haver estado explícito de alvo engajado.
+- Consulta de verificação confirmou os efeitos e pré-requisitos no catálogo. Nenhuma ação de combate foi automatizada.
+
+### Testes e publicação
+- **Static validation:** 252 testes aprovados, 0 falhas no commit `a45c2f2ccb8e263c237e92167adbeb983d655a95`.
+- **Validate application JavaScript:** sucesso no commit `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`.
+- **Public pages smoke test**, **Build Android APK** e deploy GitHub Pages estavam em execução na última conferência; atualizar este registro quando terminarem.
+- Testes automatizados não substituem a conferência visual da ficha salva na mesa.
+
+### Próximo lote — posições seguintes no catálogo
+1. Tiro Preciso Aprimorado
+2. Tiro Rápido
+3. Trespassar
+4. Trespassar Maior
+5. Usar Arma Exótica
 
