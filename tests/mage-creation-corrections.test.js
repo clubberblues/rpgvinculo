@@ -1111,3 +1111,30 @@ test('pré-requisitos do lote 2 verificam os talentos encadeados e BBA', () => {
   sandbox.featSelections.push({id:'srd35_feat_mounted_combat'});
   assert.equal(sandbox.check(mountedMove,'').eligible,true);
 });
+
+test('criação do Mago aplica Atlético e Autossuficiente nos totais das quatro perícias', () => {
+  const sandbox={
+    featSelections:[{id:'srd35_feat_athletic'},{id:'srd35_feat_self_sufficient'}],
+    featCatalog:[
+      {id:'srd35_feat_athletic',nome_pt:'Atlético',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+        {kind:'modifier',stat:'skill:escalar',value:2,bonus_type:'untyped'},
+        {kind:'modifier',stat:'skill:natacao',value:2,bonus_type:'untyped'}
+      ]}}},
+      {id:'srd35_feat_self_sufficient',nome_pt:'Autossuficiente',mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+        {kind:'modifier',stat:'skill:cura',value:2,bonus_type:'untyped'},
+        {kind:'modifier',stat:'skill:sobrevivencia',value:2,bonus_type:'untyped'}
+      ]}}}
+    ],
+    normalizeSkillName:normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(mageSource,'skillEffectTargetKey'),
+    extractFunction(mageSource,'passiveFeatSkillBonus'),
+    'globalThis.bonus=passiveFeatSkillBonus;'
+  ].join('\n'),sandbox);
+  assert.equal(sandbox.bonus({id:'escalar',nome:'Escalar'}),2);
+  assert.equal(sandbox.bonus({id:'natacao',nome:'Natação'}),2);
+  assert.equal(sandbox.bonus({id:'cura',nome:'Cura'}),2);
+  assert.equal(sandbox.bonus({id:'sobrevivencia',nome:'Sobrevivência'}),2);
+});
