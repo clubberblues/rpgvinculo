@@ -37,7 +37,7 @@
 - Lote 18: **252 testes aprovados, 0 falhas** no commit `a45c2f2ccb8e263c237e92167adbeb983d655a95`; Validate application JavaScript concluído com sucesso no commit `d34a6fd79be6a298ae3ba7f0165303233f5d11cc`.
 - Lote 19: **253 testes aprovados, 0 falhas** no commit `794272d0231e422f45130ce0b0b48bb16b2293dd`; Validate application JavaScript e Public pages smoke test concluídos com sucesso no commit `cb9dd615be0dccfe9b347b50b95c530045b124a7`.
 - Lote 20: **255 testes aprovados, 0 falhas** no commit `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`; Validate application JavaScript concluído com sucesso no commit funcional `78c83572708a0a4d3e5991d6fd4a5b3153119597`.
-- **Validação transversal de proficiências:** 259 testes aprovados, 0 falhas no commit de testes `d28ada374ca4fcf97247d47ac466cfb6ccbe12e3`; testes agora cobrem as 11 classes. Validate application JavaScript e Public pages smoke test concluídos com sucesso no código funcional `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`. Deploy GitHub Pages do último commit estava em execução; Build Android ainda não confirmado.
+- **Validação transversal de proficiências:** 259 testes aprovados, 0 falhas no commit de testes `8ccb3d48fd8c403b329cbf3e2fbf6c8a1923116f`; testes cobrem as 11 classes e sinalização de arma manual sem categoria reconhecida. Validate application JavaScript e Public pages smoke test concluídos com sucesso no código funcional `7de5f8aa662a14372c3c27ec04ba1483b82a615c`. Deploy GitHub Pages do último commit está na fila; Build Android ainda em execução.
 - Commits do lote 19: ficha `cb9dd615be0dccfe9b347b50b95c530045b124a7`; testes `794272d0231e422f45130ce0b0b48bb16b2293dd`. Commits do lote 20: ficha `78c83572708a0a4d3e5991d6fd4a5b3153119597`; testes `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
@@ -1803,14 +1803,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 ### Testes
 - `tests/mage-creation-corrections.test.js`: dois testes novos cobrem penalidades empilhadas, Natação em dobro, Cavalgar sob não proficiência, bônus ajustado de ataques, proficiências automáticas do Guerreiro, exceções do Druida e talentos de proficiência.
 - **Static validation: 259 testes aprovados, 0 falhas** no commit `8ccb3d48fd8c403b329cbf3e2fbf6c8a1923116f`; cobertura de proficiência ampliada para as 11 classes e correção da categoria de Foice (arma simples).
-- **Validate application JavaScript e Public pages smoke test:** sucesso no commit funcional `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`.
-- Deploy GitHub Pages do commit mais recente ainda estava em execução; Build Android do código mais recente ainda não confirmado. Não declarar publicação concluída até os workflows terminarem.
+- **Validate application JavaScript e Public pages smoke test:** sucesso no commit funcional `7de5f8aa662a14372c3c27ec04ba1483b82a615c`.
+- Deploy GitHub Pages do commit mais recente está na fila; Build Android do código mais recente ainda em execução. Não declarar publicação concluída até os workflows terminarem.
 
 ### Pendências que permanecem abertas
-1. Completar a identificação de categoria para armas digitadas manualmente em todas as classes. A classificação já reconhece proficiências nominais e categorias disponíveis no registro de arma; se o texto não permite determinar a categoria com segurança, a penalidade de –4 ainda não deve ser presumida.
-2. Expandir os testes de proficiências automáticas e exceções para as 11 classes, além de raças com proficiência racial.
+1. Conferir nomes de armas fora do catálogo SRD e variantes personalizadas. A classificação reconhece os nomes SRD comuns em português; quando não reconhece uma arma digitada manualmente, a ficha sinaliza a incerteza e não presume a penalidade de –4.
+2. Ampliar a validação das exceções raciais de proficiência e dos talentos que concedem proficiência parametrizada.
 3. Após o deploy confirmado, validar manualmente no site a criação do Mago, salvamento, retorno à mesa, reabertura e edição da mesma ficha. A validação automatizada não substitui esse teste no navegador.
 
 ### Commits
-- `ficha.html`: `5bd8d4161b6bed99a734ade6b85e7106c9559ad2`.
-- `tests/mage-creation-corrections.test.js`: `d28ada374ca4fcf97247d47ac466cfb6ccbe12e3`.
+- `ficha.html`: `7de5f8aa662a14372c3c27ec04ba1483b82a615c`.
+- `tests/mage-creation-corrections.test.js`: `8ccb3d48fd8c403b329cbf3e2fbf6c8a1923116f`.
