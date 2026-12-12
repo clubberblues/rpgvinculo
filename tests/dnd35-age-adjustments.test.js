@@ -65,11 +65,15 @@ function ageInfoFor(filename, category, age) {
   vm.createContext(sandbox);
   const code = [
     extractConst(source, 'AGE_THRESHOLDS'),
+    ...(source.includes('const WIZARD_STARTING_AGE_DICE=') ? [
+      extractConst(source, 'WIZARD_STARTING_AGE_DICE'),
+      extractFunction(source, 'minimumStartingAge')
+    ] : []),
     extractFunction(source, 'raceAgeThresholds'),
     extractFunction(source, 'ageRange'),
     extractFunction(source, 'ageInfo'),
     'globalThis.getAgeInfo = ageInfo;'
-  ].join('\n');
+  ].join('\\n');
   vm.runInContext(code, sandbox);
   return sandbox.getAgeInfo();
 }
