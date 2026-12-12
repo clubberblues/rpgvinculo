@@ -2657,6 +2657,25 @@ test('Talentos condicionais de combate exibem regras sem automatizar ações ou 
   assert.match(fichaSource, /dnd35FeatConditionalCombatNotes\(state\)/);
 });
 
+test('Talentos de contramágica, corrida e criação de itens exibem regras para aplicação manual', () => {
+  const sandbox = { dnd35SavedFeatRecords: state => state.selectedFeats || [] };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
+  const cases = [
+    ['srd35_feat_improved_counterspell', /mesma escola/, /um ou mais níveis acima/],
+    ['srd35_feat_run', /cinco vezes seu deslocamento/, /mantém seu bônus de Destreza na Classe de Armadura/],
+    ['srd35_feat_craft_magic_arms_and_armor', /Criar Armas e Armaduras Mágicas/, /1 dia por 1\.000 PO/],
+    ['srd35_feat_craft_rod', /Criar Bastão/, /metade do preço/],
+    ['srd35_feat_craft_staff', /Criar Cajado/, /50 cargas/]
+  ];
+  for (const [id, first, second] of cases) {
+    const notes = sandbox.dnd35FeatConditionalCombatNotes({ selectedFeats: [{ id }] }).join(' ');
+    assert.match(notes, first, id);
+    assert.match(notes, second, id);
+  }
+  assert.match(fichaSource, /dnd35FeatConditionalCombatNotes\(state\)/);
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
