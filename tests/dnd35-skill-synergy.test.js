@@ -188,3 +188,42 @@ test('Tenacidade entra no preview inicial, mas não duplica PV já persistidos p
   assert.match(source,/var hpAtual=state\.sheet\.pv_atual==null\?hpMax:Number\(state\.sheet\.pv_atual\)/);
   assert.doesNotMatch(source,/storedHpMax\+\(state\.criacao\?0:featHpBonus\)/);
 });
+
+
+test('a ficha de consulta converte o registro detalhado de perícias do criador de Mago', () => {
+  const sandbox = { dnd35Objeto: value => value && typeof value === 'object' ? value : {} };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35NormalizePersistedSkillData') + '\nglobalThis.normalize = dnd35NormalizePersistedSkillData;', sandbox);
+  const saved = {
+    pericias: {
+      versao: 1,
+      pontos_gastos: 12,
+      pontos_disponiveis: 12,
+      lista: [
+        {id:'acrobacia',nome:'Acrobacia',graduacoes:2,total:3},
+        {id:'srd35_skill_open_lock',nome:'Abrir Fechaduras',graduacoes:2,total:3},
+        {id:'special:oficio:ferreiro',nome:'Ofício (Ferreiro)',graduacoes:2,total:6},
+        {id:'special:profissao:herbalista',nome:'Profissão (Herbalista)',graduacoes:1,total:2}
+      ]
+    },
+    identidade: {wizard_specialization:'universalista'}
+  };
+  const result = sandbox.normalize(saved);
+  assert.equal(result.pericias.acrobacia, 2);
+  assert.equal(result.pericias.srd35_skill_open_lock, 2);
+  assert.equal(result.pericias.srd35_skill_oficio_ferreiro, 2);
+  assert.equal(result.pericias.srd35_skill_profissao_herbalista, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.identidade.skill_specializations)), [
+    {type:'oficio',key:'srd35_skill_oficio_ferreiro',name:'Ferreiro'},
+    {type:'profissao',key:'srd35_skill_profissao_herbalista',name:'Herbalista'}
+  ]);
+  assert.equal(saved.pericias.lista.length, 4);
+});
+
+test('a normalização mantém fichas que já usam o mapa antigo de graduações', () => {
+  const sandbox = { dnd35Objeto: value => value && typeof value === 'object' ? value : {} };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35NormalizePersistedSkillData') + '\nglobalThis.normalize = dnd35NormalizePersistedSkillData;', sandbox);
+  const saved = {pericias:{acrobacia:2,concentracao:4},identidade:{}};
+  assert.equal(sandbox.normalize(saved), saved);
+});
