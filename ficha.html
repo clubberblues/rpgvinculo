@@ -2443,6 +2443,29 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -18%,#1a1e
  var extras=saved.filter(function(item){var id=String(item.id);return detailIds.indexOf(id)<0&&automatic.indexOf(id)<0;});
  return details.concat(extras,automaticRecords);
 }
+function dnd35ProficienciesForSheet(state){
+ var identity=state&&state.identidade||{},classData=dnd35Objeto(state&&state.classe&&state.classe.dados_tecnicos).proficiencias||{},saved=dnd35Objeto(identity.proficiencias),out={armas:[],armaduras:[],escudos:[]};
+ function add(list,value){
+  var values=Array.isArray(value)?value:[value];
+  values.forEach(function(entry){
+   var text=String(entry||'').trim();if(!text)return;
+   var normalized=dnd35FeatParamNorm(text);
+   if(!list.some(function(old){return dnd35FeatParamNorm(old)===normalized;}))list.push(text);
+  });
+ }
+ ['armas','armaduras','escudos'].forEach(function(key){add(out[key],classData[key]);add(out[key],saved[key]);});
+ dnd35SavedFeatRecords(state).forEach(function(record){
+  var id=String(record&&record.id||record||''),parameter=String(record&&(record.parametro||record.parameter)||'').trim();
+  if(id==='srd35_feat_simple_weapon_proficiency')add(out.armas,'Armas simples');
+  if((id==='srd35_feat_martial_weapon_proficiency'||id==='srd35_feat_exotic_weapon_proficiency')&&parameter)add(out.armas,parameter);
+  if(id==='srd35_feat_armor_proficiency_light')add(out.armaduras,'Armaduras leves');
+  if(id==='srd35_feat_armor_proficiency_medium'){add(out.armaduras,'Armaduras leves');add(out.armaduras,'Armaduras médias');}
+  if(id==='srd35_feat_armor_proficiency_heavy'){add(out.armaduras,'Armaduras leves');add(out.armaduras,'Armaduras médias');add(out.armaduras,'Armaduras pesadas');}
+  if(id==='srd35_feat_shield_proficiency')add(out.escudos,'Escudos');
+  if(id==='srd35_feat_tower_shield_proficiency'){add(out.escudos,'Escudos');add(out.escudos,'Escudo de corpo');}
+ });
+ return out;
+}
 function dnd35HasFeatParameter(records,id,parameter){var target=dnd35FeatParamNorm(parameter);return Array.isArray(records)&&records.some(function(item){return String(item&&item.id||item)===String(id)&&dnd35FeatParamNorm(item&&(item.parametro||item.parameter)||'')===target;});}
 function dnd35SkillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
 function dnd35PassiveFeatSkillBonus(state,skill){
@@ -2971,7 +2994,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
     if(window.DND35RaceRules&&window.DND35RaceRules.weaponProficient(state.raca,weaponName))return true;
     var normalized=dnd35FeatParamNorm(weaponName),weapon=dnd35FindWeapon(state,weaponName);
     if(!weapon)return false;
-    var category=dnd35WeaponProficiencyType(weapon,state),proficiencies=dnd35Objeto(state.classe&&state.classe.dados_tecnicos).proficiencias||{},weapons=Array.isArray(proficiencies.armas)?proficiencies.armas:[proficiencies.armas].filter(Boolean);
+    var category=dnd35WeaponProficiencyType(weapon,state),weapons=dnd35ProficienciesForSheet(state).armas||[];
     return weapons.some(function(entry){
       var p=dnd35Norm(entry).replace(/\s+/g,'');
       return dnd35FeatParamNorm(entry)===normalized||
@@ -3916,7 +3939,7 @@ function dnd35LanguageNormalize(value){
     }
     var createNav=creating?'<nav class="dnd35-create-nav" aria-label="Etapas da ficha">'+createSteps.map(function(s,i){return '<button type="button" class="dnd35-create-step '+(createStep===s[0]?'active':'')+(i<maxUnlocked?' completed':'')+'" data-create-step="'+s[0]+'" '+(i>maxUnlocked?'disabled':'')+'>'+s[1]+'<small>'+s[2]+'</small></button>';}).join('')+'</nav>':'';
     var initialClassBonusHtml=creating?dnd35InitialClassBonusMarkup(state,attrs):'';var initialClassFeaturesHtml=creating?dnd35ClassFeaturesMarkup(state):'';var skillPanel=creating?'<div class="dnd35-tabs" role="tablist"><button type="button" class="dnd35-tab '+(state.activeTab==='pericias'?'active':'')+'" data-tab="pericias">Perícias</button><button type="button" class="dnd35-tab '+(state.activeTab==='talentos'?'active':'')+'" data-tab="talentos">Talentos</button><button type="button" class="dnd35-tab '+(state.activeTab==='idiomas'?'active':'')+'" data-tab="idiomas">Idiomas</button></div><section class="dnd35-build-panel dnd35-tab-panel" data-tab-panel="pericias" '+(state.activeTab!=='pericias'?'hidden':'')+'><h2>Perícias · Nível 1 <button type="button" class="dnd35-help" data-dnd35-help="skill">?</button></h2><p class="dnd35-budget">'+skillBudgetNote+'</p>'+dnd35BarbarianLiteracyMarkup(state)+'<p class="dnd35-note">Distribua os pontos disponíveis. Perícias de classe custam 1 ponto por graduação; fora de classe custam 2 e avançam de 0,5 em 0,5. Falar Idioma custa 1 ponto por idioma.</p><div class="dnd35-skill-list">'+skillsView.html+'</div></section><section class="dnd35-build-panel dnd35-tab-panel" data-tab-panel="talentos" '+(state.activeTab!=='talentos'?'hidden':'')+'><h2>Talentos básicos <button type="button" class="dnd35-help" data-dnd35-help="feat">?</button></h2><p class="dnd35-note">Escolha exatamente '+(dnd35IsHuman(state.raca)?'2 talentos (talento básico + extra humano).':'1 talento básico.')+' Pré-requisitos são verificados contra os atributos finais e o BBA disponível.</p><div class="dnd35-feat-list">'+featsView+'</div>'+initialClassBonusHtml+'</section><section class="dnd35-tab-panel" data-tab-panel="idiomas" '+(state.activeTab!=='idiomas'?'hidden':'')+'>'+dnd35DwarfLanguagesMarkup(state,attrs)+'</section>' : '<div class="dnd35-grid" style="margin-top:16px"><section class="dnd35-panel"><h2>Perícias</h2><ul class="dnd35-list"><li>'+esc(skillBudgetNote)+'</li></ul><div class="dnd35-skill-list">'+skillsView.html+'</div></section><section class="dnd35-panel"><h2>Talentos</h2>'+featsView+'</section>'+dnd35LanguageSummaryMarkup(state)+'</div>';
-    var profs=dnd35Objeto(state.classe.dados_tecnicos).proficiencias||{};
+    var profs=dnd35ProficienciesForSheet(state);
     var reviewSkillView=dnd35RenderSkills(state,attrs,false,classMap);
     var reviewFeatCards=(state.featPicks||[]).map(function(p,i){var feat=(state.feats||[]).find(function(x){return String(x.id)===String(p&&p.id);});return feat?'<article class="dnd35-review-feat"><small>Talento '+(i+1)+'</small><h3>'+esc(dnd35FeatNamePt(feat))+'</h3><p>'+esc(dnd35FeatDescriptionPt(feat))+'</p><span>Pré-requisitos: '+esc((typeof feat.requisitos==='string'?feat.requisitos:JSON.stringify(feat.requisitos||'Nenhum')).replace(/[{}"]/g,''))+'</span></article>':'';}).join('');
     var reviewSpellState=state.grimoireState||dnd35SpellState(state),reviewSpellIds=Array.from(new Set((reviewSpellState.conhecidas||[]).concat((reviewSpellState.preparadas||[]).map(function(p){return String(p.spell_id);}))));
