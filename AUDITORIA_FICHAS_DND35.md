@@ -940,3 +940,40 @@ A criação do Mago foi conferida em dados reais e as divergências de idade mí
 - Os testes cobrem quantidade igual ao modificador de Inteligência, seleções independentes quando o talento é repetido, rejeição de duplicatas e de magias ausentes do grimório, poda de escolhas removidas e apresentação das magias em cada ocorrência.
 - A migration `dnd35_spell_mastery_repeatable` foi aplicada no Supabase. Consulta posterior confirmou `requisitos.repeatable=true` e `exige_parametro=false` para `srd35_feat_spell_mastery`; o parâmetro estruturado é coletado na etapa do grimório.
 - Pipeline estático no commit `dccf3f527ea2dd3101fb85b62d716f25cea89b8a`: **190 testes aprovados, 0 falhas**.
+
+
+## Auditoria de talentos — lote 01 de 11 (posições 1–10 de 110, ordem alfabética) — 2026-12-12
+
+### Talentos analisados individualmente
+
+| # | Talento | Regra/pré-requisito conferido | Tratamento na ficha |
+|---|---|---|---|
+| 1 | Acelerar Magia | Metamagia; no máximo uma magia acelerada por rodada; espaço +4 círculos; não pode ser aplicada a magia lançada espontaneamente; tempo de conjuração acima de rodada completa não é elegível. | Classificado como `metamagic`. A ficha explica as condições; aplicar à magia e reservar espaço continuam decisões manuais. |
+| 2 | Acrobático | Sem pré-requisitos; +2 em Acrobacia e Saltar. | Dois efeitos passivos estruturados; somados ao total das perícias na criação do Mago e na ficha de consulta. |
+| 3 | Acuidade com Arma | BBA +1; Destreza substitui Força em armas leves, rapieira, chicote ou corrente com cravos apropriados ao tamanho; armas naturais contam como leves; penalidade de armadura do escudo também afeta o ataque. | Classificado como condicional. Requisitos já são interpretados pelo validador; a ficha exibe as condições, sem sobrescrever o ataque manual do jogador. |
+| 4 | Afinidade com Animais | Sem pré-requisitos; +2 em Adestrar Animais e Cavalgar. | Dois efeitos passivos estruturados; somados aos totais das perícias na criação do Mago e na ficha de consulta. |
+| 5 | Agarrar Aprimorado | DES 13 e Ataque Desarmado Aprimorado; +4 em todos os testes de agarrar; iniciar o toque para agarrar não provoca ataque de oportunidade. | O +4 foi migrado de um caso fixo para o resolvedor genérico de talentos passivos (`grapple +4`); a regra de não provocar ataque de oportunidade permanece condicional na descrição da ficha. |
+| 6 | Agarrar Flechas | DES 15, Desviar Flechas e Ataque Desarmado Aprimorado; exige mão livre; permite agarrar uma arma arremessada desviada e arremessá-la de volta ou guardá-la. | Classificado como condicional; ficha apresenta a regra e destaca a mão livre exigida. Reação e escolha de devolver/guardar permanecem manuais. |
+| 7 | Ampliar Magia | Metamagia; dobra medidas numéricas da área apenas em explosão, emanação, linha ou dispersão; espaço +3 círculos. | Classificado como `metamagic`; regra explicada na ficha, sem modificar automaticamente todas as magias. |
+| 8 | Aprimorar Invocação | Exige Foco em Magia (Conjuração); cada criatura conjurada recebe +4 de aprimoramento em FOR e CON durante a duração da invocação. | Classificado como condicional, com destino do bônus explicitado (criatura invocada, não conjurador). Teste confirma que Ilusão não satisfaz o pré-requisito e Conjuração satisfaz. A criatura e seu controle continuam no fluxo narrativo/manual. |
+| 9 | Aptidão Mágica | Sem pré-requisitos; +2 em Identificar Magia e Usar Instrumento Mágico. | Dois efeitos passivos estruturados; somados aos totais das perícias na criação do Mago e na ficha de consulta. |
+| 10 | Arqueria Montada | 1 graduação em Cavalgar e Combate Montado; penalidade de ataque à distância montado cai pela metade: −2 em vez de −4 em movimento duplo; −4 em vez de −8 correndo. | Classificado como condicional. Validador verifica graduação e talento exigido; a ficha apresenta os valores, mas depende da ação real da montaria. |
+
+### Implementação e dados
+- Migrado **Agarrar Aprimorado** de uma exceção fixa para o leitor genérico de efeitos: `mechanics.activation.mode=passive`, efeito `grapple +4`, estado `ready`.
+- Atualizados `activation.mode` e `review_reason` no catálogo para os seis talentos condicionais/metamágicos deste lote, sem marcar prematuramente esses seis como prontos para aplicação numérica automática.
+- Atualizados os motivos de revisão dos quatro talentos passivos para indicar exatamente onde seus bônus entram: total das perícias na criação e na ficha de consulta. As rolagens continuam manuais, de acordo com o fluxo do projeto.
+- Não foram automatizadas ações, reação, ataques, escolhas de alvo, montaria, invocações ou aplicação de metamagia a uma magia específica.
+
+### Testes
+- Cobertura nova: bônus de Afinidade com Animais e Aptidão Mágica em quatro perícias; +4 de Agarrar Aprimorado no resolvedor genérico; requisitos de BBA, atributos, talentos anteriores e graduação de Cavalgar; parâmetro obrigatório Conjuração para Aprimorar Invocação; notas condicionais/metamágicas dos dez talentos.
+- Pipeline estático no commit `2e0b8f51abf8a6156722b523a83967b13352fc06`: **200 testes aprovados, 0 falhas**.
+- Validação estática: 25 blocos JavaScript em 16 páginas ativas; contrato de rolagem manual aprovado.
+- Build do GitHub Pages aprovado; o deploy desse commit estava em execução no último registro.
+- O banco confirma 110 talentos no total: 28 `ready`, 1 `implemented`, 81 `needs_review` e 34 com efeitos estruturados. Os estados são globais do catálogo, não significam que todos os 110 estejam certificados.
+
+### Resultado do lote
+**10 de 110 talentos analisados.** Quatro talentos deste lote têm bônus passivos numéricos aplicados aos totais da ficha (Acrobático, Afinidade com Animais, Agarrar Aprimorado e Aptidão Mágica). Os seis restantes foram classificados e suas regras/condições registradas; continuam manuais por dependerem de contexto de combate, montaria, criatura invocada ou seleção metamágica.
+
+### Próximo lote
+Revisar os próximos 10 talentos pela ordem alfabética do catálogo, sem pular nem reclassificar talentos já tratados.
