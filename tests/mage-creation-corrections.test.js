@@ -696,7 +696,7 @@ test('a ficha lista efeitos condicionais dos talentos sem convertê-los em bônu
   assert.equal(notes.length, ids.length);
   for (const phrase of [
     '+4 em testes de Concentração',
-    '+4 no teste de FOR',
+    +4 no teste resistido de Força',
     '+1 de bônus de escudo na CA',
     'dobra a margem de ameaça',
     'reduz pela metade as penalidades',
@@ -1100,7 +1100,8 @@ test('pré-requisitos do lote 2 verificam os talentos encadeados e BBA', () => {
   assert.equal(sandbox.check(whirlwind,'').eligible,false);
   sandbox.klass.bab_progression='good';
   sandbox.featSelections.push({id:'srd35_feat_combat_expertise'},{id:'esquiva'},{id:'srd35_feat_mobility'},{id:'srd35_feat_spring_attack'});
-  assert.equal(sandbox.check(whirlwind,'').eligible,true);
+  assert.equal(sandbox.check(whirlwind,'').eligible,false);
+  assert.ok(sandbox.check(whirlwind,'').reasons.includes('Bônus Base de Ataque +4'));
   const improvedOverrun={id:'srd35_feat_improved_overrun',requisitos:{for_min:13,feat_ids:['ataque_poderoso']}};
   assert.equal(sandbox.check(improvedOverrun,'').eligible,false);
   sandbox.featSelections.push({id:'ataque_poderoso'});
