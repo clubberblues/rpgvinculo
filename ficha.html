@@ -2502,7 +2502,7 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('ataque_poderoso'))notes.push('Ataque Poderoso: antes da sequência, escolha uma penalidade de ataque corpo a corpo até o BBA; o mesmo valor é somado ao dano, ou o dobro com arma de duas mãos. Não é aplicado sem escolha.');
  if(has('srd35_feat_cleave'))notes.push('Trespassar: após derrubar um oponente, permite um ataque corpo a corpo adicional contra outro alvo ao alcance, uma vez por rodada.');
  if(has('srd35_feat_great_cleave'))notes.push('Trespassar Maior: permite repetir o ataque adicional de Trespassar sem limite por rodada, sempre que derrubar outro oponente.');
- if(has('srd35_feat_spring_attack'))notes.push('Ataque em Movimento: permite mover antes e depois de um ataque corpo a corpo, sem provocar ataque de oportunidade do defensor atacado; exige deslocamento mínimo de 1,5 m antes e depois.');
+ if(has('srd35_feat_spring_attack'))notes.push('Ataque em Movimento: permite mover antes e depois de um ataque corpo a corpo, sem provocar ataque de oportunidade do defensor atacado; permite movimento antes e depois do ataque sem exceder o deslocamento total.');
  if(has('srd35_feat_shot_on_the_run'))notes.push('Tiro em Movimento: permite mover antes e depois de um ataque à distância sem exceder o deslocamento total.');
  if(has('srd35_feat_whirlwind_attack'))notes.push('Ataque Giratório: substitui os ataques normais por um ataque corpo a corpo no BBA máximo contra cada oponente ao alcance.');
  if(has('srd35_feat_mounted_combat'))notes.push('Combate Montado: uma vez por rodada, permite tentar anular um golpe contra a montaria com um teste de Cavalgar.');
@@ -2528,7 +2528,7 @@ function dnd35FeatConditionalCombatNotes(state){
  if(has('srd35_feat_quick_draw'))notes.push('Saque Rápido: sacar arma é ação livre; sacar arma escondida é ação de movimento, e permite arremessar armas na sequência normal de ataques.');
  if(has('srd35_feat_rapid_reload'))notes.push('Recarga Rápida: reduz a recarga da besta escolhida para ação livre (mão/leve) ou ação de movimento (pesada); recarregar ainda pode provocar ataque de oportunidade.');
  if(has('srd35_feat_improved_feint'))notes.push('Fintar Aprimorado: permite fintar em combate como ação de movimento, em vez de ação padrão.');
- if(has('srd35_feat_improved_counterspell'))notes.push('Contramágica Aprimorada: permite usar uma magia da mesma escola e de círculo igual ou superior para realizar contramágica, sem exigir a magia exata.');
+ if(has('srd35_feat_improved_counterspell'))notes.push('Contramágica Aprimorada: permite usar uma magia da mesma escola e de círculo pelo menos um nível superior ao da magia-alvo para realizar contramágica, sem exigir a magia exata.');
  if(has('srd35_feat_track'))notes.push('Rastrear: permite localizar e seguir rastros com testes de Sobrevivência; a velocidade e a penalidade do teste dependem do ritmo escolhido e das condições do terreno.');
  return notes;
 }
