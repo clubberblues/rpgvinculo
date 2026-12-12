@@ -870,3 +870,17 @@ test('ficha reaberta apresenta efeitos de invocação, materiais e talentos meta
     'aumenta em 50%'
   ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
 });
+
+test('Maestria em Magia não exibe IDs internos como campo de texto na ficha', () => {
+  const sandbox = { dnd35Objeto: value => value && typeof value === 'object' ? value : {} };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35FeatParameterType') +
+    '\nglobalThis.paramType = dnd35FeatParameterType;',
+    sandbox
+  );
+  assert.equal(
+    sandbox.paramType({ id: 'srd35_feat_spell_mastery', requisitos: {} }),
+    ''
+  );
+});
