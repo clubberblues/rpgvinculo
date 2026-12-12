@@ -399,7 +399,7 @@ function requiredFirstLevelSpells(){const intelligence=Number(result().abilities
 function pruneSpellbookSelections(){const allowed=new Set(availableWizardSpells().filter(spell=>Number(spell.circulo)===1).map(spell=>spell.id));spellbookSelections=spellbookSelections.filter(id=>allowed.has(id));}
 function selectedFirstLevelSpells(){const allowed=new Set(availableWizardSpells().filter(x=>Number(x.circulo)===1).map(x=>x.id));return spellbookSelections.filter(id=>allowed.has(id));}
 function spellMasteryRecords(){return featSelections.filter(selection=>String(selection&&selection.id||'')==='srd35_feat_spell_mastery');}
-function spellMasterySpellIds(selection){return String(selection&&selection.parameter||'').split(/[,;\\n]/).map(value=>value.trim()).filter(Boolean);}
+function spellMasterySpellIds(selection){return String(selection&&selection.parameter||'').split(/[,;\n]/).map(value=>value.trim()).filter(Boolean);}
 function pruneSpellMasterySelections(){
  const available=availableWizardSpells(),selected=new Set(selectedFirstLevelSpells());
  const known=new Set(available.filter(spell=>Number(spell.circulo)===0||selected.has(String(spell.id))).map(spell=>String(spell.id)));
@@ -629,7 +629,7 @@ function selectedFeatEligibilityErrors(){
 }
 function featTextSections(raw){
  const text=String(raw||'')
-  .replace(/\\r\\n?/g,'\n').replace(/\\n/g,'\n').replace(/\\t/g,' ')
+  .replace(/\\r\n?/g,'\n').replace(/\n/g,'\n').replace(/\\t/g,' ')
   .replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/[ \t]+/g,' ')
   .replace(/\n{3,}/g,'\n\n').trim();
  const pattern=/(?:^|\n)\s*(Pré-requisitos?|Benefícios?|Benefício|Normal|Especial|Modificadores de Liderança|Tabela de Liderança|Pontuação de Liderança|Nível do aliado|Reputação do líder — Modificador|Condição do líder — Modificador|Aliados recebem pontos de experiência da seguinte forma|Quantidade de seguidores por nível)\s*:/gi;
