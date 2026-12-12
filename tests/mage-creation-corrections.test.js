@@ -1369,9 +1369,9 @@ test('Dedos Ágeis aplica +2 passivo somente em Operar Mecanismo e Abrir Fechadu
   };
   vm.createContext(sheetSandbox);
   vm.runInContext(
-    extractFunction(fichaSource,'dnd35SkillEffectTargetKey') + '\\n' +
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey') + '\n' +
     extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus') +
-    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    '\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
     sheetSandbox
   );
   assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_disable_device',nome:'Operar Mecanismo'}),2);
@@ -1385,9 +1385,9 @@ test('Dedos Ágeis aplica +2 passivo somente em Operar Mecanismo e Abrir Fechadu
   };
   vm.createContext(mageSandbox);
   vm.runInContext(
-    extractFunction(mageSource,'skillEffectTargetKey') + '\\n' +
+    extractFunction(mageSource,'skillEffectTargetKey') + '\n' +
     extractFunction(mageSource,'passiveFeatSkillBonus') +
-    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    '\nglobalThis.bonus=passiveFeatSkillBonus;',
     mageSandbox
   );
   assert.equal(mageSandbox.bonus({id:'srd35_skill_disable_device',nome:'Operar Mecanismo'}),2);
@@ -1414,7 +1414,7 @@ test('pré-requisitos dos talentos 37-40 verificam atributos e talentos anterior
     skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
 
   const nimbleFingers={id:'srd35_feat_nimble_fingers',requisitos:{}};
   assert.equal(sandbox.check(nimbleFingers,'').eligible,true);
