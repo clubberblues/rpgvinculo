@@ -2590,6 +2590,29 @@ test('Acuidade com Arma mostra a troca de FOR por DES somente nas armas elegíve
   assert.match(fichaSource, /weaponBonuses\.notes/);
 });
 
+test('Ataque Poderoso e Ataque Desarmado Aprimorado exibem condições sem automatizar ações', () => {
+  const sandbox = {
+    dnd35SavedFeatRecords: state => state.selectedFeats || [],
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {},
+    dnd35SkillEffectTargetKey: normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35WeaponFeatBonuses'), sandbox);
+  const powerAttack = {
+    selectedFeats: [{ id: 'ataque_poderoso' }],
+    feats: []
+  };
+  assert.match(sandbox.dnd35WeaponFeatBonuses(powerAttack, 'Espada longa').notes.join(' '), /penalidade até seu BBA/);
+  assert.match(sandbox.dnd35WeaponFeatBonuses(powerAttack, 'Espada longa').notes.join(' '), /dobre o bônus de dano/);
+  const unarmed = {
+    selectedFeats: [{ id: 'srd35_feat_improved_unarmed_strike' }],
+    feats: []
+  };
+  assert.match(sandbox.dnd35WeaponFeatBonuses(unarmed, 'Golpe desarmado').notes.join(' '), /considerado armado/);
+  assert.match(sandbox.dnd35WeaponFeatBonuses(unarmed, 'Golpe desarmado').notes.join(' '), /dano letal ou não letal/);
+  assert.equal(sandbox.dnd35WeaponFeatBonuses(unarmed, 'Adaga').notes.length, 0);
+});
+
 test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
   const sandbox = {
     dnd35Objeto: value => value && typeof value === 'object' ? value : {},
