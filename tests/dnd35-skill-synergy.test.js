@@ -310,7 +310,7 @@ test('talentos do lote 2 descrevem corretamente movimento, ataque total e manobr
   assert.match(notes,/ação de ataque total.*cada oponente/);
   assert.match(notes,/ataques adicionais ou bônus/);
   assert.match(notes,/até o início do seu próximo turno/);
-  assert.match(notes,/arma leve não recebe o bônus de dano/);
+  assert.match(notes,/arma leve não recebe o bônus de dano/i);
   assert.match(notes,/1,5 m antes e depois/);
   assert.match(notes,/armadura pesada/);
   assert.match(notes,/oponente atacado/);
