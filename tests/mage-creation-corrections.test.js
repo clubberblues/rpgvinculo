@@ -2845,7 +2845,7 @@ test('Talentos manuais de metamagia, montaria e manobras exibem as regras sem au
     ['srd35_feat_quicken_spell', /ação livre/, /só uma por rodada/],
     ['srd35_feat_snatch_arrows', /ao usar Desviar Flechas/, /pelo menos uma mão livre/],
     ['srd35_feat_widen_spell', /dobra todas as medidas/, /ocupa espaço três círculos acima/],
-    ['srd35_feat_augment_summoning', /\+4 de bônus de aprimoramento em FOR e CON/, /criatura invocada/],
+    ['srd35_feat_augment_summoning', /\+4 de bônus de aprimoramento em Força e Constituição/, /criatura invocada/],
     ['srd35_feat_mounted_archery', /reduz pela metade/, /movimento duplo/],
     ['srd35_feat_spring_attack', /mover antes e depois do ataque/, /armadura pesada/],
     ['srd35_feat_ride_by_attack', /continuar em linha reta/, /dobro do deslocamento da montaria/],
