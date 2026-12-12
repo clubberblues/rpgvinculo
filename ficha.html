@@ -2504,6 +2504,10 @@ function dnd35WeaponProficiencyStatus(state,weaponName){
  if((category==='simple'||category==='martial')&&normalized.indexOf('todasasarmassimplesemarciais')>=0)return true;
  if(category==='exotic'||category==='martial'||category==='simple')return false;
  var classKey=dnd35ClassRuleKey(state&&state.classe&&(state.classe.class_key||state.classe.nome||state.classe.id));
+ if(classKey==='cleric'&&(state.domainChoices||[]).some(function(choice){return String(choice&&choice.domain_id||'')==='war';})){
+  var identity=state.identidade||{},deityId=String(identity.cleric_deity_id||''),deity=(state.deities||[]).find(function(item){return String(item.deity_id||'')===deityId;}),favoredWeapon=String(deity&&deity.favored_weapon||'').trim();
+  if(favoredWeapon&&dnd35FeatParamNorm(favoredWeapon)===name&&dnd35WeaponProficiencyType({nome:favoredWeapon,detalhes:{}},state)==='martial')return true;
+ }
  if(['wizard','monk'].indexOf(classKey)>=0)return false;
  return null;
 }
