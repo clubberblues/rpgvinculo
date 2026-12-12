@@ -671,3 +671,35 @@ test('o salvamento final revalida os pré-requisitos de cada talento selecionado
     /const invalidFeats=selectedFeatEligibilityErrors\(\);if\(invalidFeats\.length\)return reject\('Revise os pré-requisitos dos talentos:/
   );
 });
+
+test('a ficha lista efeitos condicionais dos talentos sem convertê-los em bônus permanentes', () => {
+  const ids = [
+    'srd35_feat_combat_casting','srd35_feat_endurance','srd35_feat_run',
+    'srd35_feat_two_weapon_defense','srd35_feat_improved_overrun',
+    'srd35_feat_improved_sunder','srd35_feat_improved_shield_bash',
+    'srd35_feat_blind_fight','srd35_feat_deflect_arrows','srd35_feat_snatch_arrows',
+    'srd35_feat_mounted_archery','srd35_feat_ride_by_attack','srd35_feat_trample',
+    'srd35_feat_spirited_charge','srd35_feat_far_shot','srd35_feat_improved_critical',
+    'srd35_feat_improved_precise_shot','srd35_feat_quick_draw','srd35_feat_rapid_reload',
+    'srd35_feat_improved_feint','srd35_feat_improved_counterspell','srd35_feat_track'
+  ];
+  const sandbox = {
+    dnd35SavedFeatRecords: () => ids.map(id => ({ id }))
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
+    '\\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    sandbox
+  );
+  const notes = Array.from(sandbox.notes);
+  assert.equal(notes.length, ids.length);
+  for (const phrase of [
+    '+4 em testes de Concentração',
+    '+4 no teste de FOR',
+    '+1 de bônus de escudo na CA',
+    'dobra a margem de ameaça',
+    'reduz pela metade as penalidades',
+    'dobra o incremento'
+  ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
+});
