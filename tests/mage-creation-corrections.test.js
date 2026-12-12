@@ -2843,7 +2843,7 @@ test('Talentos manuais de metamagia, montaria e manobras exibem as regras sem au
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
     ['srd35_feat_quicken_spell', /ação livre/, /só uma por rodada/],
-    ['srd35_feat_snatch_arrows', /uma vez por rodada/, /mão livre/],
+    ['srd35_feat_snatch_arrows', /ao usar Desviar Flechas/, /pelo menos uma mão livre/],
     ['srd35_feat_widen_spell', /dobra as medidas numéricas/, /ocupa espaço três círculos acima/],
     ['srd35_feat_augment_summoning', /\+4 de bônus de aprimoramento em FOR e CON/, /criatura invocada/],
     ['srd35_feat_mounted_archery', /reduz pela metade/, /movimento duplo/],
