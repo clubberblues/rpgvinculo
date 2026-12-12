@@ -338,3 +338,11 @@ test('Atlético e Autossuficiente aplicam bônus passivos em Escalar, Natação,
   assert.equal(sandbox.bonus(state,{id:'cura',nome:'Cura'}),2);
   assert.equal(sandbox.bonus(state,{id:'sobrevivencia',nome:'Sobrevivência'}),2);
 });
+
+test('Atropelar Montado usa a Força e o tamanho da montaria para a manobra', () => {
+  const state={sheet:{talentos:[{id:'srd35_feat_trample'}]}};
+  const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos};
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  assert.match(sandbox.notes(state).join(' '),/montaria faz o teste de Força.*próprio modificador de tamanho/);
+});
