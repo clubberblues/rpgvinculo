@@ -169,6 +169,13 @@ function renderReview(){
  featSelections.forEach(selection=>{const feat=featCatalog.find(item=>item.id===selection.id);if(!feat)return;const card=reviewNode('article','sheet-detail-card');card.append(reviewNode('strong','',feat.nome_pt),reviewNode('p','',feat.descricao_pt));if(selection.parameter)card.append(reviewNode('small','',selection.parameter));featGrid.append(card);});
  if(!featGrid.children.length)featGrid.append(reviewNode('p','sheet-muted','Nenhum talento selecionado.'));
  feats.append(featGrid);sheet.append(feats);
+ const proficiencies=wizardFeatProficiencies(),profSection=reviewSection('Proficiências','Inclui as proficiências da classe e as concedidas pelos talentos escolhidos.');
+ const profGrid=reviewNode('div','sheet-card-grid');
+ [['Armas',proficiencies.armas],['Armaduras',proficiencies.armaduras],['Escudos',proficiencies.escudos]].forEach(([label,values])=>{
+  const card=reviewNode('article','sheet-detail-card');card.append(reviewNode('strong','',label),reviewNode('p','',values.length?values.join(', '):'Nenhuma proficiência adicional concedida por talento.'));
+  profGrid.append(card);
+ });
+ profSection.append(profGrid);sheet.append(profSection);
  const wizard=reviewSection('Características do Mago','Especialização, escolas proibidas e familiar arcano.');
  const special=wizardSpecializationBenefits(),familiar=wizardFamiliar(wizardFeatures.familiar);
  const wizardGrid=reviewNode('div','sheet-card-grid');
@@ -235,7 +242,7 @@ async function saveFinalCharacter(){
   const knownSpells=availableWizardSpells().filter(spell=>Number(spell.circulo)===0).map(spell=>spell.id).concat(selectedFirstLevelSpells());
   const deity=(DEITIES_BY_CLASS[klass.class_key]||[]).find(item=>item.id===identity.deity);
   const portraitMeta=identity.portrait?{...identity.portrait}:null;if(portraitMeta)delete portraitMeta.dataUrl;
-  const identityData={...wizardFichaIdentity(wizardFeatures,familiarConditions),nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_automaticos_classe:automaticClassFeatRecords(),talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,proficiencias:{armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armaduras:[],escudos:[]},traje:equipment.outfit,skill_specializations:wizardSkillSpecializationRecords()};
+  const identityData={...wizardFichaIdentity(wizardFeatures,familiarConditions),nome:identity.name.trim(),tendencia:identity.alignment||null,idade:Number(identity.age),faixa_etaria:identity.age_category,raca:{id:race.id,nome:race.nome,ajustes_atributos:race.ajustes_atributos||{},tamanho:race.tamanho,deslocamento:race.deslocamento,habilidades_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[]},caracteristicas_raciais:Array.isArray(race.habilidades_raciais)?race.habilidades_raciais:[],divindade:deity?{id:deity.id,nome:deity.name,tendencia:deity.alignment,dominios:deity.domains}:null,retrato:portraitMeta,retrato_url:portraitUrl,atributos_detalhados:abilities,talentos_automaticos_classe:automaticClassFeatRecords(),talentos_detalhados:featSelections.map(item=>({id:item.id,parametro:item.parameter||null})),especializacao:wizardFeatures.specialization,escolas_proibidas:wizardFeatures.prohibited||[],familiar:wizardFeatures.familiar,condicoes_familiar:familiarConditions,proficiencias:wizardFeatProficiencies(),traje:equipment.outfit,skill_specializations:wizardSkillSpecializationRecords()};
   const gold=Number(equipment.gold||0);
   const initialEquipment={versao:2,pacote:null,itens:[],ouro_inicial:gold,rolagem_ouro:equipment.goldRoll,formula:'3d4 × 10',traje:equipment.outfit};
   const prepared={version:1,conhecidas:knownSpells,preparadas:[],usos:{}};
@@ -440,6 +447,22 @@ function passiveFeatModifier(stat){
   });
  });
  return Object.keys(totals).reduce((sum,type)=>sum+(['untyped','dodge','circumstance'].includes(type)?totals[type].sum:totals[type].max),0);
+}
+function wizardFeatProficiencies(){
+ const proficiencies={armas:['Clava','Adaga','Besta leve','Besta pesada','Bordão'],armaduras:[],escudos:[]};
+ const add=(list,value)=>{const text=String(value||'').trim();if(text&&!list.some(item=>normalizeSkillName(item)===normalizeSkillName(text)))list.push(text);};
+ featSelections.forEach(selection=>{
+  const id=String(selection&&selection.id||''),parameter=String(selection&&selection.parameter||'').trim();
+  if(id==='srd35_feat_simple_weapon_proficiency')add(proficiencies.armas,'Armas simples');
+  if(id==='srd35_feat_martial_weapon_proficiency'&&parameter)add(proficiencies.armas,parameter);
+  if(id==='srd35_feat_exotic_weapon_proficiency'&&parameter)add(proficiencies.armas,parameter);
+  if(id==='srd35_feat_armor_proficiency_light')add(proficiencies.armaduras,'Armaduras leves');
+  if(id==='srd35_feat_armor_proficiency_medium'){add(proficiencies.armaduras,'Armaduras leves');add(proficiencies.armaduras,'Armaduras médias');}
+  if(id==='srd35_feat_armor_proficiency_heavy'){add(proficiencies.armaduras,'Armaduras leves');add(proficiencies.armaduras,'Armaduras médias');add(proficiencies.armaduras,'Armaduras pesadas');}
+  if(id==='srd35_feat_shield_proficiency')add(proficiencies.escudos,'Escudos');
+  if(id==='srd35_feat_tower_shield_proficiency'){add(proficiencies.escudos,'Escudos');add(proficiencies.escudos,'Escudo de corpo');}
+ });
+ return proficiencies;
 }
 function racialSaveBonus(kind){return window.DND35RaceRules?window.DND35RaceRules.save(race,kind,''):0;}
 function skillEffectTargetKey(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
