@@ -247,14 +247,14 @@ test('Afinidade com Animais e Aptidão Mágica aplicam seus bônus nas perícias
   const sandbox = {
     dnd35SavedFeatRecords: value => value.sheet.talentos,
     dnd35Objeto: value => value || {},
-    dnd35Norm: value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()
+    dnd35Norm: normalize
   };
   vm.createContext(sandbox);
   vm.runInContext([
     extractFunction('dnd35SkillEffectTargetKey'),
     extractFunction('dnd35PassiveFeatSkillBonus'),
     'globalThis.bonus = dnd35PassiveFeatSkillBonus;'
-  ].join('\\n'), sandbox);
+  ].join('\n'), sandbox);
   assert.equal(sandbox.bonus(state,{id:'adestrar_animais',nome:'Adestrar Animais'}),2);
   assert.equal(sandbox.bonus(state,{id:'cavalgar',nome:'Cavalgar'}),2);
   assert.equal(sandbox.bonus(state,{id:'srd35_skill_spellcraft',nome:'Identificar Magia'}),2);
@@ -267,7 +267,7 @@ test('Agarrar Aprimorado aplica +4 por meio do resolvedor genérico de efeitos p
   ]};
   const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{}};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction('dnd35PassiveFeatStatBonus')+'\\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
+  vm.runInContext(extractFunction('dnd35PassiveFeatStatBonus')+'\nglobalThis.bonus=dnd35PassiveFeatStatBonus;',sandbox);
   assert.equal(sandbox.bonus(state,'grapple'),4);
   assert.equal(sandbox.bonus({sheet:{talentos:[]},feats:[]},'grapple'),0);
 });
@@ -283,7 +283,7 @@ test('notas do primeiro lote explicam todas as condições especiais de combate 
   ]}};
   const sandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
+  vm.runInContext(extractFunction('dnd35FeatConditionalCombatNotes')+'\nglobalThis.notes=dnd35FeatConditionalCombatNotes;',sandbox);
   const notes=sandbox.notes(state).join(' ');
   assert.match(notes,/Armas naturais sempre contam como leves/);
   assert.match(notes,/penalidade de armadura do escudo/);
