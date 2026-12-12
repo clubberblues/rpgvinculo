@@ -2243,7 +2243,7 @@ test('Mobilidade permanece bônus condicional e os bônus de penetração são s
 test('Proficiências com arma marcial e armaduras são registradas corretamente para o Mago', () => {
   const sandbox={featSelections:[],normalizeSkillName:normalize};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'wizardFeatProficiencies')+'\\nglobalThis.get=wizardFeatProficiencies;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'wizardFeatProficiencies')+'\nglobalThis.get=wizardFeatProficiencies;',sandbox);
   assert.deepEqual(sandbox.get().armaduras,[]);
   sandbox.featSelections=[
     {id:'srd35_feat_martial_weapon_proficiency',parameter:'Machado de batalha'},
@@ -2266,7 +2266,7 @@ test('Proficiência com Armadura Média exige Proficiência com Armadura Leve', 
     weaponProficiencyRequirementMissing:()=>'',specialAbilityRequirementMissing:()=>'',skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const medium={id:'srd35_feat_armor_proficiency_medium',requisitos:{feat_ids:['srd35_feat_armor_proficiency_light']}};
   assert.equal(sandbox.check(medium,'').eligible,false);
   sandbox.featSelections.push({id:'srd35_feat_armor_proficiency_light'});
