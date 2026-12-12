@@ -480,7 +480,8 @@ function passiveFeatSkillBonus(skill){
    if(!key)return;
    const targetAlias=key.replace(/^srd35_skill_/,''),candidates=[skill.id,skill.nome,skill.key,skill.slug].map(skillEffectTargetKey),matches=candidates.some(candidate=>candidate===key||candidate.replace(/^srd35_skill_/,'')===targetAlias);
    if(!matches)return;
-   const value=Number(effect.value);if(!Number.isFinite(value))return;
+   let value=Number(effect.value);if(!Number.isFinite(value))return;
+   if(Array.isArray(effect.rank_thresholds)&&effect.rank_thresholds.length){const rankCount=Number(skillRankForRequirement(skill.id)||0);effect.rank_thresholds.forEach(threshold=>{const minimum=Number(threshold&&threshold.minimum_ranks),candidate=Number(threshold&&threshold.value);if(Number.isFinite(minimum)&&rankCount>=minimum&&Number.isFinite(candidate))value=candidate;});}
    const type=String(effect.bonus_type||'untyped');
    if(!totals[type])totals[type]={sum:0,max:-Infinity};
    totals[type].sum+=value;totals[type].max=Math.max(totals[type].max,value);
