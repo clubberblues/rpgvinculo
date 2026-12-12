@@ -2404,3 +2404,28 @@ test('Lote 18: Tenacidade e talentos de tiro exibem alcance, requisitos e efeito
     'Tiro Preciso: elimina a penalidade padrão de –4'
   ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
 });
+
+test('Lote 19: talentos de tiro, Trespassar e proficiência exótica preservam condições e pré-requisitos', () => {
+  const ids = [
+    'srd35_feat_improved_precise_shot',
+    'srd35_feat_rapid_shot',
+    'srd35_feat_cleave',
+    'srd35_feat_great_cleave',
+    'srd35_feat_exotic_weapon_proficiency'
+  ];
+  const sandbox = { dnd35SavedFeatRecords: () => ids.map(id => ({ id })) };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
+    '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});',
+    sandbox
+  );
+  const notes = Array.from(sandbox.notes);
+  for (const phrase of [
+    'Tiro Preciso Aprimorado: exige DES 19',
+    'Tiro Rápido: exige DES 13 e Tiro à Queima-Roupa',
+    'com a mesma arma e o mesmo bônus de ataque',
+    'sem limite por rodada',
+    'Usar Arma Exótica: exige BBA +1'
+  ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
+});
