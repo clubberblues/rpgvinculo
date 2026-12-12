@@ -2289,7 +2289,7 @@ test('Lote 16: Prontidão aplica bônus passivo e benefício condicional do fami
     extractFunction(mageSource,'characterHasAlertness'),
     extractFunction(mageSource,'alertnessSkillBonus')
   ].join('\n');
-  vm.runInContext(code+'\\nglobalThis.bonus=alertnessSkillBonus;',sandbox);
+  vm.runInContext(code+'\nglobalThis.bonus=alertnessSkillBonus;',sandbox);
   assert.equal(sandbox.bonus({nome:'Ouvir'}),0);
   sandbox.familiarConditions.withinArmReach=true;
   assert.equal(sandbox.bonus({nome:'Ouvir'}),2);
@@ -2316,7 +2316,7 @@ test('Lote 16: Proficiência com Armadura Pesada registra os três graus e exige
     extractFunction(mageSource,'wizardFeatProficiencies'),
     extractFunction(mageSource,'featEligibility')
   ].join('\n');
-  vm.runInContext(code+'\\nglobalThis.proficiencies=wizardFeatProficiencies;globalThis.check=featEligibility;',sandbox);
+  vm.runInContext(code+'\nglobalThis.proficiencies=wizardFeatProficiencies;globalThis.check=featEligibility;',sandbox);
   const heavy={id:'srd35_feat_armor_proficiency_heavy',requisitos:{feat_ids:['srd35_feat_armor_proficiency_light','srd35_feat_armor_proficiency_medium']}};
   assert.equal(sandbox.check(heavy,'').eligible,false);
   sandbox.featSelections=[{id:'srd35_feat_armor_proficiency_light'},{id:'srd35_feat_armor_proficiency_medium'}];
@@ -2334,7 +2334,7 @@ test('Lote 16: Punho Atordoante respeita pré-requisitos de atributo, talento e 
     weaponProficiencyRequirementMissing:()=>'',specialAbilityRequirementMissing:()=>'',skillRankForRequirement:()=>0
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\\nglobalThis.check=featEligibility;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featEligibility')+'\nglobalThis.check=featEligibility;',sandbox);
   const stun={id:'srd35_feat_stunning_fist',requisitos:{des_min:13,sab_min:13,bab_min:8,feat_ids:['srd35_feat_improved_unarmed_strike']}};
   assert.equal(sandbox.check(stun,'').eligible,false);
   sandbox.featSelections.push({id:'srd35_feat_improved_unarmed_strike'});
@@ -2348,7 +2348,7 @@ test('Lote 16: Recarga Rápida valida tipo de besta e proficiência escolhida', 
     weaponProficiencyRequirementMissing:()=> ''
   };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(mageSource,'featParameterTypeErrors')+'\\nglobalThis.check=featParameterTypeErrors;',sandbox);
+  vm.runInContext(extractFunction(mageSource,'featParameterTypeErrors')+'\nglobalThis.check=featParameterTypeErrors;',sandbox);
   assert.deepEqual(Array.from(sandbox.check({parameter_type:'crossbow'},'Besta leve',{})),[]);
   assert.ok(sandbox.check({parameter_type:'crossbow'},'Arco longo',{}).length>0);
   assert.ok(sandbox.check({parameter_type:'crossbow'},'Besta de mão',{}).length>0);
