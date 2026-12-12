@@ -1780,3 +1780,99 @@ test('notas da ficha explicam Especialização em Arma Maior, Esquiva e Expulsã
   assert.match(fichaSource,/Esquiva: \+1 de bônus de esquiva na CA contra um oponente escolhido/);
   assert.match(fichaSource,/Expulsão Adicional: cada escolha concede \+4 usos por dia/);
 });
+
+
+test('Foco em Arma e Foco em Arma Maior somam +2 no ataque somente com a arma escolhida', () => {
+  const weaponFocus={
+    id:'foco_em_arma',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',value:1,bonus_type:'untyped',stat_template:'weapon_attack:{parameter}',parameter_source:'feat_parameter'}
+    ]}}
+  };
+  const greaterWeaponFocus={
+    id:'srd35_feat_greater_weapon_focus',
+    mechanics:{engine_status:'ready',activation:{mode:'passive'},resolution:{effects:[
+      {kind:'modifier',value:1,bonus_type:'untyped',stat_template:'weapon_attack:{parameter}',parameter_source:'feat_parameter'}
+    ]}}
+  };
+  const state={
+    sheet:{talentos:[
+      {id:weaponFocus.id,parametro:'Espada Longa'},
+      {id:greaterWeaponFocus.id,parametro:'Espada Longa'}
+    ]},
+    feats:[weaponFocus,greaterWeaponFocus]
+  };
+  const sandbox={
+    dnd35SavedFeatRecords:value=>value.sheet.talentos,
+    dnd35Objeto:value=>value||{},
+    dnd35SkillEffectTargetKey:normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponFeatBonuses')+'\\nglobalThis.bonus=dnd35WeaponFeatBonuses;',sandbox);
+  assert.equal(sandbox.bonus(state,'Espada Longa').attack,2);
+  assert.equal(sandbox.bonus(state,'Machado de Batalha').attack,0);
+  assert.equal(sandbox.bonus(state,'Espada Longa').damage,0);
+});
+
+test('pré-requisitos dos talentos 56-60 verificam habilidade especial, classe, arma e manobra', () => {
+  const sandbox={
+    klass:{class_key:'fighter',bab_progression:'good',dados_tecnicos:{proficiencias:{armas:['todas as armas simples e marciais']}}},
+    result:()=>({abilities:{FOR:{final:10},DES:{final:14},CON:{final:12},INT:{final:13},SAB:{final:10},CAR:{final:10}}}),
+    featSelections:[{id:'foco_em_arma',parameter:'Espada Longa'}],
+    featCatalog:[{id:'foco_em_arma',nome_pt:'Foco em Arma'}],
+    featParameterKey:normalize,
+    featParameterTypeErrors:()=>[],
+    skillRankForRequirement:()=>0
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'featParameterPrerequisiteErrors')+'\\n'+
+    extractFunction(mageSource,'weaponProficiencyRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'specialAbilityRequirementLabel')+'\\n'+
+    extractFunction(mageSource,'specialAbilityRequirementMissing')+'\\n'+
+    extractFunction(mageSource,'featEligibility')+
+    '\\nglobalThis.check=featEligibility;',
+    sandbox
+  );
+
+  const weaponFocus={id:'foco_em_arma',requisitos:{bab_min:1,parameter_type:'weapon',weapon_proficiency_required:true,repeatable:true,repeatable_mode:'different_parameter'}};
+  assert.equal(sandbox.check(weaponFocus,'Espada Longa').eligible,true);
+  assert.equal(sandbox.check(weaponFocus,'Machado de Batalha').eligible,true);
+  assert.equal(sandbox.weaponProficiencyRequirementMissing('Raio'),'');
+
+  const greaterFocus={id:'srd35_feat_greater_weapon_focus',requisitos:{
+    class_key_required:'fighter',class_level_min:8,feat_ids:['foco_em_arma'],parameter_type:'weapon',
+    feat_parameter_matches:['foco_em_arma'],weapon_proficiency_required:true,repeatable:true,repeatable_mode:'different_parameter'
+  }};
+  const atLevelOne=sandbox.check(greaterFocus,'Espada Longa');
+  assert.equal(atLevelOne.eligible,false);
+  assert.ok(atLevelOne.reasons.includes('Nível de classe 8'));
+  greaterFocus.requisitos.class_level_min=1;
+  assert.equal(sandbox.check(greaterFocus,'Espada Longa').eligible,true);
+  assert.equal(sandbox.check(greaterFocus,'Machado de Batalha').eligible,false);
+
+  const improvedFeint={id:'srd35_feat_improved_feint',requisitos:{int_min:13,feat_ids:['srd35_feat_combat_expertise']}};
+  assert.equal(sandbox.check(improvedFeint,'').eligible,false);
+  sandbox.featSelections.push({id:'srd35_feat_combat_expertise'});
+  assert.equal(sandbox.check(improvedFeint,'').eligible,true);
+
+  const improvedTurning={id:'srd35_feat_improved_turning',requisitos:{special_ability_required:'turn_or_rebuke_creatures'}};
+  sandbox.klass={class_key:'cleric',bab_progression:'poor'};
+  assert.equal(sandbox.check(improvedTurning,'').eligible,true);
+  sandbox.klass={class_key:'wizard',bab_progression:'poor'};
+  assert.equal(sandbox.check(improvedTurning,'').eligible,false);
+
+  const improvedFamiliar={id:'srd35_feat_improved_familiar',requisitos:{caster_level_min:3,special_ability_required:'familiar',dynamic_prerequisites:'Alinhamento e catálogo ainda não validados.'}};
+  const familiarStatus=sandbox.check(improvedFamiliar,'');
+  assert.equal(familiarStatus.eligible,false);
+  assert.ok(familiarStatus.reasons.includes('Nível de conjurador 3'));
+  assert.ok(familiarStatus.reasons.includes('Alinhamento e catálogo ainda não validados.'));
+});
+
+test('notas da ficha descrevem Expulsão Aprimorada, Familiar Aprimorado, Fintar e foco em arma', () => {
+  assert.match(fichaSource,/Expulsão Aprimorada: ao expulsar ou repreender criaturas/);
+  assert.match(fichaSource,/Familiar Aprimorado: permite escolher familiares de listas não padrão/);
+  assert.match(fichaSource,/Fintar Aprimorado: permite fintar em combate usando uma ação de movimento/);
+  assert.match(fichaSource,/Foco em Arma: \+1 nas jogadas de ataque com a arma escolhida/);
+  assert.match(fichaSource,/Foco em Arma Maior: \+1 adicional nas jogadas de ataque/);
+});
