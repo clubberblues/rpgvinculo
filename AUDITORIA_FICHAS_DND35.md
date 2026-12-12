@@ -934,3 +934,9 @@ A criação do Mago foi conferida em dados reais e as divergências de idade mí
 ### Estado
 - O Mago permanece **em validação, não concluído**.
 - Próximos itens: confirmar o deploy do checkpoint; teste manual da criação e reabertura; terminar a classificação individual dos talentos e corrigir qualquer benefício aplicável à ficha que ainda não esteja integrado.
+
+### Complemento da validação — persistência de Maestria em Magia (2026-12-12)
+- A consulta da ficha não apresenta mais o parâmetro estruturado de Maestria em Magia como texto livre com IDs internos; a seleção fica vinculada ao grimório e é apresentada por nomes das magias na ficha reaberta.
+- Os testes cobrem quantidade igual ao modificador de Inteligência, seleções independentes quando o talento é repetido, rejeição de duplicatas e de magias ausentes do grimório, poda de escolhas removidas e apresentação das magias em cada ocorrência.
+- A migration `dnd35_spell_mastery_repeatable` foi aplicada no Supabase. Consulta posterior confirmou `requisitos.repeatable=true` e `exige_parametro=false` para `srd35_feat_spell_mastery`; o parâmetro estruturado é coletado na etapa do grimório.
+- Pipeline estático no commit `dccf3f527ea2dd3101fb85b62d716f25cea89b8a`: **190 testes aprovados, 0 falhas**.
