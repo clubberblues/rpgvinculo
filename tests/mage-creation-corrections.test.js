@@ -884,3 +884,47 @@ test('Maestria em Magia não exibe IDs internos como campo de texto na ficha', (
     ''
   );
 });
+
+test('a prévia do Mago aplica bônus passivos de PV, resistências, iniciativa e penetração', () => {
+  const catalog = [
+    ['tenacidade','hit_points',3],
+    ['fortitude-maior','fortitude',2],
+    ['reflexos-rapidos','reflex',2],
+    ['vontade-de-ferro','will',2],
+    ['iniciativa-aprimorada','initiative',4],
+    ['penetracao-magica','spell_penetration',2],
+    ['tiro-queima-roupa','attack_ranged',1]
+  ].map(([id,stat,value]) => ({
+    id,
+    mechanics: {
+      engine_status: 'ready',
+      activation: { mode: 'passive' },
+      resolution: { effects: [{
+        kind: 'modifier', stat, value, bonus_type: 'untyped',
+        ...(id === 'tiro-queima-roupa' ? { conditions: [{ type: 'target_distance_max_m', value: 9 }] } : {})
+      }] }
+    }
+  }));
+  const sandbox = {
+    featSelections: catalog.map(feat => ({ id: feat.id })),
+    featCatalog: catalog
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(mageSource, 'passiveFeatModifier') +
+    '\nglobalThis.bonus = passiveFeatModifier;',
+    sandbox
+  );
+  for (const [stat,value] of [
+    ['hit_points',3],['fortitude',2],['reflex',2],['will',2],
+    ['initiative',4],['spell_penetration',2]
+  ]) assert.equal(sandbox.bonus(stat), value, stat);
+  assert.equal(sandbox.bonus('attack_ranged'), 0, 'bônus condicionado não deve entrar no total permanente');
+});
+
+test('o salvamento inicial do Mago grava PV com bônus de Tenacidade', () => {
+  assert.match(
+    mageSource,
+    /const hp=Math\.max\(1,4\+calc\.abilities\.CON\.modifier\)\+familiarHitPointBonus\(\)\+passiveFeatModifier\('hit_points'\);/
+  );
+});
