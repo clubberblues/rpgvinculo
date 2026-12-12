@@ -3096,7 +3096,6 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
     if(simpleNames.indexOf(normalizedName)>=0)return 'simple';
     if(martialNames.indexOf(normalizedName)>=0)return 'martial';
     if(exoticNames.indexOf(normalizedName)>=0||normalizedName.indexOf('shuriken')===0)return 'exotic';
-    if(String(state&&state.raca&&state.raca.id)==='anao'&&['machado de guerra anao','urgrosh anao'].indexOf(normalizedName)>=0)return 'martial';
     if(explicit.indexOf('exotic')>=0)return 'exotic';
     if(explicit.indexOf('martial')>=0)return 'martial';
     if(explicit.indexOf('simple')>=0)return 'simple';
