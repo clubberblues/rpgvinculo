@@ -2771,9 +2771,9 @@ test('Talentos de metamagia, forma selvagem e mobilidade exibem condições sem 
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
     ['srd35_feat_natural_spell', /Magia Natural/, /não permite falar/],
-    ['srd35_feat_still_spell', /Magia sem Gestos/, /espaço de magia um nível acima/],
-    ['srd35_feat_silent_spell', /Magia Silenciosa/, /Magias de bardo não podem/],
-    ['srd35_feat_maximize_spell', /Maximizar Magia/, /espaço de magia três níveis acima/],
+    ['srd35_feat_still_spell', /Magia sem Gestos/, /ocupa espaço um círculo acima/],
+    ['srd35_feat_silent_spell', /Magia Silenciosa/, /Não pode ser aplicada a magias de Bardo/],
+    ['srd35_feat_maximize_spell', /Maximizar Magia/, /Ocupa espaço três círculos acima/],
     ['srd35_feat_mobility', /Mobilidade/, /\+4 de bônus de esquiva na CA/]
   ];
   for (const [id, first, second] of cases) {
