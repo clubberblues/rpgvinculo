@@ -846,7 +846,7 @@ test('a ficha reaberta identifica as magias escolhidas em cada Maestria em Magia
 test('Maestria em Magia sem parâmetros não afirma que a seleção está indisponível', () => {
   const sandbox = { dnd35SavedFeatRecords: () => [{ id: 'srd35_feat_spell_mastery', parametro: null }] };
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') + '\\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});', sandbox);
+  vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') + '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({});', sandbox);
   assert.match(sandbox.notes[0], /Nenhuma magia dominada foi registrada/);
   assert.match(sandbox.notes[0], /não prepara magias automaticamente/);
   assert.doesNotMatch(sandbox.notes[0], /seleção.*não está disponível/);
