@@ -24,22 +24,22 @@
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
-- **70/110 talentos analisados individualmente** nos doze primeiros lotes registrados neste arquivo.
-- Último lote concluído: posições 66–70 (lote 12), documentado ao fim do arquivo.
-- Próximo lote, posições 71–75:
-  1. Maestria em Magia
-  2. Magia Natural
-  3. Magia Silenciosa
-  4. Magia sem Gestos
-  5. Maximizar Magia
-- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 12, Furtivo e Investigador permanecem `ready`, Iniciativa Aprimorada permanece `implemented`, e Investida Montada Poderosa/Liderança permanecem `needs_review` por dependerem de ações e decisões manuais.
+- **75/110 talentos analisados individualmente** nos treze primeiros lotes registrados neste arquivo.
+- Último lote concluído: posições 71–75 (lote 13), documentado ao fim do arquivo.
+- Próximo lote, posições 76–80:
+  1. Mobilidade
+  2. Mãos Leves
+  3. Negociador
+  4. Penetração Mágica
+  5. Penetração de Magia Maior
+- Estado do catálogo: 110 registros; 28 `ready`, 1 `implemented`, 81 `needs_review`. No lote 13, todos os cinco talentos permanecem `needs_review`: Maestria em Magia precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; os três restantes são metamagias com escolha manual ainda não integrada.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
-- Lote 12: workflow **Static validation** concluído com sucesso no commit `db15690929f4ca1666370ff334d3dcdddd886ae2`: **238 testes aprovados, 0 falhas**.
-- Workflow **Validate application JavaScript**: sucesso no commit `393744906b0f8fe070af439d599e21603225cf0e`.
-- **Public pages smoke test** e deploy do GitHub Pages para o HEAD mais recente estavam em andamento na última conferência; build Android também permanece em andamento.
-- HEAD de código validado do lote 12: `db15690929f4ca1666370ff334d3dcdddd886ae2`.
+- Lote 13: workflow **Static validation** concluído com sucesso no commit `4670a625396483281e68a05e1c628cd04ea34295`: **241 testes aprovados, 0 falhas**.
+- Workflow **Validate application JavaScript**: sucesso no commit `1ba55020516ea3f9e48e04e1e56956b201845734`.
+- **Public pages smoke test**, deploy do GitHub Pages e build Android para o HEAD mais recente ainda estavam em andamento na última conferência; verificar antes de declarar publicação completa.
+- HEAD de código validado do lote 13: `4670a625396483281e68a05e1c628cd04ea34295`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
 ### Regra obrigatória de atualização deste checkpoint
@@ -53,8 +53,8 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Conferir o resultado final do smoke test, deploy do GitHub Pages e build Android do lote 12.
-2. Continuar diretamente pelo lote de talentos 71–75 listado acima, sem reauditar os 70 anteriores.
+1. Conferir o resultado final dos workflows de publicação/validação do lote 13.
+2. Continuar diretamente pelo lote de talentos 76–80 listado acima, sem reauditar os 75 anteriores.
 3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
 
 
@@ -1529,3 +1529,48 @@ Continuar pela ordem do catálogo, verificar bônus de perícia/iniciativa, comb
 5. Maximizar Magia
 
 Continuar pela ordem do catálogo, verificar benefícios de metamagia e conjuração, requisitos de forma selvagem e aplicação dos talentos sem automatizar escolhas de magia.
+
+
+## Auditoria de talentos — lote 13 (posições 71–75; 2026-12-12)
+
+### Talentos analisados individualmente
+
+| # | Talento | Pré-requisitos e benefício conferidos no SRD | Tratamento na ficha |
+|---|---|---|---|
+| 71 | Maestria em Magia | Mago de 1º nível. Cada escolha permite selecionar uma quantidade de magias já conhecidas igual ao modificador de Inteligência; essas magias podem ser preparadas sem consultar o grimório. Pode ser escolhido várias vezes. | O código da ficha salva já consegue exibir IDs de magias dominadas gravados no parâmetro do talento, mas a criação ainda não possui etapa de seleção/persistência dessas magias após a escolha do grimório. Adicionado bloqueio dinâmico para não permitir escolher o talento sem registrar o benefício. Não automatizar preparação. |
+| 72 | Magia Natural | SAB 13 e Forma Selvagem. Permite completar componentes verbais e gestuais em Forma Selvagem por ruídos/gestos e usar componentes materiais/focos incorporados à forma. Não concede fala nem permite usar itens mágicos incompatíveis com a forma. | Corrigido requisito ausente `sab_min=13`. Permissão condicional documentada; não conjurar automaticamente. |
+| 73 | Magia Silenciosa | Sem pré-requisitos. Remove componentes verbais e usa espaço de magia um nível acima. Magias sem componentes verbais não são afetadas. Magias de Bardo não podem ser modificadas por este talento. | Metamagia estruturada com exceção de Bardo; escolha e aplicação permanecem manuais. |
+| 74 | Magia sem Gestos | Sem pré-requisitos. Remove componentes somáticos e usa espaço de magia um nível acima. Magias sem componentes somáticos não são afetadas. | Metamagia estruturada; escolha e aplicação permanecem manuais. |
+| 75 | Maximizar Magia | Sem pré-requisitos. Maximiza efeitos variáveis e numéricos; não afeta testes de resistência, jogadas resistidas nem magias sem variáveis aleatórias. Usa espaço de magia três níveis acima. Com Potencializar Magia, aplica o resultado máximo mais metade do resultado normal. | Metamagia estruturada com custo de espaço +3 e exceções; escolha e cálculo permanecem manuais. |
+
+### Implementação e dados
+
+- Atualizado `public.srd_feats` com ativação e efeitos para Maestria em Magia, Magia Natural, Magia Silenciosa, Magia sem Gestos e Maximizar Magia.
+- Maestria em Magia: requisito textual traduzido para “Mago de 1º nível”; mantida repetibilidade; adicionado `dynamic_prerequisites` para bloquear seleção até existir UI que escolha e persista magias dominadas do grimório. O motivo é limitação do fluxo, não pré-requisito de regra.
+- Magia Natural: corrigido o requisito ausente `sab_min=13`; mantida exigência de Forma Selvagem. A descrição PT-BR foi normalizada com quebras de linha reais.
+- Magia Silenciosa: efeito remove componente verbal e ocupa espaço +1; exceção de magias de Bardo registrada.
+- Magia sem Gestos: efeito remove componente somático e ocupa espaço +1; magias sem componente somático não são afetadas.
+- Maximizar Magia: efeito maximiza valores numéricos variáveis, ocupa espaço +3, não altera testes de resistência/jogadas resistidas/magias sem variáveis aleatórias; combinação com Potencializar Magia registrada.
+- Atualizado `ficha.html` com notas completas para Magia Natural e as três metamagias; a nota de Maestria em Magia agora informa quando a seleção de magias dominadas ainda não foi registrada.
+- Atualizado `tests/mage-creation-corrections.test.js` para verificar o bloqueio de Maestria em Magia até existir seleção de magias dominadas, SAB 13 e Forma Selvagem para Magia Natural, elegibilidade das três metamagias sem pré-requisitos e notas/exceções.
+- Nenhum talento deste lote automatiza escolha de magias, preparação, componentes, forma selvagem ou resultados numéricos de conjuração.
+
+### Testes e validação
+
+- **Static validation:** 241 aprovados, 0 falhas, no commit `4670a625396483281e68a05e1c628cd04ea34295`.
+- **Validate application JavaScript:** sucesso no commit `1ba55020516ea3f9e48e04e1e56956b201845734`.
+- Public pages smoke test, deploy do GitHub Pages e build Android para o HEAD mais recente ainda estavam em andamento na última conferência.
+
+### Resultado acumulado
+
+**75 de 110 talentos analisados individualmente.** Nenhum talento deste lote foi marcado como pronto: Maestria em Magia precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; Magia Silenciosa, Magia sem Gestos e Maximizar Magia continuam metamagias manuais.
+
+### Próximo lote — posições 76–80
+
+1. Mobilidade
+2. Mãos Leves
+3. Negociador
+4. Penetração Mágica
+5. Penetração de Magia Maior
+
+Continuar pela ordem do catálogo, conferir bônus de defesa/perícias e penetração de resistência à magia; manter ações e decisões manuais.
