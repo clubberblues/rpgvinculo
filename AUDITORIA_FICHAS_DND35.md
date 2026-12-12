@@ -1,5 +1,61 @@
 # Auditoria das fichas D&D 3.5 — registro contínuo
 
+## Estado atual para retomada — 2026-12-12
+> **Esta seção é a referência prioritária para iniciar uma nova sessão.** As seções datadas abaixo formam o histórico detalhado. Quando houver divergência, prevalece o checkpoint mais recente, após conferência do estado atual da branch `main`.
+
+### Projeto e escopo
+- Repositório: `clubberblues/rpgvinculo`; branch de trabalho/publicação: `main`.
+- Banco Supabase de produção: projeto `grrgwxcagvvafdmzsmro`.
+- Objetivo em andamento: finalizar a auditoria e validação das fichas D&D 3.5, começando pelo Mago, e revisar individualmente os 110 talentos.
+- Preservar o modelo de ficha e o fluxo já estabelecidos. Não iniciar redesign nem ampliar o escopo do VTT.
+- Ataques, rolagens, reações, escolha de alvos e decisões narrativas continuam sob controle do jogador/Mestre. Aplicar automaticamente apenas efeitos passivos e cálculos objetivos que realmente alterem os valores da ficha.
+
+### Rotas ativas confirmadas
+- Criação do Mago iniciada pela mesa: `criacao-mago.html` → `mage-creation-v2.js`.
+- Consulta e edição da ficha salva: `ficha.html`.
+- Não confundir a rota de criação do Mago com o fluxo genérico embutido em `ficha.html`; a consulta da ficha salva é uma etapa distinta.
+
+### Mago — situação atual
+- **Status: em validação; não declarar concluído.**
+- Foram corrigidos e testados problemas de idade mínima por raça/classe e normalização das perícias detalhadas ao reabrir a ficha.
+- Foram tratados parâmetros/pré-requisitos de talentos, Maestria em Magia, dados de magias em português e outras regras registradas nas seções datadas abaixo.
+- O usuário já executou uma criação de Mago, mas ainda não confirmou no navegador todas as aplicações de regras nem a consulta completa da ficha salva.
+- **Pendência manual:** testar na aplicação publicada a ficha criada, reabrir pela mesa e conferir visualmente talentos/parâmetros, perícias/especializações, grimório e demais valores persistidos. Não usar testes automatizados como substituto dessa confirmação real.
+
+### Auditoria dos talentos — situação atual
+- Catálogo: 110 talentos.
+- **25/110 talentos analisados individualmente** nos três primeiros lotes registrados neste arquivo.
+- Próximo lote, posições 26–30:
+  1. Combater com Duas Armas Maior
+  2. Conjuração em Combate
+  3. Contramágica Aprimorada
+  4. Corrida
+  5. Criar Armas e Armaduras Mágicas
+- Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
+
+### Última validação automatizada registrada
+- Para o fechamento do lote 03, a suíte registrou **208 testes aprovados e 0 falhas** no commit `84aea92ce65716c5177b34bb22d2ccf278daf0f3`.
+- Build e deploy do código desse commit foram reportados como concluídos com sucesso. O registro de atualização documental posterior indicava o deploy ainda em andamento naquele momento.
+- Antes de afirmar que a publicação atual está sincronizada, conferir o último commit de `main` e o estado mais recente do GitHub Pages/Actions.
+- Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
+
+### Regra obrigatória de atualização deste checkpoint
+Ao concluir qualquer lote, correção ou validação, atualizar **esta seção** e acrescentar o detalhe técnico no fim do arquivo. Registrar sempre:
+- o que foi concluído e o que permanece pendente;
+- arquivos e objetos do banco alterados;
+- commit(s) envolvidos;
+- testes executados e resultado exato;
+- situação do build/deploy;
+- testes manuais ainda necessários;
+- próximo passo específico, para não repetir trabalho na sessão seguinte.
+
+### Próxima ação ao retomar
+1. Conferir o estado atual da branch `main` e reler este checkpoint.
+2. Continuar diretamente pelo lote de talentos 26–30 listado acima, sem reauditar os 25 anteriores.
+3. Após fechar o lote, registrar alterações, testes, publicação e a próxima lista de cinco neste checkpoint e no histórico.
+
+
+
 ## Objetivo e limites
 - Auditar os 11 modelos já construídos, começando pelo **Mago**.
 - Conferir fidelidade às regras D&D 3.5 e se atributos/decisões atualizam os campos derivados.
@@ -9,11 +65,11 @@
 - Diferenciar regras automatizadas de campos deliberadamente manuais/narrativos.
 
 ## Como retomar
-1. Ler este arquivo primeiro.
-2. Conferir os SHAs/versões dos arquivos abaixo na branch `main`; se mudaram, reler os trechos envolvidos.
-3. Retomar em **Mago — perícias, familiar, magias, CA e persistência**.
-4. Ao concluir cada classe, atualizar este registro com evidências, testes, defeitos e próximo ponto.
-5. Ao final, consolidar a matriz das 11 classes.
+1. Ler primeiro a seção **Estado atual para retomada** acima.
+2. Conferir o HEAD da branch `main` e verificar se os arquivos/rotas indicados continuam ativos.
+3. Seguir a seção **Próxima ação ao retomar** do checkpoint; não reiniciar etapas já concluídas.
+4. Tratar as seções datadas abaixo como histórico. Registros mais recentes prevalecem sobre estados antigos quando houver divergência.
+5. Depois de cada lote, correção ou validação, atualizar o checkpoint do início e acrescentar evidências ao histórico.
 
 ## Fonte de verdade da auditoria
 - O fluxo D&D 3.5 atual está integrado em **`ficha.html`**, rota `ficha.html?ruleset=dnd35&char=...`. Esse arquivo contém criação e ficha em campanha.
