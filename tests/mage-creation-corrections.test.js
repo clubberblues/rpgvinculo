@@ -1983,7 +1983,7 @@ test('pré-requisitos dos talentos 61-65 respeitam escola, graduações e nível
   const greaterFocus={id:'srd35_feat_greater_spell_focus',requisitos:{feat_ids:['srd35_feat_spell_focus'],parameter_type:'spell_school',feat_parameter_matches:['srd35_feat_spell_focus'],repeatable:true,repeatable_mode:'different_parameter'}};
   assert.equal(sandbox.check(greaterFocus,'Ilusão').eligible,true);
   assert.equal(sandbox.check(greaterFocus,'Evocação').eligible,false);
-  assert.equal(sandbox.check({id:'srd35_feat_spell_focus',requisitos:{}},'').eligible,true);
+  assert.equal(sandbox.check({id:'srd35_feat_spell_focus',requisitos:{parameter_type:'spell_school',repeatable:true,repeatable_mode:'different_parameter'}},'Evocação').eligible,true);
   assert.equal(sandbox.check({id:'srd35_feat_skill_focus',requisitos:{}},'Avaliação').eligible,true);
   assert.equal(sandbox.check({id:'srd35_feat_great_fortitude',requisitos:{}},'').eligible,true);
   const forgeRing={id:'srd35_feat_forge_ring',requisitos:{caster_level_min:12}};
