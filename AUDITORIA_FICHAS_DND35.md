@@ -16,11 +16,11 @@
 - Não confundir a rota de criação do Mago com o fluxo genérico embutido em `ficha.html`; a consulta da ficha salva é uma etapa distinta.
 
 ### Mago — situação atual
-- **Status: em validação; não declarar concluído.**
+- **Status: criação manual confirmada pelo usuário; consulta/edição detalhada ainda não discriminadas por teste.**
 - Foram corrigidos e testados problemas de idade mínima por raça/classe e normalização das perícias detalhadas ao reabrir a ficha.
 - Foram tratados parâmetros/pré-requisitos de talentos, Maestria em Magia, dados de magias em português e outras regras registradas nas seções datadas abaixo.
-- O usuário já executou uma criação de Mago, mas ainda não confirmou no navegador todas as aplicações de regras nem a consulta completa da ficha salva.
-- **Pendência manual:** testar na aplicação publicada a ficha criada, reabrir pela mesa e conferir visualmente talentos/parâmetros, perícias/especializações, grimório e demais valores persistidos. Não usar testes automatizados como substituto dessa confirmação real.
+- O usuário confirmou: “Ficha criada e tudo funcionando.” Isso registra a criação bem-sucedida do Mago e o funcionamento observado no teste do usuário.
+- Para manter rastreabilidade, não marcar separadamente como comprovados reabertura pela mesa, edição após reabrir e criação de múltiplas fichas independentes sem confirmação explícita desses cenários.
 
 ### Auditoria dos talentos — situação atual
 - Catálogo: 110 talentos.
@@ -29,7 +29,7 @@
 - Lote 14 concluído: Mãos Leves, Negociador, Mobilidade, Penetração Mágica e Penetração de Magia Maior. Lote 15 concluído: Persuasivo, Potencializar Magia, Proficiência com Arma Marcial, Proficiência com Armadura (Leve) e Proficiência com Armadura (Média). Lote 16 concluído: Proficiência com Armadura (Pesada), Prontidão, Punho Atordoante, Rastrear e Recarga Rápida. Lote 17 concluído: Reflexos de Combate, Reflexos Rápidos, Resistência, Saque Rápido e Sucesso Decisivo Aprimorado. Lote 18 concluído: Tenacidade, Tiro à Queima-Roupa, Tiro em Movimento, Tiro Longo e Tiro Preciso. Lote 19 concluído: Tiro Preciso Aprimorado, Tiro Rápido, Trespassar, Trespassar Maior e Usar Arma Exótica. Lote 20 concluído: Ágil (revisão retroativa), Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - **Auditoria individual dos 110 talentos concluída.** A conferência cruzada dos registros do Supabase identificou que Ágil havia sido omitido na primeira tabela do lote 01; foi auditado retroativamente no lote 20. Os quatro últimos registros na sequência do catálogo são Usar Armas Simples, Usar Escudo de Corpo, Usar Escudos e Vontade de Ferro.
 - Estado do catálogo (consulta atual ao Supabase): 110 registros; 30 `ready`, 1 `implemented`, 79 `needs_review`. Pendências relevantes: Maestria em Magia ainda precisa de seleção/persistência de magias dominadas; Magia Natural depende de Forma Selvagem; metamagias mantêm aplicação manual; proficiências com armas/armaduras exigem concluir a integração das penalidades de não proficiência.
-- **Proficiências — primeira implementação transversal concluída e em ampliação:** `ficha.html` calcula penalidades de armadura/escudo na ficha salva, aplica –4 por arma não proficiente quando a categoria é conhecida, acumula penalidades de armadura/escudo não proficientes nos ataques e mostra o bônus ajustado sem executar ataques. O formulário manual de proteção registra categoria e material; categorias ausentes geram aviso. Nomes SRD comuns em português são classificados; armas desconhecidas geram aviso sem penalidade presumida. As 11 classes já têm cobertura automatizada (259 testes aprovados). Permanecem a ampliação das exceções raciais e talentos parametrizados, nomes de armas personalizados e a validação manual do Mago.
+- **Proficiências — integração transversal ampliada e exceções raciais corrigidas:** `ficha.html` calcula penalidades de armadura/escudo na ficha salva, aplica –4 por arma não proficiente quando a categoria é conhecida, acumula penalidades de armadura/escudo não proficientes nos ataques e mostra o bônus ajustado sem executar ataques. O formulário manual de proteção registra categoria e material; categorias ausentes geram aviso. Nomes SRD comuns em português são classificados; armas desconhecidas geram aviso sem penalidade presumida. `race-rules.js` agora distingue familiaridade de proficiência: anões (machado de guerra/urgrosh) e gnomos (martelo-gancho) tratam a arma como marcial, mas isso não concede proficiência por si só; elfos mantêm proficiência racial automática com espada longa, rapieira e arcos longo/curto, inclusive compostos. Clérigos com domínio da Guerra recebem proficiência com a arma predileta marcial da divindade; armas exóticas não são concedidas automaticamente. As 11 classes e esses casos têm cobertura automatizada: 261 testes aprovados, 0 falhas. Permanecem a revisão de nomes/variantes personalizados e a validação manual específica de reabertura/edição e fichas independentes.
 - Em cada lote de cinco: conferir texto e pré-requisitos no SRD 3.5; distinguir efeito passivo, condicional, ação, permissão, metamagia e criação de item; identificar impacto real nos campos da ficha; implementar somente o que couber ao escopo; testar e documentar. Não marcar como pronto só por ter descrição ou metadados.
 
 ### Última validação automatizada registrada
@@ -38,6 +38,7 @@
 - Lote 19: **253 testes aprovados, 0 falhas** no commit `794272d0231e422f45130ce0b0b48bb16b2293dd`; Validate application JavaScript e Public pages smoke test concluídos com sucesso no commit `cb9dd615be0dccfe9b347b50b95c530045b124a7`.
 - Lote 20: **255 testes aprovados, 0 falhas** no commit `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`; Validate application JavaScript concluído com sucesso no commit funcional `78c83572708a0a4d3e5991d6fd4a5b3153119597`.
 - **Validação transversal de proficiências:** 259 testes aprovados, 0 falhas no commit de testes `8ccb3d48fd8c403b329cbf3e2fbf6c8a1923116f`; testes cobrem as 11 classes e sinalização de arma manual sem categoria reconhecida. Validate application JavaScript e Public pages smoke test concluídos com sucesso no código funcional `995d0e2ff835d3bdbcdb21b0dc899782f4e9f417`. Deploy GitHub Pages do último commit está na fila; Build Android ainda em execução.
+- **Correções de exceções de proficiência:** 261 testes aprovados, 0 falhas no commit de testes `7f1e8445b274b2217a346e8fda140287183672e2`. `race-rules.js` (`0c70ec564c9975bd68c0c006e6efa21c78a027d0`) separa familiaridade racial de proficiência automática; `ficha.html` (`5eda4a63133dc0e3d9401da42d7f64d94e6f2a36`) aplica a familiaridade de anões/gnomos como categoria marcial e o benefício do domínio da Guerra. Static validation concluída com sucesso; Validate application JavaScript e Public pages smoke test concluídos com sucesso. Deploy GitHub Pages do HEAD `7f1e8445b274b2217a346e8fda140287183672e2` ainda em execução; Build Android do código funcional ainda em execução.
 - Commits do lote 19: ficha `cb9dd615be0dccfe9b347b50b95c530045b124a7`; testes `794272d0231e422f45130ce0b0b48bb16b2293dd`. Commits do lote 20: ficha `78c83572708a0a4d3e5991d6fd4a5b3153119597`; testes `ca0a0cd19f0cd9b38ccd0b587b26ca1846e4a8ce`.
 - Os testes automatizados não substituem a validação manual de criação, salvamento e reabertura no navegador.
 
@@ -52,9 +53,9 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Confirmar a conclusão do deploy GitHub Pages do commit mais recente e do Build Android (a validação JS, o smoke test e os 259 testes já passaram).
-2. Ampliar a revisão das exceções raciais de proficiência e dos talentos parametrizados; verificar armas personalizadas fora do catálogo SRD.
-3. Depois do deploy, validar manualmente a criação do Mago, salvamento, retorno à mesa, reabertura e edição da mesma ficha. Registrar resultados neste checkpoint e no histórico.
+1. Confirmar a conclusão do deploy GitHub Pages do HEAD atual e do Build Android (261 testes, validação JS e smoke test já passaram).
+2. Continuar a revisão de nomes/variantes de armas personalizadas e conferir se todos os talentos parametrizados de proficiência estão refletidos nos totais sem conceder proficiência ampla indevida.
+3. A criação do Mago foi confirmada pelo usuário. Completar a rastreabilidade dos testes separados de reabertura, edição persistente e criação de fichas independentes, sem excluir nem sobrescrever dados existentes.
 
 
 
@@ -1815,3 +1816,20 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 ### Commits
 - `ficha.html`: `995d0e2ff835d3bdbcdb21b0dc899782f4e9f417`.
 - `tests/mage-creation-corrections.test.js`: `8ccb3d48fd8c403b329cbf3e2fbf6c8a1923116f`.
+
+
+## Exceções de proficiência — correções adicionais — 2026-12-12
+
+### Regras corrigidas
+- **Familiaridade racial não equivale a proficiência automática.** Em `race-rules.js`, `weaponFamiliarity` identifica armas de familiaridade de anões (machado de guerra anão e urgrosh anão) e gnomos (martelo-gancho gnomo). `weaponProficient` mantém apenas a proficiência racial automática dos elfos com espada longa, rapieira, arco longo e arco curto, incluindo versões compostas.
+- Em `ficha.html`, a classificação usa a familiaridade racial para tratar as armas do anão/gnomo como marciais. Portanto, um Mago anão/gnomo continua não proficiente; uma classe com proficiência marcial, como Guerreiro, pode usá-las normalmente.
+- **Domínio da Guerra:** o Clérigo com domínio `war` recebe proficiência com a arma predileta da divindade quando ela pertence à categoria marcial. O benefício não presume proficiência com arma exótica e não inventa arma predileta para personagem que segue causa/ideal sem divindade selecionada.
+- As penalidades continuam informativas no campo de ataques: o sistema ajusta o bônus exibido, mas não executa ataques, ações ou decisões de combate.
+
+### Testes e publicação
+- Adicionados testes para: familiaridade de anões/gnomos sem proficiência automática; proficiência racial automática dos elfos; Mago versus Guerreiro com armas familiares; domínio da Guerra com arma marcial; rejeição de arma exótica e ausência de divindade.
+- **Static validation:** 261 testes aprovados, 0 falhas no commit `7f1e8445b274b2217a346e8fda140287183672e2`.
+- **Validate application JavaScript:** sucesso no commit funcional `5eda4a63133dc0e3d9401da42d7f64d94e6f2a36`.
+- **Public pages smoke test:** sucesso no mesmo commit funcional.
+- No momento do registro, o deploy GitHub Pages do HEAD e o Build Android ainda estavam em execução; confirmar antes de declarar publicação final.
+- Commits: `race-rules.js` — `0c70ec564c9975bd68c0c006e6efa21c78a027d0`; `ficha.html` — `5eda4a63133dc0e3d9401da42d7f64d94e6f2a36`; testes — `7f1e8445b274b2217a346e8fda140287183672e2`.
