@@ -2600,7 +2600,7 @@ test('Proficiência: classifica nomes de armas do catálogo em português e resp
 test('Proficiência: armas digitadas manualmente em português são classificadas para aplicar a penalidade de –4', () => {
   const sandbox={dnd35Norm:normalize,dnd35FeatParamNorm:normalize,dnd35Objeto:value=>value||{}};
   vm.createContext(sandbox);
-  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponProficiencyType')+'\\nglobalThis.kind=dnd35WeaponProficiencyType;',sandbox);
+  vm.runInContext(extractFunction(fichaSource,'dnd35WeaponProficiencyType')+'\nglobalThis.kind=dnd35WeaponProficiencyType;',sandbox);
   const kind=name=>sandbox.kind({nome:name,detalhes:{}},{raca:{id:'humano'}});
   for(const name of ['Funda','Maça leve','Azagaia','Besta leve']) assert.equal(kind(name),'simple',name);
   for(const name of ['Espada longa','Rapieira','Arco longo','Machado de batalha']) assert.equal(kind(name),'martial',name);
