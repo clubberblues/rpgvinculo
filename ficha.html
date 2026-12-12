@@ -2684,6 +2684,38 @@ function dnd35TranslateCatalogText(value){
     return String(sp&&(sp.nome_pt||names[String(sp.id||'')])||'Nome em português pendente').trim();
   }
   function dnd35SpellDescriptionPt(sp){return String(sp&&sp.descricao_pt||'').trim();}
+  function dnd35SpellDescriptionMetadata(spell,catalog,visited){
+    var source=String(spell&&spell.descricao_pt||'').replace(/\\r/g,''),lines=source.split('\\n').map(function(line){return line.trim();}),metadata={},body=[],first=true;
+    var labels=[
+      ['Componentes','Componentes'],['Componente','Componentes'],
+      ['Tempo de Execução','Tempo de conjuração'],['Tempo de Conjuração','Tempo de conjuração'],
+      ['Alcance','Alcance'],['Alvo','Alvo'],['Alvos','Alvos'],['Área','Área'],
+      ['Efeito','Efeito'],['Efeitos','Efeitos'],['Duração','Duração'],
+      ['Teste de Resistência','Teste de resistência'],['Resistência à Magia','Resistência à magia'],
+      ['Componente Material Arcano','Componente Material Arcano'],['Componente Material','Componente Material'],
+      ['Foco','Foco'],['Custo em XP','Custo em XP']
+    ];
+    lines.forEach(function(line){
+      if(!line)return;
+      if(first){first=false;return;}
+      var match=labels.find(function(entry){return line.toLocaleLowerCase('pt-BR').startsWith(entry[0].toLocaleLowerCase('pt-BR')+':');});
+      if(match){metadata[match[1]]=line.slice(match[0].length+1).trim();return;}
+      body.push(line);
+    });
+    if(!spell)return {metadata:metadata,body:body,inheritedFrom:[]};
+    var seen=new Set(Array.isArray(visited)?visited:[]),key=String(spell.id||spell.nome_pt||'');
+    if(seen.has(key))return {metadata:metadata,body:body,inheritedFrom:[]};
+    seen.add(key);
+    var opening=body.slice(0,3).join(' ');
+    var relation=opening.match(/funciona\\s+como\\s+(?:a\\s+magia\\s+)?([^.;]+?)(?:,\\s*exceto|,\\s*mas|;|\\.|$)/i);
+    if(!relation)return {metadata:metadata,body:body,inheritedFrom:[]};
+    var normalize=function(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();};
+    var reference=normalize(relation[1]),items=Array.isArray(catalog)?catalog:[];
+    var base=items.filter(function(item){return item&&item.id!==spell.id&&item.nome_pt;}).slice().sort(function(a,b){return normalize(b.nome_pt).length-normalize(a.nome_pt).length;}).find(function(item){var name=normalize(item.nome_pt);return reference===name||reference.startsWith(name+' ')||reference.includes(name);});
+    if(!base)return {metadata:metadata,body:body,inheritedFrom:[]};
+    var inherited=dnd35SpellDescriptionMetadata(base,items,Array.from(seen)),merged=Object.assign({},inherited.metadata,metadata);
+    return {metadata:merged,body:body,inheritedFrom:[base.nome_pt].concat(inherited.inheritedFrom||[])};
+  }
   function dnd35SpellTechnicalLabelPt(value){
     var raw=String(value||'').trim(),key=raw.toLowerCase();
     var labels={'casting time':'Tempo de conjuração','saving throw':'Teste de resistência','spell resistance':'Resistência à magia','components':'Componentes','range':'Alcance','target':'Alvo','targets':'Alvos','effect':'Efeito','area':'Área','duration':'Duração'};
@@ -3471,19 +3503,21 @@ function dnd35LanguageNormalize(value){
     else catalog='<div class="dnd35-spell-list">'+visibleSpells.map(function(sp){
       var id=String(sp.id),lvl=dnd35SpellLevel(sp,avail.key),known=s.conhecidas.indexOf(id)>=0,prepared=s.preparadas.filter(function(p){return String(p.spell_id)===id;})[0],technical=sp.dados_tecnicos,schoolKey=dnd35SpellSchoolKey(sp.escola),schoolIcons={abjuration:'🛡️',conjuration:'🌀',divination:'👁️',enchantment:'💫',evocation:'🔥',illusion:'🌙',necromancy:'💀',transmutation:'⚗️'},schoolIcon=schoolIcons[schoolKey]||'✦';
       var techFields=technical&&technical.source_field_values||{};
+      var inheritedSpellMetadata=dnd35SpellDescriptionMetadata(sp,state.srdSpells).metadata;
+      function spellMetaValue(label,fallback){return inheritedSpellMetadata[label]||fallback||'';}
       var detailRows=[
-        ['Alcance',dnd35SpellFieldValuePt(sp.alcance||techFields['Range']||techFields['Alcance'],'Range')],
-        ['Alvo',dnd35SpellFieldValuePt(sp.alvo||techFields['Target']||techFields['Targets']||techFields['Alvo'],'Target')],
-        ['Área',dnd35SpellFieldValuePt(sp.area||techFields['Area']||techFields['Área'],'Area')],
-        ['Efeito',dnd35SpellFieldValuePt(techFields['Effect']||techFields['Efeito'],'Effect')],
-        ['Duração',dnd35SpellFieldValuePt(sp.duracao||techFields['Duration']||techFields['Duração'],'Duration')],
-        ['Tempo de conjuração',dnd35SpellFieldValuePt(techFields['Casting Time']||techFields['Tempo de Conjuração'],'Casting Time')],
-        ['Componentes',dnd35SpellFieldValuePt(sp.componentes||techFields['Components']||techFields['Componentes'],'Components')],
-        ['Teste de resistência',dnd35SpellFieldValuePt(techFields['Saving Throw']||techFields['Teste de Resistência'],'Saving Throw')],
-        ['Resistência à magia',dnd35SpellFieldValuePt(techFields['Spell Resistance']||techFields['Resistência à Magia'],'Spell Resistance')]
+        ['Alcance',dnd35SpellFieldValuePt(spellMetaValue('Alcance',sp.alcance||techFields['Range']||techFields['Alcance']),'Range')],
+        ['Alvo',dnd35SpellFieldValuePt(spellMetaValue('Alvo',sp.alvo||techFields['Target']||techFields['Targets']||techFields['Alvo']),'Target')],
+        ['Área',dnd35SpellFieldValuePt(spellMetaValue('Área',sp.area||techFields['Area']||techFields['Área']),'Area')],
+        ['Efeito',dnd35SpellFieldValuePt(spellMetaValue('Efeito',techFields['Effect']||techFields['Efeito']),'Effect')],
+        ['Duração',dnd35SpellFieldValuePt(spellMetaValue('Duração',sp.duracao||techFields['Duration']||techFields['Duração']),'Duration')],
+        ['Tempo de conjuração',dnd35SpellFieldValuePt(spellMetaValue('Tempo de conjuração',techFields['Casting Time']||techFields['Tempo de Conjuração']),'Casting Time')],
+        ['Componentes',dnd35SpellFieldValuePt(spellMetaValue('Componentes',sp.componentes||techFields['Components']||techFields['Componentes']),'Components')],
+        ['Teste de resistência',dnd35SpellFieldValuePt(spellMetaValue('Teste de resistência',techFields['Saving Throw']||techFields['Teste de Resistência']),'Saving Throw')],
+        ['Resistência à magia',dnd35SpellFieldValuePt(spellMetaValue('Resistência à magia',techFields['Spell Resistance']||techFields['Resistência à Magia']),'Spell Resistance')]
       ].filter(function(row){return row[1]!==undefined&&row[1]!==null&&String(row[1]).trim()!=='';});
       if(avail.key==='wizard'){var dcBonuses=dnd35SpellDcBonuses(state,schoolKey),spellDc=10+lvl+dnd35Modificador(Number(attrs.INT)||10)+dcBonuses.total;detailRows.push(['CD para resistir',String(spellDc)+(dcBonuses.labels.length?' · '+dcBonuses.labels.join(', '):'')]);}if(avail.key==='wizard'&&wizardStage==='learn'&&String(state.identidade&&state.identidade.wizard_specialization||'universalista')===schoolKey)detailRows.push(['Identificar Magia para aprender','+2 · escola especializada']);
-      var savingThrow=dnd35SpellFieldValuePt(techFields['Saving Throw']||techFields['Teste de Resistência']||'—','Saving Throw'),
+      var savingThrow=dnd35SpellFieldValuePt(spellMetaValue('Teste de resistência',techFields['Saving Throw']||techFields['Teste de Resistência']||'—'),'Saving Throw'),
           spellDescription=dnd35SpellDescriptionPt(sp),
           spellName=dnd35SpellNamePt(sp),
           hasPortugueseName=!!(sp.nome_pt||dnd35SpellNamePt(sp)!=='Nome em português pendente'),
