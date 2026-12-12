@@ -2654,6 +2654,48 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
   assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal'}),false);
 });
 
+test('Proficiência racial: familiaridade de anões e gnomos não concede proficiência automática; elfos recebem suas armas raciais', () => {
+  const raceSandbox = {};
+  vm.createContext(raceSandbox);
+  vm.runInContext(raceSource, raceSandbox);
+  const rules = raceSandbox.DND35RaceRules;
+  assert.equal(rules.weaponFamiliarity({ id: 'anao' }, 'Machado de guerra anão'), true);
+  assert.equal(rules.weaponFamiliarity({ id: 'anao' }, 'Urgrosh anão'), true);
+  assert.equal(rules.weaponProficient({ id: 'anao' }, 'Machado de guerra anão'), false);
+  assert.equal(rules.weaponFamiliarity({ id: 'gnomo' }, 'Martelo-gancho gnomo'), true);
+  assert.equal(rules.weaponProficient({ id: 'gnomo' }, 'Martelo-gancho gnomo'), false);
+  assert.equal(rules.weaponProficient({ id: 'elfo' }, 'Arco longo composto'), true);
+  assert.equal(rules.weaponProficient({ id: 'elfo' }, 'Rapieira'), true);
+
+  const sandbox = {
+    window: { DND35RaceRules: rules },
+    dnd35Objeto: value => value || {},
+    dnd35Norm: normalize,
+    dnd35FeatParamNorm: normalize,
+    dnd35ProficienciesForSheet: state => state.proficiencies,
+    dnd35FindWeapon: () => null,
+    dnd35ClassRuleKey: value => String(value || '')
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(fichaSource, 'dnd35WeaponProficiencyType'),
+    extractFunction(fichaSource, 'dnd35WeaponProficiencyStatus')
+  ].join('\n'), sandbox);
+
+  const dwarfWizard = { raca: { id: 'anao' }, classe: { class_key: 'wizard' }, proficiencies: { armas: ['Clava', 'Adaga', 'Besta leve', 'Besta pesada', 'Bordão'] } };
+  const dwarfFighter = { raca: { id: 'anao' }, classe: { class_key: 'fighter' }, proficiencies: { armas: ['Todas as armas simples e marciais'] } };
+  const gnomeWizard = { raca: { id: 'gnomo' }, classe: { class_key: 'wizard' }, proficiencies: { armas: ['Clava', 'Adaga', 'Besta leve', 'Besta pesada', 'Bordão'] } };
+  const gnomeFighter = { raca: { id: 'gnomo' }, classe: { class_key: 'fighter' }, proficiencies: { armas: ['Todas as armas simples e marciais'] } };
+  const elfWizard = { raca: { id: 'elfo' }, classe: { class_key: 'wizard' }, proficiencies: { armas: ['Clava', 'Adaga', 'Besta leve', 'Besta pesada', 'Bordão'] } };
+  assert.equal(sandbox.dnd35WeaponProficiencyType({ nome: 'Machado de guerra anão', detalhes: {} }, dwarfWizard), 'martial');
+  assert.equal(sandbox.dnd35WeaponProficiencyType({ nome: 'Martelo-gancho gnomo', detalhes: {} }, gnomeWizard), 'martial');
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(dwarfWizard, 'Machado de guerra anão'), false);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(dwarfFighter, 'Machado de guerra anão'), true);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(gnomeWizard, 'Martelo-gancho gnomo'), false);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(gnomeFighter, 'Martelo-gancho gnomo'), true);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(elfWizard, 'Arco longo composto'), true);
+});
+
 test('Proficiência: domínio da Guerra concede a arma predileta marcial da divindade ao Clérigo, mas não arma exótica', () => {
   const sandbox = {
     window: { DND35RaceRules: { weaponProficient: () => false } },
