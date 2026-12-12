@@ -2825,7 +2825,7 @@ test('Talentos de tiro e trespassar exibem limites e condições sem executar at
   vm.runInContext(extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes'), sandbox);
   const cases = [
     ['srd35_feat_precise_shot', /elimina a penalidade padrão de –4/, /proximidade de tokens não basta/],
-    ['srd35_feat_improved_precise_shot', /ignoram o bônus na CA concedido aos alvos por qualquer cobertura que não seja total/, /Patrulheiro de 11º nível/],
+    ['srd35_feat_improved_precise_shot', /ignoram bônus de CA de cobertura inferior a total/, /Patrulheiro de 11º nível/],
     ['srd35_feat_rapid_shot', /concede um ataque adicional com o maior BBA/, /todos os ataques dessa sequência sofrem −2/],
     ['srd35_feat_cleave', /permite imediatamente um ataque adicional/, /uma vez por rodada/],
     ['srd35_feat_great_cleave', /sem limite por rodada/, /sempre que derrubar outro oponente/]
