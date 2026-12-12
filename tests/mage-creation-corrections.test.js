@@ -566,3 +566,18 @@ test('idade mínima do Mago segue a tabela racial de idade inicial do D&D 3.5', 
   sandbox.race = { nome:'Elfo' };
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.range('Adulto'))), {min:120,max:174});
 });
+
+
+test('a criação do Mago persiste as chaves normalizadas de Ofício e Profissão', () => {
+  const sandbox = {
+    skillSpecializations: {oficio:['Ferreiro'],profissao:['Herbalista','Astrônomo']},
+    normalizeSkillName: normalize
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(extractFunction(mageSource, 'wizardSkillSpecializationRecords') + '\nglobalThis.records = wizardSkillSpecializationRecords;', sandbox);
+  assert.deepEqual(JSON.parse(JSON.stringify(sandbox.records())), [
+    {type:'oficio',key:'srd35_skill_oficio_ferreiro',name:'Ferreiro'},
+    {type:'profissao',key:'srd35_skill_profissao_herbalista',name:'Herbalista'},
+    {type:'profissao',key:'srd35_skill_profissao_astronomo',name:'Astrônomo'}
+  ]);
+});
