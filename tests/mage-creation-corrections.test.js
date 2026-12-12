@@ -2567,6 +2567,83 @@ test('Proficiência: talentos de armadura e escudo removem apenas as penalidades
   assert.equal(sandbox.penalties(state).nonproficient,0);
 });
 
+test('Talentos de proficiência de arma aplicam o alcance exato escolhido na ficha', () => {
+  const sandbox = {
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {},
+    dnd35FeatParamNorm: normalize,
+    dnd35Norm: normalize,
+    dnd35SavedFeatRecords: state => state.identidade.talentos_detalhados || [],
+    dnd35ClassRuleKey: value => String(value || ''),
+    dnd35ProficienciesForSheet: null,
+    dnd35FindWeapon: () => null,
+    dnd35WeaponProficiencyType: weapon => ({
+      'Besta leve': 'simple',
+      'Espada longa': 'martial',
+      'Rapieira': 'martial',
+      'Corrente com cravos': 'exotic',
+      'Rede': 'exotic'
+    }[weapon.nome] || ''),
+    window: { DND35RaceRules: { weaponProficient: () => false, weaponFamiliarity: () => false } }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(fichaSource, 'dnd35ProficienciesForSheet'),
+    extractFunction(fichaSource, 'dnd35WeaponProficiencyStatus')
+  ].join('\n'), sandbox);
+  const state = {
+    classe: { class_key: 'wizard', dados_tecnicos: { proficiencias: { armas: [], armaduras: [], escudos: [] } } },
+    identidade: { proficiencias: { armas: [], armaduras: [], escudos: [] }, talentos_detalhados: [] }
+  };
+  sandbox.dnd35ProficienciesForSheet = sandbox.dnd35ProficienciesForSheet || sandbox.dnd35ProficienciesForSheet;
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Besta leve'), false);
+  state.identidade.talentos_detalhados = [{ id: 'srd35_feat_simple_weapon_proficiency' }];
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Besta leve'), true);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Espada longa'), false);
+  state.identidade.talentos_detalhados = [{ id: 'srd35_feat_martial_weapon_proficiency', parametro: 'Espada longa' }];
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Espada longa'), true);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Rapieira'), false);
+  state.identidade.talentos_detalhados = [{ id: 'srd35_feat_exotic_weapon_proficiency', parametro: 'Corrente com cravos' }];
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Corrente com cravos'), true);
+  assert.equal(sandbox.dnd35WeaponProficiencyStatus(state, 'Rede'), false);
+});
+
+test('Talentos de proficiência com armaduras e escudos removem as penalidades somente nos graus concedidos', () => {
+  const sandbox = {
+    dnd35Norm: normalize,
+    dnd35FeatParamNorm: normalize,
+    dnd35SavedFeatRecords: state => state.identidade.talentos_detalhados || [],
+    dnd35ClassRuleKey: value => String(value || ''),
+    dnd35ProficienciesForSheet: null
+  };
+  vm.createContext(sandbox);
+  vm.runInContext([
+    extractFunction(fichaSource, 'dnd35ProficienciesForSheet'),
+    extractFunction(fichaSource, 'dnd35ManualProtectionProficiency')
+  ].join('\n'), sandbox);
+  const state = {
+    classe: { class_key: 'wizard', dados_tecnicos: { proficiencias: { armas: [], armaduras: [], escudos: [] } } },
+    identidade: { proficiencias: { armas: [], armaduras: [], escudos: [] }, talentos_detalhados: [] }
+  };
+  const armor = category => sandbox.dnd35ManualProtectionProficiency(state, { tipo_protecao: 'armadura', categoria_protecao: category, material_protecao: 'metal' });
+  const shield = category => sandbox.dnd35ManualProtectionProficiency(state, { tipo_protecao: 'escudo', categoria_protecao: category, material_protecao: 'metal' });
+  assert.equal(armor('leve'), false);
+  assert.equal(armor('media'), false);
+  assert.equal(armor('pesada'), false);
+  assert.equal(shield('comum'), false);
+  assert.equal(shield('corpo'), false);
+  state.identidade.talentos_detalhados = [{ id: 'srd35_feat_armor_proficiency_medium' }];
+  assert.equal(armor('leve'), true);
+  assert.equal(armor('media'), true);
+  assert.equal(armor('pesada'), false);
+  state.identidade.talentos_detalhados.push({ id: 'srd35_feat_armor_proficiency_heavy' });
+  assert.equal(armor('pesada'), true);
+  state.identidade.talentos_detalhados.push({ id: 'srd35_feat_shield_proficiency' });
+  assert.equal(shield('comum'), true);
+  assert.equal(shield('corpo'), false);
+  state.identidade.talentos_detalhados.push({ id: 'srd35_feat_tower_shield_proficiency' });
+  assert.equal(shield('corpo'), true);
+});
+
 test('Proficiência: classifica nomes de armas do catálogo em português e respeita exceção racial do anão', () => {
   const sandbox={
     dnd35Objeto:value=>value||{},
