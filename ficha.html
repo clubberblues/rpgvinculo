@@ -2484,6 +2484,7 @@ function dnd35PassiveFeatSkillBonus(state,skill){
    var key=dnd35SkillEffectTargetKey(target.slice(6));if(!key)return;
    var targetAlias=key.replace(/^srd35_skill_/,''),candidates=[skill.id,skill.nome,skill.key,skill.slug].map(dnd35SkillEffectTargetKey);if(!candidates.some(function(candidate){return candidate===key||candidate.replace(/^srd35_skill_/,'')===targetAlias;}))return;
    var value=Number(effect.value);if(!Number.isFinite(value))return;
+   if(Array.isArray(effect.rank_thresholds)&&effect.rank_thresholds.length){var rankMap=dnd35Objeto(state&&state.sheet&&state.sheet.pericias),rankValue=rankMap[String(skill.id)],rankCount=Number(rankValue&&typeof rankValue==='object'?(rankValue.ranks!=null?rankValue.ranks:rankValue.graduacoes!=null?rankValue.graduacoes:0):rankValue||0);effect.rank_thresholds.forEach(function(threshold){var minimum=Number(threshold&&threshold.minimum_ranks),candidate=Number(threshold&&threshold.value);if(Number.isFinite(minimum)&&rankCount>=minimum&&Number.isFinite(candidate))value=candidate;});}
    var type=String(effect.bonus_type||'untyped');if(!totals[type])totals[type]={sum:0,max:-Infinity};
    totals[type].sum+=value;totals[type].max=Math.max(totals[type].max,value);
   });
