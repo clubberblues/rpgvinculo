@@ -2495,7 +2495,7 @@ function dnd35SkillArmorPenalty(penalties,skill){
  return 0;
 }
 function dnd35WeaponProficiencyStatus(state,weaponName){
- var name=dnd35FeatParamNorm(weaponName),baseName=name.replace(/\\s+duas maos$/,''),race=window.DND35RaceRules&&window.DND35RaceRules.weaponProficient(state&&state.raca,weaponName),proficiencies=dnd35ProficienciesForSheet(state).armas||[];
+ var name=dnd35FeatParamNorm(weaponName),baseName=name.replace(/\s+duas maos$/,''),race=window.DND35RaceRules&&window.DND35RaceRules.weaponProficient(state&&state.raca,weaponName),proficiencies=dnd35ProficienciesForSheet(state).armas||[];
  if(!name)return null;
  if(race)return true;
  if(proficiencies.some(function(item){var itemName=dnd35FeatParamNorm(item);return itemName===name||itemName===baseName;}))return true;
@@ -3093,7 +3093,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
     var martialNames=['alabarda','alfange','arco curto','arco curto composto','arco longo','arco longo composto','armadura com cravos','cassetete','cimitarra','clava grande','escudo leve','escudo leve com cravos','escudo pesado','escudo pesado com cravos','espada curta','espada grande','espada longa','foice grande','glaive','guisarme','kukri','lanca de montaria','lanca montaria','machadinha','machado de arremesso','machado de batalha','machado grande','mangual','mangual pesado','martelo de guerra','martelo leve','picareta leve','picareta pesada','ranseur','rapieira','tridente'];
     var exoticNames=['besta de mao','besta de repeticao leve','besta de repeticao pesada','bolas','chicote','corrente com cravos','corrente espinhosa','espada bastarda','espada de duas laminas','kama','machado de guerra anao','machado duplo orc','mangual duplo','martelo gancho gnomo','nunchaku','rede','sai','siangham','urgrosh anao'];
     if(window.DND35RaceRules&&typeof window.DND35RaceRules.weaponFamiliarity==='function'&&window.DND35RaceRules.weaponFamiliarity(state&&state.raca,name))return 'martial';
-    var twoHandedVariant=/\\s+duas maos$/.test(normalizedName),baseWeaponName=normalizedName.replace(/\\s+duas maos$/,'');
+    var twoHandedVariant=/\s+duas maos$/.test(normalizedName),baseWeaponName=normalizedName.replace(/\s+duas maos$/,'');
     if(twoHandedVariant&&['espada bastarda','machado de guerra anao'].indexOf(baseWeaponName)>=0)return 'martial';
     if(simpleNames.indexOf(normalizedName)>=0)return 'simple';
     if(martialNames.indexOf(normalizedName)>=0)return 'martial';
