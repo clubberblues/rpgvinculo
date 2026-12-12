@@ -53,7 +53,7 @@ Ao concluir qualquer lote, correção ou validação, atualizar **esta seção**
 - próximo passo específico, para não repetir trabalho na sessão seguinte.
 
 ### Próxima ação ao retomar
-1. Revisar o único talento `needs_review`: Familiar Aprimorado. Só implementar a escolha estruturada se a ficha puder validar a capacidade de adquirir familiar, o nível de conjurador exigido por cada opção e a compatibilidade de tendência; não conceder familiar aprimorado sem cumprir os requisitos.
+1. Familiar Aprimorado foi reavaliado contra o SRD e contra os fluxos ativos. A regra está compreendida, mas permanece `needs_review`: a criação ativa do Mago salva apenas personagens de 1º nível, enquanto a primeira opção SRD exige nível de conjurador 3; as demais exigem 5 ou 7. O formulário atual só escolhe familiares padrão, não tem catálogo de familiares aprimorados nem uma etapa de aquisição/substituição em progressão de nível. A ficha também não possui um fluxo de avanço de nível ativo que permita implementar essa escolha no momento correto. Não transformar o texto livre do parâmetro em falsa validação. Para concluir esse talento, primeiro será necessário um fluxo de progressão/aquisição de familiar que valide nível arcano, tendência até um passo em cada eixo e capacidade de adquirir novo familiar.
 2. A criação do Mago foi confirmada pelo usuário e Maestria em Magia já seleciona/persiste as magias dominadas. Completar a rastreabilidade dos testes separados de reabertura pela mesa, edição persistente e criação de fichas independentes, sem excluir nem sobrescrever dados existentes.
 3. Manter a revisão de magias preparadas como escolha manual posterior durante a campanha; não criar preparação automática.
 
@@ -1988,3 +1988,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Commits: aplicação `cf8a177f151be1a3d404f63c84e0972dde1ca2f3`; testes finais `f8d0edb43ecd6801c0bb1e95af3c83f7eb9140eb`.
 - CI: `Validate application JavaScript` e `Public pages smoke test` passaram para o commit da aplicação; `Static validation` passou com 279/279 no commit final de testes. Deploy GitHub Pages e Build Android ainda estavam em execução na última consulta; confirmar antes de declarar publicação completa.
 - Próximo trabalho: analisar Familiar Aprimorado (único `needs_review`) e fechar os testes manuais de reabertura, edição e fichas independentes. A criação do Mago já foi confirmada pelo usuário.
+
+
+## 2026-12-12 — Reavaliação de Familiar Aprimorado e publicação
+- Releitura do registro `srd35_feat_improved_familiar` no Supabase e das funções ativas em `mage-creation-v2.js` e `ficha.html`.
+- Confirmado que a criação ativa do Mago registra nível 1 e que o seletor disponível contém apenas familiares padrão. A ficha salva consegue exibir familiar e aplicar seus benefícios, mas não oferece catálogo de familiares aprimorados nem aquisição/substituição vinculada a progressão de nível.
+- O SRD exige capacidade de adquirir um novo familiar, tendência compatível (até um passo em cada eixo) e nível de conjurador arcano conforme a criatura (3, 5 ou 7). Portanto, a validação não pode ser simulada com o parâmetro livre atual. Nenhuma alteração funcional foi feita e o talento permanece `needs_review`, evitando liberar escolha inválida ou marcar como implementado algo que o fluxo não suporta.
+- Estado do catálogo permanece 110 talentos: 100 `ready`, 9 `implemented`, 1 `needs_review` (Familiar Aprimorado).
+- Publicação verificada: Pages deploy do commit `d4fc70eb6d256b2bdcd80101426f467e2d00c624` concluído com sucesso (run `49004596749`). Build Android do código funcional `cf8a177f151be1a3d404f63c84e0972dde1ca2f3` concluído com sucesso (run `49004438941`); Validate application JavaScript e Public pages smoke test também passaram para esse commit. Static validation dos testes no commit `f8d0edb43ecd6801c0bb1e95af3c83f7eb9140eb`: 279 aprovados, 0 falhas.
+- Próxima ação: realizar, com a sessão autenticada do usuário, os testes manuais ainda não confirmados: reabrir a ficha pela mesa, alterar um campo e verificar persistência após nova abertura, e criar uma segunda ficha independente sem sobrescrever a primeira. Não excluir dados existentes. A automação de navegador está indisponível nesta sessão; o teste precisa ser feito manualmente pelo usuário ou após restabelecer acesso ao navegador.
