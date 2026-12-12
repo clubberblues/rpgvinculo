@@ -2646,8 +2646,8 @@ test('Proficiência: valida armaduras, escudos e armas nas onze classes do D&D 3
   assert.equal(sandbox.weapon(rogue,'Rapieira'),true);
   assert.equal(sandbox.weapon(rogue,'Espada curta'),true);
   const fighter={classe:{class_key:'fighter'},proficiencies:classes.fighter,feats:[],protection:[]};
-  assert.equal(sandbox.weapon(fighter,'Foice'),null);
-  assert.equal(sandbox.attack(fighter,'Foice').unknownWeapon,true);
+  assert.equal(sandbox.weapon(fighter,'Arma inventada'),null);
+  assert.equal(sandbox.attack(fighter,'Arma inventada').unknownWeapon,true);
   const druid={classe:{class_key:'druid'},proficiencies:classes.druid,feats:[]};
   assert.equal(sandbox.armor(druid,{tipo_protecao:'armadura',categoria_protecao:'leve',material_protecao:'metal'}),false);
   assert.equal(sandbox.armor(druid,{tipo_protecao:'escudo',categoria_protecao:'comum',material_protecao:'metal'}),false);
