@@ -2429,3 +2429,54 @@ test('Lote 19: talentos de tiro, Trespassar e proficiência exótica preservam c
     'Usar Arma Exótica: exige BBA +1'
   ]) assert.ok(notes.some(note => note.includes(phrase)), phrase);
 });
+
+test('Lote 20: Ágil aplica +2 nas duas perícias corretas na ficha salva e na criação', () => {
+  const feat = { id:'srd35_feat_agile', nome_pt:'Ágil', mechanics:{
+    engine_status:'ready', activation:{mode:'passive'}, resolution:{effects:[
+      {kind:'modifier',stat:'skill:fuga',value:2,bonus_type:'untyped'},
+      {kind:'modifier',stat:'skill:srd35_skill_balance',value:2,bonus_type:'untyped'}
+    ]}
+  }};
+  const state={sheet:{talentos:[{id:feat.id}],pericias:{}},identidade:{},feats:[feat]};
+  const sheetSandbox={dnd35SavedFeatRecords:value=>value.sheet.talentos,dnd35Objeto:value=>value||{},dnd35Norm:normalize};
+  vm.createContext(sheetSandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35SkillEffectTargetKey')+'\\n'+
+    extractFunction(fichaSource,'dnd35PassiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=dnd35PassiveFeatSkillBonus;',
+    sheetSandbox
+  );
+  assert.equal(sheetSandbox.bonus(state,{id:'fuga',nome:'Arte da Fuga'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'srd35_skill_balance',nome:'Equilíbrio'}),2);
+  assert.equal(sheetSandbox.bonus(state,{id:'acrobacia',nome:'Acrobacia'}),0);
+
+  const mageSandbox={featSelections:[{id:feat.id}],featCatalog:[feat],normalizeSkillName:normalize};
+  vm.createContext(mageSandbox);
+  vm.runInContext(
+    extractFunction(mageSource,'skillEffectTargetKey')+'\\n'+
+    extractFunction(mageSource,'passiveFeatSkillBonus')+
+    '\\nglobalThis.bonus=passiveFeatSkillBonus;',
+    mageSandbox
+  );
+  assert.equal(mageSandbox.bonus({id:'fuga',nome:'Arte da Fuga'}),2);
+  assert.equal(mageSandbox.bonus({id:'srd35_skill_balance',nome:'Equilíbrio'}),2);
+  assert.equal(mageSandbox.bonus({id:'acrobacia',nome:'Acrobacia'}),0);
+});
+
+test('Lote 20: ficha explica proficiências simples, escudos, escudo de corpo e Vontade de Ferro', () => {
+  const ids=['srd35_feat_simple_weapon_proficiency','srd35_feat_shield_proficiency','srd35_feat_tower_shield_proficiency','srd35_feat_iron_will'];
+  const sandbox={dnd35SavedFeatRecords:()=>ids.map(id=>({id}))};
+  vm.createContext(sandbox);
+  vm.runInContext(
+    extractFunction(fichaSource,'dnd35FeatConditionalCombatNotes')+
+    '\\nglobalThis.notes=dnd35FeatConditionalCombatNotes({});',
+    sandbox
+  );
+  const notes=Array.from(sandbox.notes);
+  for(const phrase of [
+    'Usar Armas Simples: concede proficiência com todas as armas simples',
+    'Usar Escudos: concede proficiência com escudos',
+    'Usar Escudo de Corpo: exige Usar Escudos',
+    'Vontade de Ferro: +2 em todos os testes de resistência de Vontade'
+  ]) assert.ok(notes.some(note=>note.includes(phrase)),phrase);
+});
