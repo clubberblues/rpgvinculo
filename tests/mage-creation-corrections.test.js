@@ -2850,7 +2850,7 @@ test('Talentos manuais de metamagia, montaria e manobras exibem as regras sem au
     ['srd35_feat_spring_attack', /mover antes e depois do ataque/, /armadura pesada/],
     ['srd35_feat_ride_by_attack', /continuar em linha reta/, /dobro do deslocamento da montaria/],
     ['srd35_feat_whirlwind_attack', /um ataque corpo a corpo com BBA total contra cada oponente/, /abre mão dos ataques normais/],
-    ['srd35_feat_improved_overrun', /alvo não pode escolher evitar/, /\+4 no teste de FOR/],
+    ['srd35_feat_improved_overrun', /alvo não pode escolher evitar/, /\+4 no teste resistido de Força/],
     ['srd35_feat_trample', /ataque de casco/, /\+4 contra alvo caído/],
     ['srd35_feat_enlarge_spell', /dobra as medidas numéricas da área/, /ocupa espaço três círculos acima/],
     ['srd35_feat_mounted_combat', /uma vez por rodada/, /teste de Cavalgar/]
