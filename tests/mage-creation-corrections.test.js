@@ -816,3 +816,29 @@ test('a etapa do grimório apresenta a seleção individual de cada Maestria em 
   assert.match(mageSource, /spellbook-mastery-choice/);
   assert.match(mageSource, /selection\.parameter=next\.join\(','\)/);
 });
+
+const masteryNotesSandbox = {
+  dnd35SavedFeatRecords: () => [
+    { id: 'srd35_feat_spell_mastery', parametro: 'spell-one,spell-two' },
+    { id: 'srd35_feat_spell_mastery', parametro: 'cantrip-a' }
+  ],
+  srdSpells: [
+    { id: 'spell-one', nome_pt: 'Armadura Arcana' },
+    { id: 'spell-two', nome_pt: 'Mísseis Mágicos' },
+    { id: 'cantrip-a', nome_pt: 'Ler Magias' }
+  ],
+  dnd35SpellNamePt: spell => spell.nome_pt
+};
+vm.createContext(masteryNotesSandbox);
+vm.runInContext(
+  extractFunction(fichaSource, 'dnd35FeatConditionalCombatNotes') +
+  '\nglobalThis.notes = dnd35FeatConditionalCombatNotes({ srdSpells: srdSpells });',
+  masteryNotesSandbox
+);
+
+test('a ficha reaberta identifica as magias escolhidas em cada Maestria em Magia', () => {
+  const notes = Array.from(masteryNotesSandbox.notes);
+  assert.equal(notes.length, 2);
+  assert.match(notes[0], /Armadura Arcana, Mísseis Mágicos/);
+  assert.match(notes[1], /Ler Magias/);
+});
