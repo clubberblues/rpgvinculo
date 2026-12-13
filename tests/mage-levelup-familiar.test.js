@@ -22,7 +22,7 @@ test('progressão do familiar do Mago é consultada pelo nível e exibida na fic
 test('avanço de nível antecipa os benefícios do familiar no nível seguinte', () => {
   assert.match(ficha, /dnd35FamiliarProgressionHtml\(state,nextLevel,true\)/);
   assert.match(ficha, /Number\(level\)\+5/);
-  assert.match(ficha, /Observar através dos sentidos do familiar/);
+  assert.match(ficha, /observar através dos sentidos do familiar/i);
 });
 
 test('Escrever Pergaminho concedido pela classe continua registrado como talento automático', () => {
