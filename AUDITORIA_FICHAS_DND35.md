@@ -2078,3 +2078,35 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O fluxo de XP foi conferido no servidor: `conceder_xp_personagem_srd` atualiza o XP em `characters` e `srd_character_sheets`, calcula `niveis_pendentes` pela tabela de XP e publica a alteração que a ficha acompanha em tempo real. O teste prático desse fluxo continua bloqueado para as três fichas atuais porque elas estão como reforços e não têm `campaign_id`.
 - A atualização de status de implementação da característica de 1º nível do Mago também foi registrada em migração versionada: `supabase/migrations/20261213144000_mark_mage_familiar_feature_implemented.sql`.
 - A validação estática mais recente incluiu **292 testes aprovados, 0 falhas**. A verificação pública, o build Android e a publicação da revisão mais recente ainda precisam terminar antes de liberar o teste prático.
+
+
+## Continuidade — 13/12/2026: fechamento das regras de avanço do Mago
+
+### Regras e escolhas concluídas
+- **Maestria em Magia (Spell Mastery):** o catálogo agora declara `parameter_type=spell_list`, o formulário mostra a escolha quando há modificador positivo de INT e aceita nomes de magias em português separados por vírgula. A interface confere se as magias estão no grimório; o servidor também valida o grimório e aceita ID, nome original ou `nome_pt`. O registro da ficha exibe os nomes em português.
+- Maestria em Magia pode ser escolhida mesmo com modificador de INT 0 ou negativo; nesse caso, não exige uma lista vazia de magias nem bloqueia o talento. Com modificador positivo, exige exatamente essa quantidade de magias. No nível 20, a quantidade considera o aumento de atributo escolhido naquele avanço.
+- O registro de Maestria em Magia foi marcado como `engine_status=implemented`; removida a anotação antiga que dizia que a seleção ainda não era suportada.
+- **Pontos de perícia retroativos:** a ficha e o servidor agora calculam a diferença real entre os pontos por nível antes/depois do aumento de INT, respeitando o mínimo de 1 ponto por nível. Exemplo auditado: Mago com 2 pontos-base que passa de modificador INT -2 para -1 continua recebendo 1 ponto por nível e não ganha pontos retroativos indevidos; de -1 para 0 passa a 2 por nível e recebe o ganho retroativo correspondente.
+- O cálculo de orçamento de perícias foi centralizado em `dnd35LevelupSkillPointBudget`; a confirmação continua exigindo gastar todos os pontos disponíveis.
+- Se o Mago fechar ou reabrir a ficha sem salvar as duas magias gratuitas de um nível, a pendência permanece visível na ficha, com atalho para abrir o grimório. A pendência só desaparece depois que o servidor confirma o salvamento. O próximo avanço continua bloqueado até que todos os níveis anteriores estejam completos.
+- A progressão de talentos do Mago foi conferida: talento geral nos níveis 3, 6, 9, 12, 15 e 18; talento adicional de Mago nos níveis 5, 10, 15 e 20. No nível 15, a ficha exige as duas escolhas. A regra está alinhada entre interface e servidor.
+- A tabela de progressão de classe contém os 20 níveis do Mago e do Feiticeiro; a trilha de familiar está presente nos 20 níveis de ambas as classes. As características específicas do Mago cadastradas nos níveis 1, 5, 10, 15 e 20 estão marcadas como implementadas.
+
+### Migrações aplicadas em produção nesta etapa
+- `20261213142000_require_complete_levelup_choices.sql`
+- `20261213144000_mark_mage_familiar_feature_implemented.sql`
+- `20261213152000_allow_spell_mastery_zero_int_mod.sql`
+- `20261213160000_spell_mastery_pt_names_and_status.sql`
+- `20261213163000_spell_mastery_parameter_type.sql`
+- `20261213170000_fix_retroactive_skill_points_floor.sql`
+
+### Validação
+- Static validation: **306 testes aprovados, 0 falhas** no commit `8fac8c0944e10a244d3fa4f573d7040d9c30ad57`.
+- Validação de JavaScript da aplicação: aprovada no mesmo commit.
+- O build de páginas GitHub Pages para o commit de documentação/testes `8b39635ba58e38bd0ddaa9ceb22c44d8fa0f5411` construiu o artefato com sucesso; a etapa final de publicação ainda estava em andamento na última consulta.
+- Smoke test público e build Android ainda estavam em execução na última consulta. O build Android não é requisito para testar pelo site no navegador.
+- Nenhum XP, nível ou ficha existente foi alterado. Não foi executado teste manual de interface nesta etapa.
+
+### Condição para liberar o teste prático
+- As três fichas Mago continuam adicionadas ao campo de batalha como reforços, mas `characters.campaign_id` permanece nulo. O fluxo de XP e avanço de nível exige uma ficha vinculada à campanha como personagem de jogador.
+- **Ainda não liberar o teste prático.** Aguardar a publicação web e definir uma ficha efetivamente vinculada à campanha; não converter reforço em personagem de jogador sem confirmação explícita.
