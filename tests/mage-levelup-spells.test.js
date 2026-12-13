@@ -37,3 +37,10 @@ test('magias gratuitas pendentes continuam visíveis após fechar ou reabrir a f
   assert.match(ficha, /Aprendizado pendente/);
   assert.match(ficha, /data-grimoire-open>Abrir grimório/);
 });
+
+test('todos os botões de abrir grimório e aprender magia recebem eventos', () => {
+  assert.match(ficha, /document\.querySelectorAll\('\[data-grimoire-open\]'\)/);
+  assert.match(ficha, /document\.querySelectorAll\('\[data-grimoire-learn-open\]'\)/);
+  assert.match(ficha, /opens\.forEach\(function\(open\)/);
+  assert.match(ficha, /learnOpens\.forEach\(function\(learnOpen\)/);
+});
