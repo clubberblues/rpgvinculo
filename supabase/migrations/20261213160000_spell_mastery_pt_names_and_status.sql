@@ -533,9 +533,8 @@ SET requisitos = COALESCE(requisitos,'{}'::jsonb) - 'dynamic_prerequisites',
     mechanics = jsonb_set(
       jsonb_set(COALESCE(mechanics,'{}'::jsonb),'{engine_status}',to_jsonb('implemented'::text),true),
       '{implementation_note}',
-      to_jsonb('A escolha de magias dominadas é registrada no parâmetro do talento; o servidor exige que cada magia já esteja no grimório e valida a quantidade pelo modificador de Inteligência. A preparação permanece manual.',
-        true
-      ),
+      to_jsonb('A escolha de magias dominadas é registrada no parâmetro do talento; o servidor exige que cada magia já esteja no grimório e valida a quantidade pelo modificador de Inteligência. A preparação permanece manual.'::text),
+      true
       true
     )
 WHERE id='srd35_feat_spell_mastery';
