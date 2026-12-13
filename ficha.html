@@ -3493,7 +3493,7 @@ function dnd35LanguageNormalize(value){
     var track=dnd35FamiliarTrackForLevel(state,level);if(!track)return '';
     var familiarNames={bat:'Morcego',cat:'Gato',hawk:'Falcão',lizard:'Lagarto',owl:'Coruja',rat:'Rato',raven:'Corvo',snake_small_viper:'Víbora miúda',toad:'Sapo',weasel:'Doninha'};
     var naturalArmor=Math.max(0,Number(track.armadura_natural_adicional)||0),intelligence=Math.max(0,Number(track.inteligencia)||0);
-    var abilities=['Evasão aprimorada','Compartilhar magias','Vínculo empático'];
+    var abilities=['Evasão aprimorada','Compartilhar magias','Vínculo empático','Prontidão: +2 em Ouvir e Observar quando o familiar está a até 1,5 m'];
     if(Number(level)>=3)abilities.push('Transmitir magias de toque');
     if(Number(level)>=5)abilities.push('Falar com o mestre');
     if(Number(level)>=7)abilities.push('Falar com animais de sua espécie');
