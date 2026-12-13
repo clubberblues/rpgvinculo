@@ -1,0 +1,25 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ficha = fs.readFileSync(path.join(__dirname, '..', 'ficha.html'), 'utf8');
+const migration = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'migrations', '20261213152000_allow_spell_mastery_zero_int_mod.sql'), 'utf8');
+
+test('Maestria em Magia considera o modificador de INT após o aumento do nível', () => {
+  assert.match(ficha, /masteryCount=Math\.max\(0,plannedInt\)/);
+  assert.match(ficha, /parameterAttrs=Object\.assign\(\{\},attrs\)/);
+});
+
+test('Maestria em Magia pode ser registrada sem escolhas quando o modificador de INT é zero', () => {
+  assert.match(ficha, /paramType==='spell_list'&&masteryCount===0/);
+  assert.match(ficha, /não concede magias dominadas com esse modificador/);
+  assert.match(migration, /NOT \(v_parameter_type='spell_list' AND GREATEST\(0,v_int_mod\)=0\)/);
+  assert.doesNotMatch(migration, /v_int_mod<1/);
+});
+
+test('o servidor continua exigindo que cada magia dominada esteja no grimório do Mago', () => {
+  assert.match(migration, /A magia % não consta no grimório deste personagem/);
+  assert.match(migration, /cardinality\(v_spell_mastery_ids\)<>GREATEST\(0,v_int_mod\)/);
+});
