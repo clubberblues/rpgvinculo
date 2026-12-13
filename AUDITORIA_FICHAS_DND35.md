@@ -2129,3 +2129,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Aplicada alteração pontual em `characters.campaign_id`: personagem 728 → campanha 135. Atualização condicionada ao nome/ID, campanha existente e `campaign_id IS NULL`; nenhum XP, nível, ficha SRD ou escolha foi alterado.
 - Verificação posterior: Magoei está com `campaign_id=135`, nível 1, XP 0 e 0 níveis pendentes. `aweaeae` (729) e `aeaeae` (730) permanecem com `campaign_id=NULL`, nível 1 e XP 0. A campanha tem o usuário proprietário registrado como membro `GM`.
 - **Próximo passo: liberar teste prático no site** usando Magoei na campanha Teste1. Testar concessão de XP pelo Mestre, aviso de nível disponível, preenchimento das escolhas do nível 2 do Mago (PV/dado de vida, pontos de perícia, duas magias gratuitas e familiar), confirmação, salvamento e reabertura da ficha. Não conceder XP de teste nem avançar nível automaticamente; aguardar ação do usuário/Mestre na mesa.
+
+
+## Acesso do Mestre à própria ficha dentro da mesa — 2026-12-13
+- Corrigido em `mesa.html`: o painel administrativo do Mestre agora inclui o atalho **Minha ficha**, sem remover ou substituir os controles de Mestre.
+- `abrirMinhaFicha()` agora localiza uma personagem da campanha cujo `characters.user_id` corresponde à conta autenticada e abre a ficha no modal já existente (`ficha.html?char=...`). O bloqueio anterior que impedia o Mestre de abrir a própria ficha foi removido.
+- `personagemAtivoDaInterface()` agora considera a personagem pertencente à conta autenticada também quando a conta é GM, em vez de selecionar por engano o primeiro personagem da campanha.
+- Se não houver personagem própria vinculada à campanha, o botão apresenta orientação clara para vincular uma ficha pelo lobby; não abre a ficha de outro jogador.
+- Commit: `26d1d7d7e145223c80c7d57a6e4c7ad9076f76ee`.
+- Validação pendente: conferir a publicação do GitHub Pages e testar visualmente com a conta Mestre na mesa. Não declarar teste manual concluído sem essa verificação.
