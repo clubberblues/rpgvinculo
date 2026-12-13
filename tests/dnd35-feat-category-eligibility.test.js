@@ -88,14 +88,19 @@ test('talento geral recebido no avanço de nível não é limitado ao rótulo Ge
   }
 });
 
-test('talentos bônus de Mago aceitam as categorias do catálogo, mantendo a regra própria da classe', () => {
+test('talentos bônus de Mago aceitam apenas criação de itens, metamágicos e Maestria em Magia', () => {
   for (const category of ['General', 'Item Creation', 'Metamagic', 'Special']) {
     assert.equal(
       sandbox.levelupAllowed({ id: 'example_' + category, requisitos: { type: category } }, 'wizard', 5),
-      true,
+      ['Item Creation', 'Metamagic'].includes(category),
       category
     );
   }
+  assert.equal(
+    sandbox.levelupAllowed({ id: 'srd35_feat_spell_mastery', requisitos: { type: 'Special' } }, 'wizard', 5),
+    true,
+    'Maestria em Magia é a exceção expressa'
+  );
 });
 
 test('filtro da criação usa o validador de exceções de classe, sem filtrar a categoria', () => {
