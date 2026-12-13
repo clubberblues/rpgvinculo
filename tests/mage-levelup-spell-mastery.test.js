@@ -23,3 +23,22 @@ test('o servidor continua exigindo que cada magia dominada esteja no grimório d
   assert.match(migration, /A magia % não consta no grimório deste personagem/);
   assert.match(migration, /cardinality\(v_spell_mastery_ids\)<>GREATEST\(0,v_int_mod\)/);
 });
+
+test('Maestria em Magia aceita nomes em português e valida se as magias estão no grimório', () => {
+  assert.match(ficha, /nomes das magias já conhecidas no grimório, em português/);
+  assert.match(ficha, /knownIds=dnd35SpellState\(state\)\.conhecidas/);
+  assert.match(ficha, /dnd35FeatParamNorm\(spell\.nome_pt\)/);
+  assert.match(migration, /spell\.nome_pt/);
+  assert.match(migration, /A magia % não consta no grimório deste personagem/);
+});
+
+test('o registro de Maestria em Magia exibe corretamente nomes de magias informados em português', () => {
+  assert.match(ficha, /dnd35FeatParamNorm\(spell\.nome_pt\)===dnd35FeatParamNorm\(id\)/);
+  assert.match(ficha, /Maestria em Magia · escolha/);
+});
+
+test('Maestria em Magia deixa de carregar a pendência antiga de implementação', () => {
+  assert.match(migration, /dynamic_prerequisites/);
+  assert.match(migration, /engine_status/);
+  assert.match(migration, /'implemented'/);
+});
