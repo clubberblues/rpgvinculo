@@ -827,7 +827,8 @@ const masteryNotesSandbox = {
     { id: 'spell-two', nome_pt: 'Mísseis Mágicos' },
     { id: 'cantrip-a', nome_pt: 'Ler Magias' }
   ],
-  dnd35SpellNamePt: spell => spell.nome_pt
+  dnd35SpellNamePt: spell => spell.nome_pt,
+  dnd35FeatParamNorm: normalize
 };
 vm.createContext(masteryNotesSandbox);
 vm.runInContext(
