@@ -3499,14 +3499,14 @@ function dnd35LanguageNormalize(value){
     var track=dnd35FamiliarTrackForLevel(state,level);if(!track)return '';
     var familiarNames={bat:'Morcego',cat:'Gato',hawk:'Falcão',lizard:'Lagarto',owl:'Coruja',rat:'Rato',raven:'Corvo',snake_small_viper:'Víbora miúda',toad:'Sapo',weasel:'Doninha'};
     var naturalArmor=Math.max(0,Number(track.armadura_natural_adicional)||0),intelligence=Math.max(0,Number(track.inteligencia)||0);
-    var abilities=['Familiar: evasão aprimorada','Mago e familiar: compartilhar magias e vínculo empático','Mago: Prontidão (+2 em Ouvir e Observar quando o familiar está a até 1,5 m)'];
+    var abilities=['Familiar: evasão aprimorada','Conjurador e familiar: compartilhar magias e vínculo empático','Conjurador: Prontidão (+2 em Ouvir e Observar quando o familiar está a até 1,5 m)'];
     if(Number(level)>=3)abilities.push('Familiar: pode transmitir magias de toque');
     if(Number(level)>=5)abilities.push('Familiar: pode falar com o Mago');
     if(Number(level)>=7)abilities.push('Familiar: pode falar com animais de sua espécie');
-    if(Number(level)>=13)abilities.push('Mago: pode observar através dos sentidos do familiar uma vez por dia');
+    if(Number(level)>=13)abilities.push('Conjurador: pode observar através dos sentidos do familiar uma vez por dia');
     var abilityText=Array.from(new Set(abilities)).join(' · ');
     var magicResistance=Number(level)>=11?'<p><b>Resistência à magia:</b> '+(Number(level)+5)+'</p>':'';
-    return '<div class="dnd35-familiar-progression'+(preview?' is-preview':'')+'"><strong>'+(preview?'Ao concluir o nível ':'Progressão atual · nível ')+Number(level)+' · '+esc(familiarNames[familiarId]||'Familiar')+'</strong><p><b>Armadura natural adicional:</b> +'+naturalArmor+' · <b>Inteligência:</b> '+intelligence+'</p><p><b>Habilidades acumuladas (quando Mago e familiar estão a até 1,6 km):</b> '+esc(abilityText)+'</p>'+magicResistance+'</div>';
+    return '<div class="dnd35-familiar-progression'+(preview?' is-preview':'')+'"><strong>'+(preview?'Ao concluir o nível ':'Progressão atual · nível ')+Number(level)+' · '+esc(familiarNames[familiarId]||'Familiar')+'</strong><p><b>Armadura natural adicional:</b> +'+naturalArmor+' · <b>Inteligência:</b> '+intelligence+'</p><p><b>Habilidades acumuladas (quando conjurador e familiar estão a até 1,6 km):</b> '+esc(abilityText)+'</p>'+magicResistance+'</div>';
   }
   function dnd35FamiliarChoiceMarkup(state){
     var key=String(state.classe&&state.classe.id||'');if(key!=='mago'&&key!=='feiticeiro')return '';
