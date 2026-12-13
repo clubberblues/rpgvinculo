@@ -47,6 +47,6 @@ test('Maestria em Magia deixa de carregar a pendência antiga de implementação
 
 test('o catálogo informa ao formulário que Maestria em Magia exige a lista de magias', () => {
   assert.match(ficha, /function dnd35FeatParameterType\(feat\)/);
-  assert.match(parameterMigration, /'parameter_type'/);
+  assert.match(parameterMigration, /\\{parameter_type\\}/);
   assert.match(parameterMigration, /'spell_list'/);
 });
