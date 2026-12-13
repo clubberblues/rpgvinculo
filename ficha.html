@@ -3493,19 +3493,28 @@ function dnd35LanguageNormalize(value){
     var tracks=dnd35Objeto(row.special_tracks),familiar=dnd35Objeto(tracks.familiar);
     return Object.keys(familiar).length?familiar:null;
   }
+  function dnd35FamiliarAbilityLabels(state,level){
+    var classId=String(state&&state.classe&&state.classe.id||''),rows=Array.isArray(state&&state.classLevelProgressions)?state.classLevelProgressions:[];
+    var source=Array.from(new Set(rows.filter(function(row){return String(row.class_id)===classId&&Number(row.class_level)<=Number(level);}).map(function(row){return dnd35Objeto(dnd35Objeto(row.special_tracks).familiar).habilidades_especiais;}).filter(function(value){return !!String(value||'').trim();})));
+    var labels={
+      'Alerta, evasão aprimorada, compartilhar magias e vínculo empático':'Familiar: evasão aprimorada · Conjurador e familiar: compartilhar magias e vínculo empático',
+      'Pode transmitir magias de toque':'Familiar: pode transmitir magias de toque',
+      'Pode falar com o mestre':'Familiar: pode falar com o conjurador',
+      'Pode falar com animais de sua espécie':'Familiar: pode falar com animais de sua espécie',
+      'Resistência à magia':'Familiar: recebe resistência à magia',
+      'Pode observar por meio do familiar':'Conjurador: pode observar através dos sentidos do familiar uma vez por dia'
+    };
+    return source.map(function(value){return labels[value]||String(value);});
+  }
   function dnd35FamiliarProgressionHtml(state,level,preview){
     var identity=state&&state.identidade||{},familiarId=String(identity.familiar_id||'');
     var classId=String(state&&state.classe&&state.classe.id||'');if((classId!=='mago'&&classId!=='feiticeiro')||!familiarId)return '';
     var track=dnd35FamiliarTrackForLevel(state,level);if(!track)return '';
     var familiarNames={bat:'Morcego',cat:'Gato',hawk:'Falcão',lizard:'Lagarto',owl:'Coruja',rat:'Rato',raven:'Corvo',snake_small_viper:'Víbora miúda',toad:'Sapo',weasel:'Doninha'};
     var naturalArmor=Math.max(0,Number(track.armadura_natural_adicional)||0),intelligence=Math.max(0,Number(track.inteligencia)||0);
-    var abilities=['Familiar: evasão aprimorada','Conjurador e familiar: compartilhar magias e vínculo empático','Conjurador: Prontidão (+2 em Ouvir e Observar quando o familiar está a até 1,5 m)'];
-    if(Number(level)>=3)abilities.push('Familiar: pode transmitir magias de toque');
-    if(Number(level)>=5)abilities.push('Familiar: pode falar com o Mago');
-    if(Number(level)>=7)abilities.push('Familiar: pode falar com animais de sua espécie');
-    if(Number(level)>=13)abilities.push('Conjurador: pode observar através dos sentidos do familiar uma vez por dia');
+    var abilities=dnd35FamiliarAbilityLabels(state,level);abilities.unshift('Conjurador: Prontidão (+2 em Ouvir e Observar quando o familiar está a até 1,5 m)');
     var abilityText=Array.from(new Set(abilities)).join(' · ');
-    var magicResistance=Number(level)>=11?'<p><b>Resistência à magia:</b> '+(Number(level)+5)+'</p>':'';
+    var magicResistance=Number(level)>=11?'<p><b>Resistência à magia do familiar:</b> '+(Number(level)+5)+'</p>':'';
     return '<div class="dnd35-familiar-progression'+(preview?' is-preview':'')+'"><strong>'+(preview?'Ao concluir o nível ':'Progressão atual · nível ')+Number(level)+' · '+esc(familiarNames[familiarId]||'Familiar')+'</strong><p><b>Armadura natural adicional:</b> +'+naturalArmor+' · <b>Inteligência:</b> '+intelligence+'</p><p><b>Habilidades acumuladas (quando conjurador e familiar estão a até 1,6 km):</b> '+esc(abilityText)+'</p>'+magicResistance+'</div>';
   }
   function dnd35FamiliarChoiceMarkup(state){
