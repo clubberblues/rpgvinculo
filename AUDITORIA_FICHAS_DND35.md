@@ -2182,3 +2182,11 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Não foram inventados PV, escolhas de atributo/talento, perícias ou magias. PV permanece 6/6 até registrar as rolagens. Atributos, perícias, talentos e grimório atuais foram preservados.
 - A concessão de XP agora chama a consolidação cumulativa quando o XP liberar níveis adicionais. O Mago pode salvar pares de magias gratuitas por nível progressivamente, sem bloquear o salvamento parcial do grimório.
 - Validação de sintaxe: scripts inline compilados sem erro. A validação visual e o fluxo interativo ainda precisam de teste real no navegador; não declarar smoke test concluído sem essa verificação.
+
+
+## 2026-12-13 — Correção da apresentação visual da ficha
+
+- Commits no `main`: `3a24744` recompõe o resumo com arte do personagem em área lateral, dados de identidade e atributos em blocos compactos; remove o painel textual “Decisões aguardando o jogador” e a contagem de DVs pendentes do resumo. `184bcc3` remove avisos textuais extensos do topo e unifica botões, perícias, talentos, painéis e componentes do grimório em carvão, pergaminho e dourado, eliminando os estilos azuis/verde herdados na ficha.
+- O resumo mantém PV como valor atual/máximo sem despejar a lista de rolagens que faltam. A pendência de magias é indicada por um ponto dourado discreto no próprio botão do grimório.
+- Os dados de Magoei e seus registros de progressão não foram alterados nesta correção visual.
+- Scripts inline compilados sem erro. A renderização final ainda precisa de inspeção no navegador para confirmar espaçamentos e responsividade; não declarar teste visual aprovado antes dessa etapa.
