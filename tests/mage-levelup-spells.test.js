@@ -30,3 +30,9 @@ test('o aprendizado do grimório exige exatamente todos os pontos de perícia e 
   assert.match(ficha, /spent===budget/);
   assert.match(ficha, /Ainda faltam '\+\(budget-spent\)/);
 });
+
+test('magias gratuitas pendentes continuam visíveis após fechar ou reabrir a ficha', () => {
+  assert.match(ficha, /wizardPendingSpellLevel=!creating\?dnd35WizardMissingLearningLevel\(state\):0/);
+  assert.match(ficha, /Aprendizado pendente/);
+  assert.match(ficha, /data-grimoire-open>Abrir grimório/);
+});
