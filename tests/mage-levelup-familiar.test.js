@@ -16,7 +16,7 @@ test('progressão do familiar do Mago é consultada pelo nível e exibida na fic
   assert.match(ficha, /dnd35FamiliarProgressionHtml\(state,level,false\)/);
   assert.match(ficha, /Armadura natural adicional:/);
   assert.match(ficha, /Inteligência:/);
-  assert.match(ficha, /Prontidão: \+2 em Ouvir e Observar/);
+  assert.match(ficha, /Prontidão \(\+2 em Ouvir e Observar/);
 });
 
 test('avanço de nível antecipa os benefícios do familiar no nível seguinte', () => {
