@@ -18,3 +18,15 @@ test('aprendizado por progressão exige as escolhas restantes do nível e persis
   assert.match(ficha, /learned\[currentLevel\]=atLevel/);
   assert.match(ficha, /aprendidas_por_nivel:s\.aprendidasPorNivel/);
 });
+
+test('Mago não pode avançar outro nível sem completar duas magias gratuitas em cada nível anterior', () => {
+  assert.match(ficha, /function dnd35WizardMissingLearningLevel\(state\)/);
+  assert.match(ficha, /entries\.length!==2/);
+  assert.match(ficha, /!dnd35WizardMissingLearningLevel\(state\)/);
+  assert.match(ficha, /requiredSpells\.length!==2/);
+});
+
+test('o aprendizado do grimório exige exatamente todos os pontos de perícia e registra pendências', () => {
+  assert.match(ficha, /spent===budget/);
+  assert.match(ficha, /Ainda faltam '\+\(budget-spent\)/);
+});
