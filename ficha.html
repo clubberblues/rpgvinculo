@@ -2763,7 +2763,7 @@ function dnd35FeatWarnings(feat, attrs, state, pickIndex, featParameter) {
       if(selectedSpells.length!==Math.max(0,intMod))out.push('Spell Mastery exige escolher '+Math.max(0,intMod)+' magia(s), conforme seu modificador de INT.');
       if(new Set(selectedSpells.map(dnd35FeatParamNorm)).size!==selectedSpells.length)out.push('Não repita a mesma magia em Maestria em Magia.');
       var knownIds=dnd35SpellState(state).conhecidas;
-      selectedSpells.forEach(function(token){var spell=(state.srdSpells||[]).find(function(item){return String(item.id)===token||dnd35FeatParamNorm(item.nome_pt)===dnd35FeatParamNorm(token)||dnd35FeatParamNorm(item.nome)===dnd35FeatParamNorm(token);});if(!spell)out.push('A magia '+token+' não foi encontrada no catálogo.');else if(knownIds.indexOf(String(spell.id))<0)out.push('A magia '+dnd35SpellNamePt(spell)+' não consta no grimório deste personagem.');});
+      selectedSpells.forEach(function(token){var normalized=dnd35FeatParamNorm(token),matches=(state.srdSpells||[]).filter(function(item){return String(item.id)===token||dnd35FeatParamNorm(item.nome_pt)===normalized||dnd35FeatParamNorm(item.nome)===normalized;}),spell=matches.find(function(item){return knownIds.indexOf(String(item.id))>=0;})||matches[0];if(!spell)out.push('A magia '+token+' não foi encontrada no catálogo.');else if(knownIds.indexOf(String(spell.id))<0)out.push('A magia '+dnd35SpellNamePt(spell)+' não consta no grimório deste personagem.');});
     }
     return out;
   }
