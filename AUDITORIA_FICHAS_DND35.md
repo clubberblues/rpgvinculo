@@ -2035,3 +2035,36 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 - Validação do ambiente para teste prático: há 3 fichas de Mago no banco, mas as 3 estão sem `campaign_id` (nenhuma vinculada a uma mesa). Por isso, não alterei XP nem nível delas: o RPC de avanço exige campanha e o usuário poderá testar na mesa após vincular uma ficha existente ou criar/usar uma ficha de Mago dentro de uma mesa. Nenhuma ficha foi modificada durante esta etapa.
 - CI final do commit funcional `bb5e08144cb0985294f771b508a020b13a3c4068`: Static validation 281/281; Validate application JavaScript aprovado; Public pages smoke test aprovado; Build Android APK aprovado.
+
+
+## Continuidade — 13/12/2026: progressão do familiar e validação obrigatória do avanço do Mago
+
+### Implementado nesta etapa
+- `ficha.html` agora carrega `srd_class_level_progressions.special_tracks` até o próximo nível da classe.
+- A ficha do Mago exibe a progressão atual do familiar e a prévia do próximo nível: bônus de armadura natural, Inteligência e habilidades especiais acumuladas. A lista contempla evasão aprimorada, compartilhar magias, vínculo empático, Prontidão (+2 em Ouvir/Observar a até 1,5 m), transmissão de magias de toque (3º), fala com o mestre (5º), fala com animais da espécie (7º), resistência à magia (nível do Mago +5 a partir do 11º) e observação pelos sentidos do familiar (13º).
+- O catálogo de características do Mago no 1º nível foi atualizado para `engine_status=implemented`. A implementação registra a escolha e os benefícios do familiar; `Escrever Pergaminho` já é concedido e persistido como talento automático `srd35_feat_scribe_scroll`. O ritual de convocação e a criação de pergaminhos continuam manuais/narrativos, sem automação.
+- A ficha agora exige o gasto integral dos pontos de perícia em cada avanço. A interface mostra quantos pontos ainda faltam e não habilita “Aplicar nível” até o orçamento estar completo.
+- Para Mago, a ficha exige exatamente duas magias gratuitas registradas para cada nível de classe a partir do 2º. Um novo avanço fica bloqueado enquanto faltar o aprendizado de qualquer nível anterior. O servidor também valida isso em `salvar_grimorio_srd` e em `concluir_avanco_nivel_personagem_srd`, evitando contornar a regra pela interface.
+
+### Banco de dados / migração
+- Migração versionada no repositório: `supabase/migrations/20261213142000_require_complete_levelup_choices.sql`.
+- Aplicada no projeto Supabase de produção com sucesso.
+- Verificações pós-migração confirmaram: duas magias gratuitas por nível, bloqueio de avanço se houver aprendizado pendente e gasto integral dos pontos de perícia.
+- A linha de característica Mago nível 1 foi marcada como implementada com nota explícita sobre o que permanece manual.
+
+### Validação automatizada
+- Static validation: **290 testes aprovados, 0 falhas** no commit `b9aa0316db87ce46c990c2ccccccb71695074a2d`.
+- Validação de JavaScript da aplicação e smoke test público passaram no commit `cb8ade5cb8861b76c4f2e0352ae5cce8c2c1fb5b`.
+- O deploy do GitHub Pages para a revisão mais recente ainda estava em andamento na última consulta.
+- Nenhum XP, nível ou conteúdo de ficha foi alterado durante esta etapa. Não foi feito teste manual de interface; a liberação para teste prático fica pendente da conclusão das demais verificações do Mago e da associação correta de uma ficha à campanha.
+
+### Situação das fichas colocadas no campo de batalha
+- Foram encontrados três Magos de nível 1 (IDs internos 728, 729 e 730), todos com familiar escolhido e com `srd35_feat_scribe_scroll` gravado tanto nos talentos quanto em `identidade.talentos_automaticos_classe`.
+- Os três continuam com `characters.campaign_id` nulo. O log da campanha ativa **Teste1** (ID interno 135) registra que foram adicionados como reforços ao campo de batalha (`reforco_adicionado`), não sentados como fichas de jogadores. A rotina de avanço exige uma ficha vinculada à campanha; por segurança, nenhuma associação foi alterada automaticamente.
+- Para o teste prático de XP → avanço → salvamento → reabertura, será necessário usar uma ficha efetivamente vinculada à campanha como personagem de jogador, ou definir explicitamente como a ficha de reforço deverá participar desse fluxo.
+
+### Próximas pendências
+1. Concluir a auditoria dos efeitos do familiar em toda a progressão do Mago e conferir se a exibição da ficha permanece correta em níveis intermediários e altos.
+2. Revisar as escolhas e características automáticas do Mago em cada nível, inclusive talentos gerais e bônus, para garantir que a interface e o servidor exijam todas as decisões aplicáveis.
+3. Confirmar uma ficha de jogador vinculada à campanha para executar o teste manual completo. **Ainda não é hora de testar na prática.**
+4. Depois da validação manual do Mago, generalizar o mesmo fluxo para as outras dez classes.
