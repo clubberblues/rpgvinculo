@@ -3177,7 +3177,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
   function dnd35LevelupFeatAllowed(feat,type,nextLevel){
     var id=String(feat&&feat.id||''),req=dnd35Objeto(feat&&feat.requisitos),category=String(req.type||'General');
     if(type==='general')return true;
-    if(type==='wizard')return true;
+    if(type==='wizard')return ['Item Creation','Metamagic'].indexOf(category)>=0||id==='srd35_feat_spell_mastery';
     if(type==='monk')return nextLevel===1?['srd35_feat_improved_grapple','srd35_feat_stunning_fist'].indexOf(id)>=0:nextLevel===2?['reflexos_de_combate','srd35_feat_deflect_arrows'].indexOf(id)>=0:['srd35_feat_improved_disarm','srd35_feat_improved_trip'].indexOf(id)>=0;
     if(type==='fighter')return [
       'srd35_feat_blind_fight','srd35_feat_cleave','srd35_feat_combat_expertise','srd35_feat_deflect_arrows','esquiva',
