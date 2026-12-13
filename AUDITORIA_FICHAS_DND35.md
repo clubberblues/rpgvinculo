@@ -2171,3 +2171,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Criar progressão cumulativa que calcule os benefícios automáticos de todos os níveis liberados por XP, com decisões obrigatórias separadas por nível e sem rolagens/escolhas inventadas.
 - Preservar o histórico de PV, perícias, talentos, atributos e magias; decisões ainda não resolvidas devem permanecer pendentes e navegáveis na ficha.
 - Só elevar a ficha existente ao nível 20 depois de validar a consistência do novo fluxo e a forma de resolver as pendências acumuladas.
+
+
+## 2026-12-13 — Progressão cumulativa aplicada ao Mago Magoei
+
+- Commits no `main`: `c0283c2` (camada visual de pergaminho/carvão/ouro), `8b47469` (painel de decisões por nível), `4569c5d` (ordem final dos estilos), `03d400a` (PV com DVs pendentes), `655a883` (aprendizado de magias gratuitas por nível com salvamento parcial).
+- Migrações aplicadas: tabela `srd_character_level_decisions`, RLS para leitura pelo dono, RPC `avancar_personagem_ate_nivel_srd` e atualização de `conceder_xp_personagem_srd` para consolidar automaticamente o nível liberado por XP.
+- Magoei (ID 728, campanha Teste1 ID 135) foi atualizado diretamente de nível 1/2.000 XP para nível 20/190.000 XP, com uma linha de classe Mago nível 20 e 19 registros de decisões pendentes (níveis 2–20).
+- Pendências registradas: 19 rolagens de d4; 19 distribuições de perícias; talentos gerais nos níveis 3, 6, 9, 12, 15 e 18; talentos bônus de Mago nos níveis 5, 10, 15 e 20; aumentos de atributo nos níveis 4, 8, 12, 16 e 20; duas magias gratuitas por nível de Mago dos níveis 2–20 (38 no total).
+- Não foram inventados PV, escolhas de atributo/talento, perícias ou magias. PV permanece 6/6 até registrar as rolagens. Atributos, perícias, talentos e grimório atuais foram preservados.
+- A concessão de XP agora chama a consolidação cumulativa quando o XP liberar níveis adicionais. O Mago pode salvar pares de magias gratuitas por nível progressivamente, sem bloquear o salvamento parcial do grimório.
+- Validação de sintaxe: scripts inline compilados sem erro. A validação visual e o fluxo interativo ainda precisam de teste real no navegador; não declarar smoke test concluído sem essa verificação.
