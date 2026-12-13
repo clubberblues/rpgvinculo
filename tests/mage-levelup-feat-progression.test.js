@@ -9,7 +9,7 @@ const ficha = fs.readFileSync(path.join(__dirname, '..', 'ficha.html'), 'utf8');
 const migration = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'migrations', '20261213170000_fix_retroactive_skill_points_floor.sql'), 'utf8');
 const source = ficha.match(/function dnd35LevelupFeatSpec\(state,nextLevel\)[\s\S]*?\n  \}/)[0];
 const sandbox = { dnd35Norm: value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() };
-vm.runInNewContext(source + '\\nglobalThis.spec = dnd35LevelupFeatSpec;', sandbox);
+vm.runInNewContext(source + '\nglobalThis.spec = dnd35LevelupFeatSpec;', sandbox);
 const wizard = { classe: { id: 'mago', class_key: 'wizard', nome: 'Mago' } };
 
 test('Mago recebe talento geral a cada três níveis e talento adicional nos níveis 5, 10, 15 e 20', () => {
