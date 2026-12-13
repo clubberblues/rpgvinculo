@@ -2151,3 +2151,23 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 - Ajuste complementar: quando as duas magias gratuitas do Mago ficam pendentes depois de aplicar o nível, o atalho **Abrir grimório** também exibe o ponto dourado. Commit: `545dfd796c317e48402fca113389748a78215b77`.
 - No commit anterior da interface (`e952629e04724aceba2903c140f3c03d32a17a69`), a validação estática e a verificação de sintaxe JavaScript passaram; o smoke test público também concluiu com sucesso. O ajuste complementar gerou uma nova rodada de validação, ainda em execução.
+
+
+## 2026-12-13 — Referência visual da ficha e avanço cumulativo do Mago
+
+### Referência visual
+- O modelo enviado pelo usuário é referência de organização visual e densidade informacional, não de tópicos nem de regras. Não copiar os dados do Clérigo ilustrado.
+- Commit `c0283c23b696e7831c6698fea78e68b5dff41973`: adicionada camada de estilo para pergaminho mineral, carvão e ouro envelhecido, preservando os dados e os controles atuais. O ajuste é uma primeira composição visual; requer inspeção visual no navegador antes de ser considerado aprovado.
+- Ainda não foi feito teste visual real em navegador após o commit. Não declarar aprovação visual até esse teste.
+
+### Estado confirmado da ficha Magoei
+- Personagem: `Magoei`, ID 728, campanha 135, classe Mago, nível 1, XP 2.000.
+- A ficha possui 0 linhas em `srd_character_class_levels`, embora registre nível 1 e 2.000 XP. PV atual/máximo: 6/6.
+- Não alterar XP, nível, PV ou escolhas até a implementação do fluxo cumulativo estar consistente e validada. O alvo para nível 20 é 190.000 XP.
+- A RPC atual `concluir_avanco_nivel_personagem_srd_v2` delega à função privada `concluir_avanco_nivel_personagem_srd`, que aplica somente o próximo nível, exige rolagem manual do Dado de Vida, distribuição integral dos pontos de perícia, talentos e aumento de atributo nos níveis múltiplos de 4, e bloqueia o Mago enquanto houver magias gratuitas anteriores não registradas.
+- A estrutura atual não oferece uma forma segura de registrar em lote os benefícios automáticos e manter decisões pendentes por cada nível. Não simular 19 chamadas nem escrever nível 20 diretamente sem implementar esse fluxo.
+
+### Próxima implementação obrigatória
+- Criar progressão cumulativa que calcule os benefícios automáticos de todos os níveis liberados por XP, com decisões obrigatórias separadas por nível e sem rolagens/escolhas inventadas.
+- Preservar o histórico de PV, perícias, talentos, atributos e magias; decisões ainda não resolvidas devem permanecer pendentes e navegáveis na ficha.
+- Só elevar a ficha existente ao nível 20 depois de validar a consistência do novo fluxo e a forma de resolver as pendências acumuladas.
