@@ -30,3 +30,8 @@ test('Escrever Pergaminho concedido pela classe continua registrado como talento
   assert.match(ficha, /automaticRecords=Array\.isArray\(identity\.talentos_automaticos_classe\)/);
   assert.match(ficha, /srd35_feat_scribe_scroll/);
 });
+
+test('a progressão do familiar também usa os dados da classe Feiticeiro', () => {
+  assert.match(ficha, /classId!=='mago'&&classId!=='feiticeiro'/);
+  assert.match(ficha, /familiarLevelNote=dnd35FamiliarProgressionHtml\(state,nextLevel,true\)/);
+});
