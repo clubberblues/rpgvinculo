@@ -35,3 +35,10 @@ test('a progressão do familiar também usa os dados da classe Feiticeiro', () =
   assert.match(ficha, /classId!=='mago'&&classId!=='feiticeiro'/);
   assert.match(ficha, /familiarLevelNote=dnd35FamiliarProgressionHtml\(state,nextLevel,true\)/);
 });
+
+test('as habilidades cumulativas do familiar são derivadas da trilha SRD por nível', () => {
+  assert.match(ficha, /function dnd35FamiliarAbilityLabels\(state,level\)/);
+  assert.match(ficha, /Number\(row\.class_level\)<=Number\(level\)/);
+  assert.match(ficha, /Pode falar com animais de sua espécie/);
+  assert.match(ficha, /Familiar: recebe resistência à magia/);
+});
