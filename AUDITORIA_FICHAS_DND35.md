@@ -2138,3 +2138,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Se não houver personagem própria vinculada à campanha, o botão apresenta orientação clara para vincular uma ficha pelo lobby; não abre a ficha de outro jogador.
 - Commit: `26d1d7d7e145223c80c7d57a6e4c7ad9076f76ee`.
 - Validação pendente: conferir a publicação do GitHub Pages e testar visualmente com a conta Mestre na mesa. Não declarar teste manual concluído sem essa verificação.
+
+
+## Indicadores de decisões pendentes e camada de avanço — 2026-12-13
+- Em `ficha.html`, o avanço de nível deixou de ocupar a página diretamente: agora é aberto por um atalho compacto com ponto dourado e aparece em uma camada sobreposta com fundo translúcido e desfoque.
+- Indicadores dourados são calculados a partir das escolhas aplicáveis ao próximo nível: rolagem do dado de vida, orçamento de perícias, talentos concedidos e aumento de atributo quando o nível é múltiplo de 4. O grimório recebe indicador quando há aprendizado gratuito pendente do Mago.
+- O estado aberto/fechado da camada é preservado durante as re-renderizações causadas pelas escolhas, e fechar a camada não descarta os dados ainda não aplicados.
+- Commit: `e952629e04724aceba2903c140f3c03d32a17a69`.
+- Esta etapa altera a apresentação e a abertura do fluxo de avanço; não concede XP, não altera níveis nem modifica fichas no banco.
+- Validação automatizada e smoke test público do commit estão em execução. Ainda não declarar a publicação pronta nem liberar o teste manual até confirmar os resultados.
+- Nota de regra: em D&D 3.5, aumento de atributo ocorre nos níveis 4, 8, 12, 16 e 20; não é concedido no nível 2. O Mago recebe duas magias gratuitas ao alcançar o nível 2, que são registradas no grimório após aplicar o avanço.
