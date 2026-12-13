@@ -2121,3 +2121,11 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Smoke test público com Chromium/Playwright: aprovado no commit `5e83e6b89e10b2c82de598bf87275f6fb2515803`.
 - Build Android ainda estava em execução na última consulta; não impede o teste pelo site no navegador.
 - **A implementação web do avanço do Mago está pronta para teste prático.** A validação manual ainda não foi executada porque a campanha `Teste1` tem apenas o membro GM e as três fichas Mago continuam como reforços, sem `characters.campaign_id`. Não converter nenhuma delas automaticamente.
+
+
+### Autorização e vínculo para teste prático — 13/12/2026
+- O usuário autorizou explicitamente vincular **Magoei** à campanha **Teste1**, mantendo **aweaeae** e **aeaeae** como reforços.
+- Conferência anterior à alteração: campanha `Teste1` ID 135, ativa, estado `EXPLORACAO`; personagem `Magoei` ID 728, dono igual ao proprietário/Mestre da campanha, classe Mago, nível 1, XP 0. As outras duas fichas são IDs 729 e 730.
+- Aplicada alteração pontual em `characters.campaign_id`: personagem 728 → campanha 135. Atualização condicionada ao nome/ID, campanha existente e `campaign_id IS NULL`; nenhum XP, nível, ficha SRD ou escolha foi alterado.
+- Verificação posterior: Magoei está com `campaign_id=135`, nível 1, XP 0 e 0 níveis pendentes. `aweaeae` (729) e `aeaeae` (730) permanecem com `campaign_id=NULL`, nível 1 e XP 0. A campanha tem o usuário proprietário registrado como membro `GM`.
+- **Próximo passo: liberar teste prático no site** usando Magoei na campanha Teste1. Testar concessão de XP pelo Mestre, aviso de nível disponível, preenchimento das escolhas do nível 2 do Mago (PV/dado de vida, pontos de perícia, duas magias gratuitas e familiar), confirmação, salvamento e reabertura da ficha. Não conceder XP de teste nem avançar nível automaticamente; aguardar ação do usuário/Mestre na mesa.
