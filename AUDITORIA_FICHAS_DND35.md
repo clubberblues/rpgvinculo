@@ -2110,3 +2110,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 ### Condição para liberar o teste prático
 - As três fichas Mago continuam adicionadas ao campo de batalha como reforços, mas `characters.campaign_id` permanece nulo. O fluxo de XP e avanço de nível exige uma ficha vinculada à campanha como personagem de jogador.
 - **Ainda não liberar o teste prático.** Aguardar a publicação web e definir uma ficha efetivamente vinculada à campanha; não converter reforço em personagem de jogador sem confirmação explícita.
+
+
+### Fechamento de publicação web — 13/12/2026
+- O aviso de magias gratuitas pendentes permanece visível depois de fechar/reabrir a ficha e só desaparece após o salvamento confirmado pelo servidor.
+- Os botões de consulta do grimório e de aprendizado agora recebem seus eventos em todos os pontos da ficha; isso evita que o aviso de pendência impeça o botão normal do grimório de funcionar.
+- Static validation final: **307 testes aprovados, 0 falhas** no commit `b7efbc433f124d4553f2a783ca2db96a70a9e7ff`.
+- Validação de JavaScript da aplicação: aprovada no commit `5e83e6b89e10b2c82de598bf87275f6fb2515803`.
+- GitHub Pages: build e publicação concluídos com sucesso no commit `b7efbc433f124d4553f2a783ca2db96a70a9e7ff`.
+- Smoke test público com Chromium/Playwright: aprovado no commit `5e83e6b89e10b2c82de598bf87275f6fb2515803`.
+- Build Android ainda estava em execução na última consulta; não impede o teste pelo site no navegador.
+- **A implementação web do avanço do Mago está pronta para teste prático.** A validação manual ainda não foi executada porque a campanha `Teste1` tem apenas o membro GM e as três fichas Mago continuam como reforços, sem `characters.campaign_id`. Não converter nenhuma delas automaticamente.
