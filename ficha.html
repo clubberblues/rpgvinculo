@@ -4069,17 +4069,7 @@ function dnd35LanguageNormalize(value){
     });
   }
 
-  function dnd35ProgressionDecisionMarkup(state){
-    var rows=Array.isArray(state.levelDecisions)?state.levelDecisions:[];
-    if(!rows.length)return '';
-    var groups=[{key:'hit_die',label:'Pontos de vida'},{key:'skill_points',label:'Perícias'},{key:'general_feat',label:'Talentos gerais'},{key:'wizard_bonus_feat',label:'Talentos bônus de Mago'},{key:'ability_increase',label:'Atributos'},{key:'wizard_spells',label:'Grimório'}],counts={};
-    groups.forEach(function(g){counts[g.key]=[];});
-    rows.forEach(function(row){var items=row.pending_decisions&&Array.isArray(row.pending_decisions.items)?row.pending_decisions.items:[];items.forEach(function(item){if(counts[item.key])counts[item.key].push(Number(row.character_level));});});
-    var summary=groups.filter(function(g){return counts[g.key].length;}).map(function(g){return '<span class="dnd35-pending-topic"><i aria-hidden="true"></i><b>'+g.label+'</b><small>'+counts[g.key].length+' nível(is)</small></span>';}).join('');
-    var levels=rows.map(function(row){var items=row.pending_decisions&&Array.isArray(row.pending_decisions.items)?row.pending_decisions.items:[],labels=items.map(function(item){return '<span class="dnd35-pending-chip"><i aria-hidden="true"></i>'+esc(item.label||item.key)+'</span>';}).join(''),features=Array.isArray(row.automatic_features)?row.automatic_features.filter(function(x){return x&&x.name;}).map(function(x){return '<li><b>'+esc(dnd35ClassFeatureNamePt(x.name))+'</b> — '+esc(dnd35ClassFeatureDescription(x.name,x.summary||''))+'</li>';}).join(''):'';return '<article class="dnd35-level-decision"><header><strong>Nível '+Number(row.character_level)+'</strong><span>'+items.length+' decisão(ões) pendente(s)</span></header><div class="dnd35-pending-chips">'+labels+'</div>'+(features?'<details><summary>Característica de classe deste nível</summary><ul>'+features+'</ul></details>':'')+'</article>';}).join('');
-    return '<section class="dnd35-panel dnd35-progression-pending" aria-labelledby="dnd35-progression-title"><div class="dnd35-progression-heading"><div><span class="dnd35-kicker">PROGRESSÃO ACUMULADA</span><h2 id="dnd35-progression-title">Decisões aguardando o jogador</h2><p>Os benefícios automáticos acompanham o nível atual. As escolhas abaixo permanecem separadas por nível, sem resultados de dados ou decisões inventadas.</p></div><strong class="dnd35-progression-count">'+rows.length+' níveis</strong></div><div class="dnd35-pending-topics">'+summary+'</div><div class="dnd35-level-decision-list">'+levels+'</div></section>';
-  }
-  function renderizarFichaSRD35() {
+
     var state = fichaSRD35, creating = !!state.criacao;
     var attrs = dnd35Objeto(state.sheet.atributos), baseAttrs = state.baseAtributos || {FOR:10,DES:10,CON:10,INT:10,SAB:10,CAR:10};
     if (creating) attrs = dnd35AtributosIniciais(state.raca,baseAttrs,state.identidade);
@@ -4087,7 +4077,6 @@ function dnd35LanguageNormalize(value){
     var points = dnd35PontosCompra(baseAttrs), level = Math.max(1,Number(state.sheet.nivel)||1), conMod = dnd35Modificador(attrs.CON);
     var dadoVida = Math.max(1,Number(state.classe.dado_vida)||8), familiarIsToad=String(state.identidade&&state.identidade.familiar_id||'')==='toad',familiarHpBonus=familiarIsToad&&!(state.identidade&&state.identidade.familiar_proximo===false)?3:0,featHpBonus=dnd35PassiveFeatStatBonus(state,'hit_points'),hpCalc=Math.max(1,dadoVida+conMod+familiarHpBonus+featHpBonus),storedHpMax=Number(state.sheet.pv_max)||hpCalc,hpMax=Math.max(1,storedHpMax+(familiarIsToad&&state.identidade&&state.identidade.familiar_pv_aplicado?(familiarHpBonus?0:-3):familiarHpBonus));
     var hpAtual=state.sheet.pv_atual==null?hpMax:Number(state.sheet.pv_atual),ajustes=dnd35Objeto(state.raca.ajustes_atributos);
-    var pendingHitDice=(state.levelDecisions||[]).filter(function(row){return (row.pending_decisions&&Array.isArray(row.pending_decisions.items)?row.pending_decisions.items:[]).some(function(item){return item.key==='hit_die';});}).length;
     var nome = creating ? '' : (state.character.nome || 'Sem nome'), classMap = dnd35SkillMap(state);
     var dexMod=dnd35Modificador(attrs.DES),fortMod=dnd35Modificador(attrs.CON),reflexMod=dexMod,willMod=dnd35Modificador(attrs.SAB),sizeBonus=dnd35ModificadorTamanho(state.raca.tamanho),initiativeFeatBonus=dnd35PassiveFeatStatBonus(state,'initiative'),fortitudeFeatBonus=dnd35PassiveFeatStatBonus(state,'fortitude'),reflexFeatBonus=dnd35PassiveFeatStatBonus(state,'reflex'),willFeatBonus=dnd35PassiveFeatStatBonus(state,'will'),spellPenetrationFeatBonus=dnd35PassiveFeatStatBonus(state,'spell_penetration');
     function saveGood(names,fields){var raw='';for(var i=0;i<fields.length;i++){if(state.classe[fields[i]]!=null){raw=String(state.classe[fields[i]]).toLowerCase();break;}}if(raw)return raw==='good'||raw==='bom'||raw==='forte';var cn=String(state.classe.nome||'').toLowerCase();return names.some(function(n){return cn.indexOf(n)>=0;});}
@@ -4153,7 +4142,7 @@ function dnd35LanguageNormalize(value){
     var portraitUrl=String(state.character&&(state.character.arte_url||state.character.retrato_url)||''),portraitSrc=state.portraitPreview||portraitUrl;
     var heroStats=[
       ['Raça',state.raca.nome],['Classe',state.classe.nome],['Nível',level],['XP',Math.max(0,Number(state.sheet.xp)||0)],
-      ['Dado de Vida','d'+dadoVida],['Pontos de Vida',creating?hpCalc:(pendingHitDice?hpAtual+' PV registrados · '+pendingHitDice+' DVs pendentes':hpAtual+' / '+hpMax)],
+      ['Dado de Vida','d'+dadoVida],['Pontos de Vida',creating?hpCalc:(hpAtual+' / '+hpMax)],
       ['Deslocamento',(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m'):state.deslocamentoEfetivo+' m')],
       ['Tamanho',state.raca.tamanho||'—']
     ];
@@ -4174,8 +4163,8 @@ function dnd35LanguageNormalize(value){
     reviewPages.push({title:'Idiomas conhecidos',html:dnd35LanguageSummaryMarkup(state)});
     var reviewPage=Math.max(0,Math.min(Number(state.reviewPage)||0,reviewPages.length-1));
     var reviewSheetHtml='<div class="dnd35-review-sheet"><div class="dnd35-review-stage">'+reviewPages.map(function(page){return '<section class="dnd35-review-page">'+page.html+'</section>';}).join('')+'</div></div>';    var html='<div class="dnd35-page"><header class="dnd35-header"><div><div class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</div>'+(creating?'<label class="dnd35-name-label" for="dnd35-nome">Nome do personagem</label><input class="dnd35-name-input" id="dnd35-nome" maxlength="60" autocomplete="off" placeholder="Nome do personagem" value="'+esc(state.nomeDraft||'')+'">':'<h1>'+esc(nome)+'</h1>')+'<p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · Nível '+level+'</p>'+''+'</div><a class="dnd35-link" href="lobby.html">Voltar ao Lobby</a></header>'+
-      createNav+levelupNotice+wizardLearningNotice+levelupPanel+dnd35ProgressionDecisionMarkup(state)+dnd35RaceMechanicsMarkup(state)+(creating?'':heroHtml+identitySummaryHtml+combatSummaryHtml+attackMarkup)+'<div class="dnd35-grid"><section class="dnd35-panel" '+(creating?'data-creation-step="identity" '+(createStep!=='identity'?'hidden':''):'')+'><h2>Identidade'+(creating?' <button type="button" class="dnd35-help" data-dnd35-help="identity">?</button>':'')+'</h2>'+(creating?dnd35DwarfIdentityMarkup(state):'')+
-      '<div class="dnd35-meta"><div class="dnd35-stat"><small>Raça</small><strong>'+esc(state.raca.nome)+'</strong></div><div class="dnd35-stat"><small>Classe</small><strong>'+esc(state.classe.nome)+'</strong></div><div class="dnd35-stat"><small>Nível</small><strong>'+level+'</strong></div><div class="dnd35-stat"><small>Dado de Vida</small><strong>d'+dadoVida+'</strong></div><div class="dnd35-stat"><small>Pontos de Vida</small><strong class="dnd35-hp">'+(pendingHitDice?hpAtual+' PV registrados · '+pendingHitDice+' DVs pendentes':hpAtual+' / '+hpMax)+'</strong></div><div class="dnd35-stat"><small>Deslocamento</small><strong>'+esc(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m base'):state.deslocamentoEfetivo+' m')+'</strong></div><div class="dnd35-stat"><small>Tamanho</small><strong>'+esc(state.raca.tamanho||'—')+'</strong></div><div class="dnd35-stat"><small>XP</small><strong>'+Math.max(0,Number(state.sheet.xp)||0)+'</strong></div></div>'+(creating?'<p class="dnd35-note">Distribua até 25 pontos de compra entre valores-base de 8 a 18. Os ajustes raciais são aplicados depois. PV inicial = dado de vida máximo + modificador de Constituição + bônus de talentos (mínimo 1).</p>':'')+'</section>'+
+      createNav+levelupNotice+wizardLearningNotice+levelupPanel+dnd35RaceMechanicsMarkup(state)+(creating?'':heroHtml+identitySummaryHtml+combatSummaryHtml+attackMarkup)+'<div class="dnd35-grid"><section class="dnd35-panel" '+(creating?'data-creation-step="identity" '+(createStep!=='identity'?'hidden':''):'')+'><h2>Identidade'+(creating?' <button type="button" class="dnd35-help" data-dnd35-help="identity">?</button>':'')+'</h2>'+(creating?dnd35DwarfIdentityMarkup(state):'')+
+      '<div class="dnd35-meta"><div class="dnd35-stat"><small>Raça</small><strong>'+esc(state.raca.nome)+'</strong></div><div class="dnd35-stat"><small>Classe</small><strong>'+esc(state.classe.nome)+'</strong></div><div class="dnd35-stat"><small>Nível</small><strong>'+level+'</strong></div><div class="dnd35-stat"><small>Dado de Vida</small><strong>d'+dadoVida+'</strong></div><div class="dnd35-stat"><small>Pontos de Vida</small><strong class="dnd35-hp">'+hpAtual+' / '+hpMax+'</strong></div><div class="dnd35-stat"><small>Deslocamento</small><strong>'+esc(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m base'):state.deslocamentoEfetivo+' m')+'</strong></div><div class="dnd35-stat"><small>Tamanho</small><strong>'+esc(state.raca.tamanho||'—')+'</strong></div><div class="dnd35-stat"><small>XP</small><strong>'+Math.max(0,Number(state.sheet.xp)||0)+'</strong></div></div>'+(creating?'<p class="dnd35-note">Distribua até 25 pontos de compra entre valores-base de 8 a 18. Os ajustes raciais são aplicados depois. PV inicial = dado de vida máximo + modificador de Constituição + bônus de talentos (mínimo 1).</p>':'')+'</section>'+
       '<section class="dnd35-panel" '+(creating?'data-creation-step="attributes" '+(createStep!=='attributes'?'hidden':''):'')+'><h2>Atributos'+(creating?' <button type="button" class="dnd35-help" data-dnd35-help="attributes">?</button>':'')+'</h2><div class="dnd35-attrs">'+attrHtml+'</div>'+(creating?'<p id="dnd35-point-budget" class="dnd35-point-budget">Pontos de compra: '+points+' / 25 · Restam '+(25-points)+'</p>':'')+'<p class="dnd35-note">Ajustes raciais: '+esc(Object.keys(ajustes).length?Object.keys(ajustes).map(function(k){return k+' '+(Number(ajustes[k])>0?'+':'')+ajustes[k];}).join(' · '):'nenhum')+'</p>'+(creating&&Number(state.identidade&&state.identidade.idade)>=250?'<p class="dnd35-note">Idade venerável: ajustes adicionais de –6 em FOR, DES e CON e +3 em INT, SAB e CAR (efeitos cumulativos).</p>':creating&&Number(state.identidade&&state.identidade.idade)>=188?'<p class="dnd35-note">Velhice: ajustes adicionais cumulativos de –3 em FOR, DES e CON e +2 em INT, SAB e CAR.</p>':creating&&Number(state.identidade&&state.identidade.idade)>=125?'<p class="dnd35-note">Maturidade: –1 em FOR, DES e CON e +1 em INT, SAB e CAR.</p>':'')+'</section>'+
       '<section class="dnd35-panel" '+(creating?'data-creation-step="identity" '+(createStep!=='identity'?'hidden':''):'')+'><h2>Traços Raciais</h2><ul class="dnd35-list">'+dnd35Lista(state.raca.habilidades_raciais)+'</ul></section><section class="dnd35-panel" '+(creating?'data-creation-step="identity" '+(createStep!=='identity'?'hidden':''):'')+'><h2>Perícias de Classe</h2><p class="dnd35-note">'+Number(state.classe.pericias_por_nivel||0)+' pontos de perícia por nível, antes dos ajustes de Inteligência.</p><ul class="dnd35-list">'+dnd35Lista(state.classe.pericias_classe)+'</ul></section><section class="dnd35-panel" '+(creating?'data-creation-step="identity" '+(createStep!=='identity'?'hidden':''):'')+'><h2>Proficiências</h2><p class="dnd35-note">As proficiências mostram quais armas, armaduras e escudos sua classe sabe usar.</p><strong>Armas</strong><ul class="dnd35-list">'+dnd35Lista(profs.armas)+'</ul><strong>Armaduras</strong><ul class="dnd35-list">'+dnd35Lista(profs.armaduras)+'</ul><strong>Escudos</strong><ul class="dnd35-list">'+dnd35Lista(profs.escudos)+'</ul>'+(profs.observacao?'<p class="dnd35-note">'+esc(profs.observacao)+'</p>':'')+'</section></div>'+(creating?'<section class="dnd35-panel dnd35-inline-class"><h2>Classe e habilidades</h2>'+initialClassFeaturesHtml+dnd35ClassChoiceMarkup(state,attrs,1)+'</section>'+combatSummaryHtml+attackMarkup+statusHtml+spellsHtml+skillPanel+startingEquipmentHtml:dnd35EquipmentMarkup(state)+dnd35ClassFeaturesMarkup(state)+spellsHtml+skillPanel)+
       (creating?'<div class="dnd35-stage-actions dnd35-inline-finish"><span class="dnd35-status" id="dnd35-status" role="status" aria-live="polite">Confira os campos e conclua sua ficha quando estiver pronto.</span><button type="button" class="dnd35-save" id="dnd35-save">Concluir ficha ✓</button></div>':'')+'</div>';
@@ -4866,72 +4855,50 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 .dnd35-inline-creation .dnd35-attack-panel{grid-column:1/-1}
 @media(max-width:760px){.dnd35-inline-creation>.dnd35-grid{display:contents!important}.dnd35-inline-creation>.dnd35-grid>section{width:100%}}
 </style>
-<style id="dnd35-header-name-field">.dnd35-inline-creation .dnd35-header .dnd35-name-input{display:block;width:min(100%,520px);min-height:42px;margin:6px 0 8px;padding:7px 10px;font:700 clamp(20px,3vw,28px) Cinzel,serif;letter-spacing:1px;color:#1a0f08!important;background:rgba(255,249,233,.92)!important;border:1px solid #b08d57!important}.dnd35-inline-creation .dnd35-header .dnd35-name-label{display:block;color:#f4d07a;font:700 9px Cinzel,serif;letter-spacing:1.2px;text-transform:uppercase}</style><style id="VINCULO_PARCHMENT_SHEET_V1">
-/* Composição da ficha: pergaminho mineral, carvão e ouro envelhecido. */
-#root.dnd35-mode{--v-paper:#c9c0a9;--v-paper-hi:#e1d8c2;--v-ink:#211d18;--v-muted:#5a5144;--v-gold:#947342;--v-edge:#766347;--v-charcoal:#211f1c;background:radial-gradient(ellipse at 50% 0%,#49433a 0%,#171614 72%);color:#eee5d1}
-#root.dnd35-mode .dnd35-page{width:min(1500px,98vw);margin:18px auto;padding:clamp(14px,2vw,28px);border:1px solid #8a795a;border-radius:8px;background:linear-gradient(135deg,rgba(34,32,28,.98),rgba(18,18,17,.98));box-shadow:0 22px 65px #000b,inset 0 0 0 4px #171614,inset 0 0 0 5px #65563e}
-#root.dnd35-mode .dnd35-header{margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #806b48}
-#root.dnd35-mode .dnd35-header h1,#root.dnd35-mode .dnd35-hero-identity h2{font-family:Cinzel,Georgia,serif;color:#eadbb8;text-shadow:0 2px 8px #000}
-#root.dnd35-mode .dnd35-kicker{color:#c2a36d;letter-spacing:.18em}
-#root.dnd35-mode .dnd35-panel,#root.dnd35-mode .dnd35-build-panel,#root.dnd35-mode .dnd35-review-grid article,#root.dnd35-mode .dnd35-review-feat,#root.dnd35-mode .dnd35-review-spell{background:linear-gradient(155deg,rgba(211,202,180,.97),rgba(166,157,137,.97))!important;border:1px solid #8d7955!important;border-radius:4px!important;color:#28231c!important;box-shadow:inset 0 1px 0 #fff8,0 5px 14px #0005!important}
-#root.dnd35-mode .dnd35-panel h2,#root.dnd35-mode .dnd35-build-panel h2,#root.dnd35-mode .dnd35-secao-titulo,#root.dnd35-mode .dnd35-section-title{color:#392d1d!important;border-color:#8d7955}
-#root.dnd35-mode .dnd35-panel p,#root.dnd35-mode .dnd35-panel li,#root.dnd35-mode .dnd35-note,#root.dnd35-mode .dnd35-list{color:#514638!important}
-#root.dnd35-mode .dnd35-stat,#root.dnd35-mode .dnd35-attr,#root.dnd35-mode .dnd35-skill,#root.dnd35-mode .dnd35-feat,#root.dnd35-mode .dnd35-feature-card{background:linear-gradient(160deg,#e1d9c7,#c5baa2)!important;border:1px solid #998565!important;border-radius:3px!important;color:#27221b!important;box-shadow:inset 0 1px #fff9!important}
-#root.dnd35-mode .dnd35-stat small,#root.dnd35-mode .dnd35-attr small,#root.dnd35-mode .dnd35-skill small,#root.dnd35-mode .dnd35-feat small{color:#655744!important}
-#root.dnd35-mode .dnd35-stat strong,#root.dnd35-mode .dnd35-attr strong,#root.dnd35-mode .dnd35-skill strong,#root.dnd35-mode .dnd35-feat strong{color:#241f18!important}
-#root.dnd35-mode .dnd35-hero-panel{grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr)!important;gap:clamp(14px,2vw,26px)!important;padding:clamp(14px,2vw,22px)!important;background:linear-gradient(135deg,#34312b,#171715)!important;border:1px solid #90784f!important;border-radius:5px!important}
-#root.dnd35-mode .dnd35-hero-art{min-height:350px!important;background:radial-gradient(ellipse at 50% 60%,#b29a6b33,transparent 72%)!important}
-#root.dnd35-mode .dnd35-hero-art>img{min-height:330px!important;max-height:490px!important;object-fit:contain!important}
-#root.dnd35-mode .dnd35-hero-details{gap:12px!important}
-#root.dnd35-mode .dnd35-hero-identity h2{font-size:clamp(26px,3vw,40px)!important}
-#root.dnd35-mode .dnd35-hero-meta{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
-#root.dnd35-mode .dnd35-hero-meta .dnd35-stat{min-height:58px!important;padding:7px 9px!important}
-#root.dnd35-mode .dnd35-hero-meta .dnd35-stat small{font-size:9px!important}
-#root.dnd35-mode .dnd35-hero-meta .dnd35-stat strong{font:700 15px Cinzel,Georgia,serif!important}
-#root.dnd35-mode .dnd35-hero-attributes{padding:11px 12px!important;border:1px solid #76664b!important;border-radius:4px!important;background:linear-gradient(145deg,#d8cfbb,#bdb19a)!important}
-#root.dnd35-mode .dnd35-hero-attributes h3{color:#443522!important;font:700 13px Cinzel,Georgia,serif!important}
-#root.dnd35-mode .dnd35-hero-attributes .dnd35-attrs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr{min-height:68px!important;padding:7px 5px!important}
-#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr-value{display:grid!important;grid-template-columns:22px minmax(24px,1fr) 22px!important;gap:3px!important}
-#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr-step{background:#39342b!important;border:1px solid #8e774f!important;color:#ead7ad!important}
-#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr-mod{grid-column:1/-1!important;color:#4d3a20!important;background:#d0c3a6!important;border-color:#9a835a!important}
-#root.dnd35-mode .dnd35-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
-#root.dnd35-mode .dnd35-skill-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
-#root.dnd35-mode .dnd35-skill{padding:7px 8px!important}
-#root.dnd35-mode .dnd35-review-stage{gap:10px!important}
-#root.dnd35-mode .dnd35-review-page{padding:0!important}
-#root.dnd35-mode .dnd35-review-page>.dnd35-hero-panel{margin:0 0 10px!important}
-#root.dnd35-mode .dnd35-review-page .dnd35-panel{margin:0!important}
-#root.dnd35-mode button:not(.dnd35-attr-step),#root.dnd35-mode .dnd35-link{border-color:#9b8052!important}
-#root.dnd35-mode .dnd35-save,#root.dnd35-mode .dnd35-btn--primary{background:linear-gradient(180deg,#c4a36a,#987445)!important;color:#211a10!important;border:1px solid #d4bb8a!important}
-#root.dnd35-mode .dnd35-pending-dot{background:#e2b85f!important;box-shadow:0 0 8px #e2b85f99!important}
-#root.dnd35-mode .dnd35-levelup-overlay{backdrop-filter:blur(9px)!important;background:rgba(12,11,10,.62)!important}
+<style id="dnd35-header-name-field">.dnd35-inline-creation .dnd35-header .dnd35-name-input{display:block;width:min(100%,520px);min-height:42px;margin:6px 0 8px;padding:7px 10px;font:700 clamp(20px,3vw,28px) Cinzel,serif;letter-spacing:1px;color:#1a0f08!important;background:rgba(255,249,233,.92)!important;border:1px solid #b08d57!important}.dnd35-inline-creation .dnd35-header .dnd35-name-label{display:block;color:#f4d07a;font:700 9px Cinzel,serif;letter-spacing:1.2px;text-transform:uppercase}</style><style id="VINCULO_SHEET_COMPOSITION_V2">
+/* Ficha-resumo: referência editorial de folha de personagem, sem painel de pendências. */
+#root.dnd35-mode .dnd35-page{width:min(1320px,98vw)!important;margin:12px auto!important;padding:14px!important;border:1px solid #76664b!important;border-radius:4px!important;background:linear-gradient(145deg,#26231e,#171614)!important;box-shadow:0 18px 55px #000b,inset 0 0 0 3px #111!important}
+#root.dnd35-mode .dnd35-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin:0 0 10px!important;padding:4px 8px 10px!important;border-bottom:1px solid #806b48!important}
+#root.dnd35-mode .dnd35-header h1{margin:0!important;font:900 clamp(25px,3vw,38px) Cinzel,Georgia,serif!important;letter-spacing:.05em!important;color:#e9dfc8!important}
+#root.dnd35-mode .dnd35-header p{margin:3px 0 0!important;color:#c5b99f!important;font-size:13px!important}
+#root.dnd35-mode .dnd35-kicker{color:#c3a56f!important;letter-spacing:.14em!important}
+#root.dnd35-mode .dnd35-hero-panel{display:grid!important;grid-template-columns:minmax(210px,.72fr) minmax(0,1.55fr)!important;grid-template-areas:"portrait details"!important;align-items:stretch!important;gap:14px!important;margin:0 0 12px!important;padding:12px!important;border:1px solid #89734d!important;border-radius:3px!important;background:linear-gradient(145deg,#34312b,#1c1a17)!important;box-shadow:inset 0 1px #ffffff12!important}
+#root.dnd35-mode .dnd35-hero-art{grid-area:portrait!important;position:relative!important;display:flex!important;min-height:260px!important;max-height:340px!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border:1px solid #796849!important;border-radius:2px!important;background:radial-gradient(ellipse at center,#8d795333,transparent 72%)!important}
+#root.dnd35-mode .dnd35-hero-art>img{width:100%!important;height:100%!important;min-height:250px!important;max-height:330px!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 8px 14px #0009)!important}
+#root.dnd35-mode .dnd35-hero-art-empty{min-height:250px!important;color:#bca475!important}
+#root.dnd35-mode .dnd35-hero-art-empty span{font-size:30px!important}
+#root.dnd35-mode .dnd35-hero-art-empty small{font:700 12px Cinzel,Georgia,serif!important}
+#root.dnd35-mode .dnd35-hero-upload{position:absolute!important;bottom:5px!important;right:6px!important;margin:0!important;padding:5px 7px!important;background:#211e19dd!important;border:1px solid #8b754e!important;color:#e2d0a8!important;font-size:10px!important}
+#root.dnd35-mode .dnd35-hero-details{grid-area:details!important;display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr)!important;grid-template-rows:auto 1fr!important;gap:10px!important;align-content:start!important}
+#root.dnd35-mode .dnd35-hero-identity{grid-column:1/-1!important;padding:3px 4px 8px!important;border-bottom:1px solid #756345!important}
+#root.dnd35-mode .dnd35-hero-identity h2{margin:0 0 7px!important;font:900 clamp(24px,2.7vw,36px) Cinzel,Georgia,serif!important;color:#eee3c9!important}
+#root.dnd35-mode .dnd35-hero-identity>p{margin:0!important;color:#c8bda7!important}
+#root.dnd35-mode .dnd35-hero-meta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border:1px solid #8b7959!important;background:#c9c0ae!important}
+#root.dnd35-mode .dnd35-hero-meta .dnd35-stat{min-width:0!important;min-height:48px!important;padding:6px 9px!important;border-right:1px solid #a8997b!important;border-bottom:1px solid #a8997b!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#root.dnd35-mode .dnd35-hero-meta .dnd35-stat small{display:block!important;color:#5b4b35!important;font:700 9px Cinzel,Georgia,serif!important;letter-spacing:.04em!important}
+#root.dnd35-mode .dnd35-hero-meta .dnd35-stat strong{display:block!important;margin-top:2px!important;color:#211d18!important;font:700 14px 'EB Garamond',Georgia,serif!important}
+#root.dnd35-mode .dnd35-hero-attributes{align-self:stretch!important;padding:9px!important;border:1px solid #8b7959!important;border-radius:2px!important;background:linear-gradient(145deg,#d8cfbb,#bcb19a)!important}
+#root.dnd35-mode .dnd35-hero-attributes h3{margin:0 0 7px!important;color:#443522!important;font:700 12px Cinzel,Georgia,serif!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attrs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:2px 5px!important;min-height:43px!important;padding:4px 6px!important;border:1px solid #a89776!important;border-radius:2px!important;background:linear-gradient(160deg,#e5ddca,#c9bea7)!important;box-shadow:inset 0 1px #fff8!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr small{color:#5c4e39!important;font:700 9px Cinzel,Georgia,serif!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr strong{color:#231e17!important;font:700 18px Cinzel,Georgia,serif!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr span{grid-column:1/-1!important;color:#6c512b!important;font-size:10px!important;text-align:right!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr-value{display:contents!important}
+#root.dnd35-mode .dnd35-hero-attributes .dnd35-attr-step{display:none!important}
+#root.dnd35-mode .dnd35-hero-details>.dnd35-panel{margin:0!important;padding:8px!important}
+#root.dnd35-mode .dnd35-hero-details>.dnd35-panel h2{margin-bottom:5px!important;font-size:11px!important}
+#root.dnd35-mode .dnd35-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+#root.dnd35-mode .dnd35-panel{border-radius:3px!important}
+#root.dnd35-mode button:not(.dnd35-attr-step),#root.dnd35-mode .dnd35-link{border-color:#8d7955!important;border-radius:2px!important;box-shadow:none!important}
+#root.dnd35-mode button:not(.dnd35-attr-step):not(.dnd35-save):not([data-lu-apply]):not(.dnd35-levelup-close){background:linear-gradient(180deg,#38342d,#24211c)!important;color:#e5d7b9!important}
+#root.dnd35-mode .dnd35-save,#root.dnd35-mode .dnd35-btn--primary,#root.dnd35-mode [data-lu-apply]{background:linear-gradient(180deg,#b99a63,#896a3d)!important;color:#211a10!important;border:1px solid #d1b77e!important}
+#root.dnd35-mode .dnd35-levelup-roll button,#root.dnd35-mode .dnd35-levelup [data-lu-apply]{background:linear-gradient(180deg,#b99a63,#896a3d)!important;color:#211a10!important;border-color:#d1b77e!important}
 #root.dnd35-mode input,#root.dnd35-mode select,#root.dnd35-mode textarea{background:#e6decc!important;color:#28231c!important;border:1px solid #8c7854!important}
-@media(max-width:900px){#root.dnd35-mode .dnd35-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#root.dnd35-mode .dnd35-skill-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:650px){#root.dnd35-mode .dnd35-page{width:100%;margin:0;padding:12px;border-radius:0}#root.dnd35-mode .dnd35-hero-panel{grid-template-columns:1fr!important}#root.dnd35-mode .dnd35-hero-art{min-height:260px!important}#root.dnd35-mode .dnd35-hero-art>img{min-height:240px!important}#root.dnd35-mode .dnd35-hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}#root.dnd35-mode .dnd35-grid{grid-template-columns:1fr!important}#root.dnd35-mode .dnd35-skill-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#root.dnd35-mode .dnd35-pending-dot{background:#e2b85f!important;box-shadow:0 0 8px #e2b85f99!important}
+@media(max-width:760px){#root.dnd35-mode .dnd35-hero-panel{grid-template-columns:1fr!important;grid-template-areas:"portrait" "details"!important}#root.dnd35-mode .dnd35-hero-art{min-height:220px!important;max-height:260px!important}#root.dnd35-mode .dnd35-hero-art>img{min-height:210px!important;max-height:250px!important}#root.dnd35-mode .dnd35-hero-details{grid-template-columns:1fr!important}#root.dnd35-mode .dnd35-hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important}#root.dnd35-mode .dnd35-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){#root.dnd35-mode .dnd35-grid{grid-template-columns:1fr!important}}
 </style>
-<style id="VINCULO_LEVEL20_DECISIONS_V1">
-#root.dnd35-mode .dnd35-progression-pending{margin:12px 0 18px;padding:16px!important;background:linear-gradient(145deg,#d7cdb8,#bdb096)!important;color:#29231b!important}
-#root.dnd35-mode .dnd35-progression-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-#root.dnd35-mode .dnd35-progression-heading h2{margin:3px 0 5px!important;color:#382d1e!important;font:700 18px Cinzel,Georgia,serif!important}
-#root.dnd35-mode .dnd35-progression-heading p{margin:0;color:#554936!important;font-size:13px}
-#root.dnd35-mode .dnd35-progression-count{flex:0 0 auto;padding:7px 10px;border:1px solid #94794e;border-radius:3px;color:#47351d;font:700 12px Cinzel,Georgia,serif}
-#root.dnd35-mode .dnd35-pending-topics{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
-#root.dnd35-mode .dnd35-pending-topic{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #a18a62;background:#e3dac8;color:#3b3022}
-#root.dnd35-mode .dnd35-pending-topic i,#root.dnd35-mode .dnd35-pending-chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b88736;box-shadow:0 0 7px #b8873699}
-#root.dnd35-mode .dnd35-pending-topic small{color:#69583f}
-#root.dnd35-mode .dnd35-level-decision-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#root.dnd35-mode .dnd35-level-decision{min-width:0;padding:9px 10px;border:1px solid #9b8660;background:linear-gradient(160deg,#e5dcc9,#c9bea7);color:#30291f}
-#root.dnd35-mode .dnd35-level-decision header{display:flex;justify-content:space-between;align-items:baseline;gap:5px;padding-bottom:5px;border-bottom:1px solid #b09a70}
-#root.dnd35-mode .dnd35-level-decision header strong{font:700 13px Cinzel,Georgia,serif;color:#3c2e1c}
-#root.dnd35-mode .dnd35-level-decision header span{font-size:10px;color:#6b5a40}
-#root.dnd35-mode .dnd35-pending-chips{display:flex;flex-wrap:wrap;gap:5px;padding-top:7px}
-#root.dnd35-mode .dnd35-pending-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 5px;background:#d5c8ae;border:1px solid #b09a70;font-size:10px;color:#4c3d29}
-#root.dnd35-mode .dnd35-level-decision details{margin-top:7px;font-size:11px}
-#root.dnd35-mode .dnd35-level-decision summary{cursor:pointer;color:#57452b;font-weight:700}
-#root.dnd35-mode .dnd35-level-decision ul{margin:6px 0 0;padding-left:17px;color:#514431}
-@media(max-width:900px){#root.dnd35-mode .dnd35-level-decision-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){#root.dnd35-mode .dnd35-level-decision-list{grid-template-columns:1fr}#root.dnd35-mode .dnd35-progression-heading{flex-direction:column}}
-</style>
+
 </body>
 </html>
