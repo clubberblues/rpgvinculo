@@ -2068,3 +2068,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 2. Revisar as escolhas e características automáticas do Mago em cada nível, inclusive talentos gerais e bônus, para garantir que a interface e o servidor exijam todas as decisões aplicáveis.
 3. Confirmar uma ficha de jogador vinculada à campanha para executar o teste manual completo. **Ainda não é hora de testar na prática.**
 4. Depois da validação manual do Mago, generalizar o mesmo fluxo para as outras dez classes.
+
+
+### Atualização complementar — trilha cumulativa do familiar e fluxo de XP
+- A exibição das habilidades do familiar agora deriva os nomes de `special_tracks.familiar.habilidades_especiais` em todos os níveis anteriores, em vez de reconstruir os desbloqueios por limites fixos no JavaScript. Isso preserva a cumulatividade da tabela SRD e foi compartilhado com o Feiticeiro, que usa a mesma progressão.
+- A ficha distingue explicitamente os efeitos: evasão aprimorada e habilidades especiais pertencem ao familiar; compartilhar magias e vínculo empático conectam conjurador e familiar; Prontidão beneficia o conjurador somente quando o familiar está a até 1,5 m; a resistência à magia do familiar é nível do conjurador +5 a partir do 11º; a observação pelos sentidos do familiar fica disponível ao conjurador a partir do 13º, uma vez por dia.
+- A nota de alcance foi alinhada à regra SRD: as habilidades especiais dependentes da relação mestre/familiar exigem que ambos estejam a até 1 milha. O controle de Prontidão permanece separado, com alcance de 1,5 m.
+- A trilha do familiar foi conferida contra a tabela SRD 3.5: armadura natural +1 a +10 e Inteligência 6 a 15, com os desbloqueios nos níveis 1, 3, 5, 7, 11 e 13. Fonte: https://www.d20srd.org/srd/classes/sorcererWizard.htm.
+- O fluxo de XP foi conferido no servidor: `conceder_xp_personagem_srd` atualiza o XP em `characters` e `srd_character_sheets`, calcula `niveis_pendentes` pela tabela de XP e publica a alteração que a ficha acompanha em tempo real. O teste prático desse fluxo continua bloqueado para as três fichas atuais porque elas estão como reforços e não têm `campaign_id`.
+- A atualização de status de implementação da característica de 1º nível do Mago também foi registrada em migração versionada: `supabase/migrations/20261213144000_mark_mage_familiar_feature_implemented.sql`.
+- A validação estática mais recente incluiu **292 testes aprovados, 0 falhas**. A verificação pública, o build Android e a publicação da revisão mais recente ainda precisam terminar antes de liberar o teste prático.
