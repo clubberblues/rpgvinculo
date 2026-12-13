@@ -3272,7 +3272,7 @@ function dnd35LanguageNormalize(value){
   }
     function dnd35WizardMissingLearningLevel(state){
     if(dnd35SpellClassKey(state&&state.classe&&state.classe.id)!=='wizard')return 0;
-    var level=Math.max(1,Number(state&&state.sheet&&state.sheet.nivel)||1),learned=dnd35SpellState(state).aprendidasPorNivel||{};
+    var level=Math.max(1,Number(state&&state.sheet&&state.sheet.nivel)||1),persistedState=Object.assign({},state,{grimoireState:null}),learned=dnd35SpellState(persistedState).aprendidasPorNivel||{};
     for(var required=2;required<=level;required++){var entries=Array.isArray(learned[String(required)])?learned[String(required)]:[];if(entries.length!==2)return required;}
     return 0;
   }
