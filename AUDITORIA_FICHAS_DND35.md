@@ -2148,3 +2148,6 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Esta etapa altera a apresentação e a abertura do fluxo de avanço; não concede XP, não altera níveis nem modifica fichas no banco.
 - Validação automatizada e smoke test público do commit estão em execução. Ainda não declarar a publicação pronta nem liberar o teste manual até confirmar os resultados.
 - Nota de regra: em D&D 3.5, aumento de atributo ocorre nos níveis 4, 8, 12, 16 e 20; não é concedido no nível 2. O Mago recebe duas magias gratuitas ao alcançar o nível 2, que são registradas no grimório após aplicar o avanço.
+
+- Ajuste complementar: quando as duas magias gratuitas do Mago ficam pendentes depois de aplicar o nível, o atalho **Abrir grimório** também exibe o ponto dourado. Commit: `545dfd796c317e48402fca113389748a78215b77`.
+- No commit anterior da interface (`e952629e04724aceba2903c140f3c03d32a17a69`), a validação estática e a verificação de sintaxe JavaScript passaram; o smoke test público também concluiu com sucesso. O ajuste complementar gerou uma nova rodada de validação, ainda em execução.
