@@ -3268,7 +3268,13 @@ function dnd35LanguageNormalize(value){
     html+='</div></div>';
     return html;
   }
-    function dnd35LevelupReady(state){
+    function dnd35WizardMissingLearningLevel(state){
+    if(dnd35SpellClassKey(state&&state.classe&&state.classe.id)!=='wizard')return 0;
+    var level=Math.max(1,Number(state&&state.sheet&&state.sheet.nivel)||1),learned=dnd35SpellState(state).aprendidasPorNivel||{};
+    for(var required=2;required<=level;required++){var entries=Array.isArray(learned[String(required)])?learned[String(required)]:[];if(entries.length!==2)return required;}
+    return 0;
+  }
+  function dnd35LevelupReady(state){
     var lu=state.levelUp;if(!lu)return false;
     var currentLevel=Math.max(1,Number(state.sheet.nivel)||1),nextLevel=Math.min(20,currentLevel+1),die=Math.max(1,Number(state.classe.dado_vida)||8);
     var specs=dnd35LevelupFeatSpec(state,nextLevel),feats=lu.feats||[];
@@ -3289,7 +3295,7 @@ function dnd35LanguageNormalize(value){
     var tempState=Object.assign({},state,{sheet:Object.assign({},state.sheet,{nivel:nextLevel,pericias:tempSkills}),featPicks:feats});
     var prereqsReady=featsReady&&feats.every(function(pick,index){var feat=(state.feats||[]).find(function(item){return String(item.id)===String(pick.id);});return feat&&(specs[index].type==='monk'||dnd35FeatWarnings(feat,tempAttrs,tempState,index,pick.parametro||'').length===0);});
     var hitDieRoll=Number(lu.hitDieRoll),hitDieReady=Number.isInteger(hitDieRoll)&&hitDieRoll>=1&&hitDieRoll<=die;
-    return hitDieReady&&prereqsReady&&(nextLevel%4!==0||!!lu.attribute)&&spent<=budget;
+    return hitDieReady&&prereqsReady&&(nextLevel%4!==0||!!lu.attribute)&&spent===budget&&!dnd35WizardMissingLearningLevel(state);
   }
   function dnd35LevelupMarkup(state,attrs){
     var pending=Math.max(0,Number(state.sheet.niveis_pendentes)||0);
@@ -3301,7 +3307,7 @@ function dnd35LanguageNormalize(value){
     var human=dnd35IsHuman(state.raca),budget=Math.max(1,Number(state.classe.pericias_por_nivel||0)+plannedInt)+(human?1:0)+Math.max(0,plannedInt-oldInt)*currentLevel;
     var skillRows=(state.skills||[]).slice().sort(function(a,b){var ac=!!classMap[String(a.id)],bc=!!classMap[String(b.id)];return ac===bc?String(a.nome).localeCompare(String(b.nome),'pt-BR'):(ac?-1:1);});
     function skillCost(id){return classMap[String(id)]||String(id)==='srd35_skill_speak_language'?1:2;}
-    var spent=Object.keys(lu.skills||{}).reduce(function(total,id){return total+(Number(lu.skills[id])||0)*skillCost(id);},0);
+    var spent=Object.keys(lu.skills||{}).reduce(function(total,id){return total+(Number(lu.skills[id])||0)*skillCost(id);},0),skillBudgetNote=spent<budget?'<p class="dnd35-warning">Ainda faltam '+(budget-spent)+' ponto(s) de perícia. Distribua todos antes de aplicar o nível.</p>':'';
     var skillsHtml=skillRows.map(function(skill){
       var id=String(skill.id),rank=Number(dnd35Objeto(state.sheet.pericias)[id]||0),isClass=!!classMap[id],language=id==='srd35_skill_speak_language';
       var step=(isClass||language)?1:0.5,maxRank=language?rank+budget:(isClass?nextLevel+3:(nextLevel+3)/2),maxAdd=Math.max(0,maxRank-rank),selected=Number(lu.skills[id]||0);
@@ -3340,8 +3346,8 @@ function dnd35LanguageNormalize(value){
     var featCount=featSpec.length,featsReady=lu.feats.length===featCount&&lu.feats.every(function(p){return p&&p.id&&(!((state.feats||[]).find(function(f){return String(f.id)===String(p.id);})||{}).exige_parametro||String(p.parametro||'').trim());});
     var ready=dnd35LevelupReady(state);
     var status=lu.status?'<p class="dnd35-warning" role="status">'+esc(lu.status)+'</p>':'';
-    var wizardLevelNote=dnd35SpellClassKey(state.classe&&state.classe.id)==='wizard'?'<div class="dnd35-levelup-section"><h3>Grimório</h3><p class="dnd35-note">Depois de aplicar o nível, abra o grimório e use “Aprender nova magia” para registrar as duas novas magias concedidas pela progressão do Mago neste nível. Essa escolha é separada da preparação.</p>'+dnd35FamiliarProgressionHtml(state,nextLevel,true)+'</div>':'';
-    return '<section class="dnd35-panel dnd35-levelup" aria-labelledby="dnd35-levelup-title"><h2 id="dnd35-levelup-title">Avanço de nível · '+currentLevel+' → '+nextLevel+'</h2><p class="dnd35-note">Você tem '+pending+' nível(is) pendente(s). Conclua um nível por vez; as escolhas são validadas no servidor antes de gravar.</p><div class="dnd35-levelup-roll"><button type="button" data-lu-roll>Registrar rolagem d'+die+'</button><strong>'+ (lu.hitDieRoll!=null&&Number.isInteger(Number(lu.hitDieRoll))?'Resultado registrado: '+lu.hitDieRoll+' no d'+die:'Role no Dice da mesa e informe o resultado do d'+die)+'</strong></div><div class="dnd35-levelup-section"><h3>Perícias</h3><p class="dnd35-budget">Pontos por nível: <b id="lu-budget">'+spent+' / '+budget+'</b> gastos</p><p class="dnd35-note">Graduações novas de perícias de classe custam 1 ponto e avançam de 1 em 1; fora de classe custam 2 e avançam de 0,5 em 0,5.</p><div class="dnd35-skill-list">'+skillsHtml+'</div><div class="dnd35-levelup-section"><h3>Talentos</h3>'+(featCount?'<div class="dnd35-feat-list">'+featsHtml+'</div>':'<p class="dnd35-note">Este nível não concede um talento novo.</p>')+'</div><div class="dnd35-levelup-section"><h3>Características de classe</h3>'+featuresHtml+'</div><div class="dnd35-levelup-section"><h3>Atributos</h3>'+attrHtml+'</div>'+wizardLevelNote+status+'<div class="dnd35-actions"><button type="button" class="dnd35-save" data-lu-apply '+(ready?'':'disabled')+'>Aplicar nível '+nextLevel+'</button></div></section>';
+    var wizardMissingLevel=dnd35WizardMissingLearningLevel(state),wizardLevelNote=dnd35SpellClassKey(state.classe&&state.classe.id)==='wizard'?'<div class="dnd35-levelup-section"><h3>Grimório</h3><p class="dnd35-note">Depois de aplicar o nível, abra o grimório e use “Aprender nova magia” para registrar as duas novas magias concedidas pela progressão do Mago neste nível. Essa escolha é separada da preparação.</p>'+(wizardMissingLevel?'<p class="dnd35-warning">Antes de avançar, conclua as duas magias gratuitas pendentes do nível '+wizardMissingLevel+' no grimório.</p>':'')+dnd35FamiliarProgressionHtml(state,nextLevel,true)+'</div>':'';
+    return '<section class="dnd35-panel dnd35-levelup" aria-labelledby="dnd35-levelup-title"><h2 id="dnd35-levelup-title">Avanço de nível · '+currentLevel+' → '+nextLevel+'</h2><p class="dnd35-note">Você tem '+pending+' nível(is) pendente(s). Conclua um nível por vez; as escolhas são validadas no servidor antes de gravar.</p><div class="dnd35-levelup-roll"><button type="button" data-lu-roll>Registrar rolagem d'+die+'</button><strong>'+ (lu.hitDieRoll!=null&&Number.isInteger(Number(lu.hitDieRoll))?'Resultado registrado: '+lu.hitDieRoll+' no d'+die:'Role no Dice da mesa e informe o resultado do d'+die)+'</strong></div><div class="dnd35-levelup-section"><h3>Perícias</h3><p class="dnd35-budget">Pontos por nível: <b id="lu-budget">'+spent+' / '+budget+'</b> gastos</p>'+skillBudgetNote+'<p class="dnd35-note">Graduações novas de perícias de classe custam 1 ponto e avançam de 1 em 1; fora de classe custam 2 e avançam de 0,5 em 0,5.</p><div class="dnd35-skill-list">'+skillsHtml+'</div><div class="dnd35-levelup-section"><h3>Talentos</h3>'+(featCount?'<div class="dnd35-feat-list">'+featsHtml+'</div>':'<p class="dnd35-note">Este nível não concede um talento novo.</p>')+'</div><div class="dnd35-levelup-section"><h3>Características de classe</h3>'+featuresHtml+'</div><div class="dnd35-levelup-section"><h3>Atributos</h3>'+attrHtml+'</div>'+wizardLevelNote+status+'<div class="dnd35-actions"><button type="button" class="dnd35-save" data-lu-apply '+(ready?'':'disabled')+'>Aplicar nível '+nextLevel+'</button></div></section>';
   }
   function dnd35LevelupBind(state){
     var panel=document.querySelector('.dnd35-levelup');if(!panel)return;
@@ -3811,6 +3817,7 @@ function dnd35LanguageNormalize(value){
   async function dnd35GrimoirePersist(state) {
     var status=document.querySelector('[data-grimoire-status]'),attrs=dnd35Objeto(state.sheet.atributos),level=Math.max(1,Number(state.sheet.nivel)||1),avail=dnd35GrimoireAvailability(state,attrs,level),s=state.grimoireState||dnd35SpellState(state),spells=(state.srdSpells||[]).filter(function(sp){return dnd35SpellMatchesClass(sp,avail.key)&&dnd35SpellLevel(sp,avail.key)>=0&&dnd35SpellLevel(sp,avail.key)<=(avail.key==='wizard'?avail.catalogMax:avail.max);}),validIds=spells.map(function(sp){return String(sp.id);});
     if(!state.grimoireState)state.grimoireState=s;
+    if(!state.criacao&&avail.key==='wizard'){for(var requiredLevel=2;requiredLevel<=level;requiredLevel++){var requiredSpells=Array.isArray(s.aprendidasPorNivel[String(requiredLevel)])?s.aprendidasPorNivel[String(requiredLevel)]:[];if(requiredSpells.length!==2){if(status)status.textContent='Registre exatamente duas magias gratuitas do nível '+requiredLevel+' antes de salvar o grimório ou avançar novamente.';state.grimoireOpen=true;state.grimoireStage='learn';renderizarFichaSRD35();return;}}}
     if(!avail.key||!avail.progression){if(status)status.textContent='Não foi possível salvar: classe ou progressão de magias indisponível.';return;}
     s.conhecidas=Array.from(new Set(s.conhecidas.map(String).filter(function(id){return validIds.indexOf(id)>=0;})));
     s.preparadas=s.preparadas.filter(function(p){return validIds.indexOf(String(p.spell_id))>=0;});
