@@ -2190,3 +2190,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O resumo mantém PV como valor atual/máximo sem despejar a lista de rolagens que faltam. A pendência de magias é indicada por um ponto dourado discreto no próprio botão do grimório.
 - Os dados de Magoei e seus registros de progressão não foram alterados nesta correção visual.
 - Scripts inline compilados sem erro. A renderização final ainda precisa de inspeção no navegador para confirmar espaçamentos e responsividade; não declarar teste visual aprovado antes dessa etapa.
+
+
+## 2026-12-14 — Recuperação do renderizador e validação da ficha
+
+- Commit `b7691a1` removeu o painel de progressão textual restante do resumo e retirou a contagem textual de dados de vida pendentes; as decisões continuam acessíveis nos próprios tópicos da ficha.
+- Durante a limpeza visual, foi detectada e corrigida uma regressão estrutural no renderizador principal. A versão atual foi reconstruída sobre a última base válida, preservando a lógica funcional anterior e reaplicando a composição visual em carvão, pergaminho e dourado.
+- O resumo não apresenta o bloco “Decisões aguardando jogador”, nem a lista de DVs pendentes; o espaço de arte permanece integrado à composição e as informações essenciais aparecem em blocos compactos. A indicação de magia pendente permanece no botão do grimório.
+- Verificação local dos scripts inline: todos compilam sem erro.
+- GitHub Actions no commit `b7691a1`: `Static validation`, `Validate application JavaScript`, `Public pages smoke test` e `Build Android APK` concluídos com sucesso. O smoke test confirmou as páginas publicadas; o APK de depuração também foi compilado e o artefato publicado.
+- Limite da validação: os checks automatizados confirmam sintaxe, contratos, páginas publicadas e build; não substituem a inspeção visual humana da composição em diferentes larguras de tela. Não foi alterado nenhum dado do personagem Magoei nesta etapa.
