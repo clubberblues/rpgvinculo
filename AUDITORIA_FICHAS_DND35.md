@@ -2200,3 +2200,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Verificação local dos scripts inline: todos compilam sem erro.
 - GitHub Actions no commit `b7691a1`: `Static validation`, `Validate application JavaScript`, `Public pages smoke test` e `Build Android APK` concluídos com sucesso. O smoke test confirmou as páginas publicadas; o APK de depuração também foi compilado e o artefato publicado.
 - Limite da validação: os checks automatizados confirmam sintaxe, contratos, páginas publicadas e build; não substituem a inspeção visual humana da composição em diferentes larguras de tela. Não foi alterado nenhum dado do personagem Magoei nesta etapa.
+
+
+## 2026-12-14 — Correção emergencial de referência indefinida no resumo
+
+- Após relato de erro em produção `pendingHitDice is not defined`, foi localizada uma interpolação residual no bloco de PV do resumo da ficha. A variável havia deixado de ser calculada quando a contagem textual de DVs pendentes foi removida.
+- Correção aplicada no commit `d1e9392`: o resumo agora exibe somente `PV atual / PV máximo`, sem depender de `pendingHitDice`.
+- Busca no arquivo confirmou ausência total da referência `pendingHitDice`; os dois scripts inline da página compilaram sem erro. Aguardar Actions/publicação para confirmar a correção no site.
