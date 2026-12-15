@@ -1330,6 +1330,84 @@ body.dnd35-game-overlay-open{overflow:hidden}
 }
 </style>
 
+<style id="VINCULO_CAMPAIGN_SHEET_V4">
+#root.dnd35-mode.dnd35-view-mode{width:100%;max-width:none;min-height:100vh;margin:0;padding:clamp(10px,2vw,24px);background:#0b0c0e;border:0;border-radius:0;box-shadow:none}
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4{width:min(1480px,100%);max-width:none;margin:0 auto;padding:clamp(14px,2vw,28px);border:0;border-radius:0;background:radial-gradient(ellipse at 40% 0%,#292720 0,#171817 46%,#111315 100%);color:#eee9df;box-shadow:none}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid #454238}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-topline h1{margin:2px 0 0;color:#eee9df;font:700 clamp(25px,3vw,40px) Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-topline p{margin:4px 0 0;color:#bcb5a7;font:500 16px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-topline .dnd35-link{padding:7px 12px;border:1px solid #776744;background:#22221f;color:#e5cf9e;font:600 10px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-main{display:grid;grid-template-columns:minmax(270px,.92fr) minmax(360px,1.45fr) minmax(148px,.48fr);gap:clamp(16px,2vw,30px);align-items:stretch}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-portrait{position:relative;display:flex;align-items:center;justify-content:center;min-height:430px;margin:0;overflow:hidden;background:radial-gradient(ellipse at 48% 66%,#78674655 0,#27251f33 35%,transparent 68%);border:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-portrait>img{display:block;width:100%;height:100%;min-height:430px;max-height:690px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 20px #000b)}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-art-empty{display:grid;place-items:center;width:100%;height:100%;min-height:430px;color:#806f4e;font:500 42px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-art-change{position:absolute;left:12px;bottom:12px;padding:6px 10px;border:1px solid #6e5d3e;background:#111315d9;color:#dfc58f;font:600 9px Cinzel,Georgia,serif;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-art-change input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-details{display:flex;flex-direction:column;min-width:0;gap:16px;padding:8px 0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-nameplate{padding:0 0 12px;border-bottom:1px solid #494438}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-nameplate>span,#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation>span{color:#b39a66;font:700 9px Cinzel,Georgia,serif;letter-spacing:.16em}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-nameplate h2{margin:5px 0 0;color:#f0e7d5;font:700 clamp(24px,2.7vw,36px) Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-nameplate p{margin:4px 0 0;color:#c1b8a7;font:500 16px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-facts>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-facts small,#root.dnd35-mode.dnd35-view-mode .dnd35-v4-vitals small{color:#aaa397;font:600 8px Cinzel,Georgia,serif;letter-spacing:.09em;text-transform:uppercase}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-facts strong{overflow:hidden;color:#eee9df;font:600 16px 'EB Garamond',Georgia,serif;text-overflow:ellipsis;white-space:nowrap}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 14px;padding:12px 0;border-top:1px solid #454238;border-bottom:1px solid #454238}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-vitals article{display:flex;flex-direction:column;gap:3px;min-width:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-vitals strong{color:#eee4d0;font:700 20px Cinzel,Georgia,serif;font-variant-numeric:tabular-nums}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-vitals em{color:#a7a39a;font:italic 12px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-hp strong{color:#e6c17a}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-hp strong span{color:#a7a39a;font-size:.65em}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-hpbar{height:5px;margin-top:4px;overflow:hidden;background:#34312a}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-hpbar i{display:block;height:100%;background:#b58d4c}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-saves{grid-column:span 2}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-saves strong{font-size:15px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attributes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 3px;border-top:1px solid #7a6748;border-bottom:1px solid #454238;background:#171918}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute small{color:#c0a56c;font:700 8px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute strong{color:#f1e8d7;font:700 20px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute span{color:#c9b58b;font:600 11px Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression{min-width:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression .dnd35-levelup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression .dnd35-levelup-roll{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression .dnd35-levelup-roll button,#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression [data-lu-apply]{padding:7px 10px;border:1px solid #91774d;background:#25231e;color:#e8d5ad;font:600 9px Cinzel,Georgia,serif;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression .dnd35-levelup-roll strong{color:#aaa397;font:500 13px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression [data-lu-apply]:disabled{opacity:.35;cursor:not-allowed}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-progression [role="status"]{color:#d8b978;font-size:12px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation{display:flex;flex-direction:column;gap:7px;align-items:stretch;padding:8px 0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation>span{margin-bottom:5px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-game-topic{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 11px;border:0;border-bottom:1px solid #444137;border-radius:0;background:transparent;color:#e5dece;text-align:left;font:600 11px Cinzel,Georgia,serif;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-game-topic:hover{background:#2d2b24;color:#f1d59a}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-pending-dot{flex:0 0 7px;width:7px;height:7px;margin-left:auto;border-radius:50%;background:#dfba70;box-shadow:0 0 7px #d7ad5e88}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-overlay{position:fixed;inset:0;z-index:1250;display:flex;align-items:center;justify-content:center;padding:clamp(9px,2vw,24px)}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog{width:min(1120px,100%);max-height:92vh;overflow:hidden;border:1px solid #6d6045;border-radius:2px;background:#161817f2;box-shadow:0 22px 70px #000c}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog>header{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid #514735;background:#181a19}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog>header h2{flex:1;margin:0;color:#eee6d6;font:700 18px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog>header button{padding:5px 9px;border:1px solid #746243;background:#24241f;color:#e7d6ae;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog .dnd35-game-dialog-body{max-height:calc(92vh - 58px);padding:clamp(14px,2vw,24px);overflow:auto}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog .dnd35-game-modal-panel{padding:0;border:0;background:transparent;color:#eee9df}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog .dnd35-game-modal-panel>h2{margin:0 0 14px;color:#d6bd86;font:700 18px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog .dnd35-panel{margin:12px 0;padding:12px;border:1px solid #41403a;border-radius:2px;background:#1d201f;color:#eee9df}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-topic{margin:14px 0;padding:12px;border:1px solid #4d473b;background:#191b19}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-topic h3{color:#d8bd82;font:700 12px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 3px;border-bottom:1px solid #343630}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill .dnd35-skill-head{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill .dnd35-skill-head strong{color:#eee9df}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill-stepper{display:flex;align-items:center;gap:8px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill-stepper button,#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute-stepper button{width:26px;height:26px;border:1px solid #776744;background:#25251f;color:#e4cb92;font:700 17px Georgia,serif;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill-stepper button:disabled,#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute-stepper button:disabled{opacity:.3;cursor:not-allowed}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill-stepper strong{min-width:22px;color:#ecd8ad;text-align:center;font:700 13px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill-meta{grid-column:1/-1;color:#a7a39a;font:500 12px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 3px;border-bottom:1px solid #4b463a;background:#202321}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute.selected{border-color:#c5a86b;background:#2d2a21}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute small{color:#c8ae75;font:700 10px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute strong{color:#f0e7d6;font:700 20px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute span{color:#bcb5a7;font-size:10px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute-stepper{display:flex;align-items:center;gap:5px}
+@media(max-width:1050px){#root.dnd35-mode.dnd35-view-mode .dnd35-v4-main{grid-template-columns:minmax(225px,.75fr) minmax(0,1.35fr);}.dnd35-v4-navigation{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));}.dnd35-v4-navigation>span{grid-column:1/-1}.dnd35-v4-navigation .dnd35-game-topic{justify-content:center!important;text-align:center!important;padding:8px 5px!important}}
+@media(max-width:680px){#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4{padding:10px}.dnd35-v4-main{grid-template-columns:1fr!important;gap:8px!important}.dnd35-v4-portrait{min-height:300px!important;max-height:420px}.dnd35-v4-portrait>img{min-height:300px!important;max-height:420px!important}.dnd35-v4-details{gap:10px!important}.dnd35-v4-navigation{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dnd35-v4-navigation .dnd35-game-topic{justify-content:space-between!important;text-align:left!important}.dnd35-v4-attributes{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dnd35-v4-vitals{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dnd35-levelup-attribute-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dnd35-v4-topline h1{font-size:24px!important}}
+</style>
 </head>
 <body>
 
@@ -3405,6 +3483,7 @@ function dnd35LanguageNormalize(value){
   }
   function dnd35LevelupMarkup(state,attrs){
     var pending=Math.max(0,Number(state.sheet.niveis_pendentes)||0);
+    state.levelupSections={};state.levelupPending={attributes:false,skills:false,feats:false,magic:false,progression:false};
     if(!pending)return '';
     var currentLevel=Math.max(1,Number(state.sheet.nivel)||1),nextLevel=Math.min(20,currentLevel+1),die=Math.max(1,Number(state.classe.dado_vida)||8);
     if(!state.levelUp||state.levelUp.level!==nextLevel)state.levelUp={level:nextLevel,rollRequested:false,hitDieRoll:null,skills:{},feats:[],attribute:'',idiomasNovos:[],idiomasBonusNovos:[],status:'',open:false};
@@ -3423,7 +3502,7 @@ function dnd35LanguageNormalize(value){
       maxAdd=Math.floor((maxAdd+0.00001)/step)*step;
       var options='<option value="0">Manter ('+rank+')</option>';
       for(var value=step;value<=maxAdd+0.00001;value+=step)options+='<option value="'+value+'"'+(Math.abs(selected-value)<0.001?' selected':'')+'>'+value+' nova(s) · total '+(rank+value)+'</option>';
-      return '<article class="dnd35-skill"><div class="dnd35-skill-head"><strong>'+esc(skill.nome)+'</strong><span class="dnd35-badge">'+(isClass?'Classe':'Fora de classe')+' · '+skillCost(id)+' pt/grad.</span></div><p>Atual: '+rank+' · Máximo no nível '+nextLevel+': '+(language?'sem limite fixo':maxRank)+' · limite de compra: '+maxAdd+'</p><div class="dnd35-skill-control"><label for="lu-skill-'+esc(id)+'">Adicionar graduações</label><select id="lu-skill-'+esc(id)+'" data-lu-skill="'+esc(id)+'">'+options+'</select></div></article>';
+      return '<article class="dnd35-skill dnd35-levelup-skill"><div class="dnd35-skill-head"><strong>'+esc(skill.nome)+'</strong><span class="dnd35-badge">'+(isClass?'Classe':'Fora de classe')+' · '+skillCost(id)+' pt/grad.</span></div><div class="dnd35-levelup-skill-stepper"><button type="button" data-lu-skill-step data-skill-id="'+esc(id)+'" data-skill-delta="'+(-step)+'" aria-label="Diminuir graduação em '+esc(skill.nome)+'" '+(selected<=0?'disabled':'')+'>−</button><strong>'+((rank+selected)%1===0?(rank+selected):Number((rank+selected).toFixed(1)))+'</strong><button type="button" data-lu-skill-step data-skill-id="'+esc(id)+'" data-skill-delta="'+step+'" aria-label="Aumentar graduação em '+esc(skill.nome)+'" '+(selected>=maxAdd?'disabled':'')+'>＋</button></div><small class="dnd35-levelup-skill-meta">'+rank+' atuais · '+(rank+selected)+' após o avanço · máximo '+(language?'livre':maxRank)+'</small></article>';
     }).join('');
     var featSpec=dnd35LevelupFeatSpec(state,nextLevel),owned=dnd35Objeto(state.sheet.talentos);
     var ownedIds=Array.isArray(owned)?owned.map(function(x){return String(x&&x.id||x);}):[];
@@ -3449,43 +3528,59 @@ function dnd35LanguageNormalize(value){
       var statusText=coveredBonus?' · escolha de talento feita na seção acima':(status==='needs_implementation'?' · catálogo verificado; efeito automático ainda não implementado':'');
       return '<article class="dnd35-feature-card"><strong>'+esc(featureName)+'</strong><p>'+(feature.summary&&feature.summary!==feature.name?esc(dnd35ClassFeatureDescription(rawFeatureName,feature.summary)):esc(dnd35ClassFeatureDescription(rawFeatureName,'')))+'</p><small>Nível '+nextLevel+(statusText?esc(statusText):' · nova característica')+'</small></article>';
     }).join('')+'</div>':'<p class="dnd35-note">Não há características de classe catalogadas para este nível. Isso não bloqueia o avanço, mas o Mestre deve conferir a progressão de classe.</p>';
-    var attrHtml=nextLevel%4===0?'<div class="dnd35-feat-control"><label for="lu-attribute">Aumento de atributo (+1)</label><select id="lu-attribute" data-lu-attribute><option value="">Escolha um atributo…</option>'+ATR.map(function(a){return '<option value="'+a+'"'+(lu.attribute===a?' selected':'')+'>'+esc(ROT[a]||a)+' ('+Number(attrs[a]||10)+' → '+(Number(attrs[a]||10)+1)+')</option>';}).join('')+'</select></div>':'<p class="dnd35-note">Aumento de atributo nos níveis múltiplos de 4.</p>';
+    var attrHtml=nextLevel%4===0?'<div class="dnd35-levelup-attribute-grid">'+ATR.map(function(a){var value=Number(attrs[a]||10),mod=dnd35Modificador(value);return '<div class="dnd35-levelup-attribute '+(lu.attribute===a?'selected':'')+'"><small>'+esc(ROT[a]||a)+'</small><div class="dnd35-levelup-attribute-stepper"><button type="button" data-lu-attribute="'+a+'" data-lu-attribute-delta="-1" aria-label="Desfazer aumento de '+esc(ROT[a]||a)+'" '+(lu.attribute===a?'':'disabled')+'>−</button><strong>'+value+'</strong><button type="button" data-lu-attribute="'+a+'" data-lu-attribute-delta="1" aria-label="Aumentar '+esc(ROT[a]||a)+'" '+(lu.attribute===a?'disabled':'')+'>＋</button></div><span>Mod. '+(mod>=0?'+':'')+mod+(lu.attribute===a?' · +1':'')+'</span></div>';}).join('')+'</div>':'<p class="dnd35-note">Este nível não concede aumento de atributo.</p>';
     var featCount=featSpec.length,featsReady=lu.feats.length===featCount&&lu.feats.every(function(p){return p&&p.id&&(!((state.feats||[]).find(function(f){return String(f.id)===String(p.id);})||{}).exige_parametro||String(p.parametro||'').trim());});
     var ready=dnd35LevelupReady(state);
     var status=lu.status?'<p class="dnd35-warning" role="status">'+esc(lu.status)+'</p>':'';
     var wizardMissingLevel=dnd35WizardMissingLearningLevel(state),wizardLevelNote=dnd35SpellClassKey(state.classe&&state.classe.id)==='wizard'?'<div class="dnd35-levelup-section"><h3>Grimório'+(wizardMissingLevel?'<span class="dnd35-pending-dot" role="img" aria-label="Escolhas de magia pendentes" title="Escolhas de magia pendentes"></span>':'')+'</h3><p class="dnd35-note">Depois de aplicar o nível, abra o grimório e use “Aprender nova magia” para registrar as duas novas magias concedidas pela progressão do Mago neste nível. Essa escolha é separada da preparação.</p>'+(wizardMissingLevel?'<p class="dnd35-warning">Antes de avançar, conclua as duas magias gratuitas pendentes do nível '+wizardMissingLevel+' no grimório.</p>':'')+'</div>':'';var familiarLevelNote=dnd35FamiliarProgressionHtml(state,nextLevel,true);
-    var hitDiePending=!(Number.isInteger(Number(lu.hitDieRoll))&&Number(lu.hitDieRoll)>=1&&Number(lu.hitDieRoll)<=die),skillPending=spent!==budget,featPending=featCount>0&&!featsReady,attributePending=nextLevel%4===0&&!lu.attribute;var pendingDot='<span class="dnd35-pending-dot" role="img" aria-label="Decisão pendente" title="Decisão pendente"></span>';var levelupBody='<section class="dnd35-panel dnd35-levelup" aria-labelledby="dnd35-levelup-title"><h2 id="dnd35-levelup-title">Avanço de nível · '+currentLevel+' → '+nextLevel+'</h2><p class="dnd35-note">Você tem '+pending+' nível(is) pendente(s). Conclua um nível por vez; as escolhas são validadas no servidor antes de gravar.</p><div class="dnd35-levelup-roll"><button type="button" data-lu-roll>Registrar rolagem d'+die+(hitDiePending?pendingDot:'')+'</button><strong>'+ (lu.hitDieRoll!=null&&Number.isInteger(Number(lu.hitDieRoll))?'Resultado registrado: '+lu.hitDieRoll+' no d'+die:'Role no Dice da mesa e informe o resultado do d'+die)+'</strong></div><div class="dnd35-levelup-section"><h3>Perícias'+(skillPending?pendingDot:'')+'</h3><p class="dnd35-budget">Pontos por nível: <b id="lu-budget">'+spent+' / '+budget+'</b> gastos</p>'+skillBudgetNote+'<p class="dnd35-note">Graduações novas de perícias de classe custam 1 ponto e avançam de 1 em 1; fora de classe custam 2 e avançam de 0,5 em 0,5.</p><div class="dnd35-skill-list">'+skillsHtml+'</div><div class="dnd35-levelup-section"><h3>Talentos'+(featPending?pendingDot:'')+'</h3>'+(featCount?'<div class="dnd35-feat-list">'+featsHtml+'</div>':'<p class="dnd35-note">Este nível não concede um talento novo.</p>')+'</div><div class="dnd35-levelup-section"><h3>Características de classe</h3>'+featuresHtml+'</div><div class="dnd35-levelup-section"><h3>Atributos'+(attributePending?pendingDot:'')+'</h3>'+attrHtml+'</div>'+wizardLevelNote+familiarLevelNote+status+'<div class="dnd35-actions"><button type="button" class="dnd35-save" data-lu-apply '+(ready?'':'disabled')+'>Aplicar nível '+nextLevel+'</button></div></section>';return '<button type="button" class="dnd35-levelup-launch" data-lu-open>Avanço de nível disponível'+pendingDot+'</button><div class="dnd35-levelup-overlay" data-lu-overlay '+(lu.open?'':'hidden')+'><div class="dnd35-levelup-backdrop" data-lu-close></div><div class="dnd35-levelup-dialog"><button type="button" class="dnd35-levelup-close" data-lu-close aria-label="Fechar avanço">×</button>'+levelupBody+'</div></div>';
+    var hitDiePending=!(Number.isInteger(Number(lu.hitDieRoll))&&Number(lu.hitDieRoll)>=1&&Number(lu.hitDieRoll)<=die),skillPending=spent!==budget,featPending=featCount>0&&!featsReady,attributePending=nextLevel%4===0&&!lu.attribute;var pendingDot='<span class="dnd35-pending-dot" role="img" aria-label="Decisão pendente" title="Decisão pendente"></span>';var levelupBody='<section class="dnd35-panel dnd35-levelup" aria-labelledby="dnd35-levelup-title"><h2 id="dnd35-levelup-title">Avanço de nível · '+currentLevel+' → '+nextLevel+'</h2><p class="dnd35-note">Você tem '+pending+' nível(is) pendente(s). Conclua um nível por vez; as escolhas são validadas no servidor antes de gravar.</p><div class="dnd35-levelup-roll"><button type="button" data-lu-roll>Registrar rolagem d'+die+(hitDiePending?pendingDot:'')+'</button><strong>'+ (lu.hitDieRoll!=null&&Number.isInteger(Number(lu.hitDieRoll))?'Resultado registrado: '+lu.hitDieRoll+' no d'+die:'Role no Dice da mesa e informe o resultado do d'+die)+'</strong></div><div class="dnd35-levelup-section"><h3>Perícias'+(skillPending?pendingDot:'')+'</h3><p class="dnd35-budget">Pontos por nível: <b id="lu-budget">'+spent+' / '+budget+'</b> gastos</p>'+skillBudgetNote+'<p class="dnd35-note">Graduações novas de perícias de classe custam 1 ponto e avançam de 1 em 1; fora de classe custam 2 e avançam de 0,5 em 0,5.</p><div class="dnd35-skill-list">'+skillsHtml+'</div><div class="dnd35-levelup-section"><h3>Talentos'+(featPending?pendingDot:'')+'</h3>'+(featCount?'<div class="dnd35-feat-list">'+featsHtml+'</div>':'<p class="dnd35-note">Este nível não concede um talento novo.</p>')+'</div><div class="dnd35-levelup-section"><h3>Características de classe</h3>'+featuresHtml+'</div><div class="dnd35-levelup-section"><h3>Atributos'+(attributePending?pendingDot:'')+'</h3>'+attrHtml+'</div>'+wizardLevelNote+familiarLevelNote+status+'<div class="dnd35-actions"><button type="button" class="dnd35-save" data-lu-apply '+(ready?'':'disabled')+'>Aplicar nível '+nextLevel+'</button></div></section>';
+    state.levelupPending={attributes:attributePending,skills:skillPending,feats:featPending,magic:!!wizardMissingLevel,progression:hitDiePending};
+    state.levelupSections={
+      attributes:nextLevel%4===0?'<section class="dnd35-levelup dnd35-levelup-topic"><div class="dnd35-levelup-section"><h3>Aumento de atributo</h3>'+attrHtml+'</div></section>':'',
+      skills:'<section class="dnd35-levelup dnd35-levelup-topic"><div class="dnd35-levelup-section"><h3>Graduações do próximo nível</h3><div class="dnd35-budget">'+spent+' / '+budget+' pontos</div><div class="dnd35-skill-list">'+skillsHtml+'</div></div></section>',
+      feats:featCount?'<section class="dnd35-levelup dnd35-levelup-topic"><div class="dnd35-levelup-section"><h3>Talentos concedidos neste nível</h3><div class="dnd35-feat-list">'+featsHtml+'</div></div></section>':'',
+      features:'<section class="dnd35-levelup dnd35-levelup-topic"><div class="dnd35-levelup-section"><h3>Características adquiridas</h3>'+featuresHtml+'</div></section>'+familiarLevelNote,
+      progression:'<section class="dnd35-levelup dnd35-levelup-topic"><div class="dnd35-levelup-roll"><button type="button" data-lu-roll>Registrar Dado de Vida · d'+die+(hitDiePending?pendingDot:'')+'</button><strong>'+(hitDiePending?'Role no Dice da mesa e informe o resultado.':'Resultado: '+lu.hitDieRoll+' no d'+die)+'</strong></div>'+status+'<div class="dnd35-levelup-actions"><button type="button" class="dnd35-save" data-lu-apply '+(ready?'':'disabled')+'>Aplicar nível '+nextLevel+'</button></div></section>'
+    };
+    return '';
   }
+
   function dnd35LevelupBind(state){
-    var launcher=document.querySelector('[data-lu-open]'),overlay=document.querySelector('[data-lu-overlay]');if(launcher)launcher.addEventListener('click',function(){state.levelUp.open=true;renderizarFichaSRD35();});if(overlay)overlay.addEventListener('click',function(event){if(event.target.closest('[data-lu-close]')){state.levelUp.open=false;renderizarFichaSRD35();}});
-    var panel=document.querySelector('.dnd35-levelup');if(!panel)return;
-    panel.addEventListener('change',function(event){
-      var skill=event.target.closest('[data-lu-skill]');if(skill){state.levelUp.skills[skill.dataset.luSkill]=Number(skill.value)||0;state.levelUp.status='';renderizarFichaSRD35();return;}
-      var feat=event.target.closest('[data-lu-feat]');if(feat){var i=Number(feat.dataset.luFeat);state.levelUp.feats[i]={id:feat.value,parametro:'',choice_type:feat.dataset.luFeatType};state.levelUp.status='';renderizarFichaSRD35();return;}
-      var attribute=event.target.closest('[data-lu-attribute]');if(attribute){state.levelUp.attribute=attribute.value;state.levelUp.status='';renderizarFichaSRD35();}
-    });
-    panel.addEventListener('input',function(event){var param=event.target.closest('[data-lu-feat-param]');if(param){var i=Number(param.dataset.luFeatParam);if(state.levelUp.feats[i])state.levelUp.feats[i].parametro=param.value;var applyButton=panel.querySelector('[data-lu-apply]');if(applyButton)applyButton.disabled=!dnd35LevelupReady(state);}});
-    panel.addEventListener('click',async function(event){
-      var roll=event.target.closest('[data-lu-roll]');if(roll){var die=Math.max(1,Number(state.classe.dado_vida)||8),raw=await window.vttUI.ask({title:'Dado de Vida',label:'Role 1d'+die+' no Dice da mesa e informe o resultado',defaultValue:String(state.levelUp.hitDieRoll||''),inputMode:'numeric'});if(raw===null)return;var hitDieRoll=Number(raw);if(!Number.isInteger(hitDieRoll)||hitDieRoll<1||hitDieRoll>die){state.levelUp.status='Resultado inválido. Informe um valor inteiro entre 1 e '+die+'.';renderizarFichaSRD35();return;}state.levelUp.hitDieRoll=hitDieRoll;state.levelUp.rollRequested=true;state.levelUp.status='Rolagem registrada: '+hitDieRoll+' no d'+die+'.';renderizarFichaSRD35();return;}
-      var apply=event.target.closest('[data-lu-apply]');if(!apply||apply.disabled)return;
-      apply.disabled=true;state.levelUp.status='Validando e aplicando o avanço…';
-      var status=document.querySelector('.dnd35-levelup [role="status"]');if(status)status.textContent=state.levelUp.status;
-      var skills={};Object.keys(state.levelUp.skills||{}).forEach(function(id){var value=Number(state.levelUp.skills[id])||0;if(value>0)skills[id]=value;});
-      var campaignId=Number(URL_PARAMS.get('mesa')||(state.character&&state.character.campaign_id)||0);
-      if(!campaignId){state.levelUp.status='Não foi possível identificar a campanha desta ficha. Abra a ficha a partir da mesa.';renderizarFichaSRD35();return;}
-      try{
-        var result=await sb.rpc('concluir_avanco_nivel_personagem_srd_v2',{
-          p_campaign_id:campaignId,p_character_id:String(CHAR_ID),p_hit_die_roll:Number(state.levelUp.hitDieRoll),
-          p_skill_ranks:skills,p_feats:state.levelUp.feats||[],p_attribute:state.levelUp.attribute||null,p_idiomas:null
-        });
-        if(result.error)throw result.error;
-        var refreshed=await sb.from('srd_character_sheets').select('*').eq('character_id',String(CHAR_ID)).single();
-        if(refreshed.error)throw refreshed.error;
-        var appliedData=result.data||{};
-        await carregarFichaSRD35(CHAR_ID,refreshed.data);
-        if(dnd35SpellClassKey(fichaSRD35&&fichaSRD35.classe&&fichaSRD35.classe.id)==='wizard'){fichaSRD35.grimoireOpen=true;fichaSRD35.grimoireStage='learn';fichaSRD35.grimoireLearnSelection=[];renderizarFichaSRD35();}
-        alert('Nível '+(appliedData.nivel||'')+' aplicado. Dado de Vida d'+(appliedData.dado_vida||'')+': '+(appliedData.rolagem_dado_vida||'')+'. Ganho de PV: +'+(appliedData.ganho_pv||0)+'. '+(dnd35SpellClassKey(fichaSRD35&&fichaSRD35.classe&&fichaSRD35.classe.id)==='wizard'?'O grimório foi aberto para escolher as duas novas magias.':''));
-      }catch(error){state.levelUp.status='Não foi possível aplicar o avanço: '+(error.message||String(error));renderizarFichaSRD35();}
+    var panels=document.querySelectorAll('.dnd35-levelup-topic');if(!panels.length)return;
+    panels.forEach(function(panel){
+      panel.addEventListener('change',function(event){
+        var feat=event.target.closest('[data-lu-feat]');
+        if(feat){var i=Number(feat.dataset.luFeat);state.levelUp.feats[i]={id:feat.value,parametro:'',choice_type:feat.dataset.luFeatType};state.levelUp.status='';renderizarFichaSRD35();}
+      });
+      panel.addEventListener('input',function(event){
+        var param=event.target.closest('[data-lu-feat-param]');
+        if(param){var i=Number(param.dataset.luFeatParam);if(state.levelUp.feats[i])state.levelUp.feats[i].parametro=param.value;var applyButton=panel.querySelector('[data-lu-apply]');if(applyButton)applyButton.disabled=!dnd35LevelupReady(state);}
+      });
+      panel.addEventListener('click',async function(event){
+        var skillStep=event.target.closest('[data-lu-skill-step]');
+        if(skillStep){var skillId=skillStep.dataset.skillId,delta=Number(skillStep.dataset.skillDelta)||0;state.levelUp.skills=state.levelUp.skills||{};state.levelUp.skills[skillId]=Math.max(0,Number((Number(state.levelUp.skills[skillId]||0)+delta).toFixed(2)));if(!state.levelUp.skills[skillId])delete state.levelUp.skills[skillId];state.levelUp.status='';renderizarFichaSRD35();return;}
+        var attribute=event.target.closest('[data-lu-attribute]');
+        if(attribute){var attributeId=attribute.dataset.luAttribute,attributeDelta=Number(attribute.dataset.luAttributeDelta)||0;state.levelUp.attribute=attributeDelta>0?attributeId:(state.levelUp.attribute===attributeId?'':'');state.levelUp.status='';renderizarFichaSRD35();return;}
+        var roll=event.target.closest('[data-lu-roll]');
+        if(roll){var die=Math.max(1,Number(state.classe.dado_vida)||8),raw=await window.vttUI.ask({title:'Dado de Vida',label:'Role 1d'+die+' no Dice da mesa e informe o resultado',defaultValue:String(state.levelUp.hitDieRoll||''),inputMode:'numeric'});if(raw===null)return;var hitDieRoll=Number(raw);if(!Number.isInteger(hitDieRoll)||hitDieRoll<1||hitDieRoll>die){state.levelUp.status='Resultado inválido. Informe um valor inteiro entre 1 e '+die+'.';renderizarFichaSRD35();return;}state.levelUp.hitDieRoll=hitDieRoll;state.levelUp.rollRequested=true;state.levelUp.status='';renderizarFichaSRD35();return;}
+        var apply=event.target.closest('[data-lu-apply]');if(!apply||apply.disabled)return;
+        apply.disabled=true;state.levelUp.status='Aplicando…';
+        var status=panel.querySelector('[role="status"]');if(status)status.textContent=state.levelUp.status;
+        var skills={};Object.keys(state.levelUp.skills||{}).forEach(function(id){var value=Number(state.levelUp.skills[id])||0;if(value>0)skills[id]=value;});
+        var campaignId=Number(URL_PARAMS.get('mesa')||(state.character&&state.character.campaign_id)||0);
+        if(!campaignId){state.levelUp.status='Campanha não identificada.';renderizarFichaSRD35();return;}
+        try{
+          var result=await sb.rpc('concluir_avanco_nivel_personagem_srd_v2',{
+            p_campaign_id:campaignId,p_character_id:String(CHAR_ID),p_hit_die_roll:Number(state.levelUp.hitDieRoll),
+            p_skill_ranks:skills,p_feats:state.levelUp.feats||[],p_attribute:state.levelUp.attribute||null,p_idiomas:null
+          });
+          if(result.error)throw result.error;
+          var refreshed=await sb.from('srd_character_sheets').select('*').eq('character_id',String(CHAR_ID)).single();
+          if(refreshed.error)throw refreshed.error;
+          await carregarFichaSRD35(CHAR_ID,refreshed.data);
+          if(dnd35SpellClassKey(fichaSRD35&&fichaSRD35.classe&&fichaSRD35.classe.id)==='wizard'){fichaSRD35.grimoireOpen=true;fichaSRD35.grimoireStage='learn';fichaSRD35.grimoireLearnSelection=[];renderizarFichaSRD35();}
+        }catch(error){state.levelUp.status='Não foi possível aplicar o nível: '+(error.message||String(error));renderizarFichaSRD35();}
+      });
     });
   }
   function dnd35SpellClassKey(value) {
@@ -3532,13 +3627,13 @@ function dnd35LanguageNormalize(value){
   function dnd35SpellState(state) {
     var raw=state.criacao&&state.grimoireState?state.grimoireState:dnd35SpellParse(state.sheet.magias_preparadas),saved=raw&&typeof raw==='object'?raw:{};
     var known=Array.isArray(saved.conhecidas)?saved.conhecidas.map(String):[],prepared=Array.isArray(saved.preparadas)?saved.preparadas:[],domainPrepared=Array.isArray(saved.dominioPreparadas)?saved.dominioPreparadas:(Array.isArray(saved.dominio_preparadas)?saved.dominio_preparadas:[]),uses=saved.usos&&typeof saved.usos==='object'?saved.usos:{};
-    var learned=saved.aprendidas_por_nivel&&typeof saved.aprendidas_por_nivel==='object'&&!Array.isArray(saved.aprendidas_por_nivel)?saved.aprendidas_por_nivel:{};
-    return {version:1,conhecidas:Array.from(new Set(known)),preparadas:prepared.filter(function(x){return x&&x.spell_id!=null;}).map(function(x){return {spell_id:String(x.spell_id),slot_level:Math.max(0,Number(x.slot_level)||0),expended:!!x.expended};}),dominioPreparadas:domainPrepared.filter(function(x){return x&&x.domain_id&&x.spell_id!=null;}).map(function(x){return {domain_id:String(x.domain_id),spell_id:String(x.spell_id),slot_level:Math.max(1,Number(x.slot_level)||1),expended:!!x.expended};}),usos:uses,aprendidasPorNivel:learned};
+    var learned=saved.aprendidas_por_nivel&&typeof saved.aprendidas_por_nivel==='object'&&!Array.isArray(saved.aprendidas_por_nivel)?saved.aprendidas_por_nivel:{},copied=Array.isArray(saved.aprendidas_por_copia)?saved.aprendidas_por_copia:[];
+    return {version:1,conhecidas:Array.from(new Set(known)),preparadas:prepared.filter(function(x){return x&&x.spell_id!=null;}).map(function(x){return {spell_id:String(x.spell_id),slot_level:Math.max(0,Number(x.slot_level)||0),source_track:x.source_track==='special'?'special':'class',expended:!!x.expended};}),dominioPreparadas:domainPrepared.filter(function(x){return x&&x.domain_id&&x.spell_id!=null;}).map(function(x){return {domain_id:String(x.domain_id),spell_id:String(x.spell_id),slot_level:Math.max(1,Number(x.slot_level)||1),expended:!!x.expended};}),usos:uses,aprendidasPorNivel:learned,aprendidasPorCopia:copied};
   }
   function dnd35SpellClassLabels(key) { return {wizard:['wizard','mago'],bard:['bard','bardo'],cleric:['cleric','clérigo','clerigo'],druid:['druid','druida'],paladin:['paladin','paladino'],ranger:['ranger','patrulheiro'],sorcerer:['sorcerer','feiticeiro']}[key]||[]; }
   function dnd35GrimoireSaveState(state) {
     var s=dnd35SpellState(state);
-    return {version:1,conhecidas:s.conhecidas.slice(),preparadas:s.preparadas.map(function(p){return {spell_id:String(p.spell_id),slot_level:Number(p.slot_level)||0,expended:!!p.expended};}),dominio_preparadas:(s.dominioPreparadas||[]).map(function(p){return {domain_id:String(p.domain_id),spell_id:String(p.spell_id),slot_level:Number(p.slot_level)||1,expended:!!p.expended};}),usos:Object.keys(s.usos).reduce(function(o,k){o[String(k)]=Math.max(0,Math.floor(Number(s.usos[k])||0));return o;},{}),aprendidas_por_nivel:s.aprendidasPorNivel||{}};
+    return {version:1,conhecidas:s.conhecidas.slice(),preparadas:s.preparadas.map(function(p){return {spell_id:String(p.spell_id),slot_level:Number(p.slot_level)||0,source_track:p.source_track==='special'?'special':'class',expended:!!p.expended};}),dominio_preparadas:(s.dominioPreparadas||[]).map(function(p){return {domain_id:String(p.domain_id),spell_id:String(p.spell_id),slot_level:Number(p.slot_level)||1,expended:!!p.expended};}),usos:Object.keys(s.usos).reduce(function(o,k){o[String(k)]=Math.max(0,Math.floor(Number(s.usos[k])||0));return o;},{}),aprendidas_por_nivel:s.aprendidasPorNivel||{},aprendidas_por_copia:s.aprendidasPorCopia||[]};
   }
   function dnd35GrimoireAvailability(state,attrs,charLevel) {
     var key=dnd35SpellClassKey(state.classe.nome)||dnd35SpellClassKey(state.classe.class_key)||dnd35SpellClassKey(state.classe.id),progressions=state.progressions||[],aliases=dnd35SpellClassLabels(key),candidates=progressions.filter(function(p){var pk=dnd35SpellClassKey(p.class_key);return pk===key||aliases.indexOf(String(p.class_key||'').toLowerCase())>=0;});
@@ -4248,88 +4343,63 @@ function dnd35LanguageNormalize(value){
     var portraitUrl=String(state.character&&(state.character.arte_url||state.character.retrato_url)||''),portraitSrc=state.portraitPreview||portraitUrl;
     var heroStats=[
       ['Raça',state.raca.nome],['Classe',state.classe.nome],['Nível',level],['XP',Math.max(0,Number(state.sheet.xp)||0)],
-      ['Dado de Vida','d'+dadoVida],['Pontos de Vida',creating?hpCalc:(hpAtual+' / '+hpMax)],
-      ['Deslocamento',(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m'):state.deslocamentoEfetivo+' m')],
-      ['Tamanho',state.raca.tamanho||'—']
+      ['Dado de Vida','d'+dadoVida],['Tamanho',state.raca.tamanho||'—'],
+      ['Deslocamento',(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m'):state.deslocamentoEfetivo+' m')]
     ];
-    var heroHtml='<section class="dnd35-panel dnd35-hero-panel"><div class="dnd35-hero-art" data-dnd35-portrait-area>'+(portraitSrc?'<img src="'+esc(portraitSrc)+'" alt="Arte do personagem">':'<div class="dnd35-hero-art-empty"><span>✦</span><small>Arte do personagem</small><em>Adicionar ilustração</em></div>')+'<label class="dnd35-hero-upload"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait> '+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></div><div class="dnd35-hero-details"><div class="dnd35-hero-identity"><div class="dnd35-kicker">PERSONAGEM</div><h2>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h2><div class="dnd35-meta dnd35-hero-meta">'+heroStats.map(function(item){return '<div class="dnd35-stat"><small>'+item[0]+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div></div><div class="dnd35-hero-attributes"><h3>Atributos</h3><div class="dnd35-attrs dnd35-review-attrs">'+reviewAttrHtml+'</div></div>'+statusHtml+'</div></section>';
-
-    /* Ficha de campanha: visão única e compacta; o fluxo de criação permanece separado. */
-    var gameRanks=dnd35Objeto(state.sheet.pericias),gameActiveSkillNames=new Set();
-    (state.skills||[]).forEach(function(skill){if(Number(gameRanks[String(skill.id)]||0)>0)gameActiveSkillNames.add(esc(skill.nome));});
-    (Array.isArray(state.identidade&&state.identidade.skill_specializations)?state.identidade.skill_specializations:[]).forEach(function(spec){
-      var base=(state.skills||[]).find(function(x){return String(x.id)===String(spec.type||'');});
-      if(base&&spec.name)gameActiveSkillNames.add(esc(base.nome+' ('+spec.name+')'));
-    });
-    var gameSkillRows=[],gameSkillPattern=/<details class="dnd35-skill"[^>]*>[\s\S]*?<span class="dnd35-skill-summary-name">([\s\S]*?)<\/span>[\s\S]*?<strong class="dnd35-skill-total">([\s\S]*?)<\/strong>[\s\S]*?<\/summary>/g,gameSkillMatch;
-    while((gameSkillMatch=gameSkillPattern.exec(reviewSkillView.html))!==null){
-      if(gameActiveSkillNames.has(gameSkillMatch[1]))gameSkillRows.push('<tr><td>'+gameSkillMatch[1]+'</td><td>'+gameSkillMatch[2]+'</td></tr>');
-    }
-    var gameAttributeRows=ATR.map(function(sigla){
-      var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);
-      return '<tr><th>'+esc(ROT[sigla]||sigla)+'</th><td>'+value+'</td><td>'+(mod>=0?'+':'')+mod+'</td></tr>';
-    }).join('');
-    var gameEquipmentRows=reviewEquipment.slice(0,8).map(function(item){
-      return '<li><span>'+esc(item.nome||item.name||'Item')+'</span><b>'+esc(item.quantidade||1)+'</b></li>';
-    }).join('');
-    var gameAttackRows=attackRows.filter(function(item){return item&&String(item.arma||'').trim();}).slice(0,5).map(function(item){
-      return '<tr><td>'+esc(item.arma)+'</td><td>'+esc(item.bonus||'—')+'</td><td>'+esc(item.dano||'—')+'</td><td>'+esc(item.critico||'—')+'</td></tr>';
-    }).join('');
     var gameFort=fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus;
     var gameRef=reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus;
     var gameWill=willBase+willMod+racialUniversalWill+willFeatBonus;
-    var gamePortrait=portraitSrc?'<img src="'+esc(portraitSrc)+'" alt="Retrato de '+esc(state.nomeDraft||state.character&&state.character.nome||'personagem')+'">':'<div class="dnd35-game-art-empty"><span>✦</span><small>Retrato do personagem</small></div>';
+    var gamePortrait=portraitSrc?'<img src="'+esc(portraitSrc)+'" alt="Retrato de '+esc(state.nomeDraft||state.character&&state.character.nome||'personagem')+'">':'<div class="dnd35-v4-art-empty"><span>✦</span></div>';
+    var seenEquipmentAt=Date.parse(state.identidade&&state.identidade.equipment_grants_seen_at||'')||0;
+    var equipmentGrantPending=(state.equipment||[]).some(function(item){return (Date.parse(item.criado_em||'')||0)>seenEquipmentAt;});
+    state.equipmentGrantPending=equipmentGrantPending;
+    var pendingLevelup=state.levelupPending||{};
     var gameTopics=[
-      {id:'attributes',label:'Atributos',pending:levelupPanel.indexOf('data-lu-attribute')>=0},
-      {id:'skills',label:'Perícias',pending:levelupPanel.indexOf('data-lu-skill')>=0},
-      {id:'feats',label:'Talentos',pending:levelupPanel.indexOf('data-lu-feat')>=0},
-      {id:'magic',label:'Magias',pending:!!wizardPendingSpellLevel},
-      {id:'equipment',label:'Equipamento',pending:false},
-      {id:'attacks',label:'Ataques',pending:false},
-      {id:'defenses',label:'Defesas',pending:false},
-      {id:'features',label:'Traços e habilidades',pending:false},
-      {id:'personal',label:'Dados pessoais',pending:false}
+      {id:'attributes',label:'Atributos',pending:!!pendingLevelup.attributes},
+      {id:'skills',label:'Perícias',pending:!!pendingLevelup.skills},
+      {id:'feats',label:'Talentos',pending:!!pendingLevelup.feats},
+      {id:'magic',label:'Grimório',pending:!!(pendingLevelup.magic||wizardPendingSpellLevel)},
+      {id:'equipment',label:'Equipamento',pending:equipmentGrantPending},
+      {id:'combat',label:'Combate',pending:false},
+      {id:'features',label:'Características',pending:false}
     ];
-    if(Number(state.sheet.niveis_pendentes)>0)gameTopics.push({id:'progression',label:'Progressão',pending:true});
     var gameTopicMarkup=gameTopics.map(function(topic){
-      return '<button type="button" class="dnd35-game-topic" data-game-sheet-open="'+topic.id+'">'+topic.label+(topic.pending?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</button>';
+      return '<button type="button" class="dnd35-game-topic" data-game-sheet-open="'+topic.id+'">'+topic.label+(topic.pending?'<i class="dnd35-pending-dot" aria-label="Escolha ou entrega pendente"></i>':'')+'</button>';
     }).join('');
+    var levelupSections=state.levelupSections||{};
     var gamePanelMarkup=[
-      ['attributes','Atributos','<div class="dnd35-game-modal-grid">'+reviewAttrHtml+'</div><p class="dnd35-game-muted">Os aumentos concedidos pela progressão aparecem aqui após serem aplicados.</p>'],
-      ['skills','Perícias','<p class="dnd35-game-modal-kicker">'+reviewSkillView.spent+' / '+reviewSkillView.budget+' pontos investidos</p>'+reviewSkillView.html],
-      ['feats','Talentos','<div class="dnd35-review-feats">'+featsView+'</div>'],
+      ['attributes','Atributos','<div class="dnd35-game-modal-grid">'+reviewAttrHtml+'</div>'+(levelupSections.attributes||'')],
+      ['skills','Perícias','<p class="dnd35-game-modal-kicker">'+reviewSkillView.spent+' / '+reviewSkillView.budget+' pontos investidos</p>'+reviewSkillView.html+(levelupSections.skills||'')],
+      ['feats','Talentos','<div class="dnd35-review-feats">'+featsView+'</div>'+(levelupSections.feats||'')],
       ['magic','Grimório e magias',spellsHtml],
       ['equipment','Equipamentos e objetos',dnd35EquipmentMarkup(state)],
-      ['attacks','Ataques',attackMarkup],
-      ['defenses','Defesas e combate',statusHtml+combatSummaryHtml],
-      ['features','Características e habilidades','<section class="dnd35-panel"><h2>Características raciais</h2><ul class="dnd35-list">'+dnd35Lista(state.raca.habilidades_raciais)+'</ul></section>'+dnd35RaceMechanicsMarkup(state)+dnd35ClassFeaturesMarkup(state)+'<section class="dnd35-panel"><h2>Proficiências</h2><p><b>Armas:</b> '+esc((profs.armas||[]).join(', ')||'—')+'</p><p><b>Armaduras:</b> '+esc((profs.armaduras||[]).join(', ')||'—')+'</p><p><b>Escudos:</b> '+esc((profs.escudos||[]).join(', ')||'—')+'</p></section>'],
-      ['personal','Dados pessoais',identitySummaryHtml+dnd35LanguageSummaryMarkup(state)],
-      ['progression','Progressão de nível',levelupPanel||'<section class="dnd35-panel"><h2>Progressão</h2><p>Não há avanço de nível pendente.</p></section>']
+      ['combat','Combate',attackMarkup+statusHtml+combatSummaryHtml],
+      ['features','Características e dados pessoais','<section class="dnd35-panel"><h2>Características raciais</h2><ul class="dnd35-list">'+dnd35Lista(state.raca.habilidades_raciais)+'</ul></section>'+dnd35RaceMechanicsMarkup(state)+dnd35ClassFeaturesMarkup(state)+(levelupSections.features||'')+'<section class="dnd35-panel"><h2>Proficiências</h2><p><b>Armas:</b> '+esc((profs.armas||[]).join(', ')||'—')+'</p><p><b>Armaduras:</b> '+esc((profs.armaduras||[]).join(', ')||'—')+'</p><p><b>Escudos:</b> '+esc((profs.escudos||[]).join(', ')||'—')+'</p></section>'+identitySummaryHtml+dnd35LanguageSummaryMarkup(state)]
     ].map(function(panel){
       return '<section class="dnd35-game-modal-panel" data-game-sheet-panel="'+panel[0]+'" hidden><h2>'+panel[1]+'</h2>'+panel[2]+'</section>';
     }).join('');
-    var campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet">'+
-      '<header class="dnd35-game-topline"><div><span class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</span><h1>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h1><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · Nível '+level+'</p></div><a class="dnd35-link" href="lobby.html">Voltar à mesa</a></header>'+
-      '<section class="dnd35-game-hero"><div class="dnd35-game-art" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-game-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait> '+(portraitSrc?'Alterar retrato':'Adicionar retrato')+'</label></div><div class="dnd35-game-identity"><div class="dnd35-game-ident-head"><span>PERSONAGEM</span><b>'+esc(state.classe.nome)+' · Nível '+level+'</b></div><div class="dnd35-game-ident-grid">'+heroStats.map(function(item){return '<div><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div><div class="dnd35-game-xp"><span>EXPERIÊNCIA</span><b>'+Math.max(0,Number(state.sheet.xp)||0)+' XP</b></div></div></section>'+
-      '<section class="dnd35-game-vitals">'+
-        '<article class="dnd35-game-hp"><small>PONTOS DE VIDA</small><strong>'+hpAtual+' <span>/ '+hpMax+'</span></strong><div class="dnd35-game-hpbar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div></article>'+
-        '<article><small>CLASSE DE ARMADURA</small><strong>'+caFinal+'</strong><em>Toque '+caTouch+' · Desprevenido '+caFlatfooted+'</em></article>'+
-        '<article><small>INICIATIVA</small><strong>'+(initiativeValue>=0?'+':'')+initiativeValue+'</strong><em>DES '+(dexMod>=0?'+':'')+dexMod+'</em></article>'+
-        '<article><small>DESLOCAMENTO</small><strong>'+esc(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m'):state.deslocamentoEfetivo+' m')+'</strong><em>'+esc(state.raca.tamanho||'—')+'</em></article>'+
-        '<article><small>BÔNUS BASE DE ATAQUE</small><strong>'+(babValue>=0?'+':'')+babValue+'</strong><em>Agarrar '+(grappleValue>=0?'+':'')+grappleValue+'</em></article>'+
-      '</section>'+
-      '<div class="dnd35-game-board">'+
-        '<section class="dnd35-game-panel dnd35-game-attributes"><header><h2>Atributos</h2><button type="button" data-game-sheet-open="attributes">Detalhes</button></header><table><thead><tr><th>Atributo</th><th>Valor</th><th>Mod.</th></tr></thead><tbody>'+gameAttributeRows+'</tbody></table></section>'+
-        '<section class="dnd35-game-panel dnd35-game-skills"><header><h2>Perícias treinadas</h2><button type="button" data-game-sheet-open="skills">Todas</button></header><table><thead><tr><th>Perícia</th><th>Total</th></tr></thead><tbody>'+(gameSkillRows.length?gameSkillRows.slice(0,12).join(''):'<tr><td colspan="2">Nenhuma graduação registrada</td></tr>')+'</tbody></table>'+(gameSkillRows.length>12?'<small class="dnd35-game-muted">+'+(gameSkillRows.length-12)+' perícias · abrir lista completa</small>':'')+'</section>'+
-        '<section class="dnd35-game-panel dnd35-game-saves"><header><h2>Resistências</h2><button type="button" data-game-sheet-open="defenses">Combate</button></header><table><tbody><tr><th>Fortitude</th><td>'+(gameFort>=0?'+':'')+gameFort+'</td></tr><tr><th>Reflexos</th><td>'+(gameRef>=0?'+':'')+gameRef+'</td></tr><tr><th>Vontade</th><td>'+(gameWill>=0?'+':'')+gameWill+'</td></tr></tbody></table></section>'+
-        '<section class="dnd35-game-panel dnd35-game-equipment"><header><h2>Equipamento</h2><button type="button" data-game-sheet-open="equipment">Abrir</button></header><ul>'+(gameEquipmentRows||'<li><span>Nenhum item registrado</span></li>')+'</ul>'+(reviewEquipment.length>8?'<small class="dnd35-game-muted">+'+(reviewEquipment.length-8)+' registros</small>':'')+'</section>'+
-        '<section class="dnd35-game-panel dnd35-game-attacks"><header><h2>Ataques</h2><button type="button" data-game-sheet-open="attacks">Detalhes</button></header><table><thead><tr><th>Arma</th><th>Bônus</th><th>Dano</th><th>Crítico</th></tr></thead><tbody>'+(gameAttackRows||'<tr><td colspan="4">Ataques ainda não registrados</td></tr>')+'</tbody></table></section>'+
-        '<section class="dnd35-game-panel dnd35-game-talents"><header><h2>Talentos e habilidades</h2><button type="button" data-game-sheet-open="feats">Talentos</button></header><div class="dnd35-game-talent-tags">'+dnd35SavedFeatRecords(state).map(function(item){var feat=(state.feats||[]).find(function(x){return String(x.id)===String(item.id||item);});return feat?'<span>'+esc(dnd35FeatNamePt(feat))+'</span>':'';}).filter(Boolean).slice(0,6).join('')+'</div><button type="button" class="dnd35-game-text-link" data-game-sheet-open="features">Características de raça e classe</button></section>'+
-      '</div>'+
-      '<nav class="dnd35-game-nav" aria-label="Seções da ficha">'+gameTopicMarkup+'</nav>'+
-      '<div class="dnd35-game-sheet-overlay" data-game-sheet-overlay hidden><button type="button" class="dnd35-game-backdrop" data-game-sheet-close aria-label="Fechar painel"></button><section class="dnd35-game-dialog" role="dialog" aria-modal="true"><header><span class="dnd35-kicker">FICHA DO PERSONAGEM</span><h2 data-game-sheet-title>Detalhes</h2><button type="button" data-game-sheet-close aria-label="Fechar">×</button></header><div class="dnd35-game-dialog-body">'+gamePanelMarkup+'</div></section></div>'+
+    var attributeBand=ATR.map(function(sigla){
+      var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);
+      return '<div class="dnd35-v4-attribute"><small>'+esc(ROT[sigla]||sigla)+'</small><strong>'+value+'</strong><span>'+(mod>=0?'+':'')+mod+'</span></div>';
+    }).join('');
+    var vitalBand=
+      '<article class="dnd35-v4-hp"><small>PV</small><strong>'+hpAtual+' <span>/ '+hpMax+'</span></strong><div class="dnd35-v4-hpbar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div></article>'+
+      '<article><small>CA</small><strong>'+caFinal+'</strong><em>Toque '+caTouch+' · Desprevenido '+caFlatfooted+'</em></article>'+
+      '<article><small>Iniciativa</small><strong>'+(initiativeValue>=0?'+':'')+initiativeValue+'</strong><em>DES '+(dexMod>=0?'+':'')+dexMod+'</em></article>'+
+      '<article><small>Deslocamento</small><strong>'+esc(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m'):state.deslocamentoEfetivo+' m')+'</strong><em>'+esc(state.raca.tamanho||'—')+'</em></article>'+
+      '<article><small>BBA</small><strong>'+(babValue>=0?'+':'')+babValue+'</strong><em>Agarrar '+(grappleValue>=0?'+':'')+grappleValue+'</em></article>'+
+      '<article class="dnd35-v4-saves"><small>Resistências</small><strong>F '+(gameFort>=0?'+':'')+gameFort+' · R '+(gameRef>=0?'+':'')+gameRef+' · V '+(gameWill>=0?'+':'')+gameWill+'</strong></article>';
+    var campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4">'+
+      '<header class="dnd35-v4-topline"><div><span class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</span><h1>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h1><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · Nível '+level+'</p></div><a class="dnd35-link" href="lobby.html">Voltar à mesa</a></header>'+
+      '<main class="dnd35-v4-main"><figure class="dnd35-v4-portrait" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-v4-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait>'+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></figure>'+
+      '<section class="dnd35-v4-details"><div class="dnd35-v4-nameplate"><span>FICHA DO AVENTUREIRO</span><h2>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h2><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · '+(state.identidade&&state.identidade.tendencia?esc(state.identidade.tendencia):'Tendência não registrada')+'</p></div>'+
+      '<div class="dnd35-v4-facts">'+heroStats.map(function(item){return '<div><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div>'+
+      '<div class="dnd35-v4-vitals">'+vitalBand+'</div>'+
+      '<div class="dnd35-v4-attributes">'+attributeBand+'</div>'+
+      '<div class="dnd35-v4-progression">'+(levelupSections.progression||'')+'</div></section>'+
+      '<aside class="dnd35-v4-navigation"><span>CONSULTA DA FICHA</span>'+gameTopicMarkup+'</aside></main>'+
+      '<div class="dnd35-game-sheet-overlay dnd35-v4-overlay" data-game-sheet-overlay hidden><button type="button" class="dnd35-game-backdrop" data-game-sheet-close aria-label="Fechar painel"></button><section class="dnd35-game-dialog dnd35-v4-dialog" role="dialog" aria-modal="true"><header><span class="dnd35-kicker">FICHA DO PERSONAGEM</span><h2 data-game-sheet-title>Detalhes</h2><button type="button" data-game-sheet-close aria-label="Fechar">×</button></header><div class="dnd35-game-dialog-body">'+gamePanelMarkup+'</div></section></div>'+
       '</div>';
-
 
     var reviewPages=[
       {title:'Herói',html:heroHtml},
