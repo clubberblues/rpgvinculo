@@ -1,18 +1,29 @@
 # Auditoria das fichas D&D 3.5 — registro contínuo
 
-## Estado atual para retomada — 2026-12-12
+## Estado atual para retomada — 2026-12-14
 > **Esta seção é a referência prioritária para iniciar uma nova sessão.** As seções datadas abaixo formam o histórico detalhado. Quando houver divergência, prevalece o checkpoint mais recente, após conferência do estado atual da branch `main`.
 
 ### Projeto e escopo
 - Repositório: `clubberblues/rpgvinculo`; branch de trabalho/publicação: `main`.
 - Banco Supabase de produção: projeto `grrgwxcagvvafdmzsmro`.
-- Objetivo em andamento: concluir a validação transversal das regras das fichas D&D 3.5 e validar manualmente o Mago. A auditoria individual dos 110 talentos já está concluída.
+- Objetivo em andamento: concluir a validação transversal das regras D&D 3.5, validar o Mago e reconstruir a ficha de consulta da campanha em uma composição compacta e gamificada. A auditoria individual dos 110 talentos já está concluída.
 - Preservar o modelo de ficha e o fluxo já estabelecidos. Não iniciar redesign nem ampliar o escopo do VTT.
 - Ataques, rolagens, reações, escolha de alvos e decisões narrativas continuam sob controle do jogador/Mestre. Aplicar automaticamente apenas efeitos passivos e cálculos objetivos que realmente alterem os valores da ficha.
 
 ### Rotas ativas confirmadas
 - Criação do Mago iniciada pela mesa: `criacao-mago.html` → `mage-creation-v2.js`.
+
 - Consulta e edição da ficha salva: `ficha.html`.
+
+### Ficha de campanha — composição visual solicitada (2026-12-14)
+- A referência enviada pelo usuário é a ficha de consulta usada durante a campanha, não a tela de criação. A tela de criação permanece separada e não deve ser redesenhada como se fosse a ficha final.
+- A composição de consulta foi reconstruída no commit `1c722f9646f7a49c2c681ad976e35414c2064a89` (`ficha.html`): retrato integrado ao cabeçalho, identificação e dados principais no mesmo bloco, faixa compacta de PV/CA/iniciativa/deslocamento/BBA/agarrar, atributos em tabela, resistências, perícias treinadas, equipamento, ataques e talentos em uma grade de consulta.
+- As seções completas abrem em painel sobreposto à ficha, com fundo desfocado: atributos, perícias, talentos, grimório/magias, equipamento, ataques, defesas, características e dados pessoais. A progressão aparece como tópico quando há níveis pendentes; pontos dourados sinalizam escolhas pendentes nos tópicos correspondentes.
+- A composição de consulta usa a referência apenas como orientação de organização; não copia a ficha de Clérigo, seus dados ou suas regras.
+- O fluxo de criação não foi alterado por esta mudança. Também não foram modificados registros de personagem no Supabase.
+- **Validação atual:** os dois scripts inline de `ficha.html` passaram na compilação sintática local (`new Function`). GitHub Actions do commit acima foram iniciados: Validate application JavaScript, Static validation, Public pages smoke test e Build Android APK. Na última consulta, todos estavam `in_progress`; não registrar ainda aprovação de testes, deploy ou inspeção visual em navegador.
+- **Próxima ação imediata:** consultar o resultado dos quatro workflows do commit `1c722f9646f7a49c2c681ad976e35414c2064a89`, corrigir eventuais falhas e confirmar a publicação. A validação visual real permanece pendente; não alegar que foi feita sem navegador.
+
 - Não confundir a rota de criação do Mago com o fluxo genérico embutido em `ficha.html`; a consulta da ficha salva é uma etapa distinta.
 
 ### Mago — situação atual
