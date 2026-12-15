@@ -1380,6 +1380,7 @@ body.dnd35-game-overlay-open{overflow:hidden}
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-game-topic:hover{background:#2d2b24;color:#f1d59a}
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-pending-dot{flex:0 0 7px;width:7px;height:7px;margin-left:auto;border-radius:50%;background:#dfba70;box-shadow:0 0 7px #d7ad5e88}
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-overlay{position:fixed;inset:0;z-index:1250;display:flex;align-items:center;justify-content:center;padding:clamp(9px,2vw,24px)}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal [hidden],#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal [hidden="hidden"]{display:none!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog{width:min(1120px,100%);max-height:92vh;overflow:hidden;border:1px solid #6d6045;border-radius:2px;background:#161817f2;box-shadow:0 22px 70px #000c}
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog>header{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid #514735;background:#181a19}
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-dialog>header h2{flex:1;margin:0;color:#eee6d6;font:700 18px Cinzel,Georgia,serif}
@@ -4288,7 +4289,7 @@ function dnd35LanguageNormalize(value){
     var deliveredHtml='<section class="dnd35-delivered-equipment"><h2>Itens recebidos do Mestre</h2>'+(delivered.length?'<div class="dnd35-delivered-list">'+delivered.map(function(item){
       var category=dnd35TranslateCatalogText(item.categoria||item.tipo||'Equipamento');
       var details=[item.dano?'Dano '+item.dano:'',item.critico?'Crítico '+item.critico:'',item.peso!=null?'Peso '+item.peso+' kg':'',item.custo_po!=null?'Valor '+item.custo_po+' po':''].filter(Boolean).join(' · ');
-      return '<article class="dnd35-delivered-item"><div><strong>'+esc(dnd35TranslateCatalogText(item.nome||'Item sem nome'))+'</strong><small>'+esc(category)+(item.equipado?' · Em uso':' · Inventário')+'</small>'+(item.descricao?'<p>'+esc(dnd35TranslateCatalogText(item.descricao))+'</p>':'')+(details?'<p>'+esc(details)+'</p>':'')+'</div><b>× '+Number(item.quantidade||1)+'</b></article>';
+      return '<article class="dnd35-delivered-item"><div><strong>'+esc(dnd35TranslateCatalogText(item.nome||'Item sem nome'))+'</strong><small>'+esc(category)+'</small>'+(item.descricao?'<p>'+esc(dnd35TranslateCatalogText(item.descricao))+'</p>':'')+(details?'<p>'+esc(details)+'</p>':'')+'</div><b>× '+Number(item.quantidade||1)+'</b></article>';
     }).join('')+'</div>':'<p class="dnd35-note">Nenhum item foi entregue pelo Mestre.</p>')+'</section>';
     return deliveredHtml+dnd35ManualEquipmentMarkup(state,true);
   }
