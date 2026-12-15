@@ -63,7 +63,7 @@ test('cada nível do Mago pode manter zero ou registrar exatamente duas magias g
 test('preparação do Mago distingue espaço comum e espaço da escola especializada', () => {
   assert.match(ficha, /data-spell-track/);
   assert.match(ficha, /trackSelect&&trackSelect.value==='special'/);
-  assert.match(ficha, /source_track=v_source_track/);
+  assert.match(wizardMigration, /'source_track',v_source_track/);
   assert.match(wizardMigration, /v_source_track='special'/);
   assert.match(wizardMigration, /v_special_prepared/);
   assert.match(wizardMigration, /O espaço adicional exige uma magia da escola de especialização do Mago/);
