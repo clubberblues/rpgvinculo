@@ -1408,7 +1408,18 @@ body.dnd35-game-overlay-open{overflow:hidden}
 @media(max-width:1050px){#root.dnd35-mode.dnd35-view-mode .dnd35-v4-main{grid-template-columns:minmax(225px,.75fr) minmax(0,1.35fr);}.dnd35-v4-navigation{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));}.dnd35-v4-navigation>span{grid-column:1/-1}.dnd35-v4-navigation .dnd35-game-topic{justify-content:center!important;text-align:center!important;padding:8px 5px!important}}
 @media(max-width:680px){#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4{padding:10px}.dnd35-v4-main{grid-template-columns:1fr!important;gap:8px!important}.dnd35-v4-portrait{min-height:300px!important;max-height:420px}.dnd35-v4-portrait>img{min-height:300px!important;max-height:420px!important}.dnd35-v4-details{gap:10px!important}.dnd35-v4-navigation{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dnd35-v4-navigation .dnd35-game-topic{justify-content:space-between!important;text-align:left!important}.dnd35-v4-attributes{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dnd35-v4-vitals{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dnd35-levelup-attribute-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.dnd35-v4-topline h1{font-size:24px!important}}
 </style>
-</head>
+<style id="VINCULO_DELIVERED_EQUIPMENT">
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-equipment{margin:10px 0 18px;padding:0 0 14px;border-bottom:1px solid #4b4638;color:#eee9df}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-equipment>h2{margin:0 0 9px;color:#d6bd86;font:700 13px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 10px;border-left:2px solid #91784d;background:#1d201f}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item>div{min-width:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item strong{display:block;color:#eee8db;font:600 15px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item small{color:#c3a871;font:600 8px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item p{margin:3px 0 0;color:#aaa397;font:500 12px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item>b{flex:0 0 auto;color:#e5c78c;font:700 13px Cinzel,Georgia,serif}
+@media(max-width:650px){#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-list{grid-template-columns:1fr}}
+</style></head>
 <body>
 
 <div class="ficha" id="root"><div class="erro">Carregando ficha...</div></div>
@@ -4272,7 +4283,15 @@ function dnd35LanguageNormalize(value){
     });
     el.addEventListener('input',function(e){var field=e.target.closest('[data-manual-category][data-manual-field]');if(!field)return;var cat=field.dataset.manualCategory,index=Number(field.dataset.manualIndex),key=field.dataset.manualField;if(notes[cat]&&notes[cat][index]&&['nome','quantidade','peso_kg','detalhes','bonus_ca','max_des','penalidade_armadura','equipado','tipo_protecao','categoria_protecao','material_protecao'].indexOf(key)>=0){notes[cat][index][key]=key==='equipado'?!!field.checked:field.value;if(key==='peso_kg'||key==='quantidade'||key==='nome')dnd35RefreshEquipmentLoad(s,notes);if(key==='tipo_protecao')renderizarFichaSRD35();}});
   }
-  function dnd35EquipmentMarkup(state) {return dnd35ManualEquipmentMarkup(state,true);}
+  function dnd35EquipmentMarkup(state) {
+    var delivered=Array.isArray(state&&state.equipment)?state.equipment:[];
+    var deliveredHtml='<section class="dnd35-delivered-equipment"><h2>Itens recebidos do Mestre</h2>'+(delivered.length?'<div class="dnd35-delivered-list">'+delivered.map(function(item){
+      var category=dnd35TranslateCatalogText(item.categoria||item.tipo||'Equipamento');
+      var details=[item.dano?'Dano '+item.dano:'',item.critico?'Crítico '+item.critico:'',item.peso!=null?'Peso '+item.peso+' kg':'',item.custo_po!=null?'Valor '+item.custo_po+' po':''].filter(Boolean).join(' · ');
+      return '<article class="dnd35-delivered-item"><div><strong>'+esc(dnd35TranslateCatalogText(item.nome||'Item sem nome'))+'</strong><small>'+esc(category)+(item.equipado?' · Em uso':' · Inventário')+'</small>'+(item.descricao?'<p>'+esc(dnd35TranslateCatalogText(item.descricao))+'</p>':'')+(details?'<p>'+esc(details)+'</p>':'')+'</div><b>× '+Number(item.quantidade||1)+'</b></article>';
+    }).join('')+'</div>':'<p class="dnd35-note">Nenhum item foi entregue pelo Mestre.</p>')+'</section>';
+    return deliveredHtml+dnd35ManualEquipmentMarkup(state,true);
+  }
   function dnd35FreeLanguageBindSheet(state){document.querySelectorAll('[data-free-language-save]').forEach(function(button){button.addEventListener('click',async function(){var section=button.closest('.dnd35-language-panel'),status=section&&section.querySelector('[data-free-language-status]');button.disabled=true;if(status)status.textContent='Salvando…';try{var field=section&&section.querySelector('[data-free-languages]');if(field)state.identidade.idiomas_livres=field.value;var result=await sb.rpc('salvar_idiomas_livres_personagem_srd',{p_character_id:String(CHAR_ID),p_idiomas_livres:String(state.identidade&&state.identidade.idiomas_livres||'')});if(result.error)throw result.error;if(status)status.textContent='Idiomas salvos.';}catch(error){if(status)status.textContent='Não foi possível salvar: '+(error.message||String(error));}finally{button.disabled=false;}});});}
   function dnd35ManualEquipmentBindSheet(state){
     if(!state||state.criacao)return;
@@ -4484,6 +4503,18 @@ function dnd35LanguageNormalize(value){
           document.body.classList.add('dnd35-game-overlay-open');
           var close=gameOverlay.querySelector('[data-game-sheet-close]');
           if(close)close.focus();
+          if(key==='equipment'&&state.equipmentGrantPending&&!state.equipmentSeenMarking){
+            state.equipmentSeenMarking=true;
+            sb.rpc('srd35_marcar_entregas_equipamento_vistas',{p_character_id:String(CHAR_ID)}).then(function(marked){
+              if(marked.error)throw marked.error;
+              state.identidade=state.identidade||{};
+              state.identidade.equipment_grants_seen_at=marked.data&&marked.data.seen_at||new Date().toISOString();
+              state.equipmentGrantPending=false;
+              state.equipmentSeenMarking=false;
+              var topic=root.querySelector('[data-game-sheet-open="equipment"] .dnd35-pending-dot');
+              if(topic)topic.remove();
+            }).catch(function(){state.equipmentSeenMarking=false;});
+          }
         });
       });
       if(gameOverlay)gameOverlay.addEventListener('click',function(event){
@@ -4660,7 +4691,12 @@ function dnd35LanguageNormalize(value){
     if(results[2].error)throw new Error('Classe SRD: '+results[2].error.message);
     var nextLevel=Math.min(20,Math.max(1,Number(sheet.nivel)||1)+1),featureResult=await sb.from('srd_class_level_features').select('class_id,class_level,name,summary,mechanics,verification_status').eq('class_id',String(sheet.classe_id)).eq('class_level',nextLevel),currentFeatureResult=await sb.from('srd_class_level_features').select('class_id,class_level,name,summary,mechanics,verification_status').eq('class_id',String(sheet.classe_id)).lte('class_level',Math.max(1,Number(sheet.nivel)||1)).order('class_level'),classProgressionResult=await sb.from('srd_class_level_progressions').select('class_id,class_level,special_tracks').eq('class_id',String(sheet.classe_id)).lte('class_level',nextLevel).order('class_level');if(classProgressionResult.error)throw new Error('Progressão especial de classe indisponível: '+classProgressionResult.error.message);var domainChoicesResult=await sb.from('srd_character_domain_choices').select('domain_slot,domain_id').eq('character_id',String(characterId)).order('domain_slot',{ascending:true});
     if(domainChoicesResult.error)throw new Error('Domínios do clérigo: '+domainChoicesResult.error.message);
-    var equipmentState=[];
+    var equipmentState=[],equipmentRowsResult=await sb.from('srd_character_equipment').select('character_id,equipment_id,quantidade,equipado,criado_em,hand_slot').eq('character_id',String(characterId));
+    if(equipmentRowsResult.error)throw new Error('Equipamentos recebidos: '+equipmentRowsResult.error.message);
+    var equipmentRows=equipmentRowsResult.data||[],equipmentIds=equipmentRows.map(function(item){return String(item.equipment_id);}),equipmentCatalogResult=equipmentIds.length?await sb.from('srd_equipment').select('*').in('id',equipmentIds):{data:[],error:null};
+    if(equipmentCatalogResult.error)throw new Error('Catálogo de equipamentos: '+equipmentCatalogResult.error.message);
+    var equipmentCatalog=equipmentCatalogResult.data||[];
+    equipmentState=equipmentRows.map(function(item){var catalog=equipmentCatalog.find(function(entry){return String(entry.id)===String(item.equipment_id);})||{};return Object.assign({},catalog,item,{catalog:catalog});});
     var levelDecisionsResult=await sb.from('srd_character_level_decisions').select('character_level,pending_decisions,resolved_decisions,automatic_features').eq('character_id',String(characterId)).order('character_level',{ascending:true});if(levelDecisionsResult.error)throw new Error('Decisões da progressão: '+levelDecisionsResult.error.message);
     var campaignId=Number(URL_PARAMS.get('mesa')||(results[0].data&&results[0].data.campaign_id)||0);
     var movementResult=await sb.rpc('srd35_deslocamento_personagem',{p_character_id:String(characterId),p_base_speed_m:Number(results[1].data.deslocamento)});
