@@ -37,7 +37,7 @@ test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e t
 test('entregas do Mestre são carregadas e notificadas no tópico de equipamento', () => {
   assert.match(ficha, /from\('srd_character_equipment'\)/);
   assert.match(ficha, /from\('srd_equipment'\)/);
-  assert.match(ficha, /data-game-sheet-open="equipment"/);
+  assert.match(ficha, /id:'equipment',label:'Equipamento'/);
   assert.match(ficha, /state\.equipmentGrantPending/);
   assert.match(ficha, /srd35_marcar_entregas_equipamento_vistas/);
   assert.match(equipmentMigration, /ch\.user_id=v_user/);
@@ -62,7 +62,7 @@ test('cada nível do Mago pode manter zero ou registrar exatamente duas magias g
 
 test('preparação do Mago distingue espaço comum e espaço da escola especializada', () => {
   assert.match(ficha, /data-spell-track/);
-  assert.match(ficha, /source_track:'special'/);
+  assert.match(ficha, /trackSelect&&trackSelect.value==='special'/);
   assert.match(ficha, /source_track=v_source_track/);
   assert.match(wizardMigration, /v_source_track='special'/);
   assert.match(wizardMigration, /v_special_prepared/);
