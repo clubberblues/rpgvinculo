@@ -21,8 +21,8 @@
 - As seções completas abrem em painel sobreposto à ficha, com fundo desfocado: atributos, perícias, talentos, grimório/magias, equipamento, ataques, defesas, características e dados pessoais. A progressão aparece como tópico quando há níveis pendentes; pontos dourados sinalizam escolhas pendentes nos tópicos correspondentes.
 - A composição de consulta usa a referência apenas como orientação de organização; não copia a ficha de Clérigo, seus dados ou suas regras.
 - O fluxo de criação não foi alterado por esta mudança. Também não foram modificados registros de personagem no Supabase.
-- **Validação atual:** os dois scripts inline de `ficha.html` passaram na compilação sintática local (`new Function`). GitHub Actions do commit acima foram iniciados: Validate application JavaScript, Static validation, Public pages smoke test e Build Android APK. Na última consulta, todos estavam `in_progress`; não registrar ainda aprovação de testes, deploy ou inspeção visual em navegador.
-- **Próxima ação imediata:** consultar o resultado dos quatro workflows do commit `1c722f9646f7a49c2c681ad976e35414c2064a89`, corrigir eventuais falhas e confirmar a publicação. A validação visual real permanece pendente; não alegar que foi feita sem navegador.
+- **Validação atual do commit `1c722f9646f7a49c2c681ad976e35414c2064a89`:** os dois scripts inline de `ficha.html` passaram na compilação sintática local. GitHub Actions `Validate application JavaScript` e `Static validation` concluídos com sucesso; a suíte de regras D&D 3.5 passou com **307 testes aprovados, 0 falhas**. `Public pages smoke test` permanecia em execução na etapa de instalação do Chromium e `Build Android APK` permanecia em execução na etapa de compilação do APK. Não registrar ainda aprovação dessas duas etapas, nem inspeção visual humana.
+- **Próxima ação imediata:** acompanhar `Public pages smoke test` e `Build Android APK` do commit acima; confirmar a publicação e validar o comportamento da ficha em navegador antes de declarar a etapa visual concluída.
 
 - Não confundir a rota de criação do Mago com o fluxo genérico embutido em `ficha.html`; a consulta da ficha salva é uma etapa distinta.
 
