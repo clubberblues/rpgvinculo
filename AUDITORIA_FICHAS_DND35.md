@@ -2368,3 +2368,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Testes: adicionadas verificações de regressão para a nova grade, XP, nomes completos das resistências e contraste do grimório. Workflows acionados: validação estática, validação JS, smoke test público, build Android e publicação Pages; resultados devem ser confirmados antes de considerar a entrega publicada.
 - Commit de implementação: `d66695ab846577359a7df035dd5f08816e7ac02f`.
 - Commit de testes: `8c5fdc65c3ce0b5596c1bf4fc49e4708949869bf`.
+
+## Dashboard MMORPG da ficha de consulta do Mago (2026-12-16)
+
+- Direção visual: a ficha de consulta passa a ser organizada como dashboard de personagem de MMORPG, preservando a ficha de criação independente.
+- Hierarquia principal: PV recebe destaque visual de recurso central; atributos e resistências formam a coluna de status; combate/ataques e talentos ficam no núcleo de consulta; equipamentos e magia ocupam a coluna de recursos.
+- Perícias: movidas para baixo dos atributos na coluna de status. A tabela foi compactada para três colunas (Perícia, Graduação e Total); a graduação exibe em segunda linha o atributo/modificador e o bônus de perícia de classe quando aplicável.
+- Grimório: permanece como área especial da coluna de recursos, com botão de acesso próprio e painel visual distinto.
+- Responsividade: desktop em três colunas; telas intermediárias em duas áreas; celular em fluxo vertical.
+- Escopo funcional: sem alteração em fórmulas, regras, dados persistidos, concessão de XP, progressão, preparação/consumo de magias ou criação do personagem.
+- Testes de regressão acrescentados em `tests/campaign-sheet-v4.test.js` para estrutura do dashboard e tabela compacta.
+- Commits: implementação `0e60affe13ec45c37351cfb34b057132ec874c45`; testes `8011bbbf29e860a0e2767a6a0354d51f993497cd`.
