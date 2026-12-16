@@ -109,7 +109,7 @@ test('dashboard MMORPG mantém atributos, resistências e perícias compactas na
   assert.match(ficha, /VINCULO_MAGE_MMRPG_DASHBOARD_20261216/);
   assert.match(ficha, /vx-mmorpg-dashboard/);
   assert.match(ficha, /vx-skills-compact/);
-  assert.match(ficha, /<th>Grad\.<\/th><th>Atributo<\/th><th>Classe<\/th><th>Racial<\/th><th>Talento<\/th><th>Sinergia<\/th><th>Armadura<\/th><th>Total<\/th>/);
+  assert.match(ficha, /<th>Perícia<\/th><th>Graduação e modificadores<\/th><th>Total<\/th>/);
   assert.match(ficha, /vx-skill-investment/);
   assert.match(ficha, /grid-template-areas:"stats combat magic"/);
   assert.match(ficha, /vx-topic-magic/);
@@ -321,13 +321,13 @@ test('grimório da ficha de campanha usa um único acesso para consultar, aprend
 });
 
 test('perícias são divididas em duas tabelas e exibem todos os componentes do total', () => {
-  for (const heading of ['Perícia','Grad.','Atributo','Classe','Racial','Talento','Sinergia','Armadura','Total']) {
+  for (const heading of ['Perícia','Graduação e modificadores','Total']) {
     assert.ok(ficha.includes('<th>' + heading + '</th>'), 'coluna ' + heading + ' presente');
   }
   assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
   assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
   assert.match(ficha, /total=rank\+mod\+classBonus\+racial\+featBonus\+synergy\.total-armor/);
-  assert.match(ficha, /vx-reference-right>\.vx-topic-skills\{grid-column:auto/);
+  assert.match(ficha, /vx-reference-right>\.vx-topic-skills\{grid-column:auto/);\n  assert.match(ficha, /vx-skills-columns\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);\n  assert.match(ficha, /vx-skill-investment/);\n  assert.match(ficha, /min-width:0;table-layout:fixed/);
   assert.match(ficha, /vx-reference-body\{display:grid;grid-template-columns:minmax\(250px,\.9fr\) minmax\(300px,1fr\) minmax\(390px,1\.25fr\)/);
 });
 
