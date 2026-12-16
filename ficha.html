@@ -4394,7 +4394,7 @@ function dnd35LanguageNormalize(value){
     var save=document.querySelector('[data-grimoire-save]');if(save)save.addEventListener('click',function(){if(state.criacao){state.grimoireOpen=false;renderizarFichaSRD35();return;}dnd35GrimoirePersist(state);});
     var rest=document.querySelector('[data-grimoire-rest]');
     if(rest) rest.addEventListener('click', async function(){
-      if(!await window.vttUI.confirm({title:'Descanso longo',message:'Confirme apenas após o personagem completar 8 horas de descanso ininterrupto. Interrupções prolongam o descanso conforme as regras de D&D 3.5. O descanso recupera PV e recursos diários; não pode ocorrer durante combate.',okLabel:'Registrar descanso'})) return;
+      if(!await window.vttUI.confirm({title:'Descanso longo',message:'Confirme somente após cumprir 8 horas de repouso, acrescentando 1 hora por interrupção. A última hora antes de preparar as magias deve ser ininterrupta; durante o repouso, evite movimento, combate, conjuração, conversa ou tarefas exigentes. Não pode ocorrer durante combate.',okLabel:'Registrar descanso'})) return;
       rest.disabled=true;
       var status=document.querySelector('[data-grimoire-status]');
       try {
