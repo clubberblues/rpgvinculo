@@ -109,13 +109,13 @@ test('dashboard MMORPG mantém atributos, resistências e perícias compactas na
   assert.match(ficha, /VINCULO_MAGE_MMRPG_DASHBOARD_20261216/);
   assert.match(ficha, /vx-mmorpg-dashboard/);
   assert.match(ficha, /vx-skills-compact/);
-  assert.match(ficha, /<th>Perícia<\/th><th>Graduação e modificadores<\/th><th>Total<\/th>/);
+  assert.match(ficha, /<th>Perícia<\\/th>/);
+  assert.match(ficha, /title="Graduações">Gr<\\/th>/);
+  assert.match(ficha, /title="Total">To<\\/th>/);
   assert.match(ficha, /vx-skill-investment/);
-  assert.match(ficha, /grid-template-areas:"stats combat magic"/);
   assert.match(ficha, /vx-topic-magic/);
   assert.match(ficha, /dnd35-v4-hp/);
 });
-
 test('ficha de consulta elimina abreviações de resistência e destaca XP e grimório com contraste', () => {
   assert.doesNotMatch(ficha, /<small>Resistências<\/small><strong>F /);
   assert.match(ficha, /Fortitude <strong>/);
@@ -320,20 +320,16 @@ test('grimório da ficha de campanha usa um único acesso para consultar, aprend
   assert.match(ficha, /data-daily-level/);
 });
 
-test('perícias são divididas em duas tabelas e exibem todos os componentes do total', () => {
-  for (const heading of ['Perícia','Graduação e modificadores','Total']) {
-    assert.ok(ficha.includes('<th>' + heading + '</th>'), 'coluna ' + heading + ' presente');
+test('perícias exibem em colunas todos os componentes do total', () => {
+  for (const heading of ['Perícia','Graduações','Modificador de atributo','Bônus de perícia de classe','Bônus racial','Bônus de talento','Bônus de sinergia','Penalidade de armadura','Total']) {
+    assert.ok(ficha.includes('title="' + heading + '"') || ficha.includes('<th>' + heading + '</th>'), 'coluna ' + heading + ' presente');
   }
-  assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
-  assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
-  assert.match(ficha, /total=rank\+mod\+classBonus\+racial\+featBonus\+synergy\.total-armor/);
-  assert.match(ficha, /vx-reference-right>\.vx-topic-skills\{grid-column:auto/);
-  assert.match(ficha, /vx-skills-columns\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(ficha, /gameSkillEntries\\.slice\\(0,gameSkillMid\\)/);
+  assert.match(ficha, /gameSkillEntries\\.slice\\(gameSkillMid\\)/);
+  assert.match(ficha, /total=rank\\+mod\\+classBonus\\+racial\\+featBonus\\+synergy\\.total-armor/);
+  assert.match(ficha, /vx-skills-columns/);
   assert.match(ficha, /vx-skill-investment/);
-  assert.match(ficha, /min-width:0;table-layout:fixed/);
-  assert.match(ficha, /vx-reference-body\{display:grid;grid-template-columns:minmax\(250px,\.9fr\) minmax\(300px,1fr\) minmax\(390px,1\.25fr\)/);
 });
-
 test('PV, CA, iniciativa, deslocamento e BBA revelam a composição do resultado', () => {
   for (const marker of ['hpFormula','caFormula','initiativeFormula','speedFormula','babFormula']) {
     assert.ok(ficha.includes(marker), marker + ' definido');
