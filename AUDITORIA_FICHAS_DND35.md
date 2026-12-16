@@ -2320,3 +2320,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O subtítulo “Características de classe” e o nome “Habilidades da classe · [classe]” permanecem visíveis para orientar a leitura.
 - Não altera regras, dados da raça/classe, escolhas, nem a progressão. Somente a apresentação da ficha foi ajustada.
 - Commit da implementação: `19f93b6618dd1862dd068739e437cf68cce4e19a`.
+
+
+## 2026-12-16 — Área de magias preparadas na ficha
+
+- O tópico Magias agora separa visualmente a escola de especialização, a área dedicada a “Magias preparadas” e o acervo permanente do Grimório.
+- Cada magia preparada é apresentada como uma linha compacta com nome, círculo e resumo de dano/efeito extraído da descrição cadastrada. Magias sem dado de dano identificado são indicadas como “Sem dano direto” ou “Efeito”.
+- O botão “Preparar magia” abre diretamente a etapa de preparação do grimório existente; “Consultar grimório completo” abre o acervo para consulta. As ações reutilizam o estado e a persistência já existentes, sem criar outro armazenamento.
+- Para o Mago, a preparação continua independente do aprendizado: a magia permanece no grimório ao ser preparada ou retirada da lista de preparadas. Nenhuma regra de uso, consumo ou limite diário foi adicionada.
+- Implementação de apresentação em `ficha.html`, commit `79fe46872bfe401ad614c6d41ecb57b41b8ddffc`.
