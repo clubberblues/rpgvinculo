@@ -46,7 +46,7 @@ const campaignTimeRestMigration = fs.readFileSync(
 
 test('orçamento de perícias tolera atributos ausentes e usa INT padrão', () => {
   assert.match(ficha, /function dnd35PericiaBudget\\(state, attrs\\) \\{\\s*state = state \\|\\| \\{\\};\\s*attrs = attrs && typeof attrs === 'object' \\? attrs : \\(state\\.criacao \\? dnd35AtributosIniciais\\(state\\.raca, state\\.baseAtributos, state\\.identidade\\) : dnd35Objeto\\(state\\.sheet && state\\.sheet\\.atributos\\)\\);\\s*attrs = attrs \\|\\| \\{\\};/);
-  assert.match(ficha, /dnd35Modificador\\(Number\\(attrs\\.INT\\) \\|\\| 10\\)/);
+  assert.match(ficha, /dnd35Modificador\(Number\(attrs\.INT\) \|\| 10\)/);
 });
 
 test('regras de idiomas usam atributos padrão quando o objeto não é fornecido', () => {
