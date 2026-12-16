@@ -2330,6 +2330,130 @@ body:has(#root.dnd35-view-mode){display:block!important;padding:0!important;min-
 }
 </style>
 
+
+<style id="VINCULO_LAYOUT_REPAIR_20261216">
+/* Correção de alinhamento da faixa de recursos e legibilidade das perícias. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
+  display:grid!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:8px 0 12px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:8px!important;
+  align-items:stretch!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .dnd35-v4-hp{
+  min-width:0!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:66px!important;
+  padding:8px 10px!important;
+  border:1px solid #a88c5766!important;
+  border-radius:2px!important;
+  background:linear-gradient(145deg,#242321,#171717)!important;
+  overflow:visible!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .vx-vital-formula,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals details.vx-vital-formula{
+  display:block!important;
+  position:static!important;
+  margin:3px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-top:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  line-height:1.2!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .vx-vital-formula summary{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  color:#d4bd8b!important;
+  font:700 8px/1.2 Cinzel,Georgia,serif!important;
+  text-decoration:none!important;
+  list-style:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .vx-vital-formula summary::-webkit-details-marker{display:none!important}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-columns{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-columns>div{
+  min-width:0!important;
+  width:100%!important;
+  overflow:visible!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact{
+  display:table!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:100%!important;
+  min-width:0!important;
+  table-layout:fixed!important;
+  border-collapse:collapse!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact thead,
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact tbody,
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact tr{visibility:visible!important;opacity:1!important}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th{
+  padding:6px 2px!important;
+  color:#e0c995!important;
+  background:#211f1b!important;
+  font:700 9px/1.15 Cinzel,Georgia,serif!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th:first-child{width:32%!important;text-align:left!important}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th:not(:first-child){width:8.5%!important}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td{
+  padding:6px 2px!important;
+  color:#eee8da!important;
+  background:transparent!important;
+  font:600 11px/1.25 Georgia,serif!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  border-bottom:1px solid #71644866!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td.vx-skill-name{
+  color:#f0d9a8!important;
+  text-align:left!important;
+  white-space:normal!important;
+  font:600 10px/1.2 Cinzel,Georgia,serif!important;
+  overflow-wrap:anywhere!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td.vx-skill-number{
+  display:table-cell!important;
+  color:#eee8da!important;
+  visibility:visible!important;
+  opacity:1!important;
+  font:700 12px/1.2 Georgia,serif!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td.vx-skill-total{
+  color:#f1d49b!important;
+  font:700 12px/1.2 Cinzel,Georgia,serif!important;
+}
+@media(max-width:900px){
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #root.dnd35-mode.dnd35-view-mode .vx-skills-columns{grid-template-columns:1fr!important}
+}
+@media(max-width:520px){
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
 </head>
 <body>
 
