@@ -95,7 +95,7 @@ test('ficha segue diagramação de referência em cabeçalho ilustrado e três c
   assert.match(ficha, /vx-reference-right/);
   assert.match(ficha, /VINCULO_MAGE_SHEET_LAYOUT_REFINEMENT_20261216/);
   assert.match(ficha, /grid-template-columns:minmax\(240px,\.92fr\) minmax\(270px,1fr\) minmax\(300px,1\.08fr\)/);
-  assert.match(ficha, /vx-reference-body>\.vx-topic-skills\{grid-column:1\/-1!important/);
+  assert.match(ficha, /vx-reference-body>\.vx-topic-skills\{\s*grid-column:1\/-1!important/);
   assert.match(ficha, /background:transparent!important/);
   assert.match(ficha, /pendingLevelup\.attributes/);
   assert.match(ficha, /wizardPendingSpellLevel/);
