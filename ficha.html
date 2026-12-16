@@ -2933,8 +2933,11 @@ body:has(#root.dnd35-view-mode){display:block!important;padding:0!important;min-
     return ids;
   }
   function dnd35PericiaBudget(state, attrs) {
+    state = state || {};
+    attrs = attrs && typeof attrs === 'object' ? attrs : (state.criacao ? dnd35AtributosIniciais(state.raca, state.baseAtributos, state.identidade) : dnd35Objeto(state.sheet && state.sheet.atributos));
+    attrs = attrs || {};
     var level = Math.max(1, Number(state.sheet && state.sheet.nivel) || 1);
-    var perLevel = Math.max(1, Number(state.classe.pericias_por_nivel || 0) + dnd35Modificador(attrs.INT));
+    var perLevel = Math.max(1, Number(state.classe && state.classe.pericias_por_nivel || 0) + dnd35Modificador(Number(attrs.INT) || 10));
     var budget = perLevel * (level + 3) + (dnd35IsHuman(state.raca) ? 4 + Math.max(0, level - 1) : 0);
     return budget - (String(state.classe&&state.classe.id)==='barbaro'&&state.identidade&&state.identidade.alfabetizado?2:0);
   }
