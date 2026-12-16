@@ -2501,3 +2501,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Aguardar validação estática e publicação Pages antes de considerar a correção pronta para teste no navegador.
 
 - Correção adicional da suíte: três expectativas que escapavam tags HTML foram trocadas por verificações literais, evitando erro de parsing das regex no Node. Commit: `7ab24d147b0cbc3ce4b61782a3673a4cb5da7658`.
+
+
+## 2026-12-16 — Ampliação vertical da área de arte
+
+- Aumentado o limite vertical da área da arte do aventureiro para ocupar o espaço vazio identificado acima do fim da coluna esquerda.
+- Desktop: altura responsiva de 500 a 780 px; área vazia e imagem compartilham a mesma altura. Mobile: limite responsivo de até 640 px.
+- Mantido `object-fit:contain` para não cortar a arte enviada. Nenhuma alteração em dados ou regras.
+- Commit: ` 69bcf057298125db7d0b2ddbd3fbdb16b6b07210 `.
+- Aguardar publicação Pages e validar visualmente com a referência do usuário.
