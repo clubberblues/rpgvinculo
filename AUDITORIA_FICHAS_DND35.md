@@ -2311,3 +2311,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O texto explicativo geral da classe também fica recolhido em “Sobre as habilidades da classe”.
 - Não foram alteradas regras, progressões ou dados da ficha. O ajuste é exclusivamente de apresentação e segue o mesmo padrão já aplicado a talentos e magias.
 - Commit de implementação: `f641caf4ccce920ea8a8ed86db4e7abfd6ee8dd1`.
+
+
+## 2026-12-16 — Características raciais e de classe sob demanda
+
+- Traços raciais: cada entrada permanece como um título curto e clicável; sua descrição completa fica recolhida até a expansão. Para os registros que chegam como texto sem título separado, o rótulo é extraído sem alterar o texto descritivo armazenado.
+- Características de classe: o nome de cada habilidade permanece visível; a descrição e o texto explicativo geral da classe ficam recolhidos. O nível de aquisição permanece como metadado compacto.
+- O subtítulo “Características de classe” e o nome “Habilidades da classe · [classe]” permanecem visíveis para orientar a leitura.
+- Não altera regras, dados da raça/classe, escolhas, nem a progressão. Somente a apresentação da ficha foi ajustada.
+- Commit da implementação: `19f93b6618dd1862dd068739e437cf68cce4e19a`.
