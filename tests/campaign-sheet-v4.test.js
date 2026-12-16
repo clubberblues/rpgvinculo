@@ -31,6 +31,10 @@ const wizardRestGateMigration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261216032240_srd35_wizard_preparation_requires_rest.sql'),
   'utf8'
 );
+const wizardRestStateMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261216032419_srd35_preserve_wizard_spellbook_rest_state.sql'),
+  'utf8'
+);
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
@@ -204,4 +208,7 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(wizardCastMigration, /jsonb_build_object\('expended',true\)/);
   assert.match(wizardCastMigration, /magias_estudo_pendente/);
   assert.match(wizardRestGateMigration, /magias_descanso_em IS NULL OR v_sheet\.magias_preparacao_em IS NULL/);
+  assert.match(wizardRestStateMigration, /v_state\|\|jsonb_build_object/);
+  assert.match(wizardRestStateMigration, /v_spell_state\|\|jsonb_build_object/);
+  assert.match(wizardRestStateMigration, /magias_estudo_pendente=\(v_class_key='wizard'\)/);
 });
