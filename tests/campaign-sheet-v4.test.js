@@ -112,3 +112,14 @@ test('tabela de perícias apresenta catálogo completo, inclusive perícias sem 
   assert.match(ficha, /gameSkillRows=/);
   assert.doesNotMatch(ficha, /if\(rank<=0&&!isClass\)return ''/);
 });
+
+
+test('descrições longas de talentos e magias ficam recolhidas até clicar no nome', () => {
+  assert.match(ficha, /vx-entry-disclosure/);
+  assert.match(ficha, /<details class="vx-inline-disclosure"><summary>/);
+  assert.match(ficha, /vx-entry-description/);
+  assert.match(ficha, /dnd35FeatDescriptionPt\(feat\)/);
+  assert.match(ficha, /dnd35SpellDescriptionPt\(sp\)/);
+  assert.match(ficha, /<th>Magia<\/th><th>Escola<\/th><th>Círculo<\/th>/);
+  assert.doesNotMatch(ficha, /<th>Magia<\/th><th>Escola<\/th><th>Círculo<\/th><th>Descrição<\/th>/);
+});
