@@ -2278,3 +2278,6 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Os dados continuam usando os valores e cálculos existentes do D&D 3.5; esta alteração reorganiza a apresentação, sem modificar regras ou escolhas do personagem.
 - Commit da nova composição: `187181d493ea04266ccd206e20d3566dfaf7cb2d`; integração dos indicadores: `02018896681a9218bf35ef726cf7b52cf469a766`.
 - Testes visuais foram atualizados para validar a estrutura de três colunas e a transparência. A publicação e inspeção visual ainda precisam ser verificadas antes do teste prático.
+
+- Ajuste adicional: a tabela de perícias agora inclui o catálogo completo, inclusive perícias sem graduação, em vez de ocultar as perícias que não são de classe ou não receberam pontos. A seção foi ampliada para ocupar a largura combinada das duas primeiras colunas.
+- A identificação do personagem não repete raça e classe na linha de subtítulo; esses dados aparecem uma única vez no quadro de metadados.
