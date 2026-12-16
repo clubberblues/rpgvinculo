@@ -2408,3 +2408,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A tipografia das perícias foi ampliada e ganhou contraste; as duas colunas se mantêm em telas estreitas com ajuste tipográfico responsivo.
 - Alteração somente de apresentação; fórmulas, regras, dados e progressão permanecem inalterados.
 - Testes atualizados para verificar a estrutura em duas colunas, a presença de todos os modificadores e a ausência de largura mínima que causava rolagem horizontal.
+
+
+## 2026-12-16 — Reorganização de Características e Talentos
+
+- Características foi movido para a coluna esquerda, logo abaixo de Combate e ataques.
+- Talentos foi movido para a coluna central, logo abaixo de Magias.
+- Traços raciais, características e habilidades de classe continuam disponíveis por clique no nome; as descrições permanecem recolhidas inicialmente.
+- A introdução “Sobre as habilidades da classe” e o bloco de Proficiências também ficam recolhidos, abrindo ao clicar nos respectivos títulos.
+- Alteração apenas de composição e apresentação; conteúdo, requisitos e regras dos talentos/características não foram modificados.
+- Testes de layout e de recolhimento atualizados.
