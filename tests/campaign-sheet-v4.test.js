@@ -39,6 +39,10 @@ const wizardFreshRestMigration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261216032625_srd35_wizard_study_requires_fresh_rest.sql'),
   'utf8'
 );
+const campaignTimeRestMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261216032837_srd35_rest_uses_campaign_time_not_wall_clock.sql'),
+  'utf8'
+);
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
@@ -195,6 +199,8 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(ficha, /Descanso longo · 8 horas/);
   assert.match(ficha, /1 hora por interrupção/);
   assert.match(ficha, /última hora antes de preparar as magias deve ser ininterrupta/);
+  assert.match(ficha, /tempo da campanha/);
+  assert.match(ficha, /o Mestre confirma quando ele passou/);
   assert.match(ficha, /data-grimoire-study/);
   assert.match(ficha, /Concluir estudo do grimório/);
   assert.match(ficha, /state\.grimoireOpen=avail\.key==='wizard'&&state\.grimoireStage==='prepare'/);
@@ -223,4 +229,6 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(wizardRestStateMigration, /magias_estudo_pendente=\(v_class_key='wizard'\)/);
   assert.match(wizardFreshRestMigration, /magias_descanso_em=NULL/);
   assert.match(wizardFreshRestMigration, /v_sheet\.magias_preparacao_em>v_sheet\.magias_descanso_em/);
+  assert.match(campaignTimeRestMigration, /tempo ficcional da campanha/);
+  assert.doesNotMatch(campaignTimeRestMigration, /8 hours entre descansos/);
 });
