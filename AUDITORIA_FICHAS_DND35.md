@@ -2356,3 +2356,15 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Foi adicionado teste de regressão específico para o orçamento de perícias com atributos ausentes.
 - Commits: `b1fbe0312ddf650a1d48e6ec573016300dd4c72a` (correção) e `5b6545fec23d91069401e4a9f800097867163ef0` (teste e topo atual de `main`).
 - A publicação e os workflows deste ajuste ainda precisam concluir; a correção não deve ser considerada validada no navegador até novo teste real da ficha.
+
+## Refinamento visual da ficha de consulta do Mago (2026-12-16)
+
+- Escopo: somente a apresentação da ficha de consulta/progressão em `ficha.html`; o fluxo independente de criação `criacao-mago.html` não foi alterado.
+- Composição: removidos contornos/superfícies residuais dos wrappers da ficha; grade desktop redistribuída para dar largura útil à coluna de magias/equipamento; adaptação em duas colunas e coluna única em telas menores.
+- Hierarquia: aumentada a legibilidade dos dados do cabeçalho, valores de XP, tabelas, títulos e resistências.
+- Resistências: removida a linha redundante abreviada `F / R / V` da faixa superior. A seção dedicada mantém Fortitude, Reflexos e Vontade por extenso.
+- Grimório: seção de Magias recebeu destaque visual e ações mais evidentes para preparar e consultar o grimório. A janela do grimório foi harmonizada com carvão/grafite/bronze, eliminando fundos claros de cartões e áreas de controle.
+- Comportamento: nenhuma regra, cálculo, persistência, RPC, dado de personagem ou fluxo de criação foi alterado nesta mudança.
+- Testes: adicionadas verificações de regressão para a nova grade, XP, nomes completos das resistências e contraste do grimório. Workflows acionados: validação estática, validação JS, smoke test público, build Android e publicação Pages; resultados devem ser confirmados antes de considerar a entrega publicada.
+- Commit de implementação: `d66695ab846577359a7df035dd5f08816e7ac02f`.
+- Commit de testes: `8c5fdc65c3ce0b5596c1bf4fc49e4708949869bf`.
