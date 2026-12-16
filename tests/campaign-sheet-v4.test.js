@@ -104,6 +104,18 @@ test('ficha segue diagramação de referência em cabeçalho ilustrado e três c
 });
 
 
+
+test('dashboard MMORPG mantém atributos, resistências e perícias compactas na coluna de status', () => {
+  assert.match(ficha, /VINCULO_MAGE_MMRPG_DASHBOARD_20261216/);
+  assert.match(ficha, /vx-mmorpg-dashboard/);
+  assert.match(ficha, /vx-skills-compact/);
+  assert.match(ficha, /<th>Graduação<\/th><th>Total<\/th>/);
+  assert.match(ficha, /vx-skill-investment/);
+  assert.match(ficha, /grid-template-areas:"stats combat magic"/);
+  assert.match(ficha, /vx-topic-magic/);
+  assert.match(ficha, /dnd35-v4-hp/);
+});
+
 test('ficha de consulta elimina abreviações de resistência e destaca XP e grimório com contraste', () => {
   assert.doesNotMatch(ficha, /<small>Resistências<\/small><strong>F /);
   assert.match(ficha, /Fortitude <strong>/);
