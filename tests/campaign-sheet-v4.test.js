@@ -327,7 +327,8 @@ test('perícias são divididas em duas tabelas e exibem todos os componentes do 
   assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
   assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
   assert.match(ficha, /total=rank\+mod\+classBonus\+racial\+featBonus\+synergy\.total-armor/);
-  assert.match(ficha, /vx-reference-body>\.vx-topic-skills\{grid-column:1\/-1/);
+  assert.match(ficha, /vx-reference-right>\.vx-topic-skills\{grid-column:auto/);
+  assert.match(ficha, /vx-reference-body\{display:grid;grid-template-columns:minmax\(250px,\.9fr\) minmax\(300px,1fr\) minmax\(390px,1\.25fr\)/);
 });
 
 test('PV, CA, iniciativa, deslocamento e BBA revelam a composição do resultado', () => {
@@ -340,4 +341,19 @@ test('PV, CA, iniciativa, deslocamento e BBA revelam a composição do resultado
   assert.match(ficha, /Modificador de Destreza/);
   assert.match(ficha, /Deslocamento racial/);
   assert.match(ficha, /Progressão de BBA da classe/);
+});
+
+
+test('dashboard mantém atributos e resistências à esquerda, equipamento e grimório abaixo; perícias à direita', () => {
+  const body = ficha.slice(ficha.indexOf('var campaignSheetHtml'), ficha.indexOf("var heroHtml"));
+  const left = body.slice(body.indexOf('vx-reference-left'), body.indexOf('vx-reference-center'));
+  const center = body.slice(body.indexOf('vx-reference-center'), body.indexOf('vx-reference-right'));
+  const right = body.slice(body.indexOf('vx-reference-right'), body.indexOf('vx-progression-inline'));
+  assert.ok(left.indexOf('vx-ability-band') < left.indexOf('vx-reference-saves'));
+  assert.ok(left.indexOf('vx-reference-saves') < left.indexOf('vx-topic-equipment'));
+  assert.ok(left.indexOf('vx-topic-equipment') < left.indexOf('vx-topic-magic'));
+  assert.ok(center.indexOf('vx-topic-combat') < center.indexOf('vx-topic-feats'));
+  assert.ok(center.indexOf('vx-topic-feats') < center.indexOf('vx-topic-features'));
+  assert.match(right, /vx-topic-skills/);
+  assert.doesNotMatch(left + center, /vx-topic-skills/);
 });
