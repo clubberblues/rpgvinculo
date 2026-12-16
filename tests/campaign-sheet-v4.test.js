@@ -79,3 +79,16 @@ test('nova linguagem visual usa superfície transparente, linhas e navegação t
   assert.match(ficha, /label:'Magias'/);
   assert.match(ficha, /ARTE DO AVENTUREIRO/);
 });
+
+ 
+test('interface nova usa painéis próprios e não injeta os renderizadores legados nos tópicos', () => {
+  assert.match(ficha, /VINCULO_EXPERIENCE_INTERFACE/);
+  assert.match(ficha, /VINCULO_GRIMOIRE_EXPERIENCE/);
+  assert.match(ficha, /Vínculo Character Experience/);
+  assert.match(ficha, /data-game-sheet-panel=/);
+  assert.match(ficha, /vx-entry/);
+  assert.match(ficha, /data-grimoire-open>ABRIR GRIMÓRIO/);
+  assert.match(ficha, /gameGrimoireModal/);
+  assert.doesNotMatch(ficha, /\['skills','Perícias',[^\n]*reviewSkillView\.html/);
+  assert.doesNotMatch(ficha, /\['equipment','Equipamentos e objetos',dnd35EquipmentMarkup\(state\)\]/);
+});
