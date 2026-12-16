@@ -6,6 +6,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const ficha = fs.readFileSync(path.join(root, 'ficha.html'), 'utf8');
+const mesa = fs.readFileSync(path.join(root, 'mesa.html'), 'utf8');
 const equipmentMigration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261215023543_srd35_campaign_arcane_experience_v1.sql'),
   'utf8'
@@ -15,13 +16,15 @@ const wizardMigration = fs.readFileSync(
   'utf8'
 );
 
-test('ficha de campanha usa composição compacta com arte e sete tópicos', () => {
-  assert.match(ficha, /dnd35-campaign-sheet-v4/);
-  assert.match(ficha, /dnd35-v4-portrait/);
-  for (const topic of ['attributes', 'skills', 'feats', 'magic', 'equipment', 'combat', 'features']) {
-    assert.match(ficha, new RegExp("id:'" + topic + "'"));
-  }
-  assert.match(ficha, /dnd35-v4-overlay/);
+test('ficha de campanha usa uma única composição e não navegação por sete painéis', () => {
+  assert.match(ficha, /vx-one-sheet-grid/);
+  assert.match(ficha, /vx-hero-strip/);
+  assert.match(ficha, /vx-ability-band/);
+  assert.match(ficha, /dnd35-v4-attributes/);
+  assert.match(ficha, /grid-template-columns:repeat\\(6,minmax\\(0,1fr\\)\\)!important/);
+  assert.match(ficha, /vx-combat-band/);
+  assert.doesNotMatch(ficha, /<aside class="dnd35-v4-navigation"/);
+  assert.doesNotMatch(ficha, /data-game-sheet-overlay hidden/);
 });
 
 test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e talento', () => {
@@ -92,4 +95,11 @@ test('atributos, perícias e combate são apresentados em tabelas compactas sem 
   assert.match(ficha, /gameSkillRows/);
   assert.doesNotMatch(ficha, /<details class="vx-entry"/);
   assert.doesNotMatch(ficha, /<button type="button" class="vx-open-grimoire"/);
+});
+
+test('modal da mesa usa fundo translúcido, blur e iframe sem moldura', () => {
+  assert.match(mesa, /backdrop-filter:blur\\(14px\\)/);
+  assert.match(mesa, /background:transparent;box-shadow:none;overflow:hidden/);
+  assert.match(mesa, /allowtransparency/);
+  assert.match(mesa, /border:0;background:transparent/);
 });
