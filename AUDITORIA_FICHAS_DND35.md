@@ -2302,3 +2302,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O comportamento usa o elemento nativo de expansão/recolhimento do navegador, sem novo menu, rota ou janela. As descrições continuam acessíveis por teclado.
 - O ajuste não altera os registros, regras, escolhas, magias conhecidas ou preparadas; modifica apenas a densidade da apresentação.
 - Commit: `fb507ee3e21c517fecc2fdbef5b853ae0541794a`.
+
+
+## 2026-12-16 — Características e habilidades de classe sob demanda
+
+- Traços raciais: os nomes ficam visíveis na ficha; as descrições são recolhidas e aparecem ao clicar no nome.
+- Habilidades de classe: cada característica mantém o nome e o nível de aquisição visíveis; a descrição detalhada aparece ao expandir o nome.
+- O texto explicativo geral da classe também fica recolhido em “Sobre as habilidades da classe”.
+- Não foram alteradas regras, progressões ou dados da ficha. O ajuste é exclusivamente de apresentação e segue o mesmo padrão já aplicado a talentos e magias.
+- Commit de implementação: `f641caf4ccce920ea8a8ed86db4e7abfd6ee8dd1`.
