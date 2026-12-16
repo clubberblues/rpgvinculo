@@ -2446,3 +2446,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Em larguras menores, a faixa permanece em largura total e usa dimensões compactas sem comprimir excessivamente os indicadores.
 - Alteração apenas de CSS em `ficha.html`; cálculos, valores e regras não foram modificados.
 - Commit: `1bed0106ce28ec57f06e747cc70c9eb8e692e842`.
+
+
+## 2026-12-16 — Correção de RLS para arte da ficha D&D 3.5
+
+- Corrigido no Supabase de produção o bloqueio de upload de arte no bucket público `midia`, que retornava `new row violates row-level security policy`.
+- Criadas políticas de Storage para INSERT, SELECT e UPDATE restritas ao caminho `dnd35/characters/{id}/art.(png|jpg|webp)`.
+- A autorização exige usuário autenticado e comprovação de que o personagem indicado no caminho pertence ao usuário (`characters.user_id = auth.uid()`). Isso também permite o fluxo de substituição de arte com `upsert: true`, sem abrir uploads gerais no bucket.
+- Políticas verificadas no catálogo `pg_policies` após a migração. A tentativa real de upload ainda precisa ser confirmada na sessão autenticada do usuário.
+- Migração Supabase: `allow_owned_dnd35_character_art_uploads`.
+- Nenhuma regra de ficha, dado de personagem ou layout foi alterado.
