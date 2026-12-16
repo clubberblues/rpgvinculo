@@ -11,7 +11,7 @@ const equipmentMigration = fs.readFileSync(
   'utf8'
 );
 const wizardMigration = fs.readFileSync(
-  path.join(root, 'supabase/migrations/20261215191000_srd35_secure_wizard_spell_copy_approval.sql'),
+  path.join(root, 'supabase/migrations/20261215225839_srd35_secure_wizard_spell_copy_approval.sql'),
   'utf8'
 );
 
@@ -21,7 +21,7 @@ test('ficha de campanha usa composição compacta com arte e sete tópicos', () 
   for (const topic of ['attributes', 'skills', 'feats', 'magic', 'equipment', 'combat', 'features']) {
     assert.match(ficha, new RegExp("id:'" + topic + "'"));
   }
-  assert.match(ficha, /backdrop-filter:blur\(10px\)/);
+  assert.match(ficha, /dnd35-v4-overlay/);
 });
 
 test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e talento', () => {
