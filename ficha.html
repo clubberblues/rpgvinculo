@@ -6410,6 +6410,10 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 </style>
 
 <style id="VINCULO_ADVENTURER_PORTRAIT_LAYOUT_20261216">
+/* Aumenta o limite vertical do retrato para ocupar o espaço livre acima do fim da coluna. */
+#root.dnd35-mode.dnd35-view-mode .vx-adventurer-art{height:clamp(500px,58vw,780px)!important;min-height:500px!important;max-height:780px!important;align-self:stretch!important}
+#root.dnd35-mode.dnd35-view-mode .vx-adventurer-art .dnd35-v4-art-empty{min-height:500px!important;height:100%!important}
+@media(max-width:700px){#root.dnd35-mode.dnd35-view-mode .vx-adventurer-art{height:min(145vw,640px)!important;min-height:340px!important;max-height:640px!important}}
 /* Arte vertical na antiga coluna de atributos; cabeçalho passa a ocupar toda a largura. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-hero{display:block!important;min-height:0!important;margin:0 0 8px!important;padding:0 0 8px!important}
 #root.dnd35-mode.dnd35-view-mode .vx-reference-identity{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:0!important}
