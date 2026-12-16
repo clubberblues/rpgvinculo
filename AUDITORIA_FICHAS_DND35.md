@@ -2456,3 +2456,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Políticas verificadas no catálogo `pg_policies` após a migração. A tentativa real de upload ainda precisa ser confirmada na sessão autenticada do usuário.
 - Migração Supabase: `allow_owned_dnd35_character_art_uploads`.
 - Nenhuma regra de ficha, dado de personagem ou layout foi alterado.
+
+
+## 2026-12-16 — Correção de alinhamento visual da ficha e perícias
+
+- Corrigido o deslocamento excessivo da faixa PV/CA/Iniciativa/Deslocamento/BBA: removido o recuo lateral acumulado de 34% e restabelecida a faixa alinhada à largura do seu contêiner, com cinco cartões em grade uniforme e espaçamento consistente.
+- Corrigida a apresentação de “Ver fórmula”, removendo bordas/linhas herdadas e normalizando o resumo dos detalhes.
+- Reforçada a visibilidade dos valores numéricos das perícias, preservando as colunas de graduações, atributo, classe, racial, talento, sinergia, armadura e total. As duas tabelas seguem lado a lado em telas largas e empilham em telas menores.
+- Ajuste exclusivamente CSS; cálculos, regras e dados não foram modificados.
+- Commit: `c3ddac4af23c98bd8161ca024f9949badfad4e47`.
+- A conferência visual final depende de recarregar a ficha no navegador; não foi simulada uma sessão autenticada com a ficha real.
