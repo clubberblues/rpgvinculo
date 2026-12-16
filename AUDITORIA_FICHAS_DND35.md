@@ -2476,3 +2476,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A tabela `characters` também possui política de UPDATE para o proprietário, permitindo atualizar `arte_url`.
 - Migração aplicada: `fix_dnd35_art_storage_policy_pattern`. Políticas verificadas no catálogo `pg_policies`.
 - Ainda é necessário confirmar o upload/substituição real pela sessão do navegador do usuário.
+
+
+## 2026-12-16 — Reestruturação do fluxo de alteração da arte D&D 3.5
+
+- Nova investigação encontrou uma dependência desnecessária de `upsert: true`: cada troca tentava sobrescrever o mesmo objeto, exigindo simultaneamente INSERT/SELECT/UPDATE no Storage e deixando a substituição vulnerável às políticas RLS.
+- O fluxo de consulta agora gera um caminho imutável e exclusivo por envio (`dnd35/characters/{id}/art-{timestamp}-{sufixo}.{ext}`) e faz upload sem upsert. Depois atualiza `characters.arte_url` e exige confirmação de uma linha retornada por `.select('id').maybeSingle()`; se nenhuma linha for atualizada, informa explicitamente em vez de aparentar sucesso.
+- O fluxo valida sessão autenticada antes do envio e registra o erro completo no console para diagnóstico.
+- Políticas de Storage INSERT/SELECT/UPDATE atualizadas para aceitar o padrão de nome versionado, sempre limitado ao proprietário da ficha. Regex testada no banco para PNG, JPG e WebP; tanto caminhos versionados quanto o legado são reconhecidos.
+- Migração aplicada: `allow_versioned_dnd35_art_paths`.
+- Commit de implementação: `ca217f1ae35e12d5ee9188ed172214f5b625e8f1`.
+- Ainda falta confirmar a troca real na sessão autenticada do usuário e confirmar os workflows/deploy Pages.
