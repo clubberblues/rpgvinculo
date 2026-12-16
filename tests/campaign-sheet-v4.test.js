@@ -70,25 +70,26 @@ test('preparação do Mago distingue espaço comum e espaço da escola especiali
 });
 
 
-test('nova linguagem visual usa superfície transparente, linhas e navegação tipográfica', () => {
-  assert.match(ficha, /VINCULO_CAMPAIGN_SHEET_CLEAN/);
+test('ficha de campanha é uma única página transparente e sem navegação por painéis', () => {
+  assert.match(ficha, /VINCULO_TRUE_ONE_SHEET/);
   assert.match(ficha, /background:transparent!important/);
-  assert.match(ficha, /grid-template-areas:"art details" "nav nav"/);
-  assert.match(ficha, /backdrop-filter:blur\(12px\)/);
-  assert.match(ficha, /dnd35-magic-school-line/);
-  assert.match(ficha, /label:'Magias'/);
-  assert.match(ficha, /ARTE DO AVENTUREIRO/);
+  assert.match(ficha, /vx-one-sheet-grid/);
+  assert.match(ficha, /vx-data-table/);
+  assert.match(ficha, /vx-combat-band/);
+  assert.match(ficha, /vx-ability-band/);
+  assert.match(ficha, /vx-hero-strip/);
+  assert.match(ficha, /<table class="vx-data-table"/);
+  assert.doesNotMatch(ficha, /<aside class="dnd35-v4-navigation"/);
+  assert.doesNotMatch(ficha, /data-game-sheet-overlay hidden/);
+  assert.doesNotMatch(ficha, /data-grimoire-open>ABRIR GRIMÓRIO/);
 });
 
  
-test('interface nova usa painéis próprios e não injeta os renderizadores legados nos tópicos', () => {
-  assert.match(ficha, /VINCULO_EXPERIENCE_INTERFACE/);
-  assert.match(ficha, /VINCULO_GRIMOIRE_EXPERIENCE/);
-  assert.match(ficha, /Vínculo Character Experience/);
-  assert.match(ficha, /data-game-sheet-panel=/);
-  assert.match(ficha, /vx-entry/);
-  assert.match(ficha, /data-grimoire-open>ABRIR GRIMÓRIO/);
-  assert.match(ficha, /gameGrimoireModal/);
-  assert.doesNotMatch(ficha, /\['skills','Perícias',[^\n]*reviewSkillView\.html/);
-  assert.doesNotMatch(ficha, /\['equipment','Equipamentos e objetos',dnd35EquipmentMarkup\(state\)\]/);
+test('atributos, perícias e combate são apresentados em tabelas compactas sem acordeões', () => {
+  assert.match(ficha, /vx-data-table/);
+  assert.match(ficha, /Classe de Armadura/);
+  assert.match(ficha, /Desprevenido/);
+  assert.match(ficha, /gameSkillRows/);
+  assert.doesNotMatch(ficha, /<details class="vx-entry"/);
+  assert.doesNotMatch(ficha, /<button type="button" class="vx-open-grimoire"/);
 });
