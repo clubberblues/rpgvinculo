@@ -19,6 +19,10 @@ const wizardDailyPreparationMigration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261216031701_srd35_wizard_daily_preparation_rules.sql'),
   'utf8'
 );
+const wizardStudyMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261216032026_srd35_wizard_spellbook_study_completion.sql'),
+  'utf8'
+);
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
@@ -159,17 +163,21 @@ test('ficha exibe área dedicada às magias preparadas e abre preparação do gr
 });
 
 
-test('Mago controla espaços diários, descanso e preparação sem substituir magias já gastas', () => {
+test('Mago controla espaços diários, descanso, estudo e consumo sem substituir magias já gastas', () => {
   assert.match(ficha, /wizardCanAddPreparation/);
   assert.match(ficha, /wizardCanReorganize/);
   assert.match(ficha, /magias_descanso_em/);
   assert.match(ficha, /magias_preparacao_em/);
+  assert.match(ficha, /magias_estudo_pendente/);
   assert.match(ficha, /data-daily-level/);
   assert.match(ficha, /data-daily-cell/);
   assert.match(ficha, /Prontas: /);
   assert.match(ficha, /Gastas: /);
   assert.match(ficha, /Livres: /);
   assert.match(ficha, /Descanso longo · 8 horas/);
+  assert.match(ficha, /data-grimoire-study/);
+  assert.match(ficha, /Concluir estudo do grimório/);
+  assert.match(ficha, /srd35_confirmar_estudo_grimorio_mago/);
   assert.match(ficha, /o espaço correspondente é consumido automaticamente/);
   assert.doesNotMatch(ficha, /Sem bloqueios de descanso, limites diários ou consumo automático/);
   assert.match(wizardDailyPreparationMigration, /magias_preparacao_em timestamptz/);
@@ -177,4 +185,8 @@ test('Mago controla espaços diários, descanso e preparação sem substituir ma
   assert.match(wizardDailyPreparationMigration, /Magias já preparadas não podem ser removidas ou substituídas/);
   assert.match(wizardDailyPreparationMigration, /v_class<>'druid'/);
   assert.match(wizardDailyPreparationMigration, /COALESCE\(v_state,'\{\}'::jsonb\)/);
+  assert.match(wizardStudyMigration, /magias_estudo_pendente boolean NOT NULL DEFAULT true/);
+  assert.match(wizardStudyMigration, /srd35_confirmar_estudo_grimorio_mago/);
+  assert.match(wizardStudyMigration, /precisa concluir o estudo do grimório após o descanso/);
+  assert.match(wizardStudyMigration, /magias_estudo_pendente=false/);
 });
