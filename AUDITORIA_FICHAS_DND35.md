@@ -2281,3 +2281,15 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 - Ajuste adicional: a tabela de perícias agora inclui o catálogo completo, inclusive perícias sem graduação, em vez de ocultar as perícias que não são de classe ou não receberam pontos. A seção foi ampliada para ocupar a largura combinada das duas primeiras colunas.
 - A identificação do personagem não repete raça e classe na linha de subtítulo; esses dados aparecem uma única vez no quadro de metadados.
+
+
+## 2026-12-16 — Refinamento da diagramação conforme a referência
+
+- A arte e a identificação foram agrupadas no cabeçalho superior em duas áreas: retrato à esquerda; nome, tendência e metadados à direita.
+- A faixa de valores essenciais organiza PV, CA/toque/desprevenido, iniciativa, deslocamento, BBA/agarrar e resistências.
+- Abaixo, a ficha usa três colunas assimétricas: atributos e resistências à esquerda; combate, talentos e características no centro; equipamentos e magias à direita. A tabela de perícias ocupa a largura combinada das duas primeiras colunas, em vez de ficar espremida em uma coluna estreita.
+- A tabela de perícias exibe o catálogo completo, inclusive perícias sem graduação, mantendo os cálculos existentes.
+- O documento e a ficha ficam transparentes; o desfoque do ambiente é responsabilidade do modal da mesa. Foram removidos padding e fundo opaco do documento interno para evitar uma moldura artificial dentro do iframe.
+- Os indicadores de pendência aparecem junto a Atributos, Perícias, Talentos, Magias e Equipamentos conforme o estado de cada personagem.
+- Arquivos alterados: `ficha.html`, `tests/campaign-sheet-v4.test.js`. Commits de implementação: `187181d493ea04266ccd206e20d3566dfaf7cb2d`, `02018896681a9218bf35ef726cf7b52cf469a766`, `805f459c8ff9d0855fd3620029b91753fd51f2a6`, `12a1f99f04c23bba1f0f92da83c6e97c53a3aa1e`. Testes finais em `6d4608cf65678065b1c8812e3478b21818087530`.
+- Ainda não declarar a experiência visual aprovada sem inspeção no navegador autenticado; a compilação, validação estática e smoke test de publicação são verificados separadamente.
