@@ -4010,6 +4010,11 @@ function dnd35LanguageNormalize(value){
     return {version:1,conhecidas:s.conhecidas.slice(),preparadas:s.preparadas.map(function(p){return {spell_id:String(p.spell_id),slot_level:Number(p.slot_level)||0,source_track:p.source_track==='special'?'special':'class',expended:!!p.expended};}),dominio_preparadas:(s.dominioPreparadas||[]).map(function(p){return {domain_id:String(p.domain_id),spell_id:String(p.spell_id),slot_level:Number(p.slot_level)||1,expended:!!p.expended};}),usos:Object.keys(s.usos).reduce(function(o,k){o[String(k)]=Math.max(0,Math.floor(Number(s.usos[k])||0));return o;},{}),aprendidas_por_nivel:s.aprendidasPorNivel||{},aprendidas_por_copia:s.aprendidasPorCopia||[]};
   }
   function dnd35GrimoireAvailability(state,attrs,charLevel) {
+    state=state||{};
+    state.classe=state.classe||{};
+    state.sheet=state.sheet||{};
+    attrs=attrs&&typeof attrs==='object'?attrs:(state.criacao?dnd35AtributosIniciais(state.raca,state.baseAtributos,state.identidade):dnd35Objeto(state.sheet.atributos));
+    attrs=attrs||{};
     var key=dnd35SpellClassKey(state.classe.nome)||dnd35SpellClassKey(state.classe.class_key)||dnd35SpellClassKey(state.classe.id),progressions=state.progressions||[],aliases=dnd35SpellClassLabels(key),candidates=progressions.filter(function(p){var pk=dnd35SpellClassKey(p.class_key);return pk===key||aliases.indexOf(String(p.class_key||'').toLowerCase())>=0;});
     if(!candidates.length&&state.classe.class_key)candidates=progressions.filter(function(p){return String(p.class_key).toLowerCase()===String(state.classe.class_key).toLowerCase();});
     var progression=candidates[0]||state.progression||null;
