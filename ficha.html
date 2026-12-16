@@ -1331,6 +1331,44 @@ body.dnd35-game-overlay-open{overflow:hidden}
 </style>
 
 
+
+<style id="VINCULO_GRIMOIRE_EXPERIENCE">
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal{position:fixed;inset:0;z-index:1200;display:none;place-items:center;padding:clamp(10px,3vw,30px);background:#07090866;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.open{display:grid}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-box{width:min(1240px,98vw);height:min(900px,94vh);overflow:hidden;display:flex;flex-direction:column;border:0;border-top:1px solid #d0b577;border-bottom:1px solid #b99b5c66;border-radius:0;background:#11130ff0;box-shadow:0 30px 100px #000b}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modalhead{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 25px;border-bottom:1px solid #b99b5c55;background:transparent}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modalhead h2{margin:0;font:600 clamp(18px,2vw,26px) Cinzel,Georgia,serif;letter-spacing:.06em;color:#e9d5a7}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-close{border:0;border-bottom:1px solid #b99b5c;background:transparent;color:#dfc58d;font:11px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-steps{display:flex;gap:28px;padding:12px 25px;border-bottom:1px solid #b99b5c44}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-steps button{padding:5px 0;border:0;border-bottom:1px solid transparent;background:transparent;color:#c7b99e;font:600 11px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-steps button.active{border-color:#d6b777;color:#f0d49a}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 25px;border-bottom:1px solid #b99b5c44}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-tools input,#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-tools select{min-width:120px;padding:8px 10px;border:0;border-bottom:1px solid #a58d5c88;border-radius:0;background:#ffffff08;color:#eee4d0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-tools span{margin-left:auto;color:#bbae93;font:11px Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-body{overflow:auto;flex:1;padding:18px 25px 35px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-body>.dnd35-grimoire-guide{padding:0 0 14px;border-bottom:1px solid #b99b5c44;color:#c8baa0;font:13px/1.6 Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-list{display:block}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card{display:block;margin:0;padding:0;border:0;border-bottom:1px solid #b99b5c44;border-radius:0;background:transparent;box-shadow:none}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-inner{display:block;transform:none!important;transform-style:flat}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-front{display:none!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back{position:relative;display:block!important;transform:none!important;padding:16px 0;border:0;background:transparent;backface-visibility:visible}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back h3{margin:0 0 10px;font:600 17px Cinzel,Georgia,serif;color:#e7d2a5}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back .dnd35-spell-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back .dnd35-spell-detail-grid>div{display:grid;gap:3px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back .dnd35-spell-detail-grid small{font:700 8px Cinzel,Georgia,serif;color:#bba477}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back .dnd35-spell-detail-grid b{font:12px Georgia,serif;color:#e4dccb}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-description-label{margin-top:10px;color:#c9b27f;font:700 9px Cinzel,Georgia,serif;letter-spacing:.15em}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-description{max-width:900px;color:#d5cbb8;font:13px/1.65 Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-flip{display:none!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-controls{padding:0 0 15px;border:0;background:transparent}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-controls label{color:#c9b27f;font:11px Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-spell-controls select,#root.dnd35-mode.dnd35-view-mode .dnd35-spell-controls input{background:#ffffff0a;color:#eee4d0;border:0;border-bottom:1px solid #b99b5c88}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-footer{display:flex;justify-content:flex-end;gap:12px;padding:14px 25px;border-top:1px solid #b99b5c44;background:#11130f}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-footer button{padding:9px 14px;border:0;border-bottom:1px solid #c8a96a;background:transparent;color:#e8d09a;font:600 11px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-guide,#root.dnd35-mode.dnd35-view-mode .dnd35-spell-step-board,#root.dnd35-mode.dnd35-view-mode .dnd35-learn-board{border:0!important;border-bottom:1px solid #b99b5c44!important;border-radius:0!important;background:transparent!important;color:#d7cbb5}
+@media(max-width:650px){#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-tools{padding:10px 14px}#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-body{padding:14px}#root.dnd35-mode.dnd35-view-mode .dnd35-spell-card-back .dnd35-spell-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
 <style id="VINCULO_EXPERIENCE_INTERFACE">
 #root.dnd35-mode.dnd35-view-mode{background:transparent!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4{position:relative;isolation:isolate;width:100%;max-width:1680px;margin:auto;padding:clamp(18px,3vw,48px);border:0;border-radius:0;background:transparent!important;box-shadow:none;color:#eee8d9}
@@ -4573,7 +4611,7 @@ function dnd35LanguageNormalize(value){
       return '<details class="vx-entry"><summary><span class="vx-entry-name">'+esc(skill.nome)+'</span><span class="vx-entry-meta">'+(isClass?'Classe':'')+'</span><strong>'+(total>=0?'+':'')+total+'</strong></summary><div class="vx-entry-detail">Graduações '+rank+' · '+ability+' '+(mod>=0?'+':'')+mod+(isClass&&rank>=1?' · classe +3':'')+(racial?' · racial '+(racial>0?'+':'')+racial:'')+(synergy.total?' · sinergia +'+synergy.total:'')+(featBonus?' · talento +'+featBonus:'')+(armor?' · armadura −'+armor:'')+'</div></details>';
     }).join('');
     var gameFeatSource=(state.featPicks||[]).map(function(p){return (state.feats||[]).find(function(x){return String(x.id)===String(p&&p.id);});}).filter(Boolean);
-    if(!gameFeatSource.length)gameFeatSource=(state.feats||[]).filter(function(x){return (state.sheet.talentos||[]).some(function(id){return String(id)===String(x.id)||String(id)===String(x.slug);});});
+    if(!gameFeatSource.length)gameFeatSource=(state.feats||[]).filter(function(x){return (Array.isArray(state.sheet.talentos)?state.sheet.talentos:[]).some(function(id){return String(id)===String(x.id)||String(id)===String(x.slug);});});
     var gameFeatRows=gameFeatSource.map(function(feat){return '<details class="vx-entry"><summary><span class="vx-entry-name">'+esc(dnd35FeatNamePt(feat))+'</span><span class="vx-entry-meta">Talento</span><span class="vx-entry-chevron">＋</span></summary><div class="vx-entry-detail">'+esc(dnd35FeatDescriptionPt(feat))+'</div></details>';}).join('');
     var gameSpellState=state.grimoireState||dnd35SpellState(state),gameSpellIds=Array.from(new Set((gameSpellState.conhecidas||[]).concat((gameSpellState.preparadas||[]).map(function(p){return String(p.spell_id);})))),gameSpellRows=gameSpellIds.map(function(id){var sp=(state.srdSpells||[]).find(function(x){return String(x.id)===String(id);});if(!sp)return '';return '<details class="vx-entry"><summary><span class="vx-entry-name">'+esc(dnd35SpellNamePt(sp))+'</span><span class="vx-entry-meta">'+esc(dnd35SpellSchoolNamePt(sp.escola||''))+'</span><strong>'+dnd35SpellLevel(sp,'wizard')+'º</strong></summary><div class="vx-entry-detail">'+esc(dnd35SpellDescriptionPt(sp)||'Descrição não cadastrada.')+'</div></details>';}).join('');
     var gamePrepared=(gameSpellState.preparadas||[]).map(function(p){var sp=(state.srdSpells||[]).find(function(x){return String(x.id)===String(p.spell_id);});return sp?'<span class="vx-chip">'+esc(dnd35SpellNamePt(sp))+'</span>':'';}).join('');
@@ -4585,12 +4623,13 @@ function dnd35LanguageNormalize(value){
       ['attributes','Atributos','<div class="vx-attribute-grid">'+ATR.map(function(sigla){var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);return '<div class="vx-attribute"><small>'+esc(ROT[sigla]||sigla)+'</small><strong>'+value+'</strong><span>'+(mod>=0?'+':'')+mod+'</span></div>';}).join('')+'</div>'+(levelupSections.attributes||'')],
       ['skills','Perícias','<div class="vx-topic-intro"><strong>'+reviewSkillView.spent+' / '+reviewSkillView.budget+'</strong><span>pontos de perícia investidos</span></div>'+(gameSkillRows||'<p class="vx-empty">Nenhuma graduação registrada.</p>')+(levelupSections.skills||'')],
       ['feats','Talentos',(gameFeatRows||'<p class="vx-empty">Nenhum talento selecionado.</p>')+(levelupSections.feats||'')],
-      ['magic','Magias','<div class="vx-magic-head"><div><small>ESCOLA</small><strong>'+esc((DND35_WIZARD_SCHOOLS.find(function(x){return x.id===String(state.identidade&&state.identidade.wizard_specialization||'universalista');})||{name:'Universalista'}).name)+'</strong></div><div><small>PREPARADAS</small><div class="vx-chip-row">'+(gamePrepared||'<span class="vx-empty">Nenhuma magia preparada</span>')+'</div></div></div><h3 class="vx-section-title">Grimório <span>'+gameSpellIds.length+' conhecidas</span></h3>'+(gameSpellRows||'<p class="vx-empty">O grimório ainda não possui magias registradas.</p>')+'<button type="button" class="vx-open-grimoire" data-vx-open-grimoire>ABRIR GRIMÓRIO <span>↗</span></button>'+spellsHtml],
+      ['magic','Magias','<div class="vx-magic-head"><div><small>ESCOLA</small><strong>'+esc((DND35_WIZARD_SCHOOLS.find(function(x){return x.id===String(state.identidade&&state.identidade.wizard_specialization||'universalista');})||{name:'Universalista'}).name)+'</strong></div><div><small>PREPARADAS</small><div class="vx-chip-row">'+(gamePrepared||'<span class="vx-empty">Nenhuma magia preparada</span>')+'</div></div></div><h3 class="vx-section-title">Grimório <span>'+gameSpellIds.length+' conhecidas</span></h3>'+(gameSpellRows||'<p class="vx-empty">O grimório ainda não possui magias registradas.</p>')+'<button type="button" class="vx-open-grimoire" data-grimoire-open>ABRIR GRIMÓRIO <span>↗</span></button>'],
       ['equipment','Equipamento',gameEquipmentRows||'<p class="vx-empty">Nenhum equipamento registrado.</p>'],
       ['combat','Combate','<div class="vx-combat-grid">'+[['BBA',babValue],['Iniciativa',(initiativeValue>=0?'+':'')+initiativeValue],['Corpo a corpo',(meleeBase>=0?'+':'')+meleeBase],['À distância',(rangedBase>=0?'+':'')+rangedBase],['Agarrar',(grappleValue>=0?'+':'')+grappleValue],['Fortitude',(gameFort>=0?'+':'')+gameFort],['Reflexos',(gameRef>=0?'+':'')+gameRef],['Vontade',(gameWill>=0?'+':'')+gameWill]].map(function(x){return '<div><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>';}).join('')+'</div>'+attackMarkup],
       ['features','Características',gameFeatureRows+(levelupSections.features||'')+identitySummaryHtml]
     ];
     var gamePanelMarkup=gamePanels.map(function(panel){return '<section class="vx-topic" data-game-sheet-panel="'+panel[0]+'" hidden><h2>'+panel[1]+'</h2><div class="vx-topic-content">'+panel[2]+'</div></section>';}).join('');
+    var gameGrimoireModal=String(spellsHtml||'').slice(String(spellsHtml||'').indexOf('<div class="dnd35-grimoire-modal'));
     var attributeBand=ATR.map(function(sigla){
       var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);
       return '<div class="dnd35-v4-attribute"><small>'+esc(ROT[sigla]||sigla)+'</small><strong>'+value+'</strong><span>'+(mod>=0?'+':'')+mod+'</span></div>';
@@ -4611,7 +4650,7 @@ function dnd35LanguageNormalize(value){
       '<div class="dnd35-v4-attributes">'+attributeBand+'</div>'+
       '<div class="dnd35-v4-progression">'+(levelupSections.progression||'')+'</div></section>'+
       '<aside class="dnd35-v4-navigation"><span>CONSULTA DA FICHA</span>'+gameTopicMarkup+'</aside></main>'+
-      '<div class="dnd35-game-sheet-overlay dnd35-v4-overlay" data-game-sheet-overlay hidden><button type="button" class="dnd35-game-backdrop" data-game-sheet-close aria-label="Fechar painel"></button><section class="dnd35-game-dialog dnd35-v4-dialog" role="dialog" aria-modal="true"><header><span class="dnd35-kicker">FICHA DO PERSONAGEM</span><h2 data-game-sheet-title>Detalhes</h2><button type="button" data-game-sheet-close aria-label="Fechar">×</button></header><div class="dnd35-game-dialog-body">'+gamePanelMarkup+'</div></section></div>'+
+      '<div class="dnd35-game-sheet-overlay dnd35-v4-overlay" data-game-sheet-overlay hidden><button type="button" class="dnd35-game-backdrop" data-game-sheet-close aria-label="Fechar painel"></button><section class="dnd35-game-dialog dnd35-v4-dialog" role="dialog" aria-modal="true"><header><span class="dnd35-kicker">FICHA DO PERSONAGEM</span><h2 data-game-sheet-title>Detalhes</h2><button type="button" data-game-sheet-close aria-label="Fechar">×</button></header><div class="dnd35-game-dialog-body">'+gamePanelMarkup+'</div></section></div>'+gameGrimoireModal+
       '</div>';
 
     var heroHtml='<section class="dnd35-panel dnd35-review-hero"><h2>Herói</h2><div class="dnd35-review-grid"><article><small>Personagem</small><strong>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</strong></article><article><small>Raça</small><strong>'+esc(state.raca.nome)+'</strong></article><article><small>Classe</small><strong>'+esc(state.classe.nome)+'</strong></article><article><small>Nível</small><strong>'+level+'</strong></article><article><small>Pontos de vida</small><strong>'+hpAtual+' / '+hpMax+'</strong></article><article><small>Experiência</small><strong>'+Math.max(0,Number(state.sheet.xp)||0)+' XP</strong></article></div></section>';
