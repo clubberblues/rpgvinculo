@@ -2424,3 +2424,8 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Removida a linha descritiva por perícia que concatenava abreviações e nomes de atributos (ex.: INT, Cl, Rac, Tal, Sin, Arm).
 - Colunas numéricas estreitas, com cabeçalhos compactos; coluna do nome preserva maior largura. Mantida a divisão em duas tabelas paralelas para evitar uma lista excessivamente longa.
 - Alteração exclusivamente de apresentação; fórmula e fontes dos modificadores permanecem inalteradas.
+
+## Refinamento das colunas de perícias — 16/12/2026
+- Cabeçalhos substituídos por siglas de no máximo duas letras: Gr (graduações), At (atributo), Cl (classe), Rc (racial), Tl (talento), Sn (sinergia), Ar (armadura) e To (total). Os títulos completos ficam disponíveis no próprio cabeçalho.
+- Aumentados o tamanho da fonte e o espaçamento dos valores numéricos; removida quebra de texto nos cabeçalhos para impedir sobreposição.
+- Mantida a coluna Perícia com maior largura e preservada a fórmula de cálculo.
