@@ -2437,3 +2437,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Em telas de até 1120 px, a faixa volta a ocupar toda a largura para preservar a leitura e evitar compressão dos cinco indicadores.
 - Alteração exclusivamente visual em `ficha.html`; valores, fórmulas, regras e dados persistidos não foram alterados.
 - Commit de implementação: `b9dc7f19ca5e24204d26ceb65aafce246505c635`.
+
+## 2026-12-16 — Refinamento da faixa de PV, CA e demais recursos
+
+- Em telas largas, a faixa de PV, CA, Iniciativa, Deslocamento e BBA passa a iniciar em 34% da largura útil e ocupa os 66% restantes, evitando avançar sobre a coluna esquerda da arte.
+- Os cinco indicadores foram compactados: altura fixa de 54 px, espaçamentos internos menores, tipografia reduzida e barra de PV mais fina.
+- A arte do aventureiro foi ajustada para altura responsiva entre 410 e 590 px, mantendo a coluna esquerda como área visual principal.
+- Em larguras menores, a faixa permanece em largura total e usa dimensões compactas sem comprimir excessivamente os indicadores.
+- Alteração apenas de CSS em `ficha.html`; cálculos, valores e regras não foram modificados.
+- Commit: `1bed0106ce28ec57f06e747cc70c9eb8e692e842`.
