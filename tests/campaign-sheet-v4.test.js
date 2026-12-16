@@ -26,7 +26,7 @@ test('ficha segue diagramação de referência em cabeçalho ilustrado e três c
   assert.match(ficha, /vx-reference-right/);
   assert.match(ficha, /grid-template-columns:minmax\(0,1\.05fr\) minmax\(0,1\.15fr\) minmax\(220px,\.8fr\)/);
   assert.match(ficha, /background:transparent!important/);
-  assert.match(ficha, /pendingLevelup\\.attributes/);
+  assert.match(ficha, /pendingLevelup\.attributes/);
   assert.match(ficha, /wizardPendingSpellLevel/);
   assert.match(ficha, /equipmentGrantPending/);
   assert.doesNotMatch(ficha, /<aside class="dnd35-v4-navigation"/);
