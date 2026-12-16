@@ -1660,6 +1660,20 @@ body.dnd35-game-overlay-open{overflow:hidden}
 @media(max-width:760px){#root.dnd35-mode.dnd35-view-mode .vx-hero-strip{grid-template-columns:120px minmax(0,1fr)}#root.dnd35-mode.dnd35-view-mode .vx-vitals-inline{grid-template-columns:repeat(3,minmax(0,1fr))}#root.dnd35-mode.dnd35-view-mode .vx-one-sheet-grid{grid-template-columns:1fr}#root.dnd35-mode.dnd35-view-mode .vx-topic-skills,#root.dnd35-mode.dnd35-view-mode .vx-topic-magic{grid-column:auto}}
 @media(max-width:480px){#root.dnd35-mode.dnd35-view-mode .vx-hero-strip{grid-template-columns:1fr}#root.dnd35-mode.dnd35-view-mode .vx-portrait{min-height:120px;max-height:180px}#root.dnd35-mode.dnd35-view-mode .vx-vitals-inline{grid-template-columns:repeat(2,minmax(0,1fr))}#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attributes{grid-template-columns:repeat(3,minmax(0,1fr))}#root.dnd35-mode.dnd35-view-mode .vx-data-table{font-size:10px}#root.dnd35-mode.dnd35-view-mode .vx-data-table th,#root.dnd35-mode.dnd35-view-mode .vx-data-table td{padding:4px}}
 </style>
+
+<style id="VINCULO_ONE_SHEET_LAYOUT_FIX">
+#root.dnd35-mode.dnd35-view-mode{background:transparent!important}
+html:has(#root.dnd35-view-mode),body:has(#root.dnd35-view-mode){background:transparent!important}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attributes{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0!important;width:100%!important}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attribute{min-width:0!important;width:auto!important;display:grid!important;justify-items:center!important;align-content:center!important;padding:7px 4px!important;border:0!important;border-right:1px solid #b9a47733!important;background:transparent!important}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attribute:last-child{border-right:0!important}
+#root.dnd35-mode.dnd35-view-mode .vx-facts-inline{gap:6px 18px}
+#root.dnd35-mode.dnd35-view-mode .vx-hero-data>h2{display:none}
+#root.dnd35-mode.dnd35-view-mode .vx-sheet-header{border:0!important}
+#root.dnd35-mode.dnd35-view-mode .vx-hero-strip{border:0!important}
+#root.dnd35-mode.dnd35-view-mode .vx-one-sheet-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:34px!important}
+@media(max-width:760px){#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attributes{grid-template-columns:repeat(3,minmax(0,1fr))!important}#root.dnd35-mode.dnd35-view-mode .vx-one-sheet-grid{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 
@@ -4713,7 +4727,7 @@ function dnd35LanguageNormalize(value){
     var campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4 vx-one-sheet">'+
       '<header class="vx-sheet-header"><div><span class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</span><h1>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h1><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · Nível '+level+' · '+Math.max(0,Number(state.sheet.xp)||0)+' XP</p></div><a class="dnd35-link" href="lobby.html">Voltar à mesa</a></header>'+
       '<section class="vx-hero-strip"><figure class="vx-portrait" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-v4-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait>'+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></figure><div class="vx-hero-data"><h2>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h2><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · '+(state.identidade&&state.identidade.tendencia?esc(state.identidade.tendencia):'Tendência não registrada')+'</p><div class="vx-vitals-inline">'+vitalBand+'</div><div class="vx-facts-inline">'+heroStats.map(function(item){return '<span><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></span>';}).join('')+'</div></div></section>'+
-      '<section class="vx-ability-band"><h2>Atributos</h2>'+attributeBand+'</section>'+
+      '<section class="vx-ability-band"><h2>Atributos</h2><div class="dnd35-v4-attributes">'+attributeBand+'</div></section>'+
       '<section class="vx-combat-band"><h2>Combate</h2>'+gamePanels[5][2]+'</section>'+
       '<div class="vx-one-sheet-grid">'+gamePanels.filter(function(panel){return ['skills','feats','magic','equipment','features'].indexOf(panel[0])>=0;}).map(function(panel){return '<section class="vx-topic vx-topic-'+panel[0]+'"><h2>'+panel[1]+'</h2><div class="vx-topic-content">'+panel[2]+'</div></section>';}).join('')+'</div>'+
       '<div class="vx-progression-inline">'+(levelupSections.progression||'')+'</div>'+
