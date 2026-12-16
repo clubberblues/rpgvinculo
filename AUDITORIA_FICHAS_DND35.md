@@ -2489,3 +2489,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Ainda falta confirmar a troca real na sessão autenticada do usuário e confirmar os workflows/deploy Pages.
 
 - Ajuste de regressão dos testes: o workflow de validação estática revelou dois testes antigos que ainda exigiam cabeçalhos de perícia de um layout anterior (três colunas “Graduação e modificadores”), incompatível com a tabela atual de parcelas numéricas Gr/At/Cl/Rc/Tl/Sn/Ar/To. As expectativas foram atualizadas para o HTML atual e foi acrescentado teste do fluxo de upload versionado. Commits: atualização dos testes `6a72b758ddd956d0a9cf131fb4e22f3ee7007e58`; teste do upload `626c8f1574ff5d5a215eb78139475893b90e3dde`.
+
+
+## 2026-12-16 — Compatibilidade de arte entre renderizadores da ficha
+
+- Os registros de produção confirmaram que o Storage recebeu a imagem e que `characters.arte_url` foi atualizado para um caminho versionado. A ficha 728 passou a apontar para o novo objeto, portanto o bloqueio RLS já não era a falha ativa.
+- Identificada uma incompatibilidade de persistência: o renderizador D&D 3.5 consulta `arte_url`, enquanto o renderizador legado da ficha consulta `retrato_url`. O fluxo de alteração atualizava somente `arte_url`, deixando o campo legado desatualizado.
+- O fluxo agora atualiza os dois campos na mesma operação e sincroniza ambos no estado em memória antes de redesenhar a ficha. Isso permite que os dois renderizadores exibam a arte recém-enviada.
+- Acrescentado teste de regressão para a sincronização dos campos. Corrigida também a expressão regular inválida nos testes de cabeçalho das perícias que fazia o workflow estático falhar antes de executar a suíte completa.
+- Commits: `8621b302c634902bcdca6c861c56ae0f07e962d1` (ficha) e `0626de272c622cac3ae652e22a8186b4e6548308` (testes).
+- Aguardar validação estática e publicação Pages antes de considerar a correção pronta para teste no navegador.
