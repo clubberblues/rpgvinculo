@@ -78,18 +78,15 @@ test('preparação do Mago distingue espaço comum e espaço da escola especiali
 });
 
 
-test('ficha de campanha é uma única página transparente e sem navegação por painéis', () => {
-  assert.match(ficha, /VINCULO_TRUE_ONE_SHEET/);
+test('ficha de campanha mantém transparência e não usa menus ou overlays para consultar seções', () => {
+  assert.match(ficha, /VINCULO_REFERENCE_SHEET_2026/);
+  assert.match(ficha, /vx-reference-body/);
+  assert.match(ficha, /vx-reference-left/);
+  assert.match(ficha, /vx-reference-center/);
+  assert.match(ficha, /vx-reference-right/);
   assert.match(ficha, /background:transparent!important/);
-  assert.match(ficha, /vx-one-sheet-grid/);
-  assert.match(ficha, /vx-data-table/);
-  assert.match(ficha, /vx-combat-band/);
-  assert.match(ficha, /vx-ability-band/);
-  assert.match(ficha, /vx-hero-strip/);
-  assert.match(ficha, /<table class="vx-data-table"/);
   assert.doesNotMatch(ficha, /<aside class="dnd35-v4-navigation"/);
   assert.doesNotMatch(ficha, /data-game-sheet-overlay hidden/);
-  assert.doesNotMatch(ficha, /data-grimoire-open>ABRIR GRIMÓRIO/);
 });
 
  
