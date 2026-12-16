@@ -23,6 +23,14 @@ const wizardStudyMigration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261216032026_srd35_wizard_spellbook_study_completion.sql'),
   'utf8'
 );
+const wizardCastMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261216032228_srd35_wizard_manual_cast_consumption.sql'),
+  'utf8'
+);
+const wizardRestGateMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261216032240_srd35_wizard_preparation_requires_rest.sql'),
+  'utf8'
+);
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
@@ -178,6 +186,8 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(ficha, /data-grimoire-study/);
   assert.match(ficha, /Concluir estudo do grimório/);
   assert.match(ficha, /srd35_confirmar_estudo_grimorio_mago/);
+  assert.match(ficha, /data-wizard-cast/);
+  assert.match(ficha, /srd35_consumir_magia_preparada_mago/);
   assert.match(ficha, /o espaço correspondente é consumido automaticamente/);
   assert.doesNotMatch(ficha, /Sem bloqueios de descanso, limites diários ou consumo automático/);
   assert.match(wizardDailyPreparationMigration, /magias_preparacao_em timestamptz/);
@@ -189,4 +199,8 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(wizardStudyMigration, /srd35_confirmar_estudo_grimorio_mago/);
   assert.match(wizardStudyMigration, /precisa concluir o estudo do grimório após o descanso/);
   assert.match(wizardStudyMigration, /magias_estudo_pendente=false/);
+  assert.match(wizardCastMigration, /srd35_consumir_magia_preparada_mago/);
+  assert.match(wizardCastMigration, /jsonb_build_object\('expended',true\)/);
+  assert.match(wizardCastMigration, /magias_estudo_pendente/);
+  assert.match(wizardRestGateMigration, /magias_descanso_em IS NULL OR v_sheet\.magias_preparacao_em IS NULL/);
 });
