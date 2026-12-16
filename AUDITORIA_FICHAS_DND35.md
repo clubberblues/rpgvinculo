@@ -27,10 +27,10 @@
 - Não confundir a rota de criação do Mago com o fluxo genérico embutido em `ficha.html`; a consulta da ficha salva é uma etapa distinta.
 
 ### Magias do Mago — preparação diária e consumo (2026-12-16)
-- Foi aplicada em produção a migration `20261216031701_srd35_wizard_daily_preparation_rules.sql` no Supabase.
-- A ficha agora registra `magias_preparacao_em`; o primeiro preparo diário exige descanso longo registrado. Após preparar, o Mago pode preencher espaços que ainda estavam vazios, mas não pode remover/substituir ocorrências já preparadas ou gastas sem novo descanso.
-- O descanso longo existente continua sendo a operação que restaura ocorrências gastas e grava `magias_descanso_em`; o botão de descanso agora também aparece para o Mago dentro da campanha. A confirmação pede 8 horas ininterruptas; o Mestre continua responsável por confirmar o tempo ficcional.
-- O grimório passa a exibir, por círculo, total de espaços, preparadas, gastas e livres. Os espaços comuns incluem bônus de Inteligência; a faixa de especialização aparece separada quando aplicável.
+- Foram aplicadas em produção as migrations `20261216031701_srd35_wizard_daily_preparation_rules.sql` e `20261216032026_srd35_wizard_spellbook_study_completion.sql` no Supabase.
+- A ficha registra `magias_preparacao_em` e `magias_estudo_pendente`; o primeiro preparo diário exige descanso longo registrado. Após preparar, o Mago pode preencher espaços que ainda estavam vazios, mas não pode remover/substituir ocorrências já preparadas ou gastas sem novo descanso.
+- O descanso longo restaura as ocorrências gastas, grava `magias_descanso_em` e marca o estudo como pendente. Depois de salvar a lista, o jogador confirma a sessão de estudo: 1 hora para a capacidade diária completa, proporcional para uma preparação parcial e nunca menos de 15 minutos. O RPC de conjuração bloqueia o Mago até a confirmação de estudo.
+- O grimório passa a exibir, por círculo, total de espaços, preparadas, gastas e livres. Os espaços comuns incluem bônus de Inteligência; a faixa de especialização aparece separada quando aplicável. A área de magias preparadas distingue estados aguardando estudo, prontas e gastas.
 - A conjuração existente pela mesa já consome automaticamente uma ocorrência preparada no RPC `conjurar_magia_srd`. A migration preserva também o histórico `aprendidas_por_nivel` e `aprendidas_por_copia` ao atualizar o estado após conjurar.
 - As regras do banco preservam o estado gasto ao salvar/editar o grimório; após descanso, a ficha permite reorganização. Não foi adicionada execução automática de efeitos de combate à tela de consulta.
 - A ficha de produção existente não foi reiniciada nem teve magias preparadas apagadas. O teste prático com o Mago do usuário ainda precisa confirmar o fluxo visual e a sequência descanso → preparar → conjurar → gastar → descansar → reorganizar.
