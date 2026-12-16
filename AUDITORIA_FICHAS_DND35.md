@@ -2257,3 +2257,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O tópico Magias separa escola, preparadas e acervo conhecido. O botão abre o modal do grimório, que recebeu uma camada visual independente de livro mágico: fundo translúcido, filtros, abas de grimório/aprendizado/preparação e listagem de magias sem cards flipados. A lógica existente de seleção, preparação, aprendizado e aprovação do Mestre foi preservada.
 - Commits: `739aeb892269d3e8924f42dfb7f10cef72d737d6` (renderização própria) e `07e8f49ba3fccfd290a630248a0e4909e335c71f` (grimório independente).
 - Teste de regressão para ausência de renderizadores legados nos tópicos foi adicionado. Validação final ainda depende de execução do workflow e inspeção visual autenticada; não declarar concluído até os checks terminarem.
+
+
+## 2026-12-15 — Correção estrutural da ficha compacta (retorno do usuário)
+
+- O usuário esclareceu que não quer tópicos navegáveis, caixas ou novas janelas para consultar a ficha. A versão anterior ainda contrariava essa definição; ela não deve ser considerada o resultado visual aprovado.
+- A ficha de campanha foi reestruturada como uma página única: cabeçalho, arte e dados essenciais, atributos em faixa tabular, combate em tabela (CA normal/toque/desprevenido, iniciativa, BBA, agarrar e resistências), perícias em tabela de graduações/modificadores/total, talentos, magias, equipamentos e características visíveis no mesmo fluxo.
+- Removida a navegação por tópicos da composição da ficha, o overlay de consulta e o botão/modal separado do grimório nessa experiência de consulta. O grimório e as magias conhecidas são listados diretamente na ficha; fluxos de edição/aprendizado permanecem sujeitos a revisão para garantir que não imponham navegação visual antiga.
+- Fundo do conteúdo explicitamente transparente; seções sem cartões, bordas de caixa ou fundos preenchidos. A hierarquia usa linhas finas, títulos, texto e tabelas compactas. O CSS foi colocado ao final do head para prevalecer sobre estilos antigos ainda presentes no arquivo.
+- Commit estrutural: ae0a110ab55661f573100d2b6c3ed903297f0b2e; precedência visual: 61eee5cf6d2cf2f3a2506b45002c4894bd41f4b0.
+- Novos testes verificam página única, transparência, tabelas e ausência de overlays/navegação. Publicação e testes devem ser verificados antes de solicitar teste prático.
