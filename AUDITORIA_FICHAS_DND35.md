@@ -2340,3 +2340,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O botão “Preparar magia” abre diretamente a etapa de preparação do grimório existente; “Consultar grimório completo” abre o acervo para consulta. As ações reutilizam o estado e a persistência já existentes, sem criar outro armazenamento.
 - Para o Mago, a preparação continua independente do aprendizado: a magia permanece no grimório ao ser preparada ou retirada da lista de preparadas. Nenhuma regra de uso, consumo ou limite diário foi adicionada.
 - Implementação de apresentação em `ficha.html`, commit `79fe46872bfe401ad614c6d41ecb57b41b8ddffc`.
+
+
+## 2026-12-16 — Segunda proteção para erro de atributo INT ausente
+
+- O usuário confirmou que o erro `Cannot read properties of undefined (reading 'INT')` persistiu após a proteção em `dnd35LanguageRules`.
+- A revisão dos acessos encontrou outro caminho sem proteção: `dnd35PericiaBudget(state, attrs)` lia `attrs.INT` diretamente. Esse cálculo é chamado tanto na renderização/validação das perícias quanto na confirmação da criação da ficha.
+- O cálculo agora normaliza `state`, recupera atributos da criação ou da ficha persistida quando `attrs` não é fornecido e usa INT 10 como fallback defensivo. O acesso à classe também passou a tolerar estado parcial.
+- Foi adicionado teste de regressão específico para o orçamento de perícias com atributos ausentes.
+- Commits: `b1fbe0312ddf650a1d48e6ec573016300dd4c72a` (correção) e `5b6545fec23d91069401e4a9f800097867163ef0` (teste e topo atual de `main`).
+- A publicação e os workflows deste ajuste ainda precisam concluir; a correção não deve ser considerada validada no navegador até novo teste real da ficha.
