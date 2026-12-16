@@ -3277,6 +3277,9 @@ function dnd35SpellDcBonuses(state,schoolKey){
  return {total:(focus?1:0)+(greater?1:0)+racial,labels:labels};
 }
 function dnd35FeatWarnings(feat, attrs, state, pickIndex, featParameter) {
+    state=state||{};
+    attrs=attrs&&typeof attrs==='object'?attrs:dnd35AtributosIniciais(state.raca,state.baseAtributos,state.identidade);
+    attrs=attrs||{};
     var req=dnd35Objeto(feat.requisitos),out=[],abilities=[['FOR','for_min'],['DES','des_min'],['CON','con_min'],['INT','int_min'],['SAB','sab_min'],['CAR','car_min']];
     var weaponChoice=dnd35FeatParamNorm(featParameter||(state.featPicks&&state.featPicks[pickIndex]&&state.featPicks[pickIndex].parametro)||'');
     var parameterType=dnd35FeatParameterType(feat);
@@ -3849,6 +3852,10 @@ function dnd35LanguageNormalize(value){
     return hitDieReady&&prereqsReady&&(nextLevel%4!==0||!!lu.attribute)&&spent===budget&&!dnd35WizardMissingLearningLevel(state);
   }
   function dnd35LevelupMarkup(state,attrs){
+    state=state||{};
+    state.sheet=state.sheet||{};
+    attrs=attrs&&typeof attrs==='object'?attrs:dnd35Objeto(state.sheet.atributos);
+    attrs=attrs||{};
     var pending=Math.max(0,Number(state.sheet.niveis_pendentes)||0);
     state.levelupSections={};state.levelupPending={attributes:false,skills:false,feats:false,magic:false,progression:false};
     if(!pending)return '';
