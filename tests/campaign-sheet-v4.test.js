@@ -7,7 +7,7 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const ficha = fs.readFileSync(path.join(root, 'ficha.html'), 'utf8');
 const equipmentMigration = fs.readFileSync(
-  path.join(root, 'supabase/migrations/20261215190000_srd35_equipment_grant_notifications.sql'),
+  path.join(root, 'supabase/migrations/20261215023543_srd35_campaign_arcane_experience_v1.sql'),
   'utf8'
 );
 const wizardMigration = fs.readFileSync(
