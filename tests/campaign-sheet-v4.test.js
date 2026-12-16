@@ -105,3 +105,10 @@ test('modal da mesa usa fundo translúcido, blur e iframe sem moldura', () => {
   assert.match(mesa, /allowtransparency/);
   assert.match(mesa, /border:0;background:transparent/);
 });
+
+
+test('tabela de perícias apresenta catálogo completo, inclusive perícias sem graduação', () => {
+  assert.match(ficha, /var gameSkillRanks=/);
+  assert.match(ficha, /var gameSkillRows=/);
+  assert.doesNotMatch(ficha, /if\(rank<=0&&!isClass\)return ''/);
+});
