@@ -352,13 +352,28 @@ test('arte vertical ocupa a antiga coluna de atributos; cabeçalho e dashboard r
   const right = body.slice(body.indexOf('vx-reference-right'), body.indexOf('vx-progression-inline'));
   assert.doesNotMatch(hero, /vx-portrait/);
   assert.ok(left.indexOf('vx-adventurer-art') < left.indexOf('vx-topic-combat'));
-  assert.ok(left.indexOf('vx-topic-combat') < left.indexOf('vx-topic-feats'));
+  assert.ok(left.indexOf('vx-topic-combat') < left.indexOf('vx-topic-features'));
   assert.ok(center.indexOf('vx-ability-band') < center.indexOf('vx-reference-saves'));
   assert.ok(center.indexOf('vx-reference-saves') < center.indexOf('vx-topic-equipment'));
   assert.ok(center.indexOf('vx-topic-equipment') < center.indexOf('vx-topic-magic'));
-  assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-features'));
+  assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-feats'));
   assert.match(right, /vx-topic-skills/);
   assert.doesNotMatch(left + center, /vx-topic-skills/);
   assert.match(ficha, /VINCULO_ADVENTURER_PORTRAIT_LAYOUT_20261216/);
   assert.match(ficha, /height:clamp\(390px,47vw,650px\)/);
+});
+
+
+test('Características ficam sob Combate à esquerda, com descrições recolhidas; Talentos ficam sob Magias no centro', () => {
+  const body = ficha.slice(ficha.indexOf('var campaignSheetHtml'), ficha.indexOf('var heroHtml'));
+  const left = body.slice(body.indexOf('vx-reference-left'), body.indexOf('vx-reference-center'));
+  const center = body.slice(body.indexOf('vx-reference-center'), body.indexOf('vx-reference-right'));
+  assert.ok(left.indexOf('vx-topic-combat') < left.indexOf('vx-topic-features'));
+  assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-feats'));
+  assert.doesNotMatch(left, /vx-topic-feats/);
+  assert.doesNotMatch(center, /vx-topic-features/);
+  assert.match(ficha, /var gameRacialFeatureRows=.*?<details class="vx-inline-disclosure"><summary>/s);
+  assert.match(ficha, /<summary>Sobre as habilidades da classe<\/summary><div class="vx-entry-description">/);
+  assert.match(ficha, /<summary>Proficiências<\/summary><div class="vx-entry-description">/);
+  assert.match(ficha, /\.vx-topic-features \.vx-prose>h3\{display:none\}/);
 });
