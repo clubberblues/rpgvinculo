@@ -2230,3 +2230,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Ao concluir um nível, o histórico `srd_character_level_decisions` registra as decisões efetivamente aplicadas. Para o Mago, a decisão `wizard_spells` permanece pendente até que as duas magias gratuitas daquele nível sejam registradas no grimório; o próximo avanço continua bloqueado até resolver esse par.
 - Testes de regressão adicionados em `tests/sequential-levelup-flow.test.js`, além dos testes da nova ficha e do grimório em `tests/campaign-sheet-v4.test.js`.
 - **Validação pendente:** confirmar CI verde, publicação e teste autenticado do fluxo nível 1 → 2. Ainda não foi realizado teste visual real em navegador. Não iniciar o teste prático até que a validação automatizada e a integração estejam concluídas.
+
+### Validação para iniciar o teste nível a nível
+- GitHub Actions no commit `25dfed14b5ce4fb5d6dbb0a60e6e013c9984d18b`: Static validation concluída com **317 testes aprovados, 0 falhas**; 25 blocos de JavaScript verificados em 16 páginas ativas; contrato de clique manual do Dice confirmado.
+- GitHub Actions no commit da ficha `8d91f4b752a2107152e3653af0ea2a1dbab49fc2`: `Validate application JavaScript`, `Static validation`, `Public pages smoke test` e `Build Android APK` concluídos com sucesso.
+- Teste transacional no Supabase, usando identidade autenticada do Mestre e revertendo tudo ao final: conceder 1.000 XP manteve Magoei no nível efetivo 1, liberou apenas o nível 2 e criou uma decisão pendente; a simulação de aplicação atualizou a ficha para nível 2, calculou PV 12 e deixou somente `wizard_spells` pendente. A transação foi revertida; nenhum dado simulado foi salvo.
+- Estado persistido após o teste: Magoei ID 728, Teste1 ID 135, nível 1, 0 XP, 0 níveis pendentes, PV 6/6, classe Mago nível 1. O próximo teste prático pode começar concedendo 1.000 XP pelo fluxo normal do Mestre.
+- Limite: o smoke test verificou páginas públicas e o build, mas não substitui inspeção visual autenticada dentro da mesa. Registrar qualquer divergência visual/funcional observada no teste humano.
