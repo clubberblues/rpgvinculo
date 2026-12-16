@@ -15,6 +15,10 @@ const wizardMigration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261215225839_srd35_secure_wizard_spell_copy_approval.sql'),
   'utf8'
 );
+const wizardDailyPreparationMigration = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261216031701_srd35_wizard_daily_preparation_rules.sql'),
+  'utf8'
+);
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
@@ -152,4 +156,25 @@ test('ficha exibe área dedicada às magias preparadas e abre preparação do gr
   assert.match(ficha, /data-grimoire-open>Consultar grimório completo/);
   assert.match(ficha, /function gameSpellDamageLabel\(sp\)/);
   assert.match(ficha, /vx-prepared-spell/);
+});
+
+
+test('Mago controla espaços diários, descanso e preparação sem substituir magias já gastas', () => {
+  assert.match(ficha, /wizardCanAddPreparation/);
+  assert.match(ficha, /wizardCanReorganize/);
+  assert.match(ficha, /magias_descanso_em/);
+  assert.match(ficha, /magias_preparacao_em/);
+  assert.match(ficha, /data-daily-level/);
+  assert.match(ficha, /data-daily-cell/);
+  assert.match(ficha, /Preparadas: /);
+  assert.match(ficha, /Gastas: /);
+  assert.match(ficha, /Livres: /);
+  assert.match(ficha, /Descanso longo · 8 horas/);
+  assert.match(ficha, /o espaço correspondente é consumido automaticamente/);
+  assert.doesNotMatch(ficha, /Sem bloqueios de descanso, limites diários ou consumo automático/);
+  assert.match(wizardDailyPreparationMigration, /magias_preparacao_em timestamptz/);
+  assert.match(wizardDailyPreparationMigration, /primeira preparação diária/);
+  assert.match(wizardDailyPreparationMigration, /Magias já preparadas não podem ser removidas ou substituídas/);
+  assert.match(wizardDailyPreparationMigration, /v_class<>'druid'/);
+  assert.match(wizardDailyPreparationMigration, /COALESCE\(v_state,'\{\}'::jsonb\)/);
 });
