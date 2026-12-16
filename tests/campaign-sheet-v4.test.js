@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const ficha = fs.readFileSync(path.join(root, 'ficha.html'), 'utf8');
@@ -58,6 +59,31 @@ test('talentos e progressão de nível toleram atributos ausentes', () => {
   assert.match(ficha, /function dnd35LevelupMarkup\(state,attrs\)\{\s*state=state\|\|\{\};\s*state.sheet=state.sheet\|\|\{\};\s*attrs=attrs&&typeof attrs==='object'\?attrs:dnd35Objeto\(state.sheet.atributos\);\s*attrs=attrs\|\|\{\};/);
 });
 
+
+test('dnd35GrimoireAvailability aceita a chamada real sem attrs e deriva INT da ficha', () => {
+  const start = ficha.indexOf('function dnd35GrimoireAvailability(state,attrs,charLevel)');
+  const end = ficha.indexOf('function dnd35SpellMatchesClass', start);
+  assert.ok(start >= 0 && end > start, 'função de disponibilidade do grimório encontrada');
+  const source = ficha.slice(start, end) + '\nthis.grimoireAvailability = dnd35GrimoireAvailability;';
+  const context = {
+    dnd35SpellClassKey: value => /mago|wizard/i.test(String(value || '')) ? 'wizard' : '',
+    dnd35SpellClassLabels: () => ['wizard', 'mago'],
+    dnd35SpellProgressionCount: (_state, kind, _level, circle) => kind === 'slots_by_level' ? (circle === 0 ? 3 : circle === 1 ? 1 : -1) : 0,
+    dnd35SpellBonusSlots: () => 0,
+    dnd35Modificador: value => Math.floor((Number(value || 10) - 10) / 2),
+    dnd35AtributosIniciais: () => ({FOR:10,DES:10,CON:10,INT:10,SAB:10,CAR:10}),
+    dnd35Objeto: value => value && typeof value === 'object' ? value : {}
+  };
+  vm.runInNewContext(source, context);
+  const state = {classe:{id:'mago',nome:'Mago'},sheet:{nivel:1,atributos:{FOR:10,DES:10,CON:10,INT:16,SAB:10,CAR:10}},progressions:[]};
+  const result = context.grimoireAvailability(state);
+  assert.equal(result.key, 'wizard');
+  assert.equal(result.ability, 'INT');
+  assert.equal(result.mod, 3);
+  const fallback = context.grimoireAvailability({classe:{id:'mago',nome:'Mago'},sheet:{nivel:1},progressions:[]});
+  assert.equal(fallback.mod, 0);
+  assert.match(ficha, /dnd35GrimoireAvailability\(state\)\.key==='wizard'/);
+});
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
