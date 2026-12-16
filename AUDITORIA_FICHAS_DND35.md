@@ -2429,3 +2429,11 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Cabeçalhos substituídos por siglas de no máximo duas letras: Gr (graduações), At (atributo), Cl (classe), Rc (racial), Tl (talento), Sn (sinergia), Ar (armadura) e To (total). Os títulos completos ficam disponíveis no próprio cabeçalho.
 - Aumentados o tamanho da fonte e o espaçamento dos valores numéricos; removida quebra de texto nos cabeçalhos para impedir sobreposição.
 - Mantida a coluna Perícia com maior largura e preservada a fórmula de cálculo.
+
+## 2026-12-16 — Faixa de recursos à direita e retrato ampliado
+
+- A faixa horizontal de PV, CA, Iniciativa, Deslocamento e BBA foi deslocada para começar a 27% da largura da ficha, ocupando os 73% restantes à direita em telas largas.
+- O espaço à esquerda da faixa fica livre e acompanha a área do retrato; a arte do aventureiro foi ampliada para uma altura responsiva entre 460 e 760 px.
+- Em telas de até 1120 px, a faixa volta a ocupar toda a largura para preservar a leitura e evitar compressão dos cinco indicadores.
+- Alteração exclusivamente visual em `ficha.html`; valores, fórmulas, regras e dados persistidos não foram alterados.
+- Commit de implementação: `b9dc7f19ca5e24204d26ceb65aafce246505c635`.
