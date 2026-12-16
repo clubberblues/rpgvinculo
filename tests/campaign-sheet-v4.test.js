@@ -123,3 +123,13 @@ test('descrições longas de talentos e magias ficam recolhidas até clicar no n
   assert.match(ficha, /<th>Magia<\/th><th>Escola<\/th><th>Círculo<\/th>/);
   assert.doesNotMatch(ficha, /<th>Magia<\/th><th>Escola<\/th><th>Círculo<\/th><th>Descrição<\/th>/);
 });
+
+
+test('características raciais e habilidades de classe recolhem descrições até o clique', () => {
+  assert.match(ficha, /gameRacialFeatureRows/);
+  assert.match(ficha, /vx-class-intro/);
+  assert.match(ficha, /Sobre as habilidades da classe/);
+  assert.match(ficha, /gameClassFeatureMarkup/);
+  assert.match(ficha, /vx-inline-disclosure/);
+  assert.match(ficha, /dnd35ClassFeaturesMarkup\(state\)\.replace/);
+});
