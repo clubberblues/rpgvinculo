@@ -9,6 +9,10 @@ const migration = fs.readFileSync(
   path.join(root, 'supabase/migrations/20261216003000_srd35_sequential_levelup_flow.sql'),
   'utf8'
 );
+const levelUpRules = fs.readFileSync(
+  path.join(root, 'supabase/migrations/20261102232329_srd35_level_up_assistant_v2.sql'),
+  'utf8'
+);
 
 test('XP desbloqueia níveis pendentes sem mudar o nível efetivo', () => {
   assert.match(migration, /niveis_pendentes=GREATEST\(0,p_target_level-v_current_level\)/);
