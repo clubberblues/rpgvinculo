@@ -2237,3 +2237,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Teste transacional no Supabase, usando identidade autenticada do Mestre e revertendo tudo ao final: conceder 1.000 XP manteve Magoei no nível efetivo 1, liberou apenas o nível 2 e criou uma decisão pendente; a simulação de aplicação atualizou a ficha para nível 2, calculou PV 12 e deixou somente `wizard_spells` pendente. A transação foi revertida; nenhum dado simulado foi salvo.
 - Estado persistido após o teste: Magoei ID 728, Teste1 ID 135, nível 1, 0 XP, 0 níveis pendentes, PV 6/6, classe Mago nível 1. O próximo teste prático pode começar concedendo 1.000 XP pelo fluxo normal do Mestre.
 - Limite: o smoke test verificou páginas públicas e o build, mas não substitui inspeção visual autenticada dentro da mesa. Registrar qualquer divergência visual/funcional observada no teste humano.
+
+
+## 2026-12-15 — Reconstrução da linguagem visual limpa da ficha de campanha
+
+- A captura enviada pelo usuário mostrou que a composição anterior não correspondia à direção artística solicitada. A orientação válida é: superfície transparente, sem caixas envolvendo cada dado, uso de tipografia, títulos, linhas e hierarquia visual; melhor aproveitamento da tela; experiência gamificada e limpa.
+- Atualizada a composição principal para duas áreas integradas (arte do aventureiro e informações), com navegação textual horizontal abaixo, sem botões em blocos. A área de arte permanece ampla; quando não há imagem cadastrada, apresenta uma indicação tipográfica em vez de um símbolo decorativo isolado.
+- Removidos visualmente fundos e bordas dos cartões nos editores; diálogos usam fundo translúcido e desfoque do conteúdo de trás. As linhas e os títulos fazem a separação dos assuntos.
+- Tópico de magia renomeado para **Magias**; no editor, a escola do Mago é exibida em destaque discreto antes do conteúdo de magias. A estrutura de grimório/preparação continua funcional, sem alterar regras ou dados.
+- Mantidos os sete tópicos e os indicadores dourados discretos para decisões pendentes e entregas do Mestre.
+- Alterações em ficha.html nos commits 7b87339483d698ed10c8613199cab0a311dafa88 e 8b822f5c27a6505d1a78a9ecf37359f619012a5c. Adicionado teste de regressão para os novos contratos visuais.
+- Limite da validação: código enviado ao branch main; ainda é necessário confirmar os checks automatizados e a inspeção visual autenticada em navegador. A ausência de arte cadastrada para o personagem naturalmente deixa o espaço de ilustração sem retrato.
