@@ -2399,3 +2399,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Teste de regressão atualizado para validar a posição da arte, cabeçalho, ordem das seções e presença do layout vertical em tests/campaign-sheet-v4.test.js.
 - Commits: layout inicial a593a66e31268a21429c156b13be6d125f78c524; testes af8aa9d174f7488ea8c5876a7f9b79ec9f7e3cab; correções de concatenação JavaScript 8d86c4cd3e7d91789b6f38be8d28c76d008ac294 e 43456d10392c5bcb6adf991f53492892af1b354a.
 - Validação estática e validação de JavaScript concluídas com sucesso no commit 43456d10392c5bcb6adf991f53492892af1b354a; smoke test público, build Android e publicação Pages estavam em execução na última consulta. A validação manual autenticada continua reservada ao teste prático na ficha real.
+
+
+## 2026-12-16 — Perícias em duas colunas legíveis na lateral direita
+
+- A seção Perícias permanece exclusivamente na coluna direita da ficha de campanha e agora distribui o catálogo completo em duas listas lado a lado, sem rolagem horizontal.
+- Cada perícia exibe nome, graduação, total e a composição dos modificadores em uma linha secundária: atributo, classe, racial, talento, sinergia e penalidade de armadura. Nenhum componente do cálculo foi removido.
+- A tipografia das perícias foi ampliada e ganhou contraste; as duas colunas se mantêm em telas estreitas com ajuste tipográfico responsivo.
+- Alteração somente de apresentação; fórmulas, regras, dados e progressão permanecem inalterados.
+- Testes atualizados para verificar a estrutura em duas colunas, a presença de todos os modificadores e a ausência de largura mínima que causava rolagem horizontal.
