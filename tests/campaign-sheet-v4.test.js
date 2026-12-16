@@ -93,12 +93,26 @@ test('ficha segue diagramação de referência em cabeçalho ilustrado e três c
   assert.match(ficha, /vx-reference-left/);
   assert.match(ficha, /vx-reference-center/);
   assert.match(ficha, /vx-reference-right/);
-  assert.match(ficha, /grid-template-columns:minmax\(0,1\.05fr\) minmax\(0,1\.15fr\) minmax\(220px,\.8fr\)/);
+  assert.match(ficha, /VINCULO_MAGE_SHEET_LAYOUT_REFINEMENT_20261216/);
+  assert.match(ficha, /grid-template-columns:minmax\(240px,\.92fr\) minmax\(270px,1fr\) minmax\(300px,1\.08fr\)/);
+  assert.match(ficha, /vx-reference-body>\.vx-topic-skills\{grid-column:1\/-1!important/);
   assert.match(ficha, /background:transparent!important/);
   assert.match(ficha, /pendingLevelup\.attributes/);
   assert.match(ficha, /wizardPendingSpellLevel/);
   assert.match(ficha, /equipmentGrantPending/);
   assert.doesNotMatch(ficha, /<aside class="dnd35-v4-navigation"/);
+});
+
+
+test('ficha de consulta elimina abreviações de resistência e destaca XP e grimório com contraste', () => {
+  assert.doesNotMatch(ficha, /<small>Resistências<\/small><strong>F /);
+  assert.match(ficha, /Fortitude <strong>/);
+  assert.match(ficha, /Reflexos <strong>/);
+  assert.match(ficha, /Vontade <strong>/);
+  assert.match(ficha, /vx-fact-xp/);
+  assert.match(ficha, /\.vx-topic-magic/);
+  assert.match(ficha, /background:#111416!important;color:#eee9df!important/);
+  assert.match(ficha, /\.dnd35-spell-card-back h3/);
 });
 
 test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e talento', () => {
