@@ -35,7 +35,7 @@
 - O descanso de personagem e o descanso de NPC vinculado (caminho usado quando o Mestre controla a própria ficha como NPC) agora marcam estudo pendente para o Mago. Ambos preservam `aprendidas_por_nivel` e `aprendidas_por_copia`; a correção evita perder o histórico de magias gratuitas ao descansar.
 - As regras do banco preservam o estado gasto ao salvar/editar o grimório; após descanso, a ficha permite reorganização. Não foi adicionada execução automática de efeitos de combate à tela de consulta.
 - A ficha de produção existente não foi reiniciada nem teve magias preparadas apagadas. Para inicializar a regra nova, o horário de descanso antigo é invalidado nas fichas de Mago cuja preparação registrada antecede ou coincide com esse descanso; é exigido um novo descanso longo antes do primeiro estudo sob o fluxo novo. O teste prático com o Mago do usuário ainda precisa confirmar a sequência descanso → preparar → salvar → estudar → conjurar/consumir → descansar → reorganizar.
-- Teste estático adicionado em `tests/campaign-sheet-v4.test.js`; aguardar o CI da branch `main` antes de marcar a entrega como validada.
+- Validação estática da branch `main`: 326 testes aprovados, 0 falhas. Validação do JavaScript passou; o smoke test público passou (HTTP/títulos/idioma/viewport, sem autenticação); o artefato APK foi publicado pelo workflow. A publicação Pages do commit mais recente ainda estava pendente na última consulta. O teste prático com a ficha autenticada do Mago continua pendente.
 
 ### Mago — situação atual
 - **Status: criação manual confirmada pelo usuário; consulta/edição detalhada ainda não discriminadas por teste.**
