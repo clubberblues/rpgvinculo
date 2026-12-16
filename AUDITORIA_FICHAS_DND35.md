@@ -2466,3 +2466,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Ajuste exclusivamente CSS; cálculos, regras e dados não foram modificados.
 - Commit: `c3ddac4af23c98bd8161ca024f9949badfad4e47`.
 - A conferência visual final depende de recarregar a ficha no navegador; não foi simulada uma sessão autenticada com a ficha real.
+
+
+## 2026-12-16 — Segunda correção RLS da arte D&D 3.5
+
+- Investigação após novo relato identificou erro na expressão regular das três políticas anteriores: o ponto da extensão havia sido escapado em duplicidade, fazendo a condição não reconhecer `art.png/jpg/webp`.
+- As políticas INSERT, SELECT e UPDATE foram recriadas usando `[.]` para corresponder ao ponto literal da extensão.
+- Confirmado no banco que a ficha 728 pertence ao usuário autenticado associado ao objeto existente e que `arte_url` aponta para `dnd35/characters/728/art.png`. A política corrigida agora reconhece esse caminho e mantém a verificação de propriedade em `characters.user_id`.
+- A tabela `characters` também possui política de UPDATE para o proprietário, permitindo atualizar `arte_url`.
+- Migração aplicada: `fix_dnd35_art_storage_policy_pattern`. Políticas verificadas no catálogo `pg_policies`.
+- Ainda é necessário confirmar o upload/substituição real pela sessão do navegador do usuário.
