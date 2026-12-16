@@ -376,3 +376,11 @@ test('Características ficam sob Combate à esquerda, com descrições recolhida
   assert.match(ficha, /<summary>Proficiências<\/summary><div class="vx-entry-description">/);
   assert.match(ficha, /\.vx-topic-features \.vx-prose>h3\{display:none\}/);
 });
+
+test('alteração da arte D&D 3.5 usa upload versionado sem upsert e confirma a atualização do personagem', () => {
+  assert.match(ficha, /art-'\+Date\.now\(\)\+'-/);
+  assert.match(ficha, /upload\(path,file,\{upsert:false,contentType:file\.type/);
+  assert.match(ficha, /\.select\('id'\)\.maybeSingle\(\)/);
+  assert.match(ficha, /Sua sessão expirou/);
+  assert.match(ficha, /Não foi possível salvar a arte/);
+});
