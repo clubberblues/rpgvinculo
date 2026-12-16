@@ -166,7 +166,7 @@ test('Mago controla espaços diários, descanso e preparação sem substituir ma
   assert.match(ficha, /magias_preparacao_em/);
   assert.match(ficha, /data-daily-level/);
   assert.match(ficha, /data-daily-cell/);
-  assert.match(ficha, /Preparadas: /);
+  assert.match(ficha, /Prontas: /);
   assert.match(ficha, /Gastas: /);
   assert.match(ficha, /Livres: /);
   assert.match(ficha, /Descanso longo · 8 horas/);
