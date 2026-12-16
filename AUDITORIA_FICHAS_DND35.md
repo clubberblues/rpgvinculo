@@ -2293,3 +2293,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Os indicadores de pendência aparecem junto a Atributos, Perícias, Talentos, Magias e Equipamentos conforme o estado de cada personagem.
 - Arquivos alterados: `ficha.html`, `tests/campaign-sheet-v4.test.js`. Commits de implementação: `187181d493ea04266ccd206e20d3566dfaf7cb2d`, `02018896681a9218bf35ef726cf7b52cf469a766`, `805f459c8ff9d0855fd3620029b91753fd51f2a6`, `12a1f99f04c23bba1f0f92da83c6e97c53a3aa1e`. Testes finais em `6d4608cf65678065b1c8812e3478b21818087530`.
 - Ainda não declarar a experiência visual aprovada sem inspeção no navegador autenticado; a compilação, validação estática e smoke test de publicação são verificados separadamente.
+
+
+## 2026-12-16 — Descrições sob demanda na ficha compacta
+
+- Talentos: a ficha mantém o nome visível e recolhe a descrição em um elemento expansível no próprio nome. Ao clicar, o jogador consulta a descrição completa sem abrir outra página ou painel.
+- Magias do grimório: a tabela passa a mostrar somente Magia, Escola e Círculo. A descrição longa é exibida sob demanda ao clicar no nome da magia.
+- O comportamento usa o elemento nativo de expansão/recolhimento do navegador, sem novo menu, rota ou janela. As descrições continuam acessíveis por teclado.
+- O ajuste não altera os registros, regras, escolhas, magias conhecidas ou preparadas; modifica apenas a densidade da apresentação.
+- Commit: `fb507ee3e21c517fecc2fdbef5b853ae0541794a`.
