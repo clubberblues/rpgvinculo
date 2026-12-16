@@ -109,9 +109,9 @@ test('dashboard MMORPG mantém atributos, resistências e perícias compactas na
   assert.match(ficha, /VINCULO_MAGE_MMRPG_DASHBOARD_20261216/);
   assert.match(ficha, /vx-mmorpg-dashboard/);
   assert.match(ficha, /vx-skills-compact/);
-  assert.match(ficha, /<th>Perícia<\\/th>/);
-  assert.match(ficha, /title="Graduações">Gr<\\/th>/);
-  assert.match(ficha, /title="Total">To<\\/th>/);
+  assert.match(ficha, /<th>Perícia<\/th>/);
+  assert.match(ficha, /title="Graduações">Gr<\/th>/);
+  assert.match(ficha, /title="Total">To<\/th>/);
   assert.match(ficha, /vx-skill-investment/);
   assert.match(ficha, /vx-topic-magic/);
   assert.match(ficha, /dnd35-v4-hp/);
