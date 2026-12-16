@@ -2389,3 +2389,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - **Banco de dados:** nenhuma migration ou alteração de registros foi necessária. O fluxo existente de descanso longo, estudo, limite diário, preparação e consumo automático foi preservado; esta mudança é de interface/consulta e detalhamento.
 - **Validação manual:** ainda não executada. O usuário fará o teste prático na ficha real do Mago depois de a publicação concluir; os testes automatizados e o smoke test não substituem a conferência autenticada do grimório e das tabelas.
 - **Próxima ação:** conferir os workflows do commit de testes `1e320b74bc6284aa71b2b2e67b931de57137e154`; corrigir qualquer falha automatizada e só então considerar a versão pronta para teste prático.
+
+### Reorganização da arte e das colunas da ficha de campanha (2026-12-16)
+- A arte do aventureiro foi retirada do cabeçalho e transferida para o topo da coluna esquerda, ocupando o espaço anteriormente usado pelo conjunto de atributos, resistências, equipamento e magias. A área da arte agora tem perfil vertical ampliado e altura responsiva.
+- O cabeçalho de identidade passa a ocupar toda a largura disponível, com os fatos do personagem reorganizados em faixa horizontal.
+- A coluna central reúne atributos, resistências, equipamento e magias. A coluna esquerda reúne arte, combate/ataques e talentos. Características ficam no fim da coluna central. Perícias permanecem em coluna própria à direita.
+- Em larguras intermediárias, a ficha usa duas colunas e as perícias passam para a faixa inferior; em celular, as áreas são empilhadas e a arte reduz sua altura mantendo proporção vertical.
+- Escopo: alteração estrutural e visual. Não foram alterados cálculos, regras, valores, dados persistidos, progressão, grimório ou consumo de magias.
+- Teste de regressão atualizado para validar a posição da arte, cabeçalho, ordem das seções e presença do layout vertical em tests/campaign-sheet-v4.test.js.
+- Commits: layout a593a66e31268a21429c156b13be6d125f78c524; testes af8aa9d174f7488ea8c5876a7f9b79ec9f7e3cab.
+- Validação estática e publicação Pages acionadas pelo commit de testes; aguardando a conclusão dos workflows antes da validação manual na ficha real.
