@@ -4467,6 +4467,7 @@ function dnd35LanguageNormalize(value){
       '<div class="dnd35-game-sheet-overlay dnd35-v4-overlay" data-game-sheet-overlay hidden><button type="button" class="dnd35-game-backdrop" data-game-sheet-close aria-label="Fechar painel"></button><section class="dnd35-game-dialog dnd35-v4-dialog" role="dialog" aria-modal="true"><header><span class="dnd35-kicker">FICHA DO PERSONAGEM</span><h2 data-game-sheet-title>Detalhes</h2><button type="button" data-game-sheet-close aria-label="Fechar">×</button></header><div class="dnd35-game-dialog-body">'+gamePanelMarkup+'</div></section></div>'+
       '</div>';
 
+    var heroHtml='<section class="dnd35-panel dnd35-review-hero"><h2>Herói</h2><div class="dnd35-review-grid"><article><small>Personagem</small><strong>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</strong></article><article><small>Raça</small><strong>'+esc(state.raca.nome)+'</strong></article><article><small>Classe</small><strong>'+esc(state.classe.nome)+'</strong></article><article><small>Nível</small><strong>'+level+'</strong></article><article><small>Pontos de vida</small><strong>'+hpAtual+' / '+hpMax+'</strong></article><article><small>Experiência</small><strong>'+Math.max(0,Number(state.sheet.xp)||0)+' XP</strong></article></div></section>';
     var reviewPages=[
       {title:'Herói',html:heroHtml},
       {title:'Dados pessoais',html:identitySummaryHtml},
