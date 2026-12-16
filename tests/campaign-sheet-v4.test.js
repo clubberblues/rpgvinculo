@@ -109,7 +109,7 @@ test('dashboard MMORPG mantém atributos, resistências e perícias compactas na
   assert.match(ficha, /VINCULO_MAGE_MMRPG_DASHBOARD_20261216/);
   assert.match(ficha, /vx-mmorpg-dashboard/);
   assert.match(ficha, /vx-skills-compact/);
-  assert.match(ficha, /<th>Graduação<\/th><th>Total<\/th>/);
+  assert.match(ficha, /<th>Grad\.<\/th><th>Atributo<\/th><th>Classe<\/th><th>Racial<\/th><th>Talento<\/th><th>Sinergia<\/th><th>Armadura<\/th><th>Total<\/th>/);
   assert.match(ficha, /vx-skill-investment/);
   assert.match(ficha, /grid-template-areas:"stats combat magic"/);
   assert.match(ficha, /vx-topic-magic/);
@@ -191,7 +191,7 @@ test('atributos, perícias e combate são apresentados em tabelas compactas sem 
   assert.match(ficha, /Desprevenido/);
   assert.match(ficha, /gameSkillRows/);
   assert.doesNotMatch(ficha, /<details class="vx-entry"/);
-  assert.match(ficha, /<button type="button" class="vx-open-grimoire" data-grimoire-open/);
+  assert.match(ficha, /<button type="button" class="vx-open-grimoire" data-grimoire-open>📖 Abrir grimório/);
 });
 
 test('modal da mesa usa fundo translúcido, blur e iframe sem moldura', () => {
@@ -205,6 +205,9 @@ test('modal da mesa usa fundo translúcido, blur e iframe sem moldura', () => {
 test('tabela de perícias apresenta catálogo completo, inclusive perícias sem graduação', () => {
   assert.match(ficha, /var gameSkillRanks=/);
   assert.match(ficha, /gameSkillRows=/);
+  assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
+  assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
+  assert.match(ficha, /vx-skills-columns/);
   assert.doesNotMatch(ficha, /if\(rank<=0&&!isClass\)return ''/);
 });
 
@@ -242,9 +245,11 @@ test('características raciais e de classe recolhem descrições até clique no 
 test('ficha exibe área dedicada às magias preparadas e abre preparação do grimório', () => {
   assert.match(ficha, /vx-prepared-area/);
   assert.match(ficha, /Magias preparadas/);
-  assert.match(ficha, /data-grimoire-prepare-open/);
-  assert.match(ficha, /state\.grimoireStage='prepare'/);
-  assert.match(ficha, /data-grimoire-open>Consultar grimório completo/);
+  assert.doesNotMatch(ficha, /data-grimoire-prepare-open/);
+  assert.match(ficha, /data-grimoire-open>📖 Abrir grimório · consultar, aprender e preparar/);
+  assert.match(ficha, /data-grimoire-stage="prepare"/);
+  assert.match(ficha, /Preparar e organizar/);
+  assert.match(ficha, /state\.grimoireStage='book'/);
   assert.match(ficha, /function gameSpellDamageLabel\(sp\)/);
   assert.match(ficha, /vx-prepared-spell/);
 });
@@ -298,4 +303,39 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(wizardFreshRestMigration, /v_sheet\.magias_preparacao_em>v_sheet\.magias_descanso_em/);
   assert.match(campaignTimeRestMigration, /tempo ficcional da campanha/);
   assert.doesNotMatch(campaignTimeRestMigration, /8 hours entre descansos/);
+});
+
+
+test('grimório da ficha de campanha usa um único acesso para consultar, aprender e preparar', () => {
+  assert.match(ficha, /data-grimoire-open>📖 Abrir grimório · consultar, aprender e preparar/);
+  assert.doesNotMatch(ficha, /data-grimoire-prepare-open/);
+  assert.match(ficha, /data-grimoire-stage="book"/);
+  assert.match(ficha, /data-grimoire-stage="learn"/);
+  assert.match(ficha, /data-grimoire-stage="prepare"/);
+  assert.match(ficha, /data-spell-prepared-add/);
+  assert.match(ficha, /dnd35SpellDescriptionPt\(sp\)/);
+  assert.match(ficha, /dnd35SpellFieldValuePt/);
+  assert.match(ficha, /data-daily-level/);
+});
+
+test('perícias são divididas em duas tabelas e exibem todos os componentes do total', () => {
+  for (const heading of ['Perícia','Grad.','Atributo','Classe','Racial','Talento','Sinergia','Armadura','Total']) {
+    assert.ok(ficha.includes('<th>' + heading + '</th>'), 'coluna ' + heading + ' presente');
+  }
+  assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
+  assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
+  assert.match(ficha, /total=rank\+mod\+classBonus\+racial\+featBonus\+synergy\.total-armor/);
+  assert.match(ficha, /vx-reference-body>\.vx-topic-skills\{grid-column:1\/-1/);
+});
+
+test('PV, CA, iniciativa, deslocamento e BBA revelam a composição do resultado', () => {
+  for (const marker of ['hpFormula','caFormula','initiativeFormula','speedFormula','babFormula']) {
+    assert.ok(ficha.includes(marker), marker + ' definido');
+  }
+  assert.match(ficha, /class="vx-vital-formula"/);
+  assert.match(ficha, /<summary>Ver fórmula<\/summary>/);
+  assert.match(ficha, /PV-base registrado pela progressão de Dados de Vida e Constituição/);
+  assert.match(ficha, /Modificador de Destreza/);
+  assert.match(ficha, /Deslocamento racial/);
+  assert.match(ficha, /Progressão de BBA da classe/);
 });
