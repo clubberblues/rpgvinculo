@@ -2397,5 +2397,5 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Em larguras intermediárias, a ficha usa duas colunas e as perícias passam para a faixa inferior; em celular, as áreas são empilhadas e a arte reduz sua altura mantendo proporção vertical.
 - Escopo: alteração estrutural e visual. Não foram alterados cálculos, regras, valores, dados persistidos, progressão, grimório ou consumo de magias.
 - Teste de regressão atualizado para validar a posição da arte, cabeçalho, ordem das seções e presença do layout vertical em tests/campaign-sheet-v4.test.js.
-- Commits: layout a593a66e31268a21429c156b13be6d125f78c524; testes af8aa9d174f7488ea8c5876a7f9b79ec9f7e3cab.
-- Validação estática e publicação Pages acionadas pelo commit de testes; aguardando a conclusão dos workflows antes da validação manual na ficha real.
+- Commits: layout inicial a593a66e31268a21429c156b13be6d125f78c524; testes af8aa9d174f7488ea8c5876a7f9b79ec9f7e3cab; correções de concatenação JavaScript 8d86c4cd3e7d91789b6f38be8d28c76d008ac294 e 43456d10392c5bcb6adf991f53492892af1b354a.
+- Validação estática e validação de JavaScript concluídas com sucesso no commit 43456d10392c5bcb6adf991f53492892af1b354a; smoke test público, build Android e publicação Pages estavam em execução na última consulta. A validação manual autenticada continua reservada ao teste prático na ficha real.
