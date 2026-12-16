@@ -19,7 +19,7 @@ test('XP desbloqueia níveis pendentes sem mudar o nível efetivo', () => {
 
 test('a progressão de classe acompanha somente o nível efetivamente concluído', () => {
   assert.match(migration, /values\(v_character\.id,v_class\.id,v_current_level,1,0/);
-  assert.match(migration, /v_next_level:=v_level\+1/);
+  assert.match(migration, /for v_class_level in \(v_current_level\+1\)\.\.p_target_level loop/);
   assert.match(migration, /niveis_pendentes=GREATEST\(0,v_pending-1\)/);
 });
 
