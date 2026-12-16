@@ -2499,3 +2499,5 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Acrescentado teste de regressão para a sincronização dos campos. Corrigida também a expressão regular inválida nos testes de cabeçalho das perícias que fazia o workflow estático falhar antes de executar a suíte completa.
 - Commits: `8621b302c634902bcdca6c861c56ae0f07e962d1` (ficha) e `0626de272c622cac3ae652e22a8186b4e6548308` (testes).
 - Aguardar validação estática e publicação Pages antes de considerar a correção pronta para teste no navegador.
+
+- Correção adicional da suíte: três expectativas que escapavam tags HTML foram trocadas por verificações literais, evitando erro de parsing das regex no Node. Commit: `7ab24d147b0cbc3ce4b61782a3673a4cb5da7658`.
