@@ -344,16 +344,21 @@ test('PV, CA, iniciativa, deslocamento e BBA revelam a composição do resultado
 });
 
 
-test('dashboard mantém atributos e resistências à esquerda, equipamento e grimório abaixo; perícias à direita', () => {
+test('arte vertical ocupa a antiga coluna de atributos; cabeçalho e dashboard reorganizados', () => {
   const body = ficha.slice(ficha.indexOf('var campaignSheetHtml'), ficha.indexOf("var heroHtml"));
+  const hero = body.slice(body.indexOf('vx-reference-hero'), body.indexOf('vx-reference-vitals'));
   const left = body.slice(body.indexOf('vx-reference-left'), body.indexOf('vx-reference-center'));
   const center = body.slice(body.indexOf('vx-reference-center'), body.indexOf('vx-reference-right'));
   const right = body.slice(body.indexOf('vx-reference-right'), body.indexOf('vx-progression-inline'));
-  assert.ok(left.indexOf('vx-ability-band') < left.indexOf('vx-reference-saves'));
-  assert.ok(left.indexOf('vx-reference-saves') < left.indexOf('vx-topic-equipment'));
-  assert.ok(left.indexOf('vx-topic-equipment') < left.indexOf('vx-topic-magic'));
-  assert.ok(center.indexOf('vx-topic-combat') < center.indexOf('vx-topic-feats'));
-  assert.ok(center.indexOf('vx-topic-feats') < center.indexOf('vx-topic-features'));
+  assert.doesNotMatch(hero, /vx-portrait/);
+  assert.ok(left.indexOf('vx-adventurer-art') < left.indexOf('vx-topic-combat'));
+  assert.ok(left.indexOf('vx-topic-combat') < left.indexOf('vx-topic-feats'));
+  assert.ok(center.indexOf('vx-ability-band') < center.indexOf('vx-reference-saves'));
+  assert.ok(center.indexOf('vx-reference-saves') < center.indexOf('vx-topic-equipment'));
+  assert.ok(center.indexOf('vx-topic-equipment') < center.indexOf('vx-topic-magic'));
+  assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-features'));
   assert.match(right, /vx-topic-skills/);
   assert.doesNotMatch(left + center, /vx-topic-skills/);
+  assert.match(ficha, /VINCULO_ADVENTURER_PORTRAIT_LAYOUT_20261216/);
+  assert.match(ficha, /height:clamp\(390px,47vw,650px\)/);
 });
