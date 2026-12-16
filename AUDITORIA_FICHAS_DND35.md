@@ -2418,3 +2418,9 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A introdução “Sobre as habilidades da classe” e o bloco de Proficiências também ficam recolhidos, abrindo ao clicar nos respectivos títulos.
 - Alteração apenas de composição e apresentação; conteúdo, requisitos e regras dos talentos/características não foram modificados.
 - Testes de layout e de recolhimento atualizados.
+
+## Ajuste visual das perícias — 16/12/2026
+- A tabela de perícias foi reorganizada para exibir cada parcela do cálculo em coluna numérica independente: Graduações, atributo, classe, racial, talento, sinergia, armadura e total.
+- Removida a linha descritiva por perícia que concatenava abreviações e nomes de atributos (ex.: INT, Cl, Rac, Tal, Sin, Arm).
+- Colunas numéricas estreitas, com cabeçalhos compactos; coluna do nome preserva maior largura. Mantida a divisão em duas tabelas paralelas para evitar uma lista excessivamente longa.
+- Alteração exclusivamente de apresentação; fórmula e fontes dos modificadores permanecem inalteradas.
