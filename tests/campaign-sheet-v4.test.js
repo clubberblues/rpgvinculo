@@ -187,6 +187,8 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(ficha, /Gastas: /);
   assert.match(ficha, /Livres: /);
   assert.match(ficha, /Descanso longo · 8 horas/);
+  assert.match(ficha, /1 hora por interrupção/);
+  assert.match(ficha, /última hora antes de preparar as magias deve ser ininterrupta/);
   assert.match(ficha, /data-grimoire-study/);
   assert.match(ficha, /Concluir estudo do grimório/);
   assert.match(ficha, /state\.grimoireOpen=avail\.key==='wizard'&&state\.grimoireStage==='prepare'/);
