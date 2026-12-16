@@ -200,6 +200,8 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(ficha, /state\.grimoireOpen=avail\.key==='wizard'&&state\.grimoireStage==='prepare'/);
   assert.match(ficha, /srd35_confirmar_estudo_grimorio_mago/);
   assert.match(ficha, /data-wizard-cast/);
+  assert.match(ficha, /var gameIsWizard=dnd35GrimoireAvailability\(state\)\.key==='wizard'/);
+  assert.match(ficha, /vx-prepared-spell button:disabled/);
   assert.match(ficha, /srd35_consumir_magia_preparada_mago/);
   assert.match(ficha, /o espaço correspondente é consumido automaticamente/);
   assert.doesNotMatch(ficha, /Sem bloqueios de descanso, limites diários ou consumo automático/);
