@@ -16,15 +16,20 @@ const wizardMigration = fs.readFileSync(
   'utf8'
 );
 
-test('ficha de campanha usa uma única composição e não navegação por sete painéis', () => {
-  assert.match(ficha, /vx-one-sheet-grid/);
-  assert.match(ficha, /vx-hero-strip/);
-  assert.match(ficha, /vx-ability-band/);
-  assert.match(ficha, /dnd35-v4-attributes/);
-  assert.match(ficha, /grid-template-columns:repeat\\(6,minmax\\(0,1fr\\)\\)!important/);
-  assert.match(ficha, /vx-combat-band/);
+test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
+  assert.match(ficha, /vx-reference-hero/);
+  assert.match(ficha, /vx-reference-identity/);
+  assert.match(ficha, /vx-reference-facts/);
+  assert.match(ficha, /vx-reference-vitals/);
+  assert.match(ficha, /vx-reference-left/);
+  assert.match(ficha, /vx-reference-center/);
+  assert.match(ficha, /vx-reference-right/);
+  assert.match(ficha, /grid-template-columns:minmax\\(0,1\\.05fr\\) minmax\\(0,1\\.15fr\\) minmax\\(220px,\\.8fr\\)/);
+  assert.match(ficha, /background:transparent!important/);
+  assert.match(ficha, /pendingLevelup\\.attributes/);
+  assert.match(ficha, /wizardPendingSpellLevel/);
+  assert.match(ficha, /equipmentGrantPending/);
   assert.doesNotMatch(ficha, /<aside class="dnd35-v4-navigation"/);
-  assert.doesNotMatch(ficha, /data-game-sheet-overlay hidden/);
 });
 
 test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e talento', () => {
