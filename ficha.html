@@ -1454,6 +1454,9 @@ body.dnd35-game-overlay-open{overflow:hidden}
 #root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute{border:0;border-bottom:1px solid #65583f;background:transparent!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-levelup-attribute.selected{border-bottom-color:#d3b574}
 #root.dnd35-mode.dnd35-view-mode .dnd35-levelup-skill{border-bottom:1px solid #39362f}
+#root.dnd35-mode.dnd35-view-mode .dnd35-magic-school-line{display:flex;align-items:baseline;gap:12px;margin:0 0 20px;padding:0 0 12px;border-bottom:1px solid #514938}
+#root.dnd35-mode.dnd35-view-mode .dnd35-magic-school-line span{color:#b7a987;font:700 9px Cinzel,Georgia,serif;letter-spacing:.15em}
+#root.dnd35-mode.dnd35-view-mode .dnd35-magic-school-line strong{color:#e8d5ad;font:600 18px Cinzel,Georgia,serif}
 @media(max-width:1050px){#root.dnd35-mode.dnd35-view-mode .dnd35-v4-main{grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr)}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation{grid-column:1/-1;display:flex!important;flex-wrap:wrap;gap:12px 25px}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-game-topic{justify-content:flex-start!important;text-align:left!important}}
 @media(max-width:680px){#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4{padding:14px!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-main{grid-template-columns:1fr!important;grid-template-areas:"art" "details" "nav";gap:16px!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-portrait{min-height:300px!important;max-height:390px;height:390px}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-portrait>img{min-height:300px!important;max-height:390px!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-art-empty{min-height:300px!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation{display:flex!important;justify-content:flex-start;gap:10px 20px;flex-wrap:wrap}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-navigation .dnd35-game-topic{font-size:10px!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attributes{grid-template-columns:repeat(6,minmax(0,1fr))!important}#root.dnd35-mode.dnd35-view-mode .dnd35-v4-vitals{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
@@ -4463,7 +4466,7 @@ function dnd35LanguageNormalize(value){
     var gameFort=fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus;
     var gameRef=reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus;
     var gameWill=willBase+willMod+racialUniversalWill+willFeatBonus;
-    var gamePortrait=portraitSrc?'<img src="'+esc(portraitSrc)+'" alt="Retrato de '+esc(state.nomeDraft||state.character&&state.character.nome||'personagem')+'">':'<div class="dnd35-v4-art-empty"><span>✦</span></div>';
+    var gamePortrait=portraitSrc?'<img src="'+esc(portraitSrc)+'" alt="Retrato de '+esc(state.nomeDraft||state.character&&state.character.nome||'personagem')+'">':'<div class="dnd35-v4-art-empty"><span>ARTE DO AVENTUREIRO</span></div>';
     var seenEquipmentAt=Date.parse(state.identidade&&state.identidade.equipment_grants_seen_at||'')||0;
     var equipmentGrantPending=(state.equipment||[]).some(function(item){return (Date.parse(item.criado_em||'')||0)>seenEquipmentAt;});
     state.equipmentGrantPending=equipmentGrantPending;
