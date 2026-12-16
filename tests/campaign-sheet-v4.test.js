@@ -68,3 +68,14 @@ test('preparação do Mago distingue espaço comum e espaço da escola especiali
   assert.match(wizardMigration, /v_special_prepared/);
   assert.match(wizardMigration, /O espaço adicional exige uma magia da escola de especialização do Mago/);
 });
+
+
+test('nova linguagem visual usa superfície transparente, linhas e navegação tipográfica', () => {
+  assert.match(ficha, /VINCULO_CAMPAIGN_SHEET_CLEAN/);
+  assert.match(ficha, /background:transparent!important/);
+  assert.match(ficha, /grid-template-areas:"art details" "nav nav"/);
+  assert.match(ficha, /backdrop-filter:blur\(12px\)/);
+  assert.match(ficha, /dnd35-magic-school-line/);
+  assert.match(ficha, /label:'Magias'/);
+  assert.match(ficha, /ARTE DO AVENTUREIRO/);
+});
