@@ -2510,3 +2510,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Mantido `object-fit:contain` para não cortar a arte enviada. Nenhuma alteração em dados ou regras.
 - Commit: ` 69bcf057298125db7d0b2ddbd3fbdb16b6b07210 `.
 - Aguardar publicação Pages e validar visualmente com a referência do usuário.
+
+
+## 2026-12-16 — Preenchimento integral da área de arte (correção da proporção)
+
+- O novo print confirmou que o espaço vazio não era causado apenas pela altura do contêiner: a imagem horizontal estava sendo renderizada com `object-fit:contain` e alinhamento inferior. Isso preservava a imagem inteira, mas a deixava concentrada no rodapé do quadro alto.
+- Corrigido no último bloco CSS de `ficha.html`, depois de todas as regras anteriores, para que a imagem ocupe 100% da largura e da altura do quadro com `object-fit:cover` e foco central levemente acima do centro. Assim o espaço superior também passa a ser preenchido, preservando a proporção e aceitando corte das laterais da arte horizontal.
+- Nenhuma regra, fórmula, dado de personagem ou fluxo de upload foi alterado.
+- Commit da ficha: `bf1d1f4c88c08789a8943c6fd6eef225cf047291`.
+- Aguardar workflow e publicação Pages; a conferência visual final ainda depende de recarregar a ficha real no navegador.
