@@ -96,7 +96,7 @@ test('atributos, perícias e combate são apresentados em tabelas compactas sem 
   assert.match(ficha, /Desprevenido/);
   assert.match(ficha, /gameSkillRows/);
   assert.doesNotMatch(ficha, /<details class="vx-entry"/);
-  assert.doesNotMatch(ficha, /<button type="button" class="vx-open-grimoire"/);
+  assert.match(ficha, /<button type="button" class="vx-open-grimoire" data-grimoire-open/);
 });
 
 test('modal da mesa usa fundo translúcido, blur e iframe sem moldura', () => {
