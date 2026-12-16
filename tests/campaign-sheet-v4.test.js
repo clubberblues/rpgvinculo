@@ -133,3 +133,13 @@ test('características raciais e habilidades de classe recolhem descrições at�
   assert.match(ficha, /vx-inline-disclosure/);
   assert.match(ficha, /dnd35ClassFeaturesMarkup\(state\)\.replace/);
 });
+
+test('características raciais e de classe recolhem descrições até clique no nome', () => {
+  assert.match(ficha, /var gameRacialFeatureRows=.*?<details class="vx-inline-disclosure"><summary>/s);
+  assert.match(ficha, /vx-entry-description/);
+  assert.match(ficha, /vx-class-intro/);
+  assert.match(ficha, /<summary>\$1<\/summary><div class="vx-entry-description">\$2<\/div>/);
+  assert.match(ficha, /vx-feature-level/);
+  assert.match(ficha, /vx-class-feature-heading/);
+  assert.match(ficha, /\.vx-topic-features \.vx-inline-disclosure>summary\{display:list-item;cursor:pointer/);
+});
