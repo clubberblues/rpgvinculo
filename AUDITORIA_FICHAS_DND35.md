@@ -2267,3 +2267,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Fundo do conteúdo explicitamente transparente; seções sem cartões, bordas de caixa ou fundos preenchidos. A hierarquia usa linhas finas, títulos, texto e tabelas compactas. O CSS foi colocado ao final do head para prevalecer sobre estilos antigos ainda presentes no arquivo.
 - Commit estrutural: ae0a110ab55661f573100d2b6c3ed903297f0b2e; precedência visual: 61eee5cf6d2cf2f3a2506b45002c4894bd41f4b0.
 - Novos testes verificam página única, transparência, tabelas e ausência de overlays/navegação. Publicação e testes devem ser verificados antes de solicitar teste prático.
+
+
+## 2026-12-15 — Diagramação da ficha baseada na referência enviada
+
+- A referência do usuário define uma ficha diagramada, não uma página administrativa: retrato no quadrante superior esquerdo; identificação e metadados no quadrante superior direito; faixa horizontal de PV/CA/iniciativa/deslocamento/BBA/resistências; abaixo, três colunas assimétricas com atributos, perícias e resistências à esquerda, combate/talentos/características no centro e equipamentos/magias à direita.
+- A composição de campanha foi alterada para essa hierarquia. Dados de raça, classe, nível, XP, dado de vida, tamanho e deslocamento ficam juntos na área de identificação, sem repetir o cabeçalho do personagem.
+- Conteúdo sem cartões preenchidos ou molduras por seção. Tabelas usam alinhamento tabular, divisórias finas e tipografia serifada; a transparência pertence à ficha, enquanto o blur deve ser aplicado pelo modal/ambiente da mesa.
+- Os seis atributos são dispostos horizontalmente; as três resistências ficam em uma faixa compacta. Indicadores dourados são inseridos junto a Atributos, Magias e Equipamentos quando há escolhas/entregas pendentes.
+- Os dados continuam usando os valores e cálculos existentes do D&D 3.5; esta alteração reorganiza a apresentação, sem modificar regras ou escolhas do personagem.
+- Commit da nova composição: `187181d493ea04266ccd206e20d3566dfaf7cb2d`; integração dos indicadores: `02018896681a9218bf35ef726cf7b52cf469a766`.
+- Testes visuais foram atualizados para validar a estrutura de três colunas e a transparência. A publicação e inspeção visual ainda precisam ser verificadas antes do teste prático.
