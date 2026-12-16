@@ -2210,17 +2210,23 @@ body:has(#root.dnd35-view-mode){display:block!important;padding:0!important;min-
 #root.dnd35-mode.dnd35-view-mode .vx-vital-formula summary{display:inline-block;cursor:pointer;color:#d4bd8b;font:700 8px Cinzel,Georgia,serif;letter-spacing:.08em}
 #root.dnd35-mode.dnd35-view-mode .vx-vital-formula p{margin:5px 0 0;color:#c9bea9;font:10px/1.4 Georgia,serif;white-space:normal}
 #root.dnd35-mode.dnd35-view-mode .vx-reference-right>.vx-topic-skills{grid-column:auto!important;align-self:stretch;min-width:0!important;height:100%;margin-top:0!important}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-columns>div{min-width:0;overflow-x:auto}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-compact{width:100%;min-width:560px;table-layout:auto;border-collapse:collapse;font-size:10px}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th{padding:5px 4px;color:#cbb98f;font:700 8px Cinzel,Georgia,serif;white-space:nowrap}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td{padding:5px 4px;color:#e6ddca;font:10px Georgia,serif;white-space:nowrap;text-align:center;border-bottom:1px solid #71644855}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-name{text-align:left;white-space:normal;min-width:105px;color:#ead5a8}
-#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-total{color:#f1d49b;font:700 11px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px);min-width:0;align-items:start}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-columns>div{min-width:0;overflow:visible}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:12px}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th{padding:6px 3px;color:#d5c49f;font:700 9px Cinzel,Georgia,serif;white-space:normal;text-align:left;border-bottom:1px solid #a88c57}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th:first-child{width:39%}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th:nth-child(2){width:46%}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact th:last-child{width:15%;text-align:right}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td{padding:7px 3px;color:#eee5d5;font:12px/1.25 Georgia,serif;white-space:normal;vertical-align:middle;text-align:left;border-bottom:1px solid #71644866}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-name{color:#f0d9a8;font:600 12px/1.2 Cinzel,Georgia,serif;overflow-wrap:anywhere}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-investment{text-align:left}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-investment strong{display:block;color:#f2e5c9;font:700 13px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-investment small{display:block;margin-top:3px;color:#c9bea9;font:10px/1.35 Georgia,serif;white-space:normal;overflow-wrap:anywhere}
+#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-total{text-align:right;color:#f1d49b;font:700 14px Cinzel,Georgia,serif}
 #root.dnd35-mode.dnd35-view-mode .vx-topic-magic .vx-open-grimoire{display:block;width:100%;margin:10px 0 3px;padding:10px 12px;border:1px solid #a88c57;background:linear-gradient(145deg,#3a3020,#211e18);color:#f1d49b;text-align:center;font:700 10px Cinzel,Georgia,serif;letter-spacing:.08em}
 #root.dnd35-mode.dnd35-view-mode .vx-topic-magic .vx-prepared-hint{color:#bbae93;font:italic 10px Georgia,serif}
 #root.dnd35-mode.dnd35-view-mode .vx-topic-magic .vx-magic-head{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:760px){#root.dnd35-mode.dnd35-view-mode .vx-skills-columns{grid-template-columns:1fr;gap:0}#root.dnd35-mode.dnd35-view-mode .vx-skills-compact{min-width:560px}}
+@media(max-width:760px){#root.dnd35-mode.dnd35-view-mode .vx-skills-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#root.dnd35-mode.dnd35-view-mode .vx-skills-compact{min-width:0}#root.dnd35-mode.dnd35-view-mode .vx-skills-compact td{font-size:11px}#root.dnd35-mode.dnd35-view-mode .vx-skills-compact .vx-skill-investment small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -5300,8 +5306,8 @@ function dnd35LanguageNormalize(value){
        Não chama os antigos renderizadores de cartões; consome apenas estado e regras já calculadas. */
     var gameSkillRanks=dnd35Objeto(state.sheet.pericias),gameSkillSigned=function(value){var n=Number(value)||0;return (n>=0?'+':'')+n;},gameSkillEntries=(state.skills||[]).slice().sort(function(a,b){return String(a.nome).localeCompare(String(b.nome),'pt-BR');}).map(function(skill){
       var sid=String(skill.id),rank=Number(gameSkillRanks[sid]||0),ability=String(skill.atributo||'INT').toUpperCase(),mod=dnd35Modificador(attrs[ability]),isClass=!!classMap[sid],classBonus=isClass&&rank>=1?3:0,racial=window.DND35RaceRules?window.DND35RaceRules.skill(state.raca,skill.nome):0,synergy=dnd35SkillSynergyInfo(gameSkillRanks,sid),featBonus=dnd35PassiveFeatSkillBonus(state,skill),armor=dnd35SkillArmorPenalty(dnd35ManualProtectionPenaltyData(state),skill),total=rank+mod+classBonus+racial+featBonus+synergy.total-armor;
-      return '<tr><td class="vx-skill-name">'+esc(skill.nome)+'</td><td>'+rank+'</td><td>'+ability+' '+gameSkillSigned(mod)+'</td><td>'+gameSkillSigned(classBonus)+'</td><td>'+gameSkillSigned(racial)+'</td><td>'+gameSkillSigned(featBonus)+'</td><td>'+gameSkillSigned(synergy.total)+'</td><td>'+gameSkillSigned(-armor)+'</td><td class="vx-skill-total">'+gameSkillSigned(total)+'</td></tr>';
-    }),gameSkillRows=gameSkillEntries.join(''),gameSkillMid=Math.ceil(gameSkillEntries.length/2),gameSkillTableHead='<table class="vx-data-table vx-skills-compact"><thead><tr><th>Perícia</th><th>Grad.</th><th>Atributo</th><th>Classe</th><th>Racial</th><th>Talento</th><th>Sinergia</th><th>Armadura</th><th>Total</th></tr></thead><tbody>',gameSkillTables='<div class="vx-skills-columns"><div>'+gameSkillTableHead+gameSkillEntries.slice(0,gameSkillMid).join('')+'</tbody></table></div><div>'+gameSkillTableHead+gameSkillEntries.slice(gameSkillMid).join('')+'</tbody></table></div></div>';
+      return '<tr><td class="vx-skill-name">'+esc(skill.nome)+'</td><td class="vx-skill-investment"><strong>'+rank+'</strong><small> '+ability+' '+gameSkillSigned(mod)+' · Cl '+gameSkillSigned(classBonus)+' · Rac '+gameSkillSigned(racial)+' · Tal '+gameSkillSigned(featBonus)+' · Sin '+gameSkillSigned(synergy.total)+' · Arm '+gameSkillSigned(-armor)+'</small></td><td class="vx-skill-total">'+gameSkillSigned(total)+'</td></tr>';
+    }),gameSkillRows=gameSkillEntries.join(''),gameSkillMid=Math.ceil(gameSkillEntries.length/2),gameSkillTableHead='<table class="vx-data-table vx-skills-compact"><thead><tr><th>Perícia</th><th>Graduação e modificadores</th><th>Total</th></tr></thead><tbody>',gameSkillTables='<div class="vx-skills-columns"><div>'+gameSkillTableHead+gameSkillEntries.slice(0,gameSkillMid).join('')+'</tbody></table></div><div>'+gameSkillTableHead+gameSkillEntries.slice(gameSkillMid).join('')+'</tbody></table></div></div>';
     var gameFeatSource=(state.featPicks||[]).map(function(p){return (state.feats||[]).find(function(x){return String(x.id)===String(p&&p.id);});}).filter(Boolean);
     if(!gameFeatSource.length)gameFeatSource=(state.feats||[]).filter(function(x){return (Array.isArray(state.sheet.talentos)?state.sheet.talentos:[]).some(function(id){return String(id)===String(x.id)||String(id)===String(x.slug);});});
     var gameFeatRows=gameFeatSource.map(function(feat){return '<div class="vx-compact-line vx-entry-disclosure"><details class="vx-inline-disclosure"><summary>'+esc(dnd35FeatNamePt(feat))+'</summary><div class="vx-entry-description">'+esc(dnd35FeatDescriptionPt(feat))+'</div></details></div>';}).join('');
