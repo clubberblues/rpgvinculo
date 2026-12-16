@@ -387,8 +387,8 @@ test('alteração da arte D&D 3.5 usa upload versionado sem upsert e confirma a 
 
 
 test('alterar arte sincroniza arte_url e retrato_url para os dois renderizadores de ficha', () => {
-  assert.match(ficha, /update\\(\\{arte_url:publicUrl,retrato_url:publicUrl\\}\\)/);
-  assert.match(ficha, /state\\.character\\.arte_url=publicUrl;state\\.character\\.retrato_url=publicUrl/);
-  assert.match(ficha, /data-dnd35-portrait-area/);
-  assert.match(ficha, /ch\\.retrato_url/);
+  assert.ok(ficha.includes('update({arte_url:publicUrl,retrato_url:publicUrl})'));
+  assert.ok(ficha.includes('state.character.arte_url=publicUrl;state.character.retrato_url=publicUrl'));
+  assert.ok(ficha.includes('data-dnd35-portrait-area'));
+  assert.ok(ficha.includes('ch.retrato_url'));
 });
