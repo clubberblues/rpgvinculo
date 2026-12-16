@@ -218,7 +218,9 @@ test('descrições longas de talentos e magias ficam recolhidas até clicar no n
   assert.match(ficha, /vx-entry-description/);
   assert.match(ficha, /dnd35FeatDescriptionPt\(feat\)/);
   assert.match(ficha, /dnd35SpellDescriptionPt\(sp\)/);
-  assert.match(ficha, /<th>Magia<\/th><th>Escola<\/th><th>Círculo<\/th>/);
+  assert.match(ficha, /data-spell-card/);
+  assert.match(ficha, /dnd35SpellDescriptionPt\(sp\)/);
+  assert.match(ficha, /dnd35SpellFieldValuePt/);
   assert.doesNotMatch(ficha, /<th>Magia<\/th><th>Escola<\/th><th>Círculo<\/th><th>Descrição<\/th>/);
 });
 
