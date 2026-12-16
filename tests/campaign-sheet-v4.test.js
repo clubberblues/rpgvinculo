@@ -53,6 +53,11 @@ test('regras de idiomas usam atributos padrão quando o objeto não é fornecido
   assert.match(ficha, /function dnd35LanguageRules\(state,attrs\)\{\s*state=state\|\|\{\};\s*attrs=attrs&&typeof attrs==='object'\?attrs:dnd35AtributosIniciais\(state\.raca,state\.baseAtributos,state\.identidade\);/);
   assert.match(ficha, /dnd35Modificador\(Number\(attrs\.INT\)\|\|10\)/);
 });
+test('talentos e progressão de nível toleram atributos ausentes', () => {
+  assert.match(ficha, /function dnd35FeatWarnings\(feat, attrs, state, pickIndex, featParameter\) \{\s*state=state\|\|\{\};\s*attrs=attrs&&typeof attrs==='object'\?attrs:dnd35AtributosIniciais\(state.raca,state.baseAtributos,state.identidade\);\s*attrs=attrs\|\|\{\};/);
+  assert.match(ficha, /function dnd35LevelupMarkup\(state,attrs\)\{\s*state=state\|\|\{\};\s*state.sheet=state.sheet\|\|\{\};\s*attrs=attrs&&typeof attrs==='object'\?attrs:dnd35Objeto\(state.sheet.atributos\);\s*attrs=attrs\|\|\{\};/);
+});
+
 
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
