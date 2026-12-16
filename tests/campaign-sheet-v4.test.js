@@ -143,3 +143,13 @@ test('características raciais e de classe recolhem descrições até clique no 
   assert.match(ficha, /vx-class-feature-heading/);
   assert.match(ficha, /\.vx-topic-features \.vx-inline-disclosure>summary\{display:list-item;cursor:pointer/);
 });
+
+test('ficha exibe área dedicada às magias preparadas e abre preparação do grimório', () => {
+  assert.match(ficha, /vx-prepared-area/);
+  assert.match(ficha, /Magias preparadas/);
+  assert.match(ficha, /data-grimoire-prepare-open/);
+  assert.match(ficha, /state\.grimoireStage='prepare'/);
+  assert.match(ficha, /data-grimoire-open>Consultar grimório completo/);
+  assert.match(ficha, /function gameSpellDamageLabel\(sp\)/);
+  assert.match(ficha, /vx-prepared-spell/);
+});
