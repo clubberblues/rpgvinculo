@@ -44,6 +44,11 @@ const campaignTimeRestMigration = fs.readFileSync(
   'utf8'
 );
 
+test('regras de idiomas usam atributos padrão quando o objeto não é fornecido', () => {
+  assert.match(ficha, /function dnd35LanguageRules\(state,attrs\)\{\s*state=state\|\|\{\};\s*attrs=attrs&&typeof attrs==='object'\?attrs:dnd35AtributosIniciais\(state\.raca,state\.baseAtributos,state\.identidade\);/);
+  assert.match(ficha, /dnd35Modificador\(Number\(attrs\.INT\)\|\|10\)/);
+});
+
 test('ficha segue diagramação de referência em cabeçalho ilustrado e três colunas', () => {
   assert.match(ficha, /vx-reference-hero/);
   assert.match(ficha, /vx-reference-identity/);
