@@ -26,6 +26,16 @@
 
 - Não confundir a rota de criação do Mago com o fluxo genérico embutido em `ficha.html`; a consulta da ficha salva é uma etapa distinta.
 
+### Magias do Mago — preparação diária e consumo (2026-12-16)
+- Foi aplicada em produção a migration `20261216031701_srd35_wizard_daily_preparation_rules.sql` no Supabase.
+- A ficha agora registra `magias_preparacao_em`; o primeiro preparo diário exige descanso longo registrado. Após preparar, o Mago pode preencher espaços que ainda estavam vazios, mas não pode remover/substituir ocorrências já preparadas ou gastas sem novo descanso.
+- O descanso longo existente continua sendo a operação que restaura ocorrências gastas e grava `magias_descanso_em`; o botão de descanso agora também aparece para o Mago dentro da campanha. A confirmação pede 8 horas ininterruptas; o Mestre continua responsável por confirmar o tempo ficcional.
+- O grimório passa a exibir, por círculo, total de espaços, preparadas, gastas e livres. Os espaços comuns incluem bônus de Inteligência; a faixa de especialização aparece separada quando aplicável.
+- A conjuração existente pela mesa já consome automaticamente uma ocorrência preparada no RPC `conjurar_magia_srd`. A migration preserva também o histórico `aprendidas_por_nivel` e `aprendidas_por_copia` ao atualizar o estado após conjurar.
+- As regras do banco preservam o estado gasto ao salvar/editar o grimório; após descanso, a ficha permite reorganização. Não foi adicionada execução automática de efeitos de combate à tela de consulta.
+- A ficha de produção existente não foi reiniciada nem teve magias preparadas apagadas. O teste prático com o Mago do usuário ainda precisa confirmar o fluxo visual e a sequência descanso → preparar → conjurar → gastar → descansar → reorganizar.
+- Teste estático adicionado em `tests/campaign-sheet-v4.test.js`; aguardar o CI da branch `main` antes de marcar a entrega como validada.
+
 ### Mago — situação atual
 - **Status: criação manual confirmada pelo usuário; consulta/edição detalhada ainda não discriminadas por teste.**
 - Foram corrigidos e testados problemas de idade mínima por raça/classe e normalização das perícias detalhadas ao reabrir a ficha.
