@@ -2218,3 +2218,15 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Após relato de erro em produção `pendingHitDice is not defined`, foi localizada uma interpolação residual no bloco de PV do resumo da ficha. A variável havia deixado de ser calculada quando a contagem textual de DVs pendentes foi removida.
 - Correção aplicada no commit `d1e9392`: o resumo agora exibe somente `PV atual / PV máximo`, sem depender de `pendingHitDice`.
 - Busca no arquivo confirmou ausência total da referência `pendingHitDice`; os dois scripts inline da página compilaram sem erro. Aguardar Actions/publicação para confirmar a correção no site.
+
+## 2026-12-15 — Teste do Mago reiniciado no nível 1 e progressão sequencial
+
+- Decisão de teste atualizada: validar o avanço real do Mago nível a nível, do 1 ao 20, sem pular níveis.
+- Personagem de teste: **Magoei**, ID 728, campanha **Teste1**, ID 135, classe Mago, raça Anão.
+- A ficha foi restaurada de nível 20/190.000 XP para nível 1/0 XP. PV permanece 6/6. Foram preservados atributos, talentos iniciais, perícias, familiar, especialização universalista, escolas proibidas e a lista original de 23 magias iniciais.
+- Foram removidos somente os 19 registros de decisões artificiais criados para os níveis 2–20 e restaurada a linha de progressão de classe Mago para nível 1, sem PV acumulado inventado.
+- Migração aplicada no Supabase e registrada no repositório: `20261216003000_srd35_sequential_levelup_flow.sql`.
+- Novo contrato de progressão: concessão de XP calcula o nível desbloqueado e registra `niveis_pendentes`, mas mantém `srd_character_sheets.nivel` no nível efetivamente concluído. O jogador aplica um avanço por vez pela rotina existente, registrando o Dado de Vida, todas as graduações de perícia e as escolhas de talentos/atributos exigidas no nível.
+- Ao concluir um nível, o histórico `srd_character_level_decisions` registra as decisões efetivamente aplicadas. Para o Mago, a decisão `wizard_spells` permanece pendente até que as duas magias gratuitas daquele nível sejam registradas no grimório; o próximo avanço continua bloqueado até resolver esse par.
+- Testes de regressão adicionados em `tests/sequential-levelup-flow.test.js`, além dos testes da nova ficha e do grimório em `tests/campaign-sheet-v4.test.js`.
+- **Validação pendente:** confirmar CI verde, publicação e teste autenticado do fluxo nível 1 → 2. Ainda não foi realizado teste visual real em navegador. Não iniciar o teste prático até que a validação automatizada e a integração estejam concluídas.
