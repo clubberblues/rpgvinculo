@@ -2248,3 +2248,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Mantidos os sete tópicos e os indicadores dourados discretos para decisões pendentes e entregas do Mestre.
 - Alterações em ficha.html nos commits 7b87339483d698ed10c8613199cab0a311dafa88 e 8b822f5c27a6505d1a78a9ecf37359f619012a5c. Adicionado teste de regressão para os novos contratos visuais.
 - Limite da validação: código enviado ao branch main; ainda é necessário confirmar os checks automatizados e a inspeção visual autenticada em navegador. A ausência de arte cadastrada para o personagem naturalmente deixa o espaço de ilustração sem retrato.
+
+
+## 2026-12-15 — Interface Character Experience: reconstrução dos tópicos
+
+- O usuário solicitou eliminar os componentes visuais antigos e construir a consulta da ficha do zero, mantendo regras e dados. Foi substituída a composição interna dos sete painéis: atributos, perícias, talentos, magias, equipamento, combate e características agora usam markup próprio `vx-*`, sem chamar `dnd35RenderSkills`, `dnd35EquipmentMarkup` ou os antigos cartões de talentos para esses painéis.
+- A ficha única mantém arte, identificação, estatísticas vitais e atributos; o conteúdo dos tópicos abre em overlay translúcido com blur e hierarquia tipográfica. Navegação textual, linhas sutis e indicadores dourados foram preservados.
+- O tópico Magias separa escola, preparadas e acervo conhecido. O botão abre o modal do grimório, que recebeu uma camada visual independente de livro mágico: fundo translúcido, filtros, abas de grimório/aprendizado/preparação e listagem de magias sem cards flipados. A lógica existente de seleção, preparação, aprendizado e aprovação do Mestre foi preservada.
+- Commits: `739aeb892269d3e8924f42dfb7f10cef72d737d6` (renderização própria) e `07e8f49ba3fccfd290a630248a0e4909e335c71f` (grimório independente).
+- Teste de regressão para ausência de renderizadores legados nos tópicos foi adicionado. Validação final ainda depende de execução do workflow e inspeção visual autenticada; não declarar concluído até os checks terminarem.
