@@ -1,0 +1,29 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const ficha = readFileSync(new URL("../ficha.html", import.meta.url), "utf8");
+const theme = readFileSync(new URL("../vinculo-theme-obsidian-glass.css", import.meta.url), "utf8");
+
+test("Obsidian Glass is an optional presentation layer with persistent rollback", () => {
+  const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=1"');
+  assert.notEqual(themeLink, -1, "the independent theme stylesheet must load");
+  assert.ok(themeLink > ficha.lastIndexOf("</style>"), "the new theme must load after the previous visual cascade");
+  assert.match(ficha, /localStorage\.getItem\('vinculo\.ficha\.theme'\)/, "the saved theme must be restored on page load");
+  assert.match(ficha, /localStorage\.setItem\(key,next\)/, "the selection must persist between visits");
+  assert.match(ficha, /data-vinculo-theme/, "the root document must expose the selected theme");
+  assert.match(ficha, /id="vx-theme-toggle"/, "the ficha must expose a theme switch");
+  assert.match(ficha, /'Obsidian Glass':'Original'/, "the switch must identify the active theme");
+});
+
+test("Obsidian Glass is scoped and keeps the character sheet structure untouched", () => {
+  assert.match(theme, /html\[data-vinculo-theme="obsidian-glass"\]/, "visual overrides must be opt-in by theme attribute");
+  assert.match(theme, /backdrop-filter:\s*blur\(/, "glass surfaces must use controlled background blur");
+  assert.match(theme, /\.vx-topic-equipment/, "equipment must use the shared surface treatment");
+  assert.match(theme, /\.vx-topic-magic/, "magic must use the shared surface treatment");
+  assert.match(theme, /\.vx-reference-vitals/, "the vital information surface must use the same palette");
+  assert.doesNotMatch(theme, /grid-template|grid-area|flex-direction|width:\s*min\(|height:\s*clamp\(/, "the optional theme must not redefine information grids or their proportions");
+  assert.match(ficha, /<section class="vx-reference-vitals">/, "the original information order and section remain in the ficha template");
+  assert.match(ficha, /<section class="vx-topic vx-topic-equipment">/, "the equipment section remains in the same topic structure");
+  assert.match(ficha, /<section class="vx-topic vx-topic-magic">/, "the magic section remains in the same topic structure");
+});
