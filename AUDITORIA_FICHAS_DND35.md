@@ -2702,3 +2702,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Confirmação da revisão publicada: GitHub Pages build/deploy concluído com sucesso no run `50155026907`; smoke test público concluído com sucesso no run `50155004175`; a URL da ficha já referencia a folha `?v=3`.
 - A bateria estática executou 344 testes: 341 aprovados, incluindo os três testes de tema; permanecem apenas as três falhas preexistentes #40 (colunas de perícias), #44 (upload versionado da arte) e #124 (atlas bitmap dos slots).
 - APK da revisão `7c989de2` estava em compilação na última consulta; sincronização do pacote web Android concluiu incluindo a folha de tema.
+
+
+## Retificação do direcionamento visual — 17/12/2026
+
+- A experiência de tema alternável Obsidian Glass foi rejeitada pelo usuário e não deve ser retomada. Removidos da ficha o seletor Aparência, a alternância Original/Obsidian, o armazenamento da preferência e a folha CSS separada; removida também a inclusão dessa folha no pacote Android.
+- Direção correta: **uma única aparência fixa para todos os usuários**. O trabalho visual permitido é exclusivamente a troca da paleta de cores do estilo de ficha já existente. Preservar estrutura, composição, espaçamentos, dimensões, bordas, cantos, efeitos, tipografia, comportamento e organização atuais. Não criar glassmorphism, transparência/desfoque, alternância, seletor ou tema original/alternativo.
+- O histórico de tentativa acima está supersedido por esta decisão. A paleta final ainda deve ser aplicada diretamente ao estilo existente, sem criar um sistema de temas.
