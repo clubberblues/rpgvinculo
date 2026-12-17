@@ -2626,3 +2626,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Cada cartão declara largura/altura e número de espaços ocupados; itens maiores reservam células contíguas e não podem ser colocados por cima de outro cartão. O cálculo por metadados é a fonte futura de verdade; as inferências por nome são apenas fallback temporário até os tamanhos serem auditados no catálogo.
 - Os itens no inventário reutilizam a linguagem visual monocromática dos placeholders de equipamento enquanto ainda não há arte individual do catálogo. A arte final desenhada para cada item será produzida posteriormente, como solicitado.
 - Alterações em ficha.html e tests/equipment-slots-layout.test.js; validação visual autenticada e execução de workflow após esses commits ainda pendentes.
+
+
+### Atualização efetiva dos slots e inventário espacial — 2026-12-17
+- Corrigidos os placeholders simplificados: cada um dos 15 slots agora usa uma ilustração monocromática detalhada em estilo esboço, com traço/hachura e escala maior. Correspondência exata: espada, escudo, armadura, elmo, óculos, amuleto, ombreiras, veste de torso, braçais, bastão/varinha, luvas/manoplas, cinto, botas e dois anéis.
+- Mão secundária usa escudo como placeholder; luvas/manoplas permanecem exclusivamente no slot próprio. Torso usa veste, separado da armadura. Item empunhado usa bastão/varinha.
+- O inventário espacial permanece visível mesmo vazio, como grade de 10 colunas com células quadradas. Cada item reserva células contíguas conforme largura/altura do catálogo; o fallback atual por categoria/nome permanece provisório até registrar as dimensões definitivas no catálogo.
+- Itens no inventário recebem esboço neutro ou da categoria enquanto não houver arte individual do item. Ao equipar, o registro sai da grade de inventário e ocupa o slot de equipamento correspondente; ao desequipar, retorna ao inventário.
+- `ficha.html` atualizado; `tests/equipment-slots-layout.test.js` atualizado para validar os 15 slots, estilo de esboço, escudo na mão secundária, grade vazia e dimensões dos itens.
+- Última validação de workflow conhecida no commit anterior `918b2e1`: teste de sintaxe JS passou e smoke test de páginas públicas passou; validação estática falhou em 3 testes (incluindo sintaxe do teste de equipamento, corrigida posteriormente, e dois testes preexistentes de perícias e upload de arte). As mudanças subsequentes em `ficha.html` ainda aguardam CI e inspeção visual autenticada.
