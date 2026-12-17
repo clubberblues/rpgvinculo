@@ -5409,7 +5409,7 @@ function dnd35LanguageNormalize(value){
       if(/capa|broche|cloak|cape/.test(name))return 'ombros';
       if(/vestimenta|tunica|camisa|robe|shirt|vest/.test(name))return 'torso';
       if(/bracadeira|bracelete|wristband|bracer/.test(name))return 'bracos';
-      if(/luva|manopla|glove|gauntlet/.test(name))return 'maos';
+      if(/luva|manopla|glove|gauntlet/.test(name))return 'luvas';
       if(/cinto|belt|faixa/.test(name))return 'cintura';
       if(/bota|sapatilha|boot|slipper|sandalia/.test(name))return 'pes';
     }
@@ -5419,7 +5419,7 @@ function dnd35LanguageNormalize(value){
     return ({arma:'Mão principal',armadura:'Armadura',escudo:'Escudo',anel:'Anel',cabeca:'Cabeça',olhos:'Olhos',pescoco:'Pescoço',ombros:'Ombros',torso:'Torso',bracos:'Braços',maos:'Mãos',cintura:'Cintura',pes:'Pés'})[slot]||'Equipamento';
   }
   function dnd35EquipmentSlotsMarkup(delivered){
-    var defs=[['arma','Mão principal','⚔'],['escudo','Mão secundária · Escudo','🛡'],['armadura','Armadura','♜'],['cabeca','Cabeça','♙'],['olhos','Olhos','◉'],['pescoco','Pescoço','◇'],['ombros','Ombros','⌁'],['torso','Torso','♧'],['bracos','Braços','⌁'],['maos','Mãos','✥'],['cintura','Cintura','⌖'],['pes','Pés','⌑'],['anel_1','Anel 1','◈'],['anel_2','Anel 2','◈']];
+    var defs=[['arma','Mão principal','⚔'],['escudo','Mão secundária · Escudo','🛡'],['armadura','Armadura','♜'],['cabeca','Cabeça','♙'],['olhos','Olhos','◉'],['pescoco','Pescoço','◇'],['ombros','Ombros','⌁'],['torso','Torso','♧'],['bracos','Braços','⌁'],['maos','Item empunhado','✥'],['luvas','Luvas e manoplas','✣'],['cintura','Cintura','⌖'],['pes','Pés','⌑'],['anel_1','Anel 1','◈'],['anel_2','Anel 2','◈']];
     var occupied={};
     (delivered||[]).filter(function(item){return !!item.equipado;}).forEach(function(item){
       var slot=dnd35EquipmentSlotClient(item),key=slot;
