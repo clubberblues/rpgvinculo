@@ -2556,3 +2556,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A arma equipada passa a preencher a primeira linha de Ataques com nome, dano, crítico, incremento de alcance e tipo de dano vindos do catálogo. Bônus de ataque e resolução de ações permanecem fora da automação, conforme escopo do projeto.
 - A penalidade normal de armadura/escudo dos itens equipados do catálogo é somada automaticamente às perícias que têm penalidade de armadura (incluindo o dobro em Natação). A penalidade adicional por não proficiência permanece condicionada à classificação validada da categoria de armadura/escudo; não é inferida quando o catálogo não fornece essa classificação.
 - Alteração de interface em ficha.html; sem alteração de schema ou funções SQL. Validação estática, workflows e teste real autenticado ainda precisam ser confirmados.
+
+ 
+## 2026-12-16 — Slots permanentes de equipamento na ficha
+
+- A seção de equipamento da ficha de campanha agora apresenta uma grade persistente de espaços visuais no estilo RPG: mão principal, mão secundária/escudo, armadura, cabeça, olhos, pescoço, ombros, torso, braços, mãos, cintura, pés e dois espaços de anel.
+- Os espaços permanecem visíveis quando vazios; quando um item compatível está equipado, o slot mostra seu nome e permite retirá-lo diretamente.
+- O inventário da campanha permanece abaixo da grade e continua exibindo os itens adquiridos, suas descrições e propriedades. A ação Equipar/Desequipar permanece disponível na lista.
+- A classificação de acessórios mágicos usa categorias e nomes do catálogo D&D 3.5; itens genéricos de “wondrous_items” não são automaticamente tratados como vestíveis. Foram contemplados os tipos de itens identificados no catálogo: óculos/olhos, elmos/chapéus/tiaras, amuletos/periap tos/medalhões, capas/broches, vestimentas, braçadeiras/braceletes, luvas/manoplas, cintos e botas/sapatilhas.
+- O catálogo de anéis permite até dois itens equipados simultaneamente, conforme a regra de D&D 3.5. A interface não atribui efeitos automáticos a acessórios que ainda não tenham mecânica auditada.
+- Alteração apenas de apresentação e classificação no cliente; sem alteração de schema ou RPC. A validação de interação autenticada, incluindo equipar/desequipar e recálculo de CA, ainda precisa ser feita na ficha real.
+- Commits da ficha: `1700d8bc5f1fc9a57408a9234bd873a3b9eb356e` (slots visuais) e commit subsequente da regra de dois anéis.
