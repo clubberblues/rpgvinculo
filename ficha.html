@@ -2707,101 +2707,55 @@ body:has(#root.dnd35-view-mode){display:block!important;padding:0!important;min-
 
 
 <style id="VINCULO_GLASS_FINAL_20261217">
-/* Acabamento de vidro aplicado à ficha de campanha efetivamente renderizada. */
+/* Vidro realista: pouca tinta, fundo legível e reflexos especulares finos. */
 html:has(#root.dnd35-mode.dnd35-view-mode),
-html:has(#root.dnd35-mode.dnd35-view-mode) body{
-  background:transparent!important;
-}
-body:has(#root.dnd35-mode.dnd35-view-mode){
-  display:block!important;
-  min-height:100vh;
-  padding:0!important;
-}
+html:has(#root.dnd35-mode.dnd35-view-mode) body{background:transparent!important}
+body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:100vh;padding:0!important}
 #root.dnd35-mode.dnd35-view-mode{
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
+  background:transparent!important;background-image:none!important;border:0!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important
 }
 #root.dnd35-mode.dnd35-view-mode:before,
-#root.dnd35-mode.dnd35-view-mode:after{
-  display:none!important;
-}
+#root.dnd35-mode.dnd35-view-mode:after{display:none!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet,
 #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4{
-  background:rgba(12,16,27,.34)!important;
-  background-image:none!important;
-  border:1px solid rgba(220,224,238,.22)!important;
-  border-radius:2px!important;
-  color:#eeeaf0!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 36px rgba(0,0,0,.16)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(125%)!important;
-  backdrop-filter:blur(18px) saturate(125%)!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.018) 22%,rgba(8,15,29,.12) 58%,rgba(255,255,255,.045) 100%),rgba(8,14,27,.12)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.018) 22%,rgba(8,15,29,.12) 58%,rgba(255,255,255,.045) 100%)!important;
+  border:1px solid rgba(231,237,249,.27)!important;border-radius:2px!important;color:#f1edf2!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(195,211,239,.08),0 12px 36px rgba(0,0,0,.13)!important;
+  -webkit-backdrop-filter:blur(7px) saturate(145%)!important;backdrop-filter:blur(7px) saturate(145%)!important
 }
 #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .dnd35-v4-hp{
-  background:rgba(222,228,241,.075)!important;
-  border:1px solid rgba(220,224,238,.23)!important;
-  border-radius:2px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 4px 12px rgba(0,0,0,.10)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(130%)!important;
-  backdrop-filter:blur(14px) saturate(130%)!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
-  gap:5px!important;
-  border:0!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article{
-  border-right:1px solid rgba(220,224,238,.23)!important;
-  min-height:64px!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attribute{
-  background:rgba(222,228,241,.065)!important;
-  border:1px solid rgba(220,224,238,.20)!important;
-  border-radius:2px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.11)!important;
-  -webkit-backdrop-filter:blur(12px) saturate(125%)!important;
-  backdrop-filter:blur(12px) saturate(125%)!important;
-  margin:2px!important;
-}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .dnd35-v4-hp,
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .dnd35-v4-attribute,
 #root.dnd35-mode.dnd35-view-mode .dnd35-stat,
 #root.dnd35-mode.dnd35-view-mode .dnd35-attr,
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-stat,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-saves>div>span,
 #root.dnd35-mode.dnd35-view-mode .vx-combat-grid>div,
 #root.dnd35-mode.dnd35-view-mode .vx-vitals-inline>div{
-  background:rgba(222,228,241,.065)!important;
-  border:1px solid rgba(220,224,238,.20)!important;
-  border-radius:2px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.11)!important;
-  color:#eeeaf0!important;
-  -webkit-backdrop-filter:blur(12px) saturate(125%)!important;
-  backdrop-filter:blur(12px) saturate(125%)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.045) 18%,rgba(9,18,34,.10) 62%,rgba(255,255,255,.055) 100%),rgba(10,18,32,.075)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.045) 18%,rgba(9,18,34,.10) 62%,rgba(255,255,255,.055) 100%)!important;
+  border:1px solid rgba(231,238,250,.30)!important;border-radius:2px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(204,219,244,.12),0 3px 10px rgba(0,0,0,.10)!important;
+  color:#f3eff5!important;-webkit-backdrop-filter:blur(5px) saturate(155%)!important;backdrop-filter:blur(5px) saturate(155%)!important
 }
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{gap:5px!important;border:0!important}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article{border-right:1px solid rgba(231,238,250,.30)!important;min-height:64px!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-stat small,
 #root.dnd35-mode.dnd35-view-mode .dnd35-attr small,
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute small,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals small,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-facts small{
-  color:#c8c3d0!important;
-}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-facts small{color:#d4d7e2!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-stat strong,
 #root.dnd35-mode.dnd35-view-mode .dnd35-attr strong,
 #root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute strong,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals strong{
-  color:#f0edf3!important;
-}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals strong{color:#fffaf0!important;text-shadow:0 1px 5px rgba(0,0,0,.28)!important}
 #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals em,
-#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute span{
-  color:#d2c5a8!important;
-}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-attribute span{color:#e0cfaa!important}
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-ability-band,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-saves{
-  background:transparent!important;
-}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-saves{background:transparent!important}
 </style>
 
 </head>
