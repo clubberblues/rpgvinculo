@@ -2603,3 +2603,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Slots continuam quadrados. O interior fica sem texto quando não há item equipado; quando ocupado, exibe o nome do item (por exemplo, espada longa, espada curta ou escudo).
 - O nome do espaço (cabeça, mãos, anel etc.) e o estado “Vazio” são exibidos abaixo do quadrado, sem ocupar a área interna. Em slots ocupados, o estado vazio não aparece.
 - Teste de regressão ampliado para conferir o conteúdo interno e o rótulo externo.
+
+## 2026-12-16 — Mão secundária sem restrição a escudo
+
+- O slot anteriormente rotulado “Mão secundária · Escudo” agora se chama apenas “Mão secundária”.
+- O slot pode exibir escudo, arma marcada para a mão secundária (`off_hand`) ou item empunhado compatível; não altera as regras de proficiência nem transforma qualquer item em equipamento válido para a mão.
+- Mantida a identificação interna do slot para preservar compatibilidade com itens/escudos já equipados. Adicionado teste de regressão para o rótulo e a exibição de itens da mão secundária.
+- Alterações aplicadas diretamente em `main`; validação visual autenticada ainda depende de conferir a ficha publicada.
