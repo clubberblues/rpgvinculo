@@ -2741,3 +2741,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Nenhuma alteração de estrutura, dimensões, espaçamento, conteúdo, cálculos ou comportamento.
 - Commit: 969de733e61ac87689a9e75f96dab2bd09f0277e.
 - Aguardando teste visual do usuário; commit não comprova publicação do Pages nem validação em navegador.
+
+
+## 2026-12-17 — Grid de equipamento com ícones vetoriais e divisórias de vidro
+
+- Localizada na Biblioteca a folha de 15 ícones de equipamento em grafite, na ordem correspondente aos slots existentes (arma, escudo, armadura, cabeça, olhos, pescoço, ombros, torso, braços, mãos, luvas, cintura, pés e dois anéis).
+- Adicionado ao repositório um atlas SVG vetorial monocromático com representações claras desses 15 itens, em vez dos placeholders anteriores.
+- Os espaços de equipamento agora são apresentados como um único grid 5×3, com divisórias translúcidas, bordas reflexivas claras e fundo de vidro sutil; removida a aparência de blocos opacos.
+- Mantidos os slots existentes, seus mapeamentos, posições, interação de equipar/desequipar e a mochila. Não foi criado painel ou seletor visual adicional.
+- Arquivos: `assets/equipment-slots-glass.svg` e `ficha.html`.
+- Commits: atlas `f31078eb4fa0ea9078acf8345f738a7de94e5169`; ficha `c54e55584215dd6e76c2a60f2e3e2d08fafe522e`.
+- Validação de código estático ainda necessária; publicação do Pages e inspeção visual no navegador não confirmadas.
