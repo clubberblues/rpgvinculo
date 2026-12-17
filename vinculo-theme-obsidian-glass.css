@@ -463,3 +463,265 @@ body:has(#root.dnd35-mode) .vx-theme-control {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+
+/* =========================================================
+   OBSIDIAN GLASS · revisão 2
+   Vidro de janela: quase incolor, translúcido, bordas retas.
+   Sem preenchimento em gradiente ou cartões coloridos.
+   ========================================================= */
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) {
+  background: #090b0e !important;
+}
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode)::before {
+  background: rgba(190, 204, 219, .025) !important;
+  filter: blur(58px) !important;
+  opacity: .65 !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4::before {
+  background: rgba(185, 198, 211, .018) !important;
+  backdrop-filter: blur(30px) saturate(118%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(118%) !important;
+}
+
+/* Painéis principais: a cor vem do que está atrás do vidro. */
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-hero,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-topic,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-ability-band,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-saves {
+  background-color: rgba(218, 228, 238, .035) !important;
+  background-image: none !important;
+  border: 1px solid rgba(226, 235, 244, .13) !important;
+  border-top-color: rgba(239, 245, 251, .23) !important;
+  border-left-color: rgba(231, 239, 247, .17) !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .13),
+    inset 0 -1px 0 rgba(255, 255, 255, .025),
+    0 10px 28px rgba(0, 0, 0, .12) !important;
+  backdrop-filter: blur(24px) saturate(125%) brightness(1.035) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(125%) brightness(1.035) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals > article {
+  background: transparent !important;
+  border-color: rgba(226, 235, 244, .09) !important;
+  box-shadow: none !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic-combat,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic-feats,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic-features,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic-equipment,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic-magic,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-mmorpg-dashboard .vx-topic-skills {
+  background-color: rgba(218, 228, 238, .035) !important;
+  background-image: none !important;
+  border: 1px solid rgba(226, 235, 244, .13) !important;
+  border-top-color: rgba(239, 245, 251, .23) !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .13),
+    inset 0 -1px 0 rgba(255, 255, 255, .025),
+    0 10px 28px rgba(0, 0, 0, .12) !important;
+  backdrop-filter: blur(24px) saturate(125%) brightness(1.035) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(125%) brightness(1.035) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-topic > h2,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-ability-band > h2,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-saves > h2 {
+  border-color: rgba(226, 235, 244, .12) !important;
+}
+
+/* Arte, grimório, inventário e janelas seguem o mesmo vidro neutro. */
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-adventurer-art,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-portrait {
+  background-color: rgba(218, 228, 238, .018) !important;
+  background-image: none !important;
+  border: 1px solid rgba(226, 235, 244, .11) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  backdrop-filter: blur(18px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-box,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-modalhead,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-tools,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-body,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-spell-card,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-ledger article {
+  background-color: rgba(218, 228, 238, .035) !important;
+  background-image: none !important;
+  border-color: rgba(226, 235, 244, .14) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 8px 24px rgba(0, 0, 0, .10) !important;
+  backdrop-filter: blur(22px) saturate(122%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(122%) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-spell-step-board,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-learn-board {
+  background-color: rgba(218, 228, 238, .025) !important;
+  background-image: none !important;
+  border-color: rgba(226, 235, 244, .12) !important;
+  border-radius: 0 !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-v4-dialog,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-game-dialog,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-levelup-dialog,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-box,
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) .modal-box,
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) .anot-modal-box,
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) .crop-box,
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) .confirm-box {
+  background-color: rgba(13, 17, 22, .64) !important;
+  background-image: none !important;
+  border: 1px solid rgba(226, 235, 244, .17) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 20px 64px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  backdrop-filter: blur(30px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(125%) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-v4-dialog > header,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-game-dialog > header,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-modalhead,
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) .modal-box .modal-cab {
+  background: rgba(220, 230, 240, .045) !important;
+  background-image: none !important;
+  border-color: rgba(226, 235, 244, .12) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .11) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-panel,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-build-panel,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-stat,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-attr,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-skill,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-feat,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-feature-card,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-start-item {
+  background-color: rgba(218, 228, 238, .035) !important;
+  background-image: none !important;
+  border-color: rgba(226, 235, 244, .13) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 8px 24px rgba(0, 0, 0, .10) !important;
+  backdrop-filter: blur(20px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+}
+
+/* Botões e campos sem placas coloridas nem cantos arredondados. */
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-save,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-save,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-stage-actions button.continue,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-tutorial-actions button.primary {
+  color: #e8e5de !important;
+  background: rgba(205, 216, 228, .11) !important;
+  background-image: none !important;
+  border: 1px solid rgba(229, 237, 245, .22) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-tab,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-link,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-stage-actions button,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-tutorial-actions button,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode :is(input, select, textarea) {
+  background-color: rgba(215, 225, 235, .045) !important;
+  background-image: none !important;
+  border-color: rgba(226, 235, 244, .16) !important;
+  border-radius: 0 !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-tab.active {
+  background-color: rgba(205, 216, 228, .12) !important;
+  color: #f0eee8 !important;
+}
+
+/* Correção de overflow: textos podem quebrar dentro da largura disponível. */
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-body,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-left,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-center,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-reference-right,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-topic,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode .vx-topic-content,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-panel,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-build-panel,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-game-dialog,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-game-dialog-body {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode :is(
+  h1, h2, h3, h4, p, span, strong, small, em, b, label, a, li,
+  summary, td, th, dt, dd, legend, output, figcaption
+) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-overflow: clip !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode :is(
+  .vx-entry, .vx-entry summary, .vx-line, .vx-chip, .vx-topic-intro,
+  .dnd35-spell-card, .dnd35-spell-card-head, .dnd35-spell-card-title,
+  .dnd35-spell-meta, .dnd35-spell-description, .dnd35-spell-controls,
+  .dnd35-inventory-item, .dnd35-inventory-item-name, .dnd35-equipped-item,
+  .dnd35-equipment-table, .dnd35-equipment-column, .dnd35-backpack-column,
+  .dnd35-feature-card, .dnd35-feature-card p, .dnd35-review-grid,
+  .dnd35-review-grid article, .dnd35-v4-facts, .dnd35-v4-facts > div
+) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode :is(
+  button, input, select, textarea
+) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-equipment-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-equipment-table :is(th, td) {
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .vx-entry summary > *,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .vx-line > *,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-spell-card-head > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-modal,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-v4-overlay {
+  overflow: auto !important;
+}
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-grimoire-box,
+html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode .dnd35-v4-dialog {
+  min-width: 0 !important;
+  max-width: min(100%, 1080px) !important;
+  box-sizing: border-box !important;
+}
+html[data-vinculo-theme="obsidian-glass"] body:has(#root.dnd35-mode) .vx-theme-toggle {
+  border-radius: 0 !important;
+  background: rgba(215, 225, 235, .08) !important;
+  border-color: rgba(226, 235, 244, .20) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 8px 24px rgba(0, 0, 0, .20) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+@media(prefers-reduced-transparency: reduce) {
+  html[data-vinculo-theme="obsidian-glass"] #root.dnd35-mode.dnd35-view-mode :is(
+    .vx-reference-hero, .vx-reference-vitals, .vx-topic, .vx-ability-band,
+    .vx-reference-saves, .vx-adventurer-art, .vx-portrait
+  ) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: rgba(20, 24, 29, .88) !important;
+  }
+}
