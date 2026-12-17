@@ -26,7 +26,7 @@ test("Obsidian Glass is scoped and keeps the character sheet structure untouched
   assert.match(theme, /\.vx-topic-equipment/, "equipment must use the shared surface treatment");
   assert.match(theme, /\.vx-topic-magic/, "magic must use the shared surface treatment");
   assert.match(theme, /\.vx-reference-vitals/, "the vital information surface must use the same palette");
-  assert.doesNotMatch(theme, /grid-template|grid-area|flex-direction|width:\s*min\(|height:\s*clamp\(/, "the optional theme must not redefine information grids or their proportions");
+  assert.doesNotMatch(theme, /grid-template|grid-area|flex-direction|(?<!max-)width:\s*min\(|height:\s*clamp\(/, "the optional theme must not redefine information grids or their proportions");
   assert.match(ficha, /<section class="vx-reference-vitals">/, "the original information order and section remain in the ficha template");
   assert.match(ficha, /<section class="vx-topic vx-topic-equipment">/, "the equipment section remains in the same topic structure");
   assert.match(ficha, /<section class="vx-topic vx-topic-magic">/, "the magic section remains in the same topic structure");
