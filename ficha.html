@@ -5477,7 +5477,7 @@ function dnd35LanguageNormalize(value){
       return '<tr><td class="dnd35-equipped-slot-cell">'+esc(slotLabel)+'</td><td class="dnd35-equipped-description-cell"><strong>'+esc(name)+'</strong><span>'+esc(dnd35TranslateCatalogText(description))+'</span></td><td class="dnd35-equipped-damage-cell">'+esc(String(damage))+'</td><td class="dnd35-equipped-critical-cell">'+esc(String(critical))+'</td></tr>';
     }).join('');
     var detailsHtml='<section class="dnd35-equipped-details"><table class="dnd35-equipped-table"><thead><tr><th>Espaço</th><th>Equipamento / descrição</th><th>Dano</th><th>Crítico</th></tr></thead><tbody>'+(equippedRows||'<tr><td colspan="4" class="dnd35-equipped-empty">Nenhum equipamento equipado.</td></tr>')+'</tbody></table></section>';
-    return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column"><h3>Equipamento</h3>'+dnd35EquipmentSlotsMarkup(delivered)+detailsHtml+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section></div></section>';
+    return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column"><h3>Equipamento</h3>'+dnd35EquipmentSlotsMarkup(delivered)+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section>'+detailsHtml+'</div></section>';
   }
   async function dnd35ToggleCampaignEquipment(button,state){
     if(!button||button.disabled)return;
@@ -7068,5 +7068,34 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
  #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(2){width:42%}
  #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(3){width:22%}
  #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(4){width:18%}
+}
+</style>
+
+
+<style id="VINCULO_EQUIPPED_TABLE_FULL_WIDTH_BELOW_ZONES_V1">
+/* Slots e mochila ficam na faixa superior; a tabela ocupa toda a largura abaixo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-items:start;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{grid-column:1;grid-row:1}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory{grid-column:2;grid-row:1}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-equipped-details{
+  grid-column:1 / -1;
+  grid-row:2;
+  width:100%;
+  min-width:0;
+  max-height:260px;
+  margin:0;
+}
+@media(max-width:680px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+  }
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{grid-column:1;grid-row:1}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory{grid-column:1;grid-row:2}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-equipped-details{grid-column:1;grid-row:3}
 }
 </style>
