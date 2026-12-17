@@ -2567,3 +2567,6 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O catálogo de anéis permite até dois itens equipados simultaneamente, conforme a regra de D&D 3.5. A interface não atribui efeitos automáticos a acessórios que ainda não tenham mecânica auditada.
 - Alteração apenas de apresentação e classificação no cliente; sem alteração de schema ou RPC. A validação de interação autenticada, incluindo equipar/desequipar e recálculo de CA, ainda precisa ser feita na ficha real.
 - Commits da ficha: `1700d8bc5f1fc9a57408a9234bd873a3b9eb356e` (slots visuais) e commit subsequente da regra de dois anéis.
+
+- Ajuste visual solicitado em 2026-12-16: os 15 slots devem ocupar exatamente três fileiras de cinco colunas dentro do tópico Equipamento central da ficha; não alterar a posição do tópico. Em telas estreitas, preservar as três fileiras de cinco com células mais compactas e rolagem horizontal do painel, em vez de reempilhar os slots.
+- Relato do usuário: a publicação anterior não refletiu a alteração no site. A implementação só será considerada entregue após validar o HTML publicado, além da execução dos workflows.
