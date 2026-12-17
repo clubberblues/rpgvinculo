@@ -5504,8 +5504,7 @@ function dnd35LanguageNormalize(value){
     var portraitUrl=String(state.character&&(state.character.arte_url||state.character.retrato_url)||''),portraitSrc=state.portraitPreview||portraitUrl;
     var heroStats=[
       ['Raça',state.raca.nome],['Classe',state.classe.nome],['Nível',level],['XP',Math.max(0,Number(state.sheet.xp)||0)],
-      ['Dado de Vida','d'+dadoVida],['Tamanho',state.raca.tamanho||'—'],
-      ['Deslocamento',(state.deslocamentoEfetivo==null?(state.raca.deslocamento==null?'—':state.raca.deslocamento+' m'):state.deslocamentoEfetivo+' m')]
+      ['Dado de Vida','d'+dadoVida],['Tamanho',state.raca.tamanho||'—']
     ];
     var gameFort=fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus;
     var gameRef=reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus;
