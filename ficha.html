@@ -5379,14 +5379,56 @@ function dnd35LanguageNormalize(value){
     });
     el.addEventListener('input',function(e){var field=e.target.closest('[data-manual-category][data-manual-field]');if(!field)return;var cat=field.dataset.manualCategory,index=Number(field.dataset.manualIndex),key=field.dataset.manualField;if(notes[cat]&&notes[cat][index]&&['nome','quantidade','peso_kg','detalhes','bonus_ca','max_des','penalidade_armadura','equipado','tipo_protecao','categoria_protecao','material_protecao'].indexOf(key)>=0){notes[cat][index][key]=key==='equipado'?!!field.checked:field.value;if(key==='peso_kg'||key==='quantidade'||key==='nome')dnd35RefreshEquipmentLoad(s,notes);if(key==='tipo_protecao')renderizarFichaSRD35();}});
   }
+  function dnd35EquipmentSlotClient(item){
+    var category=dnd35Norm(item&&item.categoria),name=dnd35Norm(item&&item.nome);
+    if(category==='armor_and_shields')return /escudo|shield/.test(name)?'escudo':'armadura';
+    if(category.indexOf('shield')>=0||category.indexOf('escudo')>=0)return 'escudo';
+    if(category.indexOf('armor')>=0||category.indexOf('armadura')>=0)return 'armadura';
+    if(category.indexOf('weapon')>=0||category.indexOf('arma')>=0)return 'arma';
+    if(['acessorio','accessory','rings','rods','staffs','wands','wondrous_items'].indexOf(category)>=0)return 'acessorio';
+    return '';
+  }
   function dnd35EquipmentMarkup(state) {
     var delivered=Array.isArray(state&&state.equipment)?state.equipment:[];
-    var deliveredHtml='<section class="dnd35-delivered-equipment"><h2>Itens recebidos do Mestre</h2>'+(delivered.length?'<div class="dnd35-delivered-list">'+delivered.map(function(item){
-      var category=dnd35TranslateCatalogText(item.categoria||item.tipo||'Equipamento');
-      var details=[item.dano?'Dano '+item.dano:'',item.critico?'Crítico '+item.critico:'',item.peso!=null?'Peso '+item.peso+' kg':'',item.custo_po!=null?'Valor '+item.custo_po+' po':''].filter(Boolean).join(' · ');
-      return '<article class="dnd35-delivered-item"><div><strong>'+esc(dnd35TranslateCatalogText(item.nome||'Item sem nome'))+'</strong><small>'+esc(category)+'</small>'+(item.descricao?'<p>'+esc(dnd35TranslateCatalogText(item.descricao))+'</p>':'')+(details?'<p>'+esc(details)+'</p>':'')+'</div><b>× '+Number(item.quantidade||1)+'</b></article>';
-    }).join('')+'</div>':'<p class="dnd35-note">Nenhum item foi entregue pelo Mestre.</p>')+'</section>';
+    var deliveredHtml='<section class="dnd35-delivered-equipment"><h2>Inventário da campanha</h2>'+(delivered.length?'<div class="dnd35-delivered-list">'+delivered.map(function(item){
+      var slot=dnd35EquipmentSlotClient(item),equipped=!!item.equipado,category=dnd35TranslateCatalogText(item.categoria||item.tipo||'Equipamento');
+      var details=[item.dano?'Dano '+item.dano:'',item.critico?'Crítico '+item.critico:'',item.alcance_incremento?'Alcance '+item.alcance_incremento:'',item.tipo_dano?'Tipo '+dnd35TranslateCatalogText(item.tipo_dano):'',item.ca_bonus!=null&&Number(item.ca_bonus)>0?'Bônus de CA +'+Number(item.ca_bonus):'',item.max_des!=null?'DES máx. '+Number(item.max_des):'',item.penalidade_armadura!=null&&Number(item.penalidade_armadura)!==0?'Penalidade de armadura '+Number(item.penalidade_armadura):'',item.peso!=null&&Number(item.peso)>0?'Peso '+item.peso+' kg':''].filter(Boolean).join(' · ');
+      var action=slot?'<button type="button" class="dnd35-equipment-toggle '+(equipped?'is-equipped':'')+'" data-srd-equipment-toggle="'+esc(item.equipment_id)+'" aria-pressed="'+(equipped?'true':'false')+'" title="'+(equipped?'Desequipar':'Equipar')+'">'+(equipped?'✓ Equipado':'＋ Equipar')+'</button>':'<span class="dnd35-equipment-carried">No inventário</span>';
+      return '<article class="dnd35-delivered-item '+(equipped?'is-equipped':'')+'"><div><strong>'+esc(dnd35TranslateCatalogText(item.nome||'Item sem nome'))+'</strong><small>'+esc(category)+(slot==='arma'&&equipped?' · ARMA ATIVA':'')+'</small>'+(item.descricao?'<p>'+esc(dnd35TranslateCatalogText(item.descricao))+'</p>':'')+(details?'<p>'+esc(details)+'</p>':'')+'<div class="dnd35-equipment-action">'+action+'</div></div><b>× '+Number(item.quantidade||1)+'</b></article>';
+    }).join('')+'</div>':'<p class="dnd35-note">Seu inventário está vazio. Quando adquirir itens na loja da campanha, eles aparecerão aqui.</p>')+'</section>';
     return deliveredHtml+dnd35ManualEquipmentMarkup(state,true);
+  }
+  async function dnd35ToggleCampaignEquipment(button,state){
+    if(!button||button.disabled)return;
+    var id=String(button.dataset.srdEquipmentToggle||''),item=(state.equipment||[]).find(function(row){return String(row.equipment_id)===id;});
+    if(!item)return;
+    var slot=dnd35EquipmentSlotClient(item);if(!slot)return;
+    var characterId=String(state.character&&state.character.id||CHAR_ID),next=!item.equipado;
+    button.disabled=true;
+    try{
+      if(next){
+        var conflicts=(state.equipment||[]).filter(function(row){return row.equipado&&String(row.equipment_id)!==id&&dnd35EquipmentSlotClient(row)===slot;}).map(function(row){return String(row.equipment_id);});
+        if(conflicts.length){
+          var clear=await sb.from('srd_character_equipment').update({equipado:false}).eq('character_id',characterId).in('equipment_id',conflicts);
+          if(clear.error)throw clear.error;
+        }
+      }
+      var result=await sb.from('srd_character_equipment').update({equipado:next}).eq('character_id',characterId).eq('equipment_id',id).select('equipment_id').maybeSingle();
+      if(result.error)throw result.error;
+      if(!result.data)throw new Error('O item não foi atualizado. Confira se ele ainda pertence a esta ficha.');
+      await carregarFichaSRD35(characterId,state.sheet);
+    }catch(error){
+      button.disabled=false;
+      var status=document.getElementById('dnd35-status');
+      if(status)status.textContent='Não foi possível '+(next?'equipar':'desequipar')+' o item: '+(error.message||String(error));
+      else alert('Não foi possível atualizar o equipamento: '+(error.message||String(error)));
+    }
+  }
+  function dnd35BindCampaignEquipment(state){
+    var section=document.querySelector('.dnd35-delivered-equipment');if(!section)return;
+    section.addEventListener('click',function(event){
+      var button=event.target.closest('[data-srd-equipment-toggle]');if(button)dnd35ToggleCampaignEquipment(button,state);
+    });
   }
   function dnd35FreeLanguageBindSheet(state){document.querySelectorAll('[data-free-language-save]').forEach(function(button){button.addEventListener('click',async function(){var section=button.closest('.dnd35-language-panel'),status=section&&section.querySelector('[data-free-language-status]');button.disabled=true;if(status)status.textContent='Salvando…';try{var field=section&&section.querySelector('[data-free-languages]');if(field)state.identidade.idiomas_livres=field.value;var result=await sb.rpc('salvar_idiomas_livres_personagem_srd',{p_character_id:String(CHAR_ID),p_idiomas_livres:String(state.identidade&&state.identidade.idiomas_livres||'')});if(result.error)throw result.error;if(status)status.textContent='Idiomas salvos.';}catch(error){if(status)status.textContent='Não foi possível salvar: '+(error.message||String(error));}finally{button.disabled=false;}});});}
   function dnd35ManualEquipmentBindSheet(state){
@@ -5499,7 +5541,7 @@ function dnd35LanguageNormalize(value){
     var identitySummaryHtml='<section class="dnd35-panel dnd35-personal-summary"><h2>Identidade e dados pessoais</h2><div class="dnd35-meta">'+personalDetails.map(function(item){return '<div class="dnd35-stat"><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div>'+(personal.idiomas_livres?'<p class="dnd35-note"><b>Idiomas:</b> '+esc(personal.idiomas_livres)+'</p>':'')+'</section>';
     var babValue=dnd35Bab(state),initiativeValue=dexMod+initiativeFeatBonus,meleeBase=babValue+dnd35Modificador(attrs.FOR)+sizeBonus,rangedBase=babValue+dexMod+sizeBonus,grappleSizeModifier=({minusculo:-16,diminuto:-12,miudo:-8,pequeno:-4,medio:0,grande:4,enorme:8,imenso:12,colossal:16})[dnd35Norm(state.raca.tamanho)]||0,grappleValue=babValue+dnd35Modificador(attrs.FOR)+grappleSizeModifier+dnd35PassiveFeatStatBonus(state,'grapple');
     var combatFeatNotes=dnd35WeaponFeatBonuses(state,'').notes.concat(dnd35FeatConditionalCombatNotes(state));var combatSummaryHtml='<section class="dnd35-panel dnd35-combat-summary"><h2>Combate e iniciativa</h2><div class="dnd35-meta"><div class="dnd35-stat"><small>Bônus Base de Ataque</small><strong>'+(babValue>=0?'+':'')+babValue+'</strong></div><div class="dnd35-stat"><small>Iniciativa</small><strong>'+(initiativeValue>=0?'+':'')+initiativeValue+'</strong><small>DES '+(dexMod>=0?'+':'')+dexMod+(initiativeFeatBonus?' · talentos +'+initiativeFeatBonus:'')+'</small></div><div class="dnd35-stat"><small>Penetração mágica</small><strong>+'+spellPenetrationFeatBonus+'</strong><small>Bônus em testes para superar resistência à magia</small></div><div class="dnd35-stat"><small>Ataque corpo a corpo · base</small><strong>'+(meleeBase>=0?'+':'')+meleeBase+'</strong><small>BBA + FOR + tamanho</small></div><div class="dnd35-stat"><small>Ataque à distância · base</small><strong>'+(rangedBase>=0?'+':'')+rangedBase+'</strong><small>BBA + DES + tamanho</small></div><div class="dnd35-stat"><small>Agarrar</small><strong>'+(grappleValue>=0?'+':'')+grappleValue+'</strong><small>BBA + FOR + tamanho</small></div></div><p class="dnd35-note">Valores-base antes de modificadores específicos da arma, talentos, efeitos e condições.</p>'+(combatFeatNotes.length?'<ul class="dnd35-list">'+combatFeatNotes.map(function(note){return '<li>'+esc(note)+'</li>';}).join('')+'</ul>':'')+'</section>';
-    var attackRows=Array.isArray(personal.ataques_livres)?personal.ataques_livres.slice():[];if(!attackRows.length)attackRows=[{arma:'',bonus:'',dano:'',critico:'',alcance:'',tipo:'',observacao:'',municao:''}];
+    var attackRows=Array.isArray(personal.ataques_livres)?personal.ataques_livres.slice():[];if(!attackRows.length)attackRows=[{arma:'',bonus:'',dano:'',critico:'',alcance:'',tipo:'',observacao:'',municao:''}];var activeCampaignWeapon=(state.equipment||[]).find(function(item){return item.equipado&&dnd35EquipmentSlotClient(item)==='arma';});if(activeCampaignWeapon){attackRows[0]=Object.assign({},attackRows[0]||{},{arma:dnd35TranslateCatalogText(activeCampaignWeapon.nome||''),dano:activeCampaignWeapon.dano||'',critico:activeCampaignWeapon.critico||'',alcance:activeCampaignWeapon.alcance_incremento||'',tipo:dnd35TranslateCatalogText(activeCampaignWeapon.tipo_dano||''),observacao:'Arma ativa do inventário da campanha'});}
     var attackMarkup='<section class="dnd35-panel dnd35-attack-panel"><h2>Ataques <button type="button" class="dnd35-help" data-attack-add '+(creating?'':'disabled')+' aria-label="Adicionar linha de ataque">＋</button></h2><p class="dnd35-note">Registre os ataques e os dados das armas. O bônus-base é exibido acima; complete os modificadores específicos conforme equipamento, talentos e situação. Para espada bastarda e machado de guerra anão usados com duas mãos, acrescente “(duas mãos)” ao nome para aplicar a categoria marcial.</p><div class="dnd35-attack-scroll"><table class="dnd35-attack-table"><thead><tr><th>Arma</th><th>Bônus</th><th>Dano</th><th>Crítico</th><th>Alcance</th><th>Tipo</th><th>Observação</th><th>Munição</th><th></th></tr></thead><tbody>'+attackRows.map(function(a,i){a=a||{};var weaponBonuses=dnd35WeaponFeatBonuses(state,a.arma||''),proficiencyPenalty=dnd35AttackProficiencyPenalty(state,a.arma||''),weaponNote=(weaponBonuses.attack||weaponBonuses.damage?'<small class="dnd35-note">Talentos para esta arma: '+(weaponBonuses.attack?'+'+weaponBonuses.attack+' no ataque':'')+(weaponBonuses.attack&&weaponBonuses.damage?' · ':'')+(weaponBonuses.damage?'+'+weaponBonuses.damage+' no dano':'')+'. Modificadores separados do campo manual.</small>':'')+(weaponBonuses.notes||[]).map(function(note){return '<small class="dnd35-note">'+esc(note)+'</small>';}).join('')+(proficiencyPenalty.total?'<small class="dnd35-note">Penalidade por não proficiência: '+(proficiencyPenalty.weapon?'arma −'+proficiencyPenalty.weapon:'')+(proficiencyPenalty.weapon&&proficiencyPenalty.protection?' · ':'')+(proficiencyPenalty.protection?'armadura/escudo −'+proficiencyPenalty.protection:'')+(a.bonus?'. Bônus ajustado: '+esc(dnd35AdjustedAttackBonus(a.bonus,proficiencyPenalty.total)):'. Informe o bônus-base para exibir o total ajustado')+'.</small>':'')+(proficiencyPenalty.unknownWeapon?'<small class="dnd35-note">Categoria da arma não reconhecida; confira a proficiência manualmente antes de aplicar qualquer penalidade.</small>':'');return '<tr>'+[['arma','Ex.: Adaga'],['bonus','+X'],['dano','1d4+X'],['critico','19–20/x2'],['alcance','3 m'],['tipo','Cortante'],['observacao',''],['municao','']].map(function(field){return '<td><input type="text" maxlength="100" data-attack-field="'+field[0]+'" data-attack-index="'+i+'"'+(creating?'':' disabled')+' value="'+esc(a[field[0]]||'')+'" placeholder="'+field[1]+'">'+(field[0]==='arma'?weaponNote:'')+'</td>';}).join('')+'<td><button type="button" data-attack-remove="'+i+'" '+(creating?'':'disabled')+' aria-label="Remover ataque">×</button></td></tr>';}).join('')+'</tbody></table></div></section>';
     var portraitUrl=String(state.character&&(state.character.arte_url||state.character.retrato_url)||''),portraitSrc=state.portraitPreview||portraitUrl;
     var heroStats=[
@@ -5703,7 +5745,7 @@ function dnd35LanguageNormalize(value){
 
     document.querySelectorAll('[data-free-languages]').forEach(function(field){field.addEventListener('input',function(){state.identidade=state.identidade||{};state.identidade.idiomas_livres=field.value;});});
     document.querySelectorAll('[data-create-bonus-language]').forEach(function(field){field.addEventListener('change',function(){state.idiomasEscolhidos=state.idiomasEscolhidos||{automaticos:[],bonus_inteligencia:[],comprados_falar_idioma:[]};var idx=Number(field.dataset.createBonusLanguage),list=Array.isArray(state.idiomasEscolhidos.bonus_inteligencia)?state.idiomasEscolhidos.bonus_inteligencia:[];list[idx]=field.value;state.idiomasEscolhidos.bonus_inteligencia=list;renderizarFichaSRD35();});});
-    if (!creating) { dnd35ManualEquipmentBindSheet(state); dnd35FreeLanguageBindSheet(state); }
+    if (!creating) { dnd35BindCampaignEquipment(state); dnd35ManualEquipmentBindSheet(state); dnd35FreeLanguageBindSheet(state); }
     if (creating) { dnd35StartBind(state);
       var attackRoot=document.getElementById('root');if(attackRoot){attackRoot.addEventListener('input',function(e){var field=e.target.closest('[data-attack-field]');if(!field)return;var idx=Number(field.dataset.attackIndex),key=field.dataset.attackField;state.identidade=state.identidade||{};state.identidade.ataques_livres=Array.isArray(state.identidade.ataques_livres)?state.identidade.ataques_livres:[];if(!state.identidade.ataques_livres[idx])state.identidade.ataques_livres[idx]={};state.identidade.ataques_livres[idx][key]=field.value;});attackRoot.addEventListener('click',function(e){var add=e.target.closest('[data-attack-add]');if(add){state.identidade=state.identidade||{};state.identidade.ataques_livres=Array.isArray(state.identidade.ataques_livres)?state.identidade.ataques_livres:[];state.identidade.ataques_livres.push({arma:'',bonus:'',dano:'',critico:'',alcance:'',tipo:'',observacao:'',municao:''});renderizarFichaSRD35();return;}var remove=e.target.closest('[data-attack-remove]');if(remove){var idx=Number(remove.dataset.attackRemove);if(state.identidade&&Array.isArray(state.identidade.ataques_livres))state.identidade.ataques_livres.splice(idx,1);renderizarFichaSRD35();}});}
       var nameInput=document.getElementById('dnd35-nome'); if(nameInput)nameInput.addEventListener('input',function(){state.nomeDraft=nameInput.value;});
@@ -6520,3 +6562,14 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 </style>
 </body>
 </html>
+
+<style id="dnd35-campaign-equipment-controls">
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item.is-equipped{border-left-color:#d6bd86;background:#24231f}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-action{display:flex;align-items:center;margin-top:7px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle{border:1px solid #9a8052;border-radius:3px;padding:4px 9px;background:transparent;color:#e6cf9c;font:700 9px Cinzel,Georgia,serif;letter-spacing:.5px;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle:hover{background:#3a3325;border-color:#d6bd86}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle.is-equipped{background:#3a3325;color:#f4dba7;border-color:#d6bd86}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle:disabled{opacity:.55;cursor:wait}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-carried{color:#aaa397;font:italic 11px 'EB Garamond',Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item>div{flex:1}
+</style>
