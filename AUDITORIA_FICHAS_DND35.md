@@ -2610,3 +2610,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O slot pode exibir escudo, arma marcada para a mão secundária (`off_hand`) ou item empunhado compatível; não altera as regras de proficiência nem transforma qualquer item em equipamento válido para a mão.
 - Mantida a identificação interna do slot para preservar compatibilidade com itens/escudos já equipados. Adicionado teste de regressão para o rótulo e a exibição de itens da mão secundária.
 - Alterações aplicadas diretamente em `main`; validação visual autenticada ainda depende de conferir a ficha publicada.
+
+
+### Slots de equipamento — silhuetas para espaços vazios (2026-12-16)
+- Os 15 slots da ficha de campanha agora exibem uma silhueta SVG própria quando estão vazios: arma, mão secundária, armadura, cabeça, olhos, pescoço, ombros, torso, braços, item empunhado, luvas, cintura, pés e os dois anéis.
+- As silhuetas são contornos monocromáticos discretos, centralizados no quadrado; não dependem de imagens externas nem de fontes de ícones. Ao equipar um item, a silhueta desaparece e o nome do item ocupa o slot.
+- Mantidos o arranjo 3×5, os rótulos e o indicador “Vazio” abaixo do quadrado. Nenhuma regra de equipamento ou dado do personagem foi alterado.
+- Teste de regressão atualizado para verificar o renderizador por tipo de slot, a presença da silhueta no espaço vazio e sua substituição quando o slot está ocupado. Validação automatizada e inspeção visual autenticada ainda precisam ser executadas.
