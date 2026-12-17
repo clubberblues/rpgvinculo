@@ -49,6 +49,11 @@ try {
       language: document.documentElement.lang,
       viewport: Boolean(document.querySelector('meta[name="viewport"]')),
       bodyTextLength: (document.body?.innerText || "").trim().length,
+      equipmentGridCss: Array.from(document.querySelectorAll("style")).some(style =>
+        style.id === "VINCULO_DELIVERED_EQUIPMENT" &&
+        style.textContent.includes("grid-template-columns:repeat(5,minmax(0,1fr))") &&
+        style.textContent.includes("grid-template-rows:repeat(3,")
+      ),
     }));
 
     if (actual.title !== item.title) failures.push(`${item.path}: unexpected title "${actual.title}"`);
@@ -56,6 +61,9 @@ try {
     if (actual.language !== expectedLanguage) failures.push(`${item.path}: expected lang ${expectedLanguage}, received "${actual.language}"`);
     if (!actual.viewport) failures.push(`${item.path}: viewport meta tag missing`);
     if (actual.bodyTextLength < 10) failures.push(`${item.path}: page body appears empty`);
+    if (item.path === "ficha.html" && !actual.equipmentGridCss) {
+      failures.push("ficha.html: published equipment 3x5 slot CSS is missing or stale");
+    }
 
     if (failures.length === failuresBeforePage) {
       console.log(`PASS ${item.path} — HTTP 200, title, language, viewport and body verified`);
