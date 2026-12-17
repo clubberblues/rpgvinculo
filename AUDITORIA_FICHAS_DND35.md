@@ -2682,3 +2682,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - O tema anterior não foi apagado nem reescrito: selecionar `Original` simplesmente desativa a camada nova.
 - Escopo intencionalmente visual: paleta, fundos, transparências, desfoque, bordas, sombras e acabamento. Não foram alterados estrutura, grade, medidas, ordem das informações, navegação, fluxos, cálculos ou comportamento dos componentes.
 - Publicação e validação automática acionadas no commit `21d7995a4a87d34b75de910cc013c6851bf05a28`; confirmar os resultados dos workflows antes de encerrar os testes.
+
+
+### Refinamento Obsidian Glass — vidro translúcido e contenção de textos — 17/12/2026
+
+- Revisada a camada `vinculo-theme-obsidian-glass.css` para aproximar o acabamento de vidro de janela: película neutra quase transparente, desfoque do plano de fundo, reflexo sutil nas bordas e cantos retos.
+- Removidos os fundos em gradiente e os preenchimentos sólidos dos painéis, cartões de assunto, arte, grimório, janelas e ações principais na camada nova.
+- Corrigido o tratamento de textos: `min-width:0`, `max-width:100%`, quebra de palavras longas e contenção de tabelas, linhas, cartões de magia e campos; sem redefinir a ordem ou as grades da ficha.
+- Atualizada a versão da folha CSS no HTML para invalidar cache (`?v=2`).
+- Adicionados testes para transparência, ausência de gradientes, cantos retos, desfoque e quebra de texto.
+- Implementação preserva o seletor para retornar ao tema original.
+- Commits desta revisão: CSS `43bb24f0`, HTML `6ca83050`, testes `3c145e11`. A publicação e os workflows desta revisão devem ser confirmados antes de considerar a validação encerrada.
