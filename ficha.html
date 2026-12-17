@@ -5418,6 +5418,10 @@ function dnd35LanguageNormalize(value){
   function dnd35EquipmentSlotLabel(slot){
     return ({arma:'Mão principal',armadura:'Armadura',escudo:'Escudo',anel:'Anel',cabeca:'Cabeça',olhos:'Olhos',pescoco:'Pescoço',ombros:'Ombros',torso:'Torso',bracos:'Braços',maos:'Mãos',cintura:'Cintura',pes:'Pés'})[slot]||'Equipamento';
   }
+  function dnd35EquipmentSlotPlaceholder(slot){
+    var label=({arma:'ARMA',escudo:'MÃO SECUNDÁRIA',armadura:'ARMADURA',cabeca:'CABEÇA',olhos:'OLHOS',pescoco:'PESCOÇO',ombros:'OMBROS',torso:'TORSO',bracos:'BRAÇOS',maos:'MÃOS',luvas:'LUVAS',cintura:'CINTURA',pes:'PÉS',anel:'ANEL',anel_1:'ANEL',anel_2:'ANEL'})[slot]||'ITEM';
+    return '<span class="dnd35-slot-placeholder" aria-hidden="true" style="display:grid;place-items:center;width:100%;height:100%;max-width:64px;max-height:64px;color:#c9c5ba;font:700 9px Cinzel,Georgia,serif;letter-spacing:.08em;text-align:center;overflow-wrap:anywhere">'+esc(label)+'</span>';
+  }
   function dnd35EquipmentSlotPosition(slot){
     var atlas={arma:0,escudo:1,armadura:2,cabeca:3,olhos:4,pescoco:5,ombros:6,torso:7,bracos:8,maos:9,luvas:10,cintura:11,pes:12,anel_1:13,anel_2:14};
     var index=Object.prototype.hasOwnProperty.call(atlas,slot)?atlas[slot]:9;
