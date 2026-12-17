@@ -2579,3 +2579,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 - Correção de layout efetivamente integrada no painel V4 central em commit `0a1a88ae4207fda8854546bc525fa2a325037d54`. O teste de regressão `15 equipment slots render inside the central equipment topic in a 3x5 grid` passou no workflow de testes (338 aprovados no total; 2 falhas preexistentes em testes de perícias e upload de arte).
 - O CSS da grade 3×5 está na própria `ficha.html`; foi incluída uma verificação adicional no smoke test público para detectar CSS ausente/desatualizado. A publicação visual autenticada ainda não foi confirmada, pois o browser de automação não pôde iniciar nesta sessão.
+
+
+## 2026-12-16 — Correção do escopo visual de equipamento
+
+- Ajuste feito após esclarecimento do usuário: a seção deve conter somente os 15 slots persistentes e, logo abaixo, um inventário em grade no estilo MMORPG.
+- Os slots mostram apenas o nome do espaço, o item equipado quando houver e a ação para desequipar. Removidos os glifos/ícones decorativos e o texto auxiliar de contagem/espaços.
+- O inventário agora mostra exclusivamente os itens não equipados, em cartões de grade compactos; o botão Equipar move o item para seu slot. Desequipar retira do slot e o item reaparece no inventário após recarregar a ficha.
+- Removidos deste tópico a lista antiga de itens com descrições/propriedades, o bloco de equipamento manual e quaisquer seções adicionais de riquezas, registro ou carga. Não foram solicitados e não fazem parte desta interface.
+- Alteração aplicada em `ficha.html`, commit `79a8e03292b7a734b5491d13a516735ef7dca19f`. Teste de regressão ampliado em `tests/equipment-slots-layout.test.js`, commit `undefined`, para verificar a grade do inventário, a separação entre equipados/não equipados e ausência dos elementos extras.
+- A interação de equipar/desequipar continua usando o fluxo existente de `srd_character_equipment`; não houve alteração no banco ou nas regras de catálogo. A validação visual autenticada e a execução da suíte após este ajuste ainda estão pendentes.
