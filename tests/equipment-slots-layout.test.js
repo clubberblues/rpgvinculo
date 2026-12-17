@@ -25,6 +25,8 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   assert.match(ficha, /var inventory=delivered\.filter\(function\(item\)\{return !item\.equipado;\}\)/, "only unequipped items should appear in the inventory");
   assert.match(ficha, /\.dnd35-inventory-grid\{display:grid;/, "the inventory should be displayed as a grid below the slots");
   assert.match(ficha, /\.dnd35-equip-slot\{[^}]*aspect-ratio:1\/1/, "equipment slots must be square");
+  assert.match(ficha, /\(item\?\x27<strong>\x27\+esc\(name\)\+\x27<\\/strong>\x27:\x27\x27\)/, "only equipped item names should appear inside a slot");
+  assert.match(ficha, /\(item\?\x27\x27:\x27<small class="dnd35-slot-empty">Vazio<\\/small>\x27\)/, "empty status should appear below the square");
   assert.match(ficha, /\.dnd35-inventory-item\{[^}]*aspect-ratio:1\/1/, "inventory cells must be square");
   assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentMarkup"), ficha.indexOf("async function dnd35ToggleCampaignEquipment")), /dnd35ManualEquipmentMarkup|dnd35ManualEquipmentState|dnd35-delivered-list/, "the equipment topic must not append manual lists or the old list-style inventory");
   assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentSlotsMarkup"), ficha.indexOf("function dnd35EquipmentMarkup")), /dnd35-slot-glyph|<span[^>]*aria-hidden/, "slots should not add decorative icons");
