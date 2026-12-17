@@ -5478,14 +5478,11 @@ function dnd35LanguageNormalize(value){
     var equipped=delivered.filter(function(item){return !!item.equipado;});
     var equippedRows=equipped.map(function(item){
       var name=dnd35TranslateCatalogText(item.nome||'Equipamento');
-      var slot=dnd35EquipmentSlotClient(item)||'—';
-      var slotLabel=({arma:'Arma',escudo:'Mão secundária',armadura:'Armadura',cabeca:'Cabeça',olhos:'Olhos',pescoco:'Pescoço',ombros:'Ombros',torso:'Torso',bracos:'Braços',maos:'Mãos',luvas:'Luvas',cintura:'Cintura',pes:'Pés',anel:'Anel'})[slot]||slot;
-      var description=item.descricao_pt||item.descricao||item.description_pt||item.description||item.resumo||'—';
       var damage=item.dano||item.damage||'—';
       var critical=item.critico||item.critical||item.crit_range||'—';
-      return '<tr><td class="dnd35-equipped-slot-cell">'+esc(slotLabel)+'</td><td class="dnd35-equipped-description-cell"><strong>'+esc(name)+'</strong><span>'+esc(dnd35TranslateCatalogText(description))+'</span></td><td class="dnd35-equipped-damage-cell">'+esc(String(damage))+'</td><td class="dnd35-equipped-critical-cell">'+esc(String(critical))+'</td></tr>';
+      return '<tr><td class="dnd35-equipped-name-cell">'+esc(name)+'</td><td class="dnd35-equipped-damage-cell">'+esc(String(damage))+'</td><td class="dnd35-equipped-critical-cell">'+esc(String(critical))+'</td></tr>';
     }).join('');
-    var detailsHtml='<section class="dnd35-equipped-details"><table class="dnd35-equipped-table"><thead><tr><th>Espaço</th><th>Equipamento / descrição</th><th>Dano</th><th>Crítico</th></tr></thead><tbody>'+(equippedRows||'<tr><td colspan="4" class="dnd35-equipped-empty">Nenhum equipamento equipado.</td></tr>')+'</tbody></table></section>';
+    var detailsHtml='<section class="dnd35-equipped-details"><table class="dnd35-equipped-table"><thead><tr><th>Equipamento</th><th>Dano</th><th>Crítico</th></tr></thead><tbody>'+(equippedRows||'<tr><td colspan="3" class="dnd35-equipped-empty">Nenhum equipamento equipado.</td></tr>')+'</tbody></table></section>';
     return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column">'+dnd35EquipmentSlotsMarkup(delivered)+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section>'+detailsHtml+'</div></section>';
   }
   async function dnd35ToggleCampaignEquipment(button,state){
