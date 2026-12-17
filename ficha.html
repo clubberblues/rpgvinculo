@@ -5639,21 +5639,47 @@ function dnd35LanguageNormalize(value){
     var portraitInput=root.querySelector('[data-dnd35-portrait]');
     function dnd35OpenPortraitEditor(file,onApply){
       var sourceUrl=URL.createObjectURL(file),modal=document.createElement('div');
-      modal.className='dnd35-portrait-editor';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Ajustar arte do personagem');
-      modal.innerHTML='<div class="dnd35-portrait-editor-card"><header><div><small>PERSONALIZAÇÃO DA FICHA</small><h2>Ajustar arte</h2><p>Enquadre a imagem antes de aplicá-la ao personagem.</p></div><button type="button" data-portrait-cancel aria-label="Cancelar">×</button></header><div class="dnd35-portrait-preview"><img alt="Pré-visualização da arte"></div><div class="dnd35-portrait-controls"><label>Zoom <output data-portrait-zoom-value>100%</output><input type="range" min="100" max="250" value="100" step="1" data-portrait-zoom></label><label>Posição horizontal <input type="range" min="-100" max="100" value="0" step="1" data-portrait-x></label><label>Posição vertical / altura <input type="range" min="-100" max="100" value="0" step="1" data-portrait-y></label></div><footer><button type="button" data-portrait-cancel>Cancelar</button><button type="button" data-portrait-apply>Salvar e aplicar</button></footer></div>';
-      document.body.appendChild(modal);var img=modal.querySelector('img'),zoom=modal.querySelector('[data-portrait-zoom]'),x=modal.querySelector('[data-portrait-x]'),y=modal.querySelector('[data-portrait-y]'),value=modal.querySelector('[data-portrait-zoom-value]'),preview=modal.querySelector('.dnd35-portrait-preview'),closed=false;
+      modal.className='dnd35-portrait-editor';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Recortar arte do personagem');
+      modal.innerHTML='<div class="dnd35-portrait-editor-card"><header><div><small>PERSONALIZAÇÃO DA FICHA</small><h2>Recortar imagem</h2><p>Arraste a área selecionada para posicionar. Use as alças nos cantos e nas laterais para ajustar o recorte.</p></div><button type="button" data-portrait-cancel aria-label="Cancelar">×</button></header><div class="dnd35-portrait-workspace"><div class="dnd35-portrait-stage"><img alt="Imagem original completa"><div class="dnd35-crop-shade"><div class="dnd35-crop-frame" data-crop-frame><span class="dnd35-crop-move" aria-hidden="true"></span><i data-crop-handle="nw"></i><i data-crop-handle="n"></i><i data-crop-handle="ne"></i><i data-crop-handle="e"></i><i data-crop-handle="se"></i><i data-crop-handle="s"></i><i data-crop-handle="sw"></i><i data-crop-handle="w"></i></div></div></div></div><div class="dnd35-portrait-hint">A imagem original não será alterada. Apenas a área dentro do quadro será salva.</div><footer><button type="button" data-portrait-cancel>Cancelar</button><button type="button" data-portrait-apply>Salvar e aplicar</button></footer></div>';
+      document.body.appendChild(modal);
+      var img=modal.querySelector('img'),stage=modal.querySelector('.dnd35-portrait-stage'),shade=modal.querySelector('.dnd35-crop-shade'),frame=modal.querySelector('[data-crop-frame]'),closed=false,rect={x:10,y:10,w:80,h:80},drag=null;
       img.src=sourceUrl;
-      function update(){var z=Number(zoom.value);value.textContent=z+'%';img.style.transform='scale('+(z/100)+')';img.style.objectPosition=(50+Number(x.value)/2)+'% '+(50+Number(y.value)/2)+'%';}
-      zoom.addEventListener('input',update);x.addEventListener('input',update);y.addEventListener('input',update);update();
+      function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+      function paint(){frame.style.left=rect.x+'%';frame.style.top=rect.y+'%';frame.style.width=rect.w+'%';frame.style.height=rect.h+'%';}
       function close(){if(closed)return;closed=true;URL.revokeObjectURL(sourceUrl);modal.remove();}
-      modal.querySelectorAll('[data-portrait-cancel]').forEach(function(b){b.addEventListener('click',close);});
+      function stagePoint(e){var r=stage.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};}
+      frame.addEventListener('pointerdown',function(e){
+        var handle=e.target.closest('[data-crop-handle]'),p=stagePoint(e);
+        drag={mode:handle?'resize':'move',edge:handle?handle.dataset.cropHandle:'',start:p,rect:{x:rect.x,y:rect.y,w:rect.w,h:rect.h}};
+        e.preventDefault();e.stopPropagation();try{frame.setPointerCapture(e.pointerId);}catch(_){}
+      });
+      frame.addEventListener('pointermove',function(e){
+        if(!drag)return;var p=stagePoint(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y,r=drag.rect,min=8;
+        if(drag.mode==='move'){rect.x=clamp(r.x+dx,0,100-r.w);rect.y=clamp(r.y+dy,0,100-r.h);}
+        else{
+          var left=r.x,top=r.y,right=r.x+r.w,bottom=r.y+r.h,edge=drag.edge;
+          if(edge.indexOf('w')>=0)left=clamp(r.x+dx,0,right-min);
+          if(edge.indexOf('e')>=0)right=clamp(r.x+r.w+dx,left+min,100);
+          if(edge.indexOf('n')>=0)top=clamp(r.y+dy,0,bottom-min);
+          if(edge.indexOf('s')>=0)bottom=clamp(r.y+r.h+dy,top+min,100);
+          rect={x:left,y:top,w:right-left,h:bottom-top};
+        }
+        paint();e.preventDefault();
+      });
+      function endDrag(e){if(!drag)return;drag=null;try{frame.releasePointerCapture(e.pointerId);}catch(_){}}
+      frame.addEventListener('pointerup',endDrag);frame.addEventListener('pointercancel',endDrag);
+      function ready(){var w=img.clientWidth,h=img.clientHeight;stage.style.width=w+'px';stage.style.height=h+'px';shade.style.width='100%';shade.style.height='100%';rect={x:Math.max(0,(100-Math.min(88,Math.max(45,w/h*80)))/2),y:10,w:Math.min(88,Math.max(45,w/h*80)),h:80};if(rect.x+rect.w>100){rect.w=100-rect.x;}paint();}
+      function layout(){var maxW=Math.min(modal.querySelector('.dnd35-portrait-workspace').clientWidth,900),maxH=Math.min(window.innerHeight*.62,720),scale=Math.min(maxW/img.naturalWidth,maxH/img.naturalHeight,1);var w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));img.style.width=w+'px';img.style.height=h+'px';stage.style.width=w+'px';stage.style.height=h+'px';}
+      img.addEventListener('load',function(){layout();ready();});
+      window.addEventListener('resize',function(){if(!closed){layout();paint();}});
+      function cancel(){close();}
+      modal.querySelectorAll('[data-portrait-cancel]').forEach(function(b){b.addEventListener('click',cancel);});
       modal.addEventListener('click',function(e){if(e.target===modal)close();});
       modal.querySelector('[data-portrait-apply]').addEventListener('click',function(){
-        if(!img.naturalWidth){alert('A imagem ainda está carregando. Tente novamente.');return;}
-        var ratio=4/5,outW=1000,outH=1250,base=Math.max(outW/img.naturalWidth,outH/img.naturalHeight),scale=base*(Number(zoom.value)/100),cropW=outW/scale,cropH=outH/scale,overflowX=Math.max(0,img.naturalWidth-cropW),overflowY=Math.max(0,img.naturalHeight-cropH),sx=overflowX*(Number(x.value)+100)/200,sy=overflowY*(Number(y.value)+100)/200;
-        sx=Math.max(0,Math.min(overflowX,sx));sy=Math.max(0,Math.min(overflowY,sy));
-        var canvas=document.createElement('canvas');canvas.width=outW;canvas.height=outH;var ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,sx,sy,cropW,cropH,0,0,outW,outH);
-        canvas.toBlob(function(blob){if(!blob){alert('Não foi possível preparar a imagem.');return;}var edited=new File([blob],'arte-personagem.jpg',{type:'image/jpeg',lastModified:Date.now()});close();onApply(edited);},'image/jpeg',.92);
+        if(!img.naturalWidth||!img.naturalHeight){alert('A imagem ainda está carregando. Tente novamente.');return;}
+        var sx=Math.round(rect.x/100*img.naturalWidth),sy=Math.round(rect.y/100*img.naturalHeight),sw=Math.max(1,Math.round(rect.w/100*img.naturalWidth)),sh=Math.max(1,Math.round(rect.h/100*img.naturalHeight)),factor=Math.min(1,2000/Math.max(sw,sh)),outW=Math.max(1,Math.round(sw*factor)),outH=Math.max(1,Math.round(sh*factor)),canvas=document.createElement('canvas');
+        canvas.width=outW;canvas.height=outH;var ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,sx,sy,sw,sh,0,0,outW,outH);
+        canvas.toBlob(function(blob){if(!blob){alert('Não foi possível preparar a imagem.');return;}var edited=new File([blob],'arte-personagem.jpg',{type:'image/jpeg',lastModified:Date.now()});close();onApply(edited);},'image/jpeg',.94);
       });
     }
     async function dnd35SavePortrait(file){
@@ -6472,21 +6498,25 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 </style>
 
 <style id="VINCULO_DND35_PORTRAIT_EDITOR_20261216">
-.dnd35-portrait-editor{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:rgba(5,5,5,.82);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-.dnd35-portrait-editor-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#171613;color:#eee5d2;border:1px solid rgba(193,160,100,.55);box-shadow:0 24px 90px #000;border-radius:8px;padding:20px}
+.dnd35-portrait-editor{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(5,5,5,.86);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.dnd35-portrait-editor-card{width:min(920px,100%);max-height:96vh;overflow:auto;background:#171613;color:#eee5d2;border:1px solid rgba(193,160,100,.55);box-shadow:0 24px 90px #000;border-radius:8px;padding:18px}
 .dnd35-portrait-editor-card header,.dnd35-portrait-editor-card footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dnd35-portrait-editor-card header small{color:#c9ad76;letter-spacing:.14em;font-size:10px}
 .dnd35-portrait-editor-card h2{margin:5px 0;font-size:20px;color:#ead7ad}
-.dnd35-portrait-editor-card p{margin:4px 0 14px;color:#b9b2a5;font-size:13px}
+.dnd35-portrait-editor-card p{margin:4px 0 12px;color:#b9b2a5;font-size:13px}
 .dnd35-portrait-editor-card button{background:#29251e;color:#ead7ad;border:1px solid #806b46;border-radius:4px;padding:10px 15px;cursor:pointer}
 .dnd35-portrait-editor-card footer button:last-child{background:#57452b;color:#fff1d1}
-.dnd35-portrait-preview{width:min(100%,360px);aspect-ratio:4/5;margin:12px auto 18px;overflow:hidden;background:#090909;border:1px solid #66563a;display:grid;place-items:center}
-.dnd35-portrait-preview img{width:100%;height:100%;object-fit:cover;transform-origin:center;will-change:transform}
-.dnd35-portrait-controls{display:grid;gap:14px;margin:12px 0 20px}
-.dnd35-portrait-controls label{display:grid;grid-template-columns:1fr auto;gap:7px;color:#d7c7a7;font-size:12px}
-.dnd35-portrait-controls input{grid-column:1/-1;width:100%;accent-color:#c6a36a}
-.dnd35-portrait-controls output{color:#fff}
-@media(max-width:520px){.dnd35-portrait-editor{padding:10px}.dnd35-portrait-editor-card{padding:14px}.dnd35-portrait-preview{width:min(100%,300px)}}
+.dnd35-portrait-workspace{width:100%;min-height:180px;max-height:68vh;overflow:auto;display:flex;align-items:center;justify-content:center;background:#090909;border:1px solid #51452f;padding:10px;box-sizing:border-box}
+.dnd35-portrait-stage{position:relative;display:inline-block;flex:none;line-height:0;touch-action:pan-x pan-y}
+.dnd35-portrait-stage>img{display:block;max-width:none;max-height:none;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.dnd35-crop-shade{position:absolute;inset:0;pointer-events:none}
+.dnd35-crop-frame{position:absolute;box-sizing:border-box;border:2px solid #f3d18f;box-shadow:0 0 0 9999px rgba(0,0,0,.58);cursor:move;touch-action:none;pointer-events:auto;min-width:8%;min-height:8%}
+.dnd35-crop-frame:before,.dnd35-crop-frame:after{content:"";position:absolute;pointer-events:none;background:rgba(255,255,255,.42)}
+.dnd35-crop-frame:before{left:33.333%;top:0;height:100%;width:1px}.dnd35-crop-frame:after{left:0;top:50%;height:1px;width:100%}
+.dnd35-crop-frame i{position:absolute;display:block;width:13px;height:13px;background:#f3d18f;border:2px solid #211b12;border-radius:2px;box-sizing:border-box;z-index:2;touch-action:none}
+.dnd35-crop-frame [data-crop-handle="nw"]{left:-7px;top:-7px;cursor:nwse-resize}.dnd35-crop-frame [data-crop-handle="n"]{left:calc(50% - 6px);top:-7px;cursor:ns-resize}.dnd35-crop-frame [data-crop-handle="ne"]{right:-7px;top:-7px;cursor:nesw-resize}.dnd35-crop-frame [data-crop-handle="e"]{right:-7px;top:calc(50% - 6px);cursor:ew-resize}.dnd35-crop-frame [data-crop-handle="se"]{right:-7px;bottom:-7px;cursor:nwse-resize}.dnd35-crop-frame [data-crop-handle="s"]{left:calc(50% - 6px);bottom:-7px;cursor:ns-resize}.dnd35-crop-frame [data-crop-handle="sw"]{left:-7px;bottom:-7px;cursor:nesw-resize}.dnd35-crop-frame [data-crop-handle="w"]{left:-7px;top:calc(50% - 6px);cursor:ew-resize}
+.dnd35-portrait-hint{margin:10px 0 14px;color:#b9b2a5;font-size:12px}
+@media(max-width:600px){.dnd35-portrait-editor{padding:6px}.dnd35-portrait-editor-card{padding:12px}.dnd35-portrait-workspace{max-height:62vh;padding:5px}.dnd35-crop-frame i{width:17px;height:17px}.dnd35-portrait-editor-card footer button{padding:10px 12px}}
 </style>
 </body>
 </html>
