@@ -33,6 +33,8 @@ test("15 equipment slots render with the generated bitmap art atlas", () => {
   assert.ok(ficha.includes("var tileStyle=item?'':' style=\"background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'"), "the illustration must be painted directly on the equipment slot");
   assert.ok(ficha.includes('class="dnd35-equip-slot"'+tileStyle'), "the image and slot must be the same visual element");
   assert.ok(!ficha.includes("dnd35-slot-placeholder-wrap"), "there must be no second inner square");
-  assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:#1b1c1a;background-size:500% 300%;background-repeat:no-repeat"), "empty slot artwork must fill the slot itself");
-  assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none;filter:none;opacity:1"), "equipped item replaces the empty slot artwork");
+  assert.ok(ficha.includes(".dnd35-equip-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:0;aspect-ratio:1/1;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;box-shadow:none!important;outline:0!important;overflow:hidden;text-align:center}"), "the illustration itself must be the slot, with no frame, backing square, padding or shadow");
+  assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:transparent!important;background-size:500% 300%;background-repeat:no-repeat;filter:grayscale(1);opacity:1}"), "empty artwork must fill the slot without a frame or backing square");
+  assert.ok(ficha.includes(".dnd35-slot-empty{display:none}"), "no extra empty-state text should sit beneath the slot artwork");
+  assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none!important;background-color:transparent!important;filter:none;opacity:1}"), "equipped item replaces the empty slot artwork in the same unframed space");
 });
