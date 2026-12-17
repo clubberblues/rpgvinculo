@@ -2589,3 +2589,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Removidos deste tópico a lista antiga de itens com descrições/propriedades, o bloco de equipamento manual e quaisquer seções adicionais de riquezas, registro ou carga. Não foram solicitados e não fazem parte desta interface.
 - Alteração aplicada em `ficha.html`, commit `79a8e03292b7a734b5491d13a516735ef7dca19f`. Teste de regressão ampliado em `tests/equipment-slots-layout.test.js`, commit `undefined`, para verificar a grade do inventário, a separação entre equipados/não equipados e ausência dos elementos extras.
 - A interação de equipar/desequipar continua usando o fluxo existente de `srd_character_equipment`; não houve alteração no banco ou nas regras de catálogo. A validação visual autenticada e a execução da suíte após este ajuste ainda estão pendentes.
+
+
+## 2026-12-16 — Células quadradas de equipamento
+
+- Ajustados os 15 slots para proporção 1:1, preservando a grade de três fileiras por cinco colunas. Removidas alturas mínimas fixas que produziam cartões retangulares, inclusive no breakpoint móvel.
+- As células do inventário também passaram a ser quadradas, mantendo cinco colunas e a apresentação em grade estilo MMORPG.
+- Teste de regressão ampliado para exigir `aspect-ratio:1/1` tanto nos slots quanto nas células do inventário.
