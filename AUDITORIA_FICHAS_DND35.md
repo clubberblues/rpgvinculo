@@ -2526,3 +2526,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Removido o campo “Deslocamento” da linha de identidade que reúne Raça, Classe, Nível, XP, Dado de Vida e Tamanho.
 - Mantido o indicador dedicado de Deslocamento na faixa inferior de recursos, que continua exibindo o valor calculado. Nenhum cálculo ou dado foi alterado.
 - Commit da ficha: `5e928bda02ddc98f4d6b89c6d0d76f5d5aab0409`.
+
+
+## 2026-12-16 — Editor de arte antes do envio (D&D 3.5)
+
+- O seletor de imagem agora abre uma janela de edição antes de qualquer upload ou aplicação à ficha.
+- O editor oferece pré-visualização em proporção 4:5, zoom, posição horizontal e posição vertical/altura do enquadramento.
+- “Salvar e aplicar” gera uma imagem JPEG recortada em alta resolução (1000 × 1250) e só então a envia para o Storage e atualiza `arte_url` e `retrato_url`; cancelar descarta a seleção e mantém a arte atual.
+- Na criação de personagem, a imagem editada fica como pré-visualização e será enviada no fluxo normal de criação, sem upload antecipado.
+- O processamento é feito localmente no dispositivo via canvas; não depende de serviço externo de edição. Nenhuma regra de jogo ou fórmula foi alterada.
+- Commit da ficha: `2b088aaea001af2cbb95610afac7473e15f57598`.
