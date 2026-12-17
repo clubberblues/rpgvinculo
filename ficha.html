@@ -5441,9 +5441,12 @@ function dnd35LanguageNormalize(value){
     var slots=defs.map(function(def){
       var key=def[0],item=occupied[key]||(key==='escudo'?(occupied.arma_off||occupied.maos_off):null)||(key==='arma'?occupied.arma_off:null);
       var label=def[1],name=item?dnd35TranslateCatalogText(item.nome||'Item sem nome'):'';
+      var imageUrl=item&&(item.imagem_url||item.catalog&&item.catalog.imagem_url)||'';
+      var imageAlt=item&&(item.imagem_alt||item.catalog&&item.catalog.imagem_alt)||name;
+      var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'';
       var action=item?'<button type="button" class="dnd35-slot-remove" data-srd-equipment-toggle="'+esc(item.equipment_id)+'" aria-label="Desequipar '+esc(name)+'">Desequipar</button>':'';
       var tileStyle=item?'':' style="background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'+dnd35EquipmentSlotPosition(key)+'"';
-      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot"'+tileStyle+'>'+(item?'<strong>'+esc(name)+'</strong>':'')+action+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
+      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot"'+tileStyle+'>'+visual+action+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
   }
@@ -5466,8 +5469,11 @@ function dnd35LanguageNormalize(value){
     var inventory=delivered.filter(function(item){return !item.equipado;});
     var inventoryHtml='<div class="dnd35-inventory-grid">'+inventory.map(function(item){
       var slot=dnd35EquipmentSlotClient(item),name=dnd35TranslateCatalogText(item.nome||'Item sem nome'),sketchSlot=slot==='anel'?'anel_1':(slot||'inventario');
+      var imageUrl=item.imagem_url||item.catalog&&item.catalog.imagem_url||'';
+      var imageAlt=item.imagem_alt||item.catalog&&item.catalog.imagem_alt||name;
+      var visual=imageUrl?'<img class="dnd35-inventory-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':dnd35EquipmentSlotPlaceholder(sketchSlot);
       var action=slot?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'"':' disabled';
-      return '<button type="button" class="dnd35-inventory-item"'+action+' title="'+esc(name)+'" aria-label="'+(slot?'Equipar ':'Item não equipável: ')+esc(name)+'"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+dnd35EquipmentSlotPlaceholder(sketchSlot)+'</span></button>';
+      return '<button type="button" class="dnd35-inventory-item"'+action+' title="'+esc(name)+'" aria-label="'+(slot?'Equipar ':'Item não equipável: ')+esc(name)+'"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+visual+'</span></button>';
     }).join('')+'</div>'+(inventory.length?'':'<p class="dnd35-inventory-empty">Inventário vazio.</p>');
     var equipped=delivered.filter(function(item){return !!item.equipado;});
     var equippedRows=equipped.map(function(item){
@@ -7133,5 +7139,21 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:disabled{
   cursor:default;opacity:.45;
+}
+</style>
+
+<style id="VINCULO_EQUIPMENT_CATALOG_ASSET_RENDER_V1">
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item-image,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-item-image{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;object-position:center;filter:drop-shadow(0 2px 3px #000b);
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-item-image{
+  position:absolute;inset:0;margin:auto;width:88%;height:88%;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{position:relative;overflow:hidden}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot:has(.dnd35-equipped-item-image) .dnd35-slot-remove{
+  position:absolute;right:2px;bottom:2px;z-index:2;padding:2px 4px;font-size:7px;
+  background:#171512df;border:1px solid #a98b55;color:#ead5a7;
 }
 </style>
