@@ -25,11 +25,14 @@ test("15 equipment slots render with the generated bitmap art atlas", () => {
   assert.match(ficha, /grid-template-columns:repeat\(10,minmax\(0,1fr\)\);grid-auto-rows:42px;grid-auto-flow:row dense/, "inventory must use an auto-packed 10-column grid");
   assert.match(ficha, /grid-column:span var\(--item-w,1\);grid-row:span var\(--item-h,1\)/, "each inventory item must reserve its calculated footprint");
   assert.match(ficha, /data-grid-width=/, "rendered inventory items must expose occupied grid dimensions");
-  assert.match(ficha, /function dnd35EquipmentSlotPlaceholder\(slot\)/, "each empty slot must render a bitmap illustration");
+  assert.match(ficha, /function dnd35EquipmentSlotPosition\(slot\)/, "each equipment slot must calculate its atlas cell");
   assert.match(ficha, /var atlas=\{arma:0,escudo:1,armadura:2/, "atlas must map the equipment types to their individual images");
   assert.match(ficha, /escudo:1/, "secondary hand must use the shield image");
   assert.match(ficha, /background-image:url\("\.\/assets\/equipment-slots\.webp"\)/, "the approved generated bitmap atlas must load from assets");
   assert.match(ficha, /background-size:500% 300%/, "each of the 15 images must be cropped from the atlas");
-  assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(key\)/, "empty equipment squares must render their own image");
-  assert.match(ficha, /is-filled \.dnd35-slot-placeholder-wrap\{display:none\}/, "equipped items must replace the empty-slot illustration");
+  assert.ok(ficha.includes("var tileStyle=item?'':' style=\"background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'"), "the illustration must be painted directly on the equipment slot");
+  assert.ok(ficha.includes('class="dnd35-equip-slot"'+tileStyle'), "the image and slot must be the same visual element");
+  assert.ok(!ficha.includes("dnd35-slot-placeholder-wrap"), "there must be no second inner square");
+  assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:#1b1c1a;background-size:500% 300%;background-repeat:no-repeat"), "empty slot artwork must fill the slot itself");
+  assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none;filter:none;opacity:1"), "equipped item replaces the empty slot artwork");
 });
