@@ -2576,3 +2576,6 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Teste de regressão criado em `tests/equipment-slots-layout.test.js`: verifica os 15 slots, o vínculo com o tópico central real e a grade 3×5.
 - Commit da integração/grade: `0a1a88ae4207fda8854546bc525fa2a325037d54`. Commit do teste de regressão: será registrado após criação.
 - A verificação pública do site anterior passou no smoke test, mas isso só confirma disponibilidade das páginas, não a presença do painel após autenticação. A validação visual autenticada ainda não foi possível nesta sessão; não declarar a mudança confirmada no navegador até conferir a ficha logada.
+
+- Correção de layout efetivamente integrada no painel V4 central em commit `0a1a88ae4207fda8854546bc525fa2a325037d54`. O teste de regressão `15 equipment slots render inside the central equipment topic in a 3x5 grid` passou no workflow de testes (338 aprovados no total; 2 falhas preexistentes em testes de perícias e upload de arte).
+- O CSS da grade 3×5 está na própria `ficha.html`; foi incluída uma verificação adicional no smoke test público para detectar CSS ausente/desatualizado. A publicação visual autenticada ainda não foi confirmada, pois o browser de automação não pôde iniciar nesta sessão.
