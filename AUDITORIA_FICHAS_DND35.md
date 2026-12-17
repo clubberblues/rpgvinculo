@@ -2536,3 +2536,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Na criação de personagem, a imagem editada fica como pré-visualização e será enviada no fluxo normal de criação, sem upload antecipado.
 - O processamento é feito localmente no dispositivo via canvas; não depende de serviço externo de edição. Nenhuma regra de jogo ou fórmula foi alterada.
 - Commit da ficha: `2b088aaea001af2cbb95610afac7473e15f57598`.
+
+
+## 2026-12-16 — Recorte direto com moldura móvel e redimensionável
+
+- Substituído o editor anterior baseado em zoom e barras deslizantes por uma área de trabalho que exibe a imagem original inteira, sem recorte inicial.
+- Uma moldura de seleção sobre a imagem pode ser arrastada para qualquer direção; oito alças (quatro cantos e quatro laterais) permitem ajustar largura e altura diretamente.
+- A seleção é calculada em coordenadas proporcionais à resolução original, de modo que o recorte final usa os pixels da imagem original, não a pré-visualização reduzida na tela.
+- A saída mantém a proporção livre definida pelo usuário e é limitada a 2000 px no maior lado para equilibrar qualidade e tamanho. Cancelar não altera a arte existente; confirmar continua usando o fluxo de upload já existente.
+- Ajustes de interação por ponteiro funcionam com mouse e toque. Nenhuma regra ou dado de jogo foi alterado.
+- Commit da ficha: `3bbc7886a39030d1b66e3313d9df20d01a8bb65b`.
