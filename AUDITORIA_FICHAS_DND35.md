@@ -2660,3 +2660,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Removido o texto adicional “Vazio” sob a ilustração. O rótulo do tipo de equipamento permanece fora do espaço ilustrado.
 - Ao equipar, a arte placeholder é removida sem recriar fundo ou moldura no mesmo espaço.
 - Teste atualizado para exigir ausência de borda, fundo, sombra, padding e texto de vazio.
+
+
+### Asset do catálogo e vínculo com a ficha — 17/12/2026
+
+- Criado o asset bitmap da **Adaga** em `assets/equipamentos/adaga.webp` (arte original, WebP com transparência).
+- O registro `srd35_equipment_simple_weapons_light_melee_weapons_dagger` recebeu os campos `imagem_url` e `imagem_alt`; o caminho e a versão do asset também foram registrados em `detalhes`.
+- Migration registrada em `supabase/migrations/20261217154800_srd35_equipment_catalog_image_assets.sql` e aplicada ao projeto Supabase de produção.
+- A consulta da ficha já carrega `srd_equipment.select('*')`; o renderer agora usa `imagem_url` tanto no ícone do inventário quanto no slot ocupado, preservando o mesmo identificador do item. O toggle existente atualiza `equipado` e recarrega a ficha, fazendo a imagem sair da mochila e aparecer em Mão principal; ao desequipar, retorna ao inventário.
+- Verificação no banco: a ficha de teste `728` possui 1 Adaga, ainda não equipada; o registro do catálogo retorna URL, texto alternativo, dano `1d4`, crítico `19—20/x2`, peso `1 lb.` e preço `2 po`.
+- Asset confirmado no repositório pelo SHA do blob `0000620002025ae6968846551ee91b252085187f`; commit de integração visual `6b28b56f`; commit da migration `a94b3230`.
+- A publicação GitHub Pages estava em execução na última consulta. Falta confirmar conclusão do deploy e validar visualmente o fluxo na ficha autenticada.
