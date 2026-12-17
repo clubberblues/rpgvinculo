@@ -5446,7 +5446,7 @@ function dnd35LanguageNormalize(value){
       var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'';
       var toggleAttrs=item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="Desequipar '+esc(name)+'"':'';
       var tileStyle=item?'':' style="background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'+dnd35EquipmentSlotPosition(key)+'"';
-      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot"'+toggleAttrs+tileStyle+'>'+visual+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
+      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' role="img" aria-label="'+esc(label)+'"')+tileStyle+'>'+visual+'</div></article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
   }
@@ -7167,5 +7167,53 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle][aria-busy="true"]{
   pointer-events:none;opacity:.55;
+}
+</style>
+
+
+<style id="VINCULO_EQUIPMENT_SLOT_HOVER_LABELS">
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap{
+  position:relative;
+  display:block;
+  min-width:0;
+  overflow:visible;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap::after{
+  content:attr(data-slot-tooltip);
+  position:absolute;
+  z-index:30;
+  left:50%;
+  bottom:calc(100% + 7px);
+  transform:translate(-50%,4px);
+  width:max-content;
+  max-width:min(180px,80vw);
+  padding:5px 9px;
+  border:1px solid #a98d58;
+  border-radius:3px;
+  background:rgba(17,18,17,.97);
+  box-shadow:0 5px 14px #0009;
+  color:#ead7ad;
+  font:600 10px/1.25 Cinzel,Georgia,serif;
+  letter-spacing:.035em;
+  text-align:center;
+  white-space:normal;
+  pointer-events:none;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .14s ease,transform .14s ease,visibility .14s ease;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap:hover::after,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap:focus-within::after{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-slot-label{
+  display:none!important;
+}
+@media(hover:none){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap::after{
+    display:none;
+  }
 }
 </style>
