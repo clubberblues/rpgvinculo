@@ -388,6 +388,207 @@ body:has(.ficha.dnd35-mode){display:block;background:radial-gradient(ellipse at 
 
 
 .dnd35-formula span{display:block;margin-top:3px;color:#c5b995;font-size:11px;font-weight:500}.dnd35-skill-meta{color:#c5b995;font-size:12px}
+
+
+/* DIREÇÃO VISUAL DEFINITIVA — vidro fumê, paleta mineral e champagne.
+   Somente acabamento: preserva estrutura, dimensões, grids e comportamento. */
+:root{
+  --vx-ink:#eeeaf0;
+  --vx-muted:#b9b4c2;
+  --vx-green:#9ba8ba;
+  --vx-gold:#cdbb91;
+  --vx-edge:rgba(220,224,238,.22);
+  --vx-glass:rgba(20,24,36,.34);
+  --vx-glass-deep:rgba(12,16,27,.52);
+}
+body:has(.ficha.dnd35-mode){
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(76,88,117,.24),transparent 56%),
+    #090d17;
+  color:var(--vx-ink);
+}
+.ficha.dnd35-mode{
+  background:rgba(12,16,27,.82);
+  border-color:rgba(205,187,145,.48);
+  box-shadow:0 24px 72px rgba(0,0,0,.58);
+  color:var(--vx-ink);
+  -webkit-backdrop-filter:blur(18px) saturate(118%);
+  backdrop-filter:blur(18px) saturate(118%);
+}
+.ficha.dnd35-mode:before,.ficha.dnd35-mode:after{
+  border-color:rgba(220,224,238,.12);
+  background:none;
+}
+.ficha.dnd35-mode .col{border-right-color:rgba(220,224,238,.10)}
+.ficha.dnd35-mode .secao,
+.ficha.dnd35-mode .dnd35-panel,
+.ficha.dnd35-mode .dnd35-build-panel,
+.ficha.dnd35-mode .dnd35-attr,
+.ficha.dnd35-mode .dnd35-skill,
+.ficha.dnd35-mode .dnd35-feat,
+.ficha.dnd35-mode .dnd35-grimoire,
+.ficha.dnd35-mode .dnd35-feature-card,
+.ficha.dnd35-mode .card-rpg,
+.ficha.dnd35-mode .dnd35-start-item,
+.ficha.dnd35-mode .dnd35-start-roll,
+.ficha.dnd35-mode .dnd35-gold-dice-panel{
+  background:var(--vx-glass);
+  border:1px solid var(--vx-edge);
+  border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 24px rgba(0,0,0,.12);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+  backdrop-filter:blur(16px) saturate(125%);
+}
+.ficha.dnd35-mode .secao-titulo,
+.ficha.dnd35-mode .modal-cab,
+.ficha.dnd35-mode .rod{
+  background:rgba(10,14,25,.48);
+  color:#eeeaf0;
+  border-color:rgba(205,187,145,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.ficha.dnd35-mode .secao-titulo small,
+.ficha.dnd35-mode .secao-glifo,
+.ficha.dnd35-mode .sub-tab-titulo,
+.ficha.dnd35-mode .sub-tab-titulo .ic-svg,
+.ficha.dnd35-mode .atr-val em,
+.ficha.dnd35-mode .dnd35-panel h2,
+.ficha.dnd35-mode .dnd35-build-panel h2,
+.ficha.dnd35-mode .dnd35-grimoire h2,
+.ficha.dnd35-mode .dnd35-grimoire-ledger b{
+  color:var(--vx-gold);
+}
+.ficha.dnd35-mode .atr{
+  background:rgba(224,229,242,.055);
+  border:1px solid rgba(220,224,238,.20);
+  border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.ficha.dnd35-mode .atr-rot,
+.ficha.dnd35-mode .atr-val,
+.ficha.dnd35-mode .vit td:nth-child(2),
+.ficha.dnd35-mode .def td:nth-child(2),
+.ficha.dnd35-mode .per td:nth-child(4),
+.ficha.dnd35-mode .eqp-linha b{
+  color:#f0edf3;
+}
+.ficha.dnd35-mode .tab th,
+.ficha.dnd35-mode .vit td:nth-child(3),
+.ficha.dnd35-mode .def td:nth-child(3),
+.ficha.dnd35-mode .per td:nth-child(3),
+.ficha.dnd35-mode .atr-nota,
+.ficha.dnd35-mode .eqp-linha,
+.ficha.dnd35-mode .dnd35-note,
+.ficha.dnd35-mode .dnd35-stat small{
+  color:var(--vx-muted);
+}
+.ficha.dnd35-mode .tab th,
+.ficha.dnd35-mode .tab td,
+.ficha.dnd35-mode .eqp-linha,
+.ficha.dnd35-mode .sub-tab-titulo{
+  border-color:rgba(220,224,238,.14);
+}
+.ficha.dnd35-mode .dnd35-stat{
+  background:rgba(224,229,242,.055);
+  border-color:var(--vx-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.ficha.dnd35-mode .dnd35-stat strong,
+.ficha.dnd35-mode .card-titulo-rpg,
+.ficha.dnd35-mode .dnd35-feature-card strong,
+.ficha.dnd35-mode .dnd35-start-item>strong{
+  color:#f0edf3;
+}
+.ficha.dnd35-mode .card-body-rpg,
+.ficha.dnd35-mode .dnd35-feature-card p,
+.ficha.dnd35-mode .dnd35-start-item>small,
+.ficha.dnd35-mode .dnd35-grimoire p,
+.ficha.dnd35-mode .dnd35-grimoire-ledger span{
+  color:#c9c6d1;
+}
+.ficha.dnd35-mode .card-rpg::before,
+.ficha.dnd35-mode .card-rpg.talent-detail-card::before{background:rgba(205,187,145,.58);height:1px}
+.ficha.dnd35-mode .card-tag-rpg,
+.ficha.dnd35-mode .dnd35-tab,
+.ficha.dnd35-mode .dnd35-grimoire-ledger article,
+.ficha.dnd35-mode .dnd35-spell-card{
+  background:rgba(224,229,242,.055);
+  border-color:var(--vx-edge);
+  color:#dedbe5;
+}
+.ficha.dnd35-mode .dnd35-tab.active{
+  background:rgba(205,187,145,.18);
+  border-color:rgba(205,187,145,.62);
+  color:#f1e7d2;
+}
+.ficha.dnd35-mode .atb,
+.ficha.dnd35-mode .btn-titulo,
+.ficha.dnd35-mode .rod button,
+.ficha.dnd35-mode .modal-cab .fechar{
+  background:rgba(224,229,242,.045);
+  color:var(--vx-gold);
+  border:1px solid rgba(205,187,145,.42);
+  border-radius:2px;
+}
+.ficha.dnd35-mode .btn-salvar-atr,
+.ficha.dnd35-mode .eqp-btn,
+.ficha.dnd35-mode .dnd35-grimoire-btn,
+.ficha.dnd35-mode .dnd35-grimoire-action{
+  background:rgba(205,187,145,.16);
+  color:#f0e7d4;
+  border:1px solid rgba(205,187,145,.52);
+  border-radius:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+}
+.ficha.dnd35-mode .dnd35-attr select,
+.ficha.dnd35-mode .dnd35-name-input,
+.ficha.dnd35-mode .dnd35-skill-control select,
+.ficha.dnd35-mode .dnd35-feat-control select,
+.ficha.dnd35-mode .dnd35-feat-control input{
+  background:rgba(8,12,22,.48);
+  border-color:rgba(220,224,238,.22);
+  color:#eeeaf0;
+}
+.ficha.dnd35-mode .dnd35-levelup-dialog,
+.ficha.dnd35-mode .modal-box,
+.ficha.dnd35-mode .anot-modal-box,
+.ficha.dnd35-mode .crop-box,
+.ficha.dnd35-mode .confirm-box,
+.ficha.dnd35-mode .inv-theme,
+.ficha.dnd35-mode .mochila-lista,
+.ficha.dnd35-mode .mochila-info,
+.ficha.dnd35-mode .mochila-rodape,
+.ficha.dnd35-mode .slots-equip,
+.ficha.dnd35-mode .slot,
+.ficha.dnd35-mode .item-card,
+.ficha.dnd35-mode .item-info{
+  background:rgba(13,18,30,.58);
+  color:#eeeaf0;
+  border-color:rgba(220,224,238,.20);
+  border-radius:2px;
+  -webkit-backdrop-filter:blur(14px) saturate(120%);
+  backdrop-filter:blur(14px) saturate(120%);
+}
+.ficha.dnd35-mode .dnd35-levelup-dialog{
+  border:1px solid rgba(205,187,145,.46);
+}
+.ficha.dnd35-mode .dnd35-levelup-backdrop{background:rgba(4,7,14,.62)}
+.ficha.dnd35-mode .dnd35-levelup-section{border-color:rgba(220,224,238,.16)}
+.ficha.dnd35-mode .dnd35-levelup-section>h3{color:var(--vx-gold)}
+.ficha.dnd35-mode .dnd35-levelup-roll{background:rgba(224,229,242,.06);border-color:var(--vx-edge)}
+.ficha.dnd35-mode .dnd35-levelup-roll button,
+.ficha.dnd35-mode .dnd35-levelup [data-lu-apply]{background:rgba(205,187,145,.16);color:#f0e7d4;border-color:rgba(205,187,145,.5);border-radius:2px}
+.ficha.dnd35-mode .dnd35-skill-rules{border-color:rgba(220,224,238,.16)}
+.ficha.dnd35-mode .dnd35-skill-rules summary{color:var(--vx-gold)}
+.ficha.dnd35-mode .dnd35-skill-rules p{color:#d2cfda}
+.ficha.dnd35-mode .dnd35-familiar-progression{background:rgba(224,229,242,.06);border-color:var(--vx-edge);color:#d2cfda}
+.ficha.dnd35-mode .dnd35-familiar-progression strong{color:var(--vx-gold)}
+.ficha.dnd35-mode .secao-titulo,
+.ficha.dnd35-mode .secao,
+.ficha.dnd35-mode .card-rpg,
+.ficha.dnd35-mode .dnd35-panel,
+.ficha.dnd35-mode .dnd35-build-panel{background-image:none}
+
 </style>
 <link rel="stylesheet" href="vinculo-ui.css">
 
