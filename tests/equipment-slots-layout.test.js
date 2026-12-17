@@ -24,7 +24,10 @@ test("15 equipment slots render with the generated bitmap art atlas", () => {
   assert.match(ficha, /return \{width:2,height:2\}/, "large equipment can occupy four grid cells");
   assert.match(ficha, /grid-template-columns:repeat\(10,minmax\(0,1fr\)\);grid-auto-rows:42px;grid-auto-flow:row dense/, "inventory must use an auto-packed 10-column grid");
   assert.match(ficha, /grid-column:span var\(--item-w,1\);grid-row:span var\(--item-h,1\)/, "each inventory item must reserve its calculated footprint");
-  assert.match(ficha, /data-grid-width=/, "rendered inventory items must expose occupied grid dimensions");
+  assert.match(ficha, /var imageUrl=item\.imagem_url/, "inventory items must read their image from the equipment catalog record");
+  assert.match(ficha, /dnd35-inventory-item-image/, "the catalog image must render in the inventory cell");
+  assert.match(ficha, /dnd35-equipped-item-image/, "the same catalog image must render in the occupied equipment slot");
+  assert.match(ficha, /from\('srd_equipment'\)\.select\('\*'\)/, "the ficha must load the catalog image fields with the equipment data");
   assert.match(ficha, /function dnd35EquipmentSlotPosition\(slot\)/, "each equipment slot must calculate its atlas cell");
   assert.match(ficha, /var atlas=\{arma:0,escudo:1,armadura:2/, "atlas must map the equipment types to their individual images");
   assert.match(ficha, /escudo:1/, "secondary hand must use the shield image");
