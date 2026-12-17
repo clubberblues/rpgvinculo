@@ -2504,10 +2504,49 @@ body:has(#root.dnd35-view-mode){display:block!important;padding:0!important;min-
 }
 </style>
 
+
+<script>
+(function(){
+  var theme='obsidian-glass';
+  try { theme=localStorage.getItem('vinculo.ficha.theme')==='original'?'original':'obsidian-glass'; } catch(e) {}
+  document.documentElement.setAttribute('data-vinculo-theme',theme);
+})();
+</script>
+<link rel="stylesheet" href="vinculo-theme-obsidian-glass.css?v=1">
 </head>
 <body>
 
 <div class="ficha" id="root"><div class="erro">Carregando ficha...</div></div>
+<div class="vx-theme-control" id="vx-theme-control">
+  <button class="vx-theme-toggle" id="vx-theme-toggle" type="button" aria-pressed="true" aria-label="Alternar tema visual">
+    <span class="vx-theme-toggle-dot" aria-hidden="true"></span>
+    <span class="vx-theme-toggle-label">Aparência</span>
+    <strong class="vx-theme-toggle-value" id="vx-theme-toggle-value">Obsidian Glass</strong>
+  </button>
+</div>
+<script>
+(function(){
+  var key='vinculo.ficha.theme';
+  var button=document.getElementById('vx-theme-toggle');
+  var value=document.getElementById('vx-theme-toggle-value');
+  if(!button||!value)return;
+  function current(){return document.documentElement.getAttribute('data-vinculo-theme')==='original'?'original':'obsidian-glass';}
+  function paint(){
+    var theme=current();
+    value.textContent=theme==='obsidian-glass'?'Obsidian Glass':'Original';
+    button.setAttribute('aria-pressed',theme==='obsidian-glass'?'true':'false');
+    button.setAttribute('aria-label',theme==='obsidian-glass'?'Voltar ao tema visual original':'Ativar o tema Obsidian Glass');
+    button.title=theme==='obsidian-glass'?'Voltar ao visual anterior':'Experimentar Obsidian Glass';
+  }
+  button.addEventListener('click',function(){
+    var next=current()==='obsidian-glass'?'original':'obsidian-glass';
+    document.documentElement.setAttribute('data-vinculo-theme',next);
+    try{localStorage.setItem(key,next);}catch(e){}
+    paint();
+  });
+  paint();
+})();
+</script>
 
 <div class="modal" id="inv-overlay"><div class="modal-box inv-theme" id="inv-box"></div></div>
 <div class="modal" id="explorar-overlay"><div class="modal-box" id="explorar-box"></div></div>
