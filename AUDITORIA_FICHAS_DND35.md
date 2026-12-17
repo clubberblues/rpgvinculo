@@ -2697,3 +2697,8 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 - Revisão complementar: aplicada a mesma contenção de texto às janelas externas do inventário, detalhes de itens e caixas de diálogo; os cartões do inventário também receberam superfícies transparentes sem cantos arredondados.
 - URL da folha atualizada para `vinculo-theme-obsidian-glass.css?v=3` para invalidar o cache após a revisão complementar.
+
+
+- Confirmação da revisão publicada: GitHub Pages build/deploy concluído com sucesso no run `50155026907`; smoke test público concluído com sucesso no run `50155004175`; a URL da ficha já referencia a folha `?v=3`.
+- A bateria estática executou 344 testes: 341 aprovados, incluindo os três testes de tema; permanecem apenas as três falhas preexistentes #40 (colunas de perícias), #44 (upload versionado da arte) e #124 (atlas bitmap dos slots).
+- APK da revisão `7c989de2` estava em compilação na última consulta; sincronização do pacote web Android concluiu incluindo a folha de tema.
