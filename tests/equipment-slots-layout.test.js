@@ -31,5 +31,9 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   assert.match(ficha, /\(item\?\x27\x27:\x27<small class="dnd35-slot-empty">Vazio<\\/small>\x27\)/, "empty status should appear below the square");
   assert.match(ficha, /\.dnd35-inventory-item\{[^}]*aspect-ratio:1\/1/, "inventory cells must be square");
   assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentMarkup"), ficha.indexOf("async function dnd35ToggleCampaignEquipment")), /dnd35ManualEquipmentMarkup|dnd35ManualEquipmentState|dnd35-delivered-list/, "the equipment topic must not append manual lists or the old list-style inventory");
-  assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentSlotsMarkup"), ficha.indexOf("function dnd35EquipmentMarkup")), /dnd35-slot-glyph|<span[^>]*aria-hidden/, "slots should not add decorative icons");
+  assert.match(ficha, /function dnd35EquipmentSlotPlaceholder\(slot\)/, "each empty slot should have a representative silhouette renderer");
+  assert.match(ficha, /drawings\[slot\]/, "placeholder silhouettes should be selected by the actual slot type");
+  assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(key\)/, "empty equipment squares should render their own silhouette");
+  assert.match(ficha, /dnd35-slot-placeholder\{display:block;width:48%/, "placeholder silhouettes should remain subtle and centered inside the square");
+  assert.match(ficha, /is-filled \.dnd35-slot-placeholder-wrap\{display:none\}/, "equipped items should replace the empty-slot silhouette");
 });
