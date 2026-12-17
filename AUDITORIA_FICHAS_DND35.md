@@ -2596,3 +2596,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Ajustados os 15 slots para proporção 1:1, preservando a grade de três fileiras por cinco colunas. Removidas alturas mínimas fixas que produziam cartões retangulares, inclusive no breakpoint móvel.
 - As células do inventário também passaram a ser quadradas, mantendo cinco colunas e a apresentação em grade estilo MMORPG.
 - Teste de regressão ampliado para exigir `aspect-ratio:1/1` tanto nos slots quanto nas células do inventário.
+
+
+## 2026-12-16 — Rótulo de slots vazios fora dos quadrados
+
+- Slots continuam quadrados. O interior fica sem texto quando não há item equipado; quando ocupado, exibe o nome do item (por exemplo, espada longa, espada curta ou escudo).
+- O nome do espaço (cabeça, mãos, anel etc.) e o estado “Vazio” são exibidos abaixo do quadrado, sem ocupar a área interna. Em slots ocupados, o estado vazio não aparece.
+- Teste de regressão ampliado para conferir o conteúdo interno e o rótulo externo.
