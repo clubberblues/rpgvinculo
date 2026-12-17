@@ -7,7 +7,7 @@ const theme = readFileSync(new URL("../vinculo-theme-obsidian-glass.css", import
 const mobilePrepare = readFileSync(new URL("../scripts/prepare-mobile.mjs", import.meta.url), "utf8");
 
 test("Obsidian Glass is an optional presentation layer with persistent rollback", () => {
-  const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=1"');
+  const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=2"');
   assert.notEqual(themeLink, -1, "the independent theme stylesheet must load");
   const headEnd = ficha.indexOf("</head>");
   const lastHeadStyle = ficha.lastIndexOf("</style>", headEnd);
@@ -30,4 +30,16 @@ test("Obsidian Glass is scoped and keeps the character sheet structure untouched
   assert.match(ficha, /<section class="vx-reference-vitals">/, "the original information order and section remain in the ficha template");
   assert.match(ficha, /<section class="vx-topic vx-topic-equipment">/, "the equipment section remains in the same topic structure");
   assert.match(ficha, /<section class="vx-topic vx-topic-magic">/, "the magic section remains in the same topic structure");
+});
+
+
+test("Obsidian Glass revision 2 uses transparent square window panes and wraps overflowing text", () => {
+  const revision = theme.slice(theme.indexOf("OBSIDIAN GLASS · revisão 2"));
+  assert.ok(revision.length > 1000, "the revised visual layer must be present");
+  assert.match(revision, /background-color:\s*rgba\(218, 228, 238, \.035\)/, "panels must use a very transparent neutral tint");
+  assert.match(revision, /backdrop-filter:\s*blur\(24px\)/, "panels must blur the real background behind them");
+  assert.match(revision, /border-radius:\s*0\s*!important/, "panels must use square corners");
+  assert.doesNotMatch(revision, /linear-gradient\(/, "the revised glass panels and controls must not use gradients");
+  assert.match(revision, /overflow-wrap:\s*anywhere/, "long text must wrap within the available box width");
+  assert.match(revision, /min-width:\s*0\s*!important/, "nested grid and flex contents must be allowed to shrink");
 });
