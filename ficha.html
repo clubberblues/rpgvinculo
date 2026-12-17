@@ -5444,9 +5444,9 @@ function dnd35LanguageNormalize(value){
       var imageUrl=item&&(item.imagem_url||item.catalog&&item.catalog.imagem_url)||'';
       var imageAlt=item&&(item.imagem_alt||item.catalog&&item.catalog.imagem_alt)||name;
       var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'';
-      var action=item?'<button type="button" class="dnd35-slot-remove" data-srd-equipment-toggle="'+esc(item.equipment_id)+'" aria-label="Desequipar '+esc(name)+'">Desequipar</button>':'';
+      var toggleAttrs=item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="Desequipar '+esc(name)+'"':'';
       var tileStyle=item?'':' style="background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'+dnd35EquipmentSlotPosition(key)+'"';
-      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot"'+tileStyle+'>'+visual+action+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
+      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot"'+toggleAttrs+tileStyle+'>'+visual+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
   }
@@ -5525,7 +5525,12 @@ function dnd35LanguageNormalize(value){
   function dnd35BindCampaignEquipment(state){
     var section=document.querySelector('.dnd35-delivered-equipment');if(!section)return;
     section.addEventListener('click',function(event){
-      var button=event.target.closest('[data-srd-equipment-toggle]');if(button)dnd35ToggleCampaignEquipment(button,state);
+      var tile=event.target.closest('[data-srd-equipment-toggle]');if(tile)dnd35ToggleCampaignEquipment(tile,state);
+    });
+    section.addEventListener('keydown',function(event){
+      if(event.key!=='Enter'&&event.key!==' ')return;
+      var tile=event.target.closest('[data-srd-equipment-toggle]');if(!tile)return;
+      event.preventDefault();dnd35ToggleCampaignEquipment(tile,state);
     });
   }
   function dnd35FreeLanguageBindSheet(state){document.querySelectorAll('[data-free-language-save]').forEach(function(button){button.addEventListener('click',async function(){var section=button.closest('.dnd35-language-panel'),status=section&&section.querySelector('[data-free-language-status]');button.disabled=true;if(status)status.textContent='Salvando…';try{var field=section&&section.querySelector('[data-free-languages]');if(field)state.identidade.idiomas_livres=field.value;var result=await sb.rpc('salvar_idiomas_livres_personagem_srd',{p_character_id:String(CHAR_ID),p_idiomas_livres:String(state.identidade&&state.identidade.idiomas_livres||'')});if(result.error)throw result.error;if(status)status.textContent='Idiomas salvos.';}catch(error){if(status)status.textContent='Não foi possível salvar: '+(error.message||String(error));}finally{button.disabled=false;}});});}
@@ -7152,8 +7157,16 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   position:absolute;inset:0;margin:auto;width:88%;height:88%;
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{position:relative;overflow:hidden}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot:has(.dnd35-equipped-item-image) .dnd35-slot-remove{
-  position:absolute;right:2px;bottom:2px;z-index:2;padding:2px 4px;font-size:7px;
-  background:#171512df;border:1px solid #a98b55;color:#ead5a7;
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle]{
+  cursor:pointer;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle]:hover{
+  background-color:#b99c6420;outline:1px solid #c9ad76;outline-offset:-2px;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle]:focus-visible{
+  outline:2px solid #d6bd86;outline-offset:-2px;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle][aria-busy="true"]{
+  pointer-events:none;opacity:.55;
 }
 </style>
