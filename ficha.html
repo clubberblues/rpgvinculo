@@ -5466,7 +5466,21 @@ function dnd35LanguageNormalize(value){
       var footprint=size.width*size.height;
       return '<article class="dnd35-inventory-item" style="--item-w:'+size.width+';--item-h:'+size.height+'" data-grid-width="'+size.width+'" data-grid-height="'+size.height+'" aria-label="'+esc(name)+', ocupa '+footprint+' espaços"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+dnd35EquipmentSlotPlaceholder(sketchSlot)+'</span><strong>'+esc(name)+'</strong><small>× '+Number(item.quantidade||1)+' · '+footprint+' '+(footprint===1?'espaço':'espaços')+'</small>'+action+'</article>';
     }).join('')+'</div>'+(inventory.length?'':'<p class="dnd35-inventory-empty">Inventário vazio.</p>');
-    return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout">'+dnd35EquipmentSlotsMarkup(delivered)+'<section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section></div></section>';
+    var equipped=delivered.filter(function(item){return !!item.equipado;});
+    var equippedDetails=equipped.map(function(item){
+      var name=dnd35TranslateCatalogText(item.nome||'Equipamento');
+      var details=[];
+      function add(label,value){if(value!==undefined&&value!==null&&String(value).trim()!=='')details.push('<span><b>'+label+'</b> '+esc(String(value))+'</span>');}
+      add('Dano:',item.dano||item.damage);
+      add('Crítico:',item.critico||item.critical||item.crit_range);
+      add('CA:',item.bonus_ca||item.bonus_armadura||item.ca);
+      add('Bônus:',item.bonus||item.bonus_magico);
+      add('Peso:',item.peso||item.weight);
+      var description=item.descricao_pt||item.descricao||item.description_pt||item.description||item.resumo;
+      return '<article class="dnd35-equipped-detail"><strong>'+esc(name)+'</strong>'+(details.length?'<div class="dnd35-equipped-properties">'+details.join('')+'</div>':'')+(description?'<p>'+esc(dnd35TranslateCatalogText(description))+'</p>':'')+'</article>';
+    }).join('');
+    var detailsHtml='<section class="dnd35-equipped-details">'+(equippedDetails||'<p class="dnd35-equipped-empty">Nenhum equipamento equipado.</p>')+'</section>';
+    return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column"><h3>Equipamento</h3>'+dnd35EquipmentSlotsMarkup(delivered)+detailsHtml+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section></div></section>';
   }
   async function dnd35ToggleCampaignEquipment(button,state){
     if(!button||button.disabled)return;
@@ -6862,5 +6876,124 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
     min-height:18px;
     font-size:6px;
   }
+}
+</style>
+
+<style id="VINCULO_EQUIPMENT_INVENTORY_TWO_ZONE_LAYOUT_V1">
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:clamp(12px,1.5vw,22px);
+  align-items:start;
+  width:100%;
+  min-width:0;
+  padding:10px 0 14px;
+  border:1px solid #65583f;
+  border-top:2px solid #b99c64;
+  box-sizing:border-box;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{
+  min-width:0;
+  padding:0 0 0 clamp(8px,1vw,14px);
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>h3,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory>h3{
+  margin:0 0 10px;
+  padding:0 0 7px;
+  border-bottom:1px solid #65583f;
+  color:#e1c98f;
+  font:700 12px Cinzel,Georgia,serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+  width:100%;
+  max-width:none;
+  margin:0 0 10px;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(3,auto);
+  gap:clamp(4px,.65vw,9px) 2px;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap{
+  display:grid;
+  grid-template-rows:auto minmax(20px,auto);
+  justify-items:center;
+  align-content:start;
+  gap:3px;
+  min-width:0;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot{
+  width:100%;
+  aspect-ratio:1/1;
+  min-width:0;
+  height:auto;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-details{
+  min-height:130px;
+  max-height:240px;
+  overflow:auto;
+  padding:9px 10px;
+  border:1px solid #65583f;
+  background:#111312;
+  box-sizing:border-box;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-detail{
+  padding:5px 0 7px;
+  border-bottom:1px solid #b9a47733;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-detail:last-child{border-bottom:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-detail>strong{
+  color:#e8d09a;
+  font:600 12px Cinzel,Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-properties{
+  display:flex;
+  flex-wrap:wrap;
+  gap:3px 10px;
+  margin-top:4px;
+  color:#cbb98f;
+  font:10px Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-properties b{color:#b99c64}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-detail p{
+  margin:4px 0 0;
+  color:#c9c1b2;
+  font:11px/1.35 Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-empty{
+  margin:0;
+  color:#918979;
+  font:italic 11px Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:0 clamp(8px,1vw,14px) 0 0;
+  border:0;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory .dnd35-inventory-grid{
+  width:100%;
+  aspect-ratio:5 / 6;
+  min-height:0;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(6,minmax(0,1fr));
+  grid-auto-rows:minmax(0,1fr);
+  gap:0;
+  padding:0;
+  border:1px solid #514b3e;
+  background-color:#171817;
+  background-image:linear-gradient(to right,#b9a47722 1px,transparent 1px),linear-gradient(to bottom,#b9a47722 1px,transparent 1px);
+  background-size:20% 16.6666667%;
+  background-position:0 0;
+}
+@media(max-width:680px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{grid-template-columns:minmax(0,1fr);gap:14px;padding:10px}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{padding:0}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory{padding:0}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory .dnd35-inventory-grid{width:min(100%,420px)}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-details{max-height:200px}
 }
 </style>
