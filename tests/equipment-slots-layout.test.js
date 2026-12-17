@@ -22,4 +22,8 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
     /\.dnd35-slot-grid\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\);grid-template-rows:repeat\(3,/,
     "the slot grid must use exactly five columns and three rows"
   );
+  assert.match(ficha, /var inventory=delivered\.filter\(function\(item\)\{return !item\.equipado;\}\)/, "only unequipped items should appear in the inventory");
+  assert.match(ficha, /\.dnd35-inventory-grid\{display:grid;/, "the inventory should be displayed as a grid below the slots");
+  assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentMarkup"), ficha.indexOf("async function dnd35ToggleCampaignEquipment")), /dnd35ManualEquipmentMarkup|dnd35ManualEquipmentState|dnd35-delivered-list/, "the equipment topic must not append manual lists or the old list-style inventory");
+  assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentSlotsMarkup"), ficha.indexOf("function dnd35EquipmentMarkup")), /dnd35-slot-glyph|<span[^>]*aria-hidden/, "slots should not add decorative icons");
 });
