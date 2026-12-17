@@ -1587,13 +1587,12 @@ body.dnd35-game-overlay-open{overflow:hidden}
 #root.dnd35-mode.dnd35-view-mode .dnd35-delivered-equipment{margin:10px 0 18px;color:#eee9df}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:6px;margin:0 0 16px}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:0;aspect-ratio:1/1;padding:7px 4px;border:1px solid #65583f;background:#1b1c1a;text-align:center}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{border-color:#c3a36b;background:#28231b}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:#1b1c1a;background-size:500% 300%;background-repeat:no-repeat;filter:grayscale(1);opacity:.9}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none;filter:none;opacity:1}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:0;aspect-ratio:1/1;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;box-shadow:none!important;outline:0!important;overflow:hidden;text-align:center}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none!important;background-color:transparent!important;filter:none;opacity:1}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:transparent!important;background-size:500% 300%;background-repeat:no-repeat;filter:grayscale(1);opacity:1}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:#e9e0cf;font:600 11px/1.15 Georgia,serif}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-label{color:#bca477;font:700 8px/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
-#root.dnd35-mode.dnd35-view-mode .dnd35-slot-empty{color:#918979;font:italic 8px/1.1 Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-slot-empty{display:none}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-remove,#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle{padding:3px 7px;border:1px solid #8a754d;background:transparent;color:#cbb17c;font:700 8px Cinzel,Georgia,serif;cursor:pointer}
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory{padding-top:12px;border-top:1px solid #65583f}
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory h3{margin:0 0 10px;color:#e1c98f;font:700 12px Cinzel,Georgia,serif;letter-spacing:.08em}
@@ -1607,7 +1606,7 @@ body.dnd35-game-overlay-open{overflow:hidden}
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item strong{color:#eee8db;font:600 12px/1.2 'EB Garamond',Georgia,serif;overflow-wrap:anywhere}
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item small{color:#bda678;font:10px Cinzel,Georgia,serif}
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-empty{margin:8px 0;color:#918979;font:italic 12px Georgia,serif}
-@media(max-width:650px){#root.dnd35-mode.dnd35-view-mode .dnd35-slot-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:4px}#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{padding:5px 2px}#root.dnd35-mode.dnd35-view-mode .dnd35-slot-label{font-size:6px}#root.dnd35-mode.dnd35-view-mode .dnd35-slot-empty{font-size:7px}#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot strong{font-size:9px}#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:34px;gap:3px}#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item{padding:3px 2px}}
+@media(max-width:650px){#root.dnd35-mode.dnd35-view-mode .dnd35-slot-grid{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:4px}#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{padding:0!important;border:0!important;background-color:transparent!important}#root.dnd35-mode.dnd35-view-mode .dnd35-slot-label{font-size:6px}#root.dnd35-mode.dnd35-view-mode .dnd35-slot-empty{font-size:7px}#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot strong{font-size:9px}#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:34px;gap:3px}#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item{padding:3px 2px}}
 </style><style id="VINCULO_TRUE_ONE_SHEET">
 #root.dnd35-mode.dnd35-view-mode{background:transparent!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.vx-one-sheet{width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:clamp(14px,2vw,28px)!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#eee8da}
