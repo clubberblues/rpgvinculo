@@ -12,6 +12,8 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   const slotDefinitions = ficha.slice(slotsStart, slotsEnd);
   assert.equal((slotDefinitions.match(/\['[^']+'/g) || []).length, 15, "exactly 15 persistent slots should be defined");
 
+  assert.match(ficha, /\['escudo','Mão secundária'\]/, "the secondary-hand slot must not be restricted to shields");
+  assert.match(ficha, /key==='escudo'\?\(occupied\.arma_off\|\|occupied\.maos_off\)/, "off-hand weapons and hand-held items should render in the secondary-hand slot");
   assert.match(
     ficha,
     /\['equipment','Equipamento',dnd35EquipmentMarkup\(state\)\]/,
