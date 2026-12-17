@@ -2519,3 +2519,10 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Nenhuma regra, fórmula, dado de personagem ou fluxo de upload foi alterado.
 - Commit da ficha: `bf1d1f4c88c08789a8943c6fd6eef225cf047291`.
 - Aguardar workflow e publicação Pages; a conferência visual final ainda depende de recarregar a ficha real no navegador.
+
+
+## 2026-12-16 — Remoção de deslocamento duplicado no cabeçalho da ficha
+
+- Removido o campo “Deslocamento” da linha de identidade que reúne Raça, Classe, Nível, XP, Dado de Vida e Tamanho.
+- Mantido o indicador dedicado de Deslocamento na faixa inferior de recursos, que continua exibindo o valor calculado. Nenhum cálculo ou dado foi alterado.
+- Commit da ficha: `5e928bda02ddc98f4d6b89c6d0d76f5d5aab0409`.
