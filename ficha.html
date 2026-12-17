@@ -5489,12 +5489,13 @@ function dnd35LanguageNormalize(value){
     return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column">'+dnd35EquipmentSlotsMarkup(delivered)+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section>'+detailsHtml+'</div></section>';
   }
   async function dnd35ToggleCampaignEquipment(button,state){
-    if(!button||button.disabled)return;
+    if(!button||button.disabled||button.getAttribute('aria-busy')==='true')return;
     var id=String(button.dataset.srdEquipmentToggle||''),item=(state.equipment||[]).find(function(row){return String(row.equipment_id)===id;});
     if(!item)return;
     var slot=dnd35EquipmentSlotClient(item);if(!slot)return;
     var characterId=String(state.character&&state.character.id||CHAR_ID),next=!item.equipado;
     button.disabled=true;
+    button.setAttribute('aria-busy','true');
     try{
       if(next){
         var conflicts=[],equippedRows=(state.equipment||[]).filter(function(row){return row.equipado&&String(row.equipment_id)!==id;});
@@ -5517,6 +5518,7 @@ function dnd35LanguageNormalize(value){
       await carregarFichaSRD35(characterId,state.sheet);
     }catch(error){
       button.disabled=false;
+      button.removeAttribute('aria-busy');
       var status=document.getElementById('dnd35-status');
       if(status)status.textContent='Não foi possível '+(next?'equipar':'desequipar')+' o item: '+(error.message||String(error));
       else alert('Não foi possível atualizar o equipamento: '+(error.message||String(error)));
