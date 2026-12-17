@@ -6715,3 +6715,37 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item small{font-size:clamp(6px,1.45cqi,8px)}
 }
 </style>
+
+
+<style id="VINCULO_EQUIPMENT_SLOTS_MATCH_BACKPACK_CELL">
+/* Slots de equipamento usam exatamente a unidade quadrada da mochila (1/10 da largura). */
+#root.dnd35-mode.dnd35-view-mode .dnd35-slot-grid{
+  width:50%;
+  max-width:50%;
+  box-sizing:border-box;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-rows:repeat(3,auto);
+  gap:0;
+  margin:0 0 16px;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap{
+  width:100%;
+  min-width:0;
+  gap:2px;
+  box-sizing:border-box;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  box-sizing:border-box;
+}
+@media(max-width:650px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-slot-grid{
+    width:50%;
+    max-width:50%;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:0;
+  }
+}
+</style>
