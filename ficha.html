@@ -6652,17 +6652,26 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 #root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item>div{flex:1}
 </style>
 <style id="VINCULO_INVENTORY_SQUARE_SCALE_V1">
-/* Inventário: células 1:1 com escala calculada pela largura disponível.
-   O grid permanece independente dos 15 slots de equipamento. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-inventory{container-type:inline-size;width:100%;min-width:0}
+/* Mochila: 10 colunas fixas, células perfeitamente quadradas e malha alinhada. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory{
+  container-type:inline-size;
+  width:100%;
+  min-width:0;
+}
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{
-  grid-template-columns:repeat(10,minmax(0,1fr));
-  grid-auto-rows:calc((100cqi - 52px)/10);
+  --inventory-columns:10;
+  --inventory-gap:4px;
+  --inventory-cell:calc((100cqi - 54px)/var(--inventory-columns));
+  grid-template-columns:repeat(var(--inventory-columns),minmax(0,1fr));
+  grid-auto-rows:var(--inventory-cell);
   grid-auto-flow:row dense;
-  gap:4px;
+  gap:var(--inventory-gap);
   min-height:0;
   align-content:start;
   box-sizing:border-box;
+  background-size:calc(var(--inventory-cell) + var(--inventory-gap)) calc(var(--inventory-cell) + var(--inventory-gap));
+  background-position:8px 8px;
+  background-repeat:repeat;
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item{
   box-sizing:border-box;
@@ -6695,19 +6704,8 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   overflow-wrap:anywhere;
 }
 @media(max-width:650px){
-  #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{
-    grid-template-columns:repeat(8,minmax(0,1fr));
-    grid-auto-rows:calc((100cqi - 44px)/8);
-    gap:4px;
-  }
+  #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{--inventory-gap:3px}
   #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item strong{font-size:clamp(7px,1.8cqi,10px)}
   #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-item small{font-size:clamp(6px,1.45cqi,8px)}
-}
-@media(max-width:380px){
-  #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    grid-auto-rows:calc((100cqi - 36px)/6);
-    gap:4px;
-  }
 }
 </style>
