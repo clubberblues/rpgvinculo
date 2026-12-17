@@ -2709,3 +2709,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A experiência de tema alternável Obsidian Glass foi rejeitada pelo usuário e não deve ser retomada. Removidos da ficha o seletor Aparência, a alternância Original/Obsidian, o armazenamento da preferência e a folha CSS separada; removida também a inclusão dessa folha no pacote Android.
 - Direção correta: **uma única aparência fixa para todos os usuários**. O trabalho visual permitido é exclusivamente a troca da paleta de cores do estilo de ficha já existente. Preservar estrutura, composição, espaçamentos, dimensões, bordas, cantos, efeitos, tipografia, comportamento e organização atuais. Não criar glassmorphism, transparência/desfoque, alternância, seletor ou tema original/alternativo.
 - O histórico de tentativa acima está supersedido por esta decisão. A paleta final ainda deve ser aplicada diretamente ao estilo existente, sem criar um sistema de temas.
+
+
+## 2026-12-17 — Aplicação do acabamento visual definitivo de vidro
+
+- Aplicado diretamente em ficha.html, dentro da folha de estilo já existente, um único acabamento visual fixo para todos os usuários.
+- A mudança substitui a aparência de caixas opacas por superfícies de vidro fumê translúcido, com transparência, desfoque do plano de fundo, reflexo interno discreto e molduras finas.
+- Paleta atualizada para carvão azulado, marfim/prata suave e dourado champagne; removida a predominância verde da camada visual D&D 3.5.
+- Aplicado aos painéis, indicadores, atributos, tabelas, cartões, grimório, equipamento e janelas relacionadas.
+- Preservados estrutura, grids, dimensões, posicionamento, conteúdo, regras, cálculos e interações. Não foi criado seletor, tema alternativo ou preferência por usuário.
+- Commit de aplicação: 3014eac1a44984095f97a3254f9c8d4cc35ef835.
+- Aguardar/confirmar publicação do GitHub Pages e executar validação visual na ficha autenticada; a criação do commit, por si só, não comprova que o deploy já terminou.
