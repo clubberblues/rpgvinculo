@@ -6652,7 +6652,7 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 #root.dnd35-mode.dnd35-view-mode .dnd35-delivered-item>div{flex:1}
 </style>
 <style id="VINCULO_INVENTORY_SQUARE_SCALE_V1">
-/* Mochila: 10 colunas fixas, células perfeitamente quadradas e malha alinhada. */
+/* Mochila: grade fixa de 10 x 6 células quadradas, com malha alinhada. */
 #root.dnd35-mode.dnd35-view-mode .dnd35-inventory{
   container-type:inline-size;
   width:100%;
@@ -6662,7 +6662,8 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   --inventory-columns:10;
   --inventory-gap:4px;
   --inventory-cell:calc((100cqi - 54px)/var(--inventory-columns));
-  grid-template-columns:repeat(var(--inventory-columns),minmax(0,1fr));
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  grid-template-rows:repeat(6,var(--inventory-cell));
   grid-auto-rows:var(--inventory-cell);
   grid-auto-flow:row dense;
   gap:var(--inventory-gap);
