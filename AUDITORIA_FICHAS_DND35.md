@@ -2643,3 +2643,11 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Os 15 espaços vazios usam recorte individual do atlas: mão principal, mão secundária (escudo), armadura, cabeça, olhos, pescoço, ombros, torso, braços, item empunhado, luvas, cintura, pés e anéis 1 e 2.
 - O atlas está em `assets/equipment-slots.webp`; grade, rótulos e comportamento de itens equipados/inventário foram preservados.
 - Teste de layout atualizado para validar o carregamento do atlas e o mapeamento dos 15 quadros. A publicação e a execução do CI precisam ser verificadas após o commit.
+
+
+## Ajuste estrutural dos slots de equipamento — 17/12/2026
+
+- A ilustração vazia é aplicada diretamente como imagem de fundo do próprio elemento `.dnd35-equip-slot`.
+- Removido o contêiner interno `.dnd35-slot-placeholder-wrap`: não existe mais um quadrado dentro de outro.
+- Ao equipar um item, a arte vazia é removida e o mesmo elemento exibe o item.
+- Testes atualizados para impedir a reintrodução do quadrado interno.
