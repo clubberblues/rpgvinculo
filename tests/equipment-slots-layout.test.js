@@ -41,3 +41,14 @@ test("15 equipment slots render with the generated bitmap art atlas", () => {
   assert.ok(ficha.includes(".dnd35-slot-empty{display:none}"), "no extra empty-state text should sit beneath the slot artwork");
   assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none!important;background-color:transparent!important;filter:none;opacity:1}"), "equipped item replaces the empty slot artwork in the same unframed space");
 });
+
+
+test("Adaga possui asset WebP versionado e campos de catálogo para a ficha", () => {
+  const asset = readFileSync(new URL("../assets/equipamentos/adaga.webp", import.meta.url));
+  assert.equal(asset.toString("ascii", 0, 4), "RIFF", "the dagger asset must be a valid RIFF container");
+  assert.equal(asset.toString("ascii", 8, 12), "WEBP", "the dagger asset must be WebP");
+  assert.match(ficha, /imagem_url/, "the equipment catalog image URL must be available to the ficha");
+  assert.match(ficha, /imagem_alt/, "the equipment catalog alternative text must be available to the ficha");
+  assert.match(ficha, /var imageUrl=item\.imagem_url/, "inventory must use the image associated with the item record");
+  assert.match(ficha, /var imageUrl=item&&\(item\.imagem_url/, "equipped slots must use the same item image");
+});
