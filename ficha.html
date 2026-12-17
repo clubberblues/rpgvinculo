@@ -1589,6 +1589,9 @@ body.dnd35-game-overlay-open{overflow:hidden}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:0;aspect-ratio:1/1;padding:7px 4px;border:1px solid #65583f;background:#1b1c1a;text-align:center}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{border-color:#c3a36b;background:#28231b}
+#root.dnd35-mode.dnd35-view-mode .dnd35-slot-placeholder-wrap{display:grid;place-items:center;width:100%;height:100%;min-height:0;color:#b5a27e;opacity:.48}
+#root.dnd35-mode.dnd35-view-mode .dnd35-slot-placeholder{display:block;width:48%;height:48%;max-width:58px;max-height:58px;overflow:visible}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-filled .dnd35-slot-placeholder-wrap{display:none}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:#e9e0cf;font:600 11px/1.15 Georgia,serif}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-label{color:#bca477;font:700 8px/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-empty{color:#918979;font:italic 8px/1.1 Georgia,serif}
@@ -5412,6 +5415,26 @@ function dnd35LanguageNormalize(value){
   function dnd35EquipmentSlotLabel(slot){
     return ({arma:'Mão principal',armadura:'Armadura',escudo:'Escudo',anel:'Anel',cabeca:'Cabeça',olhos:'Olhos',pescoco:'Pescoço',ombros:'Ombros',torso:'Torso',bracos:'Braços',maos:'Mãos',cintura:'Cintura',pes:'Pés'})[slot]||'Equipamento';
   }
+  function dnd35EquipmentSlotPlaceholder(slot){
+    var drawings={
+      arma:'<path d="M9 39 34 14M27 8l13 13M7 42l8-2-7-7-2 8Z"/><path d="m24 18 6 6"/>',
+      escudo:'<path d="M24 5 39 11v11c0 10-6 16-15 21C15 38 9 32 9 22V11L24 5Z"/><path d="m16 24 5 5 11-12"/>',
+      armadura:'<path d="m16 8 8-3 8 3 9 7-5 9-5-3v20H17V21l-5 3-5-9 9-7Z"/><path d="M17 21h14M24 9v29"/>',
+      cabeca:'<path d="M8 30c0-12 7-21 16-21s16 9 16 21H8Z"/><path d="M5 31h38v5H5zM24 9v-4"/>',
+      olhos:'<path d="M5 20c5-8 11-8 19 0 8-8 14-8 19 0-5 9-11 9-19 1-8 8-14 8-19-1Z"/><path d="M24 20v8"/>',
+      pescoco:'<path d="M15 7c0 9 4 12 9 12s9-3 9-12M15 7h18"/><path d="m24 19-7 10 7 13 7-13-7-10Z"/>',
+      ombros:'<path d="M15 10 7 17l4 13 10-4M33 10l8 7-4 13-10-4"/><path d="M15 10c3 5 15 5 18 0"/>',
+      torso:'<path d="m16 8 8-3 8 3 8 8-6 8-5-4v20H19V20l-5 4-6-8 8-8Z"/><path d="M19 20h10"/>',
+      bracos:'<path d="m12 9 8-3 4 8-5 5-5 17-7-2 5-17-4-8ZM36 9l-8-3-4 8 5 5 5 17 7-2-5-17 4-8Z"/>',
+      maos:'<path d="M17 40V23c0-3 4-3 4 0v-9c0-3 4-3 4 0v8-12c0-3 4-3 4 0v12-8c0-3 4-3 4 0v10-4c0-3 4-3 4 0v11c0 8-5 11-12 11h-2c-4 0-6-1-6-2Z"/>',
+      luvas:'<path d="M13 40V22c0-3 4-3 4 0v-9c0-3 4-3 4 0v8-12c0-3 4-3 4 0v12-9c0-3 4-3 4 0v11-5c0-3 4-3 4 0v14c0 8-5 11-12 11h-2c-5 0-8-2-8-3Z"/>',
+      cintura:'<path d="M8 14h32v9H8z"/><path d="M20 14v9M28 14v9M22 23v7h4v-7"/>',
+      pes:'<path d="M15 7v20c0 4-5 7-7 10-2 3 0 5 4 5h27c3 0 4-3 2-5l-13-8-3-22H15Z"/><path d="M15 27h12"/>',
+      anel_1:'<ellipse cx="24" cy="25" rx="12" ry="15"/><path d="M17 12h14l-2 5H19l-2-5Z"/>',
+      anel_2:'<ellipse cx="24" cy="25" rx="12" ry="15"/><path d="m24 5 4 5-4 4-4-4 4-5Z"/>'
+    };
+    return '<svg class="dnd35-slot-placeholder" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+(drawings[slot]||drawings.armadura)+'</g></svg>';
+  }
   function dnd35EquipmentSlotsMarkup(delivered){
     var defs=[['arma','Mão principal'],['escudo','Mão secundária'],['armadura','Armadura'],['cabeca','Cabeça'],['olhos','Olhos'],['pescoco','Pescoço'],['ombros','Ombros'],['torso','Torso'],['bracos','Braços'],['maos','Item empunhado'],['luvas','Luvas e manoplas'],['cintura','Cintura'],['pes','Pés'],['anel_1','Anel 1'],['anel_2','Anel 2']];
     var occupied={};
@@ -5426,7 +5449,7 @@ function dnd35LanguageNormalize(value){
       var key=def[0],item=occupied[key]||(key==='escudo'?(occupied.arma_off||occupied.maos_off):null)||(key==='arma'?occupied.arma_off:null);
       var label=def[1],name=item?dnd35TranslateCatalogText(item.nome||'Item sem nome'):'';
       var action=item?'<button type="button" class="dnd35-slot-remove" data-srd-equipment-toggle="'+esc(item.equipment_id)+'" aria-label="Desequipar '+esc(name)+'">Desequipar</button>':'';
-      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot">'+(item?'<strong>'+esc(name)+'</strong>':'')+action+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
+      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot">'+(item?'<strong>'+esc(name)+'</strong>':'<span class="dnd35-slot-placeholder-wrap">'+dnd35EquipmentSlotPlaceholder(key)+'</span>')+action+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
   }
