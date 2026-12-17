@@ -5477,7 +5477,7 @@ function dnd35LanguageNormalize(value){
       return '<tr><td class="dnd35-equipped-slot-cell">'+esc(slotLabel)+'</td><td class="dnd35-equipped-description-cell"><strong>'+esc(name)+'</strong><span>'+esc(dnd35TranslateCatalogText(description))+'</span></td><td class="dnd35-equipped-damage-cell">'+esc(String(damage))+'</td><td class="dnd35-equipped-critical-cell">'+esc(String(critical))+'</td></tr>';
     }).join('');
     var detailsHtml='<section class="dnd35-equipped-details"><table class="dnd35-equipped-table"><thead><tr><th>Espaço</th><th>Equipamento / descrição</th><th>Dano</th><th>Crítico</th></tr></thead><tbody>'+(equippedRows||'<tr><td colspan="4" class="dnd35-equipped-empty">Nenhum equipamento equipado.</td></tr>')+'</tbody></table></section>';
-    return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column"><h3>Equipamento</h3>'+dnd35EquipmentSlotsMarkup(delivered)+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section>'+detailsHtml+'</div></section>';
+    return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column">'+dnd35EquipmentSlotsMarkup(delivered)+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section>'+detailsHtml+'</div></section>';
   }
   async function dnd35ToggleCampaignEquipment(button,state){
     if(!button||button.disabled)return;
