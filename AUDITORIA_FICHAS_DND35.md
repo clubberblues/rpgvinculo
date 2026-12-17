@@ -2617,3 +2617,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - As silhuetas são contornos monocromáticos discretos, centralizados no quadrado; não dependem de imagens externas nem de fontes de ícones. Ao equipar um item, a silhueta desaparece e o nome do item ocupa o slot.
 - Mantidos o arranjo 3×5, os rótulos e o indicador “Vazio” abaixo do quadrado. Nenhuma regra de equipamento ou dado do personagem foi alterado.
 - Teste de regressão atualizado para verificar o renderizador por tipo de slot, a presença da silhueta no espaço vazio e sua substituição quando o slot está ocupado. Validação automatizada e inspeção visual autenticada ainda precisam ser executadas.
+
+
+### Inventário espacial estilo RPG e silhuetas monocromáticas — 2026-12-16
+- Mantida a grade fixa dos 15 slots de equipamento em 3×5 e a correspondência de cada categoria: mão principal, mão secundária, armadura, cabeça, olhos, pescoço, ombros, torso, braços, item empunhado, luvas/manoplas, cintura, pés e dois anéis.
+- Direção visual aprovada: esboços monocromáticos em preto, branco e cinza, com hachuras e baixa opacidade para comunicar espaço reservado, não item adquirido/equipado. A arte colorida não será usada como placeholder.
+- O inventário passou a calcular a ocupação espacial de cada item e reservar células reais numa grade de 10 colunas com preenchimento automático compacto. A estrutura aceita dimensões explícitas do catálogo (inventory_width/inventory_height, grid_width/grid_height ou espacos_largura/espacos_altura) e, enquanto esses metadados não existem, usa regras provisórias por categoria/nome: anel 1×1; óculos/lentes 2×1; armadura, escudo e botas 2×2; armas longas 1×3; luvas 2×1; demais itens 1×1.
+- Cada cartão declara largura/altura e número de espaços ocupados; itens maiores reservam células contíguas e não podem ser colocados por cima de outro cartão. O cálculo por metadados é a fonte futura de verdade; as inferências por nome são apenas fallback temporário até os tamanhos serem auditados no catálogo.
+- Os itens no inventário reutilizam a linguagem visual monocromática dos placeholders de equipamento enquanto ainda não há arte individual do catálogo. A arte final desenhada para cada item será produzida posteriormente, como solicitado.
+- Alterações em ficha.html e tests/equipment-slots-layout.test.js; validação visual autenticada e execução de workflow após esses commits ainda pendentes.
