@@ -29,7 +29,14 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   assert.match(ficha, /\.dnd35-equip-slot\{[^}]*aspect-ratio:1\/1/, "equipment slots must be square");
   assert.match(ficha, /\(item\?\x27<strong>\x27\+esc\(name\)\+\x27<\\/strong>\x27:\x27\x27\)/, "only equipped item names should appear inside a slot");
   assert.match(ficha, /\(item\?\x27\x27:\x27<small class="dnd35-slot-empty">Vazio<\\/small>\x27\)/, "empty status should appear below the square");
-  assert.match(ficha, /\.dnd35-inventory-item\{[^}]*aspect-ratio:1\/1/, "inventory cells must be square");
+  assert.match(ficha, /function dnd35InventoryFootprint\(item\)/, "inventory items must expose a footprint calculator");
+  assert.match(ficha, /return \{width:1,height:1\}/, "single-cell items such as rings must occupy one grid cell");
+  assert.match(ficha, /return \{width:2,height:1\}/, "eyewear and similar items can occupy two horizontal cells");
+  assert.match(ficha, /return \{width:2,height:2\}/, "large equipment can occupy four grid cells");
+  assert.match(ficha, /grid-template-columns:repeat\(10,minmax\(0,1fr\)\);grid-auto-rows:42px;grid-auto-flow:row dense/, "inventory must use an auto-packed 10-column spatial grid");
+  assert.match(ficha, /grid-column:span var\(--item-w,1\);grid-row:span var\(--item-h,1\)/, "each inventory item must reserve its calculated cell footprint");
+  assert.match(ficha, /data-grid-width="\x27\+size\.width\+\x27" data-grid-height="\x27\+size\.height/, "rendered inventory items must expose their occupied grid dimensions");
+  assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(slot\)/, "inventory items reuse the monochrome equipment sketch language until individual item art is created");
   assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentMarkup"), ficha.indexOf("async function dnd35ToggleCampaignEquipment")), /dnd35ManualEquipmentMarkup|dnd35ManualEquipmentState|dnd35-delivered-list/, "the equipment topic must not append manual lists or the old list-style inventory");
   assert.match(ficha, /function dnd35EquipmentSlotPlaceholder\(slot\)/, "each empty slot should have a representative silhouette renderer");
   assert.match(ficha, /drawings\[slot\]/, "placeholder silhouettes should be selected by the actual slot type");
