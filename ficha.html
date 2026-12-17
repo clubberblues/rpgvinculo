@@ -5465,10 +5465,9 @@ function dnd35LanguageNormalize(value){
     var delivered=Array.isArray(state&&state.equipment)?state.equipment:[];
     var inventory=delivered.filter(function(item){return !item.equipado;});
     var inventoryHtml='<div class="dnd35-inventory-grid">'+inventory.map(function(item){
-      var slot=dnd35EquipmentSlotClient(item),name=dnd35TranslateCatalogText(item.nome||'Item sem nome'),size=dnd35InventoryFootprint(item),sketchSlot=slot==='anel'?'anel_1':(slot||'inventario');
-      var action=slot?'<button type="button" class="dnd35-equipment-toggle" data-srd-equipment-toggle="'+esc(item.equipment_id)+'" aria-label="Equipar '+esc(name)+'">Equipar</button>':'';
-      var footprint=size.width*size.height;
-      return '<article class="dnd35-inventory-item" style="--item-w:'+size.width+';--item-h:'+size.height+'" data-grid-width="'+size.width+'" data-grid-height="'+size.height+'" aria-label="'+esc(name)+', ocupa '+footprint+' espaços"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+dnd35EquipmentSlotPlaceholder(sketchSlot)+'</span><strong>'+esc(name)+'</strong><small>× '+Number(item.quantidade||1)+' · '+footprint+' '+(footprint===1?'espaço':'espaços')+'</small>'+action+'</article>';
+      var slot=dnd35EquipmentSlotClient(item),name=dnd35TranslateCatalogText(item.nome||'Item sem nome'),sketchSlot=slot==='anel'?'anel_1':(slot||'inventario');
+      var action=slot?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'"':' disabled';
+      return '<button type="button" class="dnd35-inventory-item"'+action+' title="'+esc(name)+'" aria-label="'+(slot?'Equipar ':'Item não equipável: ')+esc(name)+'"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+dnd35EquipmentSlotPlaceholder(sketchSlot)+'</span></button>';
     }).join('')+'</div>'+(inventory.length?'':'<p class="dnd35-inventory-empty">Inventário vazio.</p>');
     var equipped=delivered.filter(function(item){return !!item.equipado;});
     var equippedRows=equipped.map(function(item){
@@ -7101,5 +7100,38 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{grid-column:1;grid-row:1}
   #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory{grid-column:1;grid-row:2}
   #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-equipped-details{grid-column:1;grid-row:3}
+}
+</style>
+
+<style id="VINCULO_INVENTORY_ICON_ONLY_CLICK_TO_EQUIP_V1">
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item{
+  appearance:none;-webkit-appearance:none;
+  grid-column:span 1!important;grid-row:span 1!important;
+  display:grid!important;place-items:center!important;
+  width:100%;height:100%;min-width:0;min-height:0;
+  margin:0;padding:4px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:inherit;cursor:pointer;overflow:hidden;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:before{display:none!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item-sketch{
+  display:grid!important;place-items:center!important;
+  width:100%;height:100%;min-width:0;min-height:0;
+  flex:none!important;margin:0;opacity:1;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item-sketch .dnd35-slot-placeholder{
+  display:block;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain;filter:grayscale(1) contrast(1.2);opacity:.9;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:hover:not(:disabled){
+  background:#b99c6420!important;outline:1px solid #c9ad76;outline-offset:-2px;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:focus-visible{
+  outline:2px solid #d6bd86;outline-offset:-2px;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:disabled{
+  cursor:default;opacity:.45;
 }
 </style>
