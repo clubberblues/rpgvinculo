@@ -2671,3 +2671,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Verificação no banco: a ficha de teste `728` possui 1 Adaga, ainda não equipada; o registro do catálogo retorna URL, texto alternativo, dano `1d4`, crítico `19—20/x2`, peso `1 lb.` e preço `2 po`.
 - Asset confirmado no repositório pelo SHA do blob `0000620002025ae6968846551ee91b252085187f`; commit de integração visual `6b28b56f`; commit da migration `a94b3230`.
 - A publicação GitHub Pages estava em execução na última consulta. Falta confirmar conclusão do deploy e validar visualmente o fluxo na ficha autenticada.
+
+
+## Tema visual alternável Obsidian Glass — 17/12/2026
+
+- Criada a folha independente `vinculo-theme-obsidian-glass.css`, carregada depois da cascata visual existente em `ficha.html`.
+- O tema Obsidian Glass é a opção inicial para a ficha D&D 3.5: superfícies uniformes de vidro fumê, transparência e desfoque controlados, fundo atmosférico escuro, contornos neutros e detalhes em metal fosco.
+- Removida visualmente a faixa antiga “VÍNCULO · D&D 3.5” do cabeçalho da ficha, sem remover dados nem deslocar os demais elementos.
+- Criado um controle flutuante discreto para alternar entre `Obsidian Glass` e `Original`; a preferência fica persistida em `localStorage` pela chave `vinculo.ficha.theme`.
+- O tema anterior não foi apagado nem reescrito: selecionar `Original` simplesmente desativa a camada nova.
+- Escopo intencionalmente visual: paleta, fundos, transparências, desfoque, bordas, sombras e acabamento. Não foram alterados estrutura, grade, medidas, ordem das informações, navegação, fluxos, cálculos ou comportamento dos componentes.
+- Publicação e validação automática acionadas no commit `21d7995a4a87d34b75de910cc013c6851bf05a28`; confirmar os resultados dos workflows antes de encerrar os testes.
