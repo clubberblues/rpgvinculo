@@ -3712,6 +3712,7 @@ function dnd35ManualProtectionProficiency(state,entry){
 function dnd35ManualProtectionPenaltyData(state){
  var items=(dnd35ManualEquipmentState(state).protection||[]).filter(function(x){return x.equipado;}),standard=0,nonproficient=0,unknown=0;
  items.forEach(function(entry){var penalty=Math.abs(Number(entry.penalidade_armadura)||0);standard+=penalty;var proficient=dnd35ManualProtectionProficiency(state,entry);if(proficient===false)nonproficient+=penalty;else if(proficient==null)unknown++;});
+ (state&&state.equipment||[]).filter(function(item){return item.equipado&&['armadura','escudo'].indexOf(dnd35EquipmentSlotClient(item))>=0;}).forEach(function(item){standard+=Math.abs(Number(item.penalidade_armadura)||0);});
  return {standard:standard,nonproficient:nonproficient,unknown:unknown};
 }
 function dnd35SkillArmorPenalty(penalties,skill){
@@ -5407,7 +5408,7 @@ function dnd35LanguageNormalize(value){
     button.disabled=true;
     try{
       if(next){
-        var conflicts=(state.equipment||[]).filter(function(row){return row.equipado&&String(row.equipment_id)!==id&&dnd35EquipmentSlotClient(row)===slot;}).map(function(row){return String(row.equipment_id);});
+        var conflicts=slot==='acessorio'?[]:(state.equipment||[]).filter(function(row){return row.equipado&&String(row.equipment_id)!==id&&dnd35EquipmentSlotClient(row)===slot;}).map(function(row){return String(row.equipment_id);});
         if(conflicts.length){
           var clear=await sb.from('srd_character_equipment').update({equipado:false}).eq('character_id',characterId).in('equipment_id',conflicts);
           if(clear.error)throw clear.error;
