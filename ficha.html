@@ -5637,13 +5637,44 @@ function dnd35LanguageNormalize(value){
     if(reviewPrev)reviewPrev.addEventListener('click',function(){state.reviewPage=Math.max(0,(Number(state.reviewPage)||0)-1);renderizarFichaSRD35();});
     if(reviewNext)reviewNext.addEventListener('click',function(){state.reviewPage=(Number(state.reviewPage)||0)+1;renderizarFichaSRD35();});
     var portraitInput=root.querySelector('[data-dnd35-portrait]');
-    if(portraitInput)portraitInput.addEventListener('change',async function(){
-      var file=portraitInput.files&&portraitInput.files[0];if(!file)return;
-      if(!/^image\/(png|jpeg|webp)$/.test(file.type)){alert('Use uma imagem PNG, JPG ou WebP.');portraitInput.value='';return;}
-      if(creating){state.portraitFile=file;if(state.portraitPreview)try{URL.revokeObjectURL(state.portraitPreview)}catch(e){}state.portraitPreview=URL.createObjectURL(file);renderizarFichaSRD35();return;}
-      try{var auth=await sb.auth.getUser();if(auth.error||!auth.data||!auth.data.user)throw new Error('Sua sessão expirou. Entre novamente antes de alterar a arte.');var ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path='dnd35/characters/'+String(CHAR_ID)+'/art-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext,upload=await sb.storage.from('midia').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});if(upload.error)throw upload.error;var publicUrl=sb.storage.from('midia').getPublicUrl(path).data.publicUrl,update=await sb.from('characters').update({arte_url:publicUrl,retrato_url:publicUrl}).eq('id',CHAR_ID).select('id').maybeSingle();if(update.error)throw update.error;if(!update.data)throw new Error('A imagem foi enviada, mas o banco não confirmou a atualização desta ficha. Verifique se você é o proprietário do personagem.');state.character=state.character||{};state.character.arte_url=publicUrl;state.character.retrato_url=publicUrl;state.portraitPreview=null;renderizarFichaSRD35();}catch(error){console.error('Falha ao alterar arte D&D 3.5:',error);alert('Não foi possível salvar a arte: '+(error.message||error));}
+    function dnd35OpenPortraitEditor(file,onApply){
+      var sourceUrl=URL.createObjectURL(file),modal=document.createElement('div');
+      modal.className='dnd35-portrait-editor';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Ajustar arte do personagem');
+      modal.innerHTML='<div class="dnd35-portrait-editor-card"><header><div><small>PERSONALIZAÇÃO DA FICHA</small><h2>Ajustar arte</h2><p>Enquadre a imagem antes de aplicá-la ao personagem.</p></div><button type="button" data-portrait-cancel aria-label="Cancelar">×</button></header><div class="dnd35-portrait-preview"><img alt="Pré-visualização da arte"></div><div class="dnd35-portrait-controls"><label>Zoom <output data-portrait-zoom-value>100%</output><input type="range" min="100" max="250" value="100" step="1" data-portrait-zoom></label><label>Posição horizontal <input type="range" min="-100" max="100" value="0" step="1" data-portrait-x></label><label>Posição vertical / altura <input type="range" min="-100" max="100" value="0" step="1" data-portrait-y></label></div><footer><button type="button" data-portrait-cancel>Cancelar</button><button type="button" data-portrait-apply>Salvar e aplicar</button></footer></div>';
+      document.body.appendChild(modal);var img=modal.querySelector('img'),zoom=modal.querySelector('[data-portrait-zoom]'),x=modal.querySelector('[data-portrait-x]'),y=modal.querySelector('[data-portrait-y]'),value=modal.querySelector('[data-portrait-zoom-value]'),preview=modal.querySelector('.dnd35-portrait-preview'),closed=false;
+      img.src=sourceUrl;
+      function update(){var z=Number(zoom.value);value.textContent=z+'%';img.style.transform='scale('+(z/100)+')';img.style.objectPosition=(50+Number(x.value)/2)+'% '+(50+Number(y.value)/2)+'%';}
+      zoom.addEventListener('input',update);x.addEventListener('input',update);y.addEventListener('input',update);update();
+      function close(){if(closed)return;closed=true;URL.revokeObjectURL(sourceUrl);modal.remove();}
+      modal.querySelectorAll('[data-portrait-cancel]').forEach(function(b){b.addEventListener('click',close);});
+      modal.addEventListener('click',function(e){if(e.target===modal)close();});
+      modal.querySelector('[data-portrait-apply]').addEventListener('click',function(){
+        if(!img.naturalWidth){alert('A imagem ainda está carregando. Tente novamente.');return;}
+        var ratio=4/5,outW=1000,outH=1250,base=Math.max(outW/img.naturalWidth,outH/img.naturalHeight),scale=base*(Number(zoom.value)/100),cropW=outW/scale,cropH=outH/scale,overflowX=Math.max(0,img.naturalWidth-cropW),overflowY=Math.max(0,img.naturalHeight-cropH),sx=overflowX*(Number(x.value)+100)/200,sy=overflowY*(Number(y.value)+100)/200;
+        sx=Math.max(0,Math.min(overflowX,sx));sy=Math.max(0,Math.min(overflowY,sy));
+        var canvas=document.createElement('canvas');canvas.width=outW;canvas.height=outH;var ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,sx,sy,cropW,cropH,0,0,outW,outH);
+        canvas.toBlob(function(blob){if(!blob){alert('Não foi possível preparar a imagem.');return;}var edited=new File([blob],'arte-personagem.jpg',{type:'image/jpeg',lastModified:Date.now()});close();onApply(edited);},'image/jpeg',.92);
+      });
+    }
+    async function dnd35SavePortrait(file){
+      try{
+        var auth=await sb.auth.getUser();if(auth.error||!auth.data||!auth.data.user)throw new Error('Sua sessão expirou. Entre novamente antes de alterar a arte.');
+        var path='dnd35/characters/'+String(CHAR_ID)+'/art-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg',upload=await sb.storage.from('midia').upload(path,file,{upsert:false,contentType:'image/jpeg',cacheControl:'3600'});
+        if(upload.error)throw upload.error;
+        var publicUrl=sb.storage.from('midia').getPublicUrl(path).data.publicUrl,update=await sb.from('characters').update({arte_url:publicUrl,retrato_url:publicUrl}).eq('id',CHAR_ID).select('id').maybeSingle();
+        if(update.error)throw update.error;if(!update.data)throw new Error('A imagem foi enviada, mas o banco não confirmou a atualização desta ficha.');
+        state.character=state.character||{};state.character.arte_url=publicUrl;state.character.retrato_url=publicUrl;state.portraitPreview=null;renderizarFichaSRD35();
+      }catch(error){console.error('Falha ao alterar arte D&D 3.5:',error);alert('Não foi possível salvar a arte: '+(error.message||error));}
+    }
+    if(portraitInput)portraitInput.addEventListener('change',function(){
+      var file=portraitInput.files&&portraitInput.files[0];portraitInput.value='';if(!file)return;
+      if(!/^image\/(png|jpeg|webp)$/.test(file.type)){alert('Use uma imagem PNG, JPG ou WebP.');return;}
+      dnd35OpenPortraitEditor(file,function(editedFile){
+        if(creating){state.portraitFile=editedFile;if(state.portraitPreview)try{URL.revokeObjectURL(state.portraitPreview)}catch(e){}state.portraitPreview=URL.createObjectURL(editedFile);renderizarFichaSRD35();}
+        else dnd35SavePortrait(editedFile);
+      });
     });
-    dnd35GrimoireBind(state);
+
     document.querySelectorAll('[data-free-languages]').forEach(function(field){field.addEventListener('input',function(){state.identidade=state.identidade||{};state.identidade.idiomas_livres=field.value;});});
     document.querySelectorAll('[data-create-bonus-language]').forEach(function(field){field.addEventListener('change',function(){state.idiomasEscolhidos=state.idiomasEscolhidos||{automaticos:[],bonus_inteligencia:[],comprados_falar_idioma:[]};var idx=Number(field.dataset.createBonusLanguage),list=Array.isArray(state.idiomasEscolhidos.bonus_inteligencia)?state.idiomasEscolhidos.bonus_inteligencia:[];list[idx]=field.value;state.idiomasEscolhidos.bonus_inteligencia=list;renderizarFichaSRD35();});});
     if (!creating) { dnd35ManualEquipmentBindSheet(state); dnd35FreeLanguageBindSheet(state); }
@@ -6438,6 +6469,24 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 #root.dnd35-mode.dnd35-view-mode .vx-adventurer-art>img,
 #root.dnd35-mode.dnd35-view-mode .vx-adventurer-art img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 38%!important;}
 @media(max-width:700px){#root.dnd35-mode.dnd35-view-mode .vx-adventurer-art>img,#root.dnd35-mode.dnd35-view-mode .vx-adventurer-art img{object-position:center 35%!important}}
+</style>
+
+<style id="VINCULO_DND35_PORTRAIT_EDITOR_20261216">
+.dnd35-portrait-editor{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:rgba(5,5,5,.82);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.dnd35-portrait-editor-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#171613;color:#eee5d2;border:1px solid rgba(193,160,100,.55);box-shadow:0 24px 90px #000;border-radius:8px;padding:20px}
+.dnd35-portrait-editor-card header,.dnd35-portrait-editor-card footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dnd35-portrait-editor-card header small{color:#c9ad76;letter-spacing:.14em;font-size:10px}
+.dnd35-portrait-editor-card h2{margin:5px 0;font-size:20px;color:#ead7ad}
+.dnd35-portrait-editor-card p{margin:4px 0 14px;color:#b9b2a5;font-size:13px}
+.dnd35-portrait-editor-card button{background:#29251e;color:#ead7ad;border:1px solid #806b46;border-radius:4px;padding:10px 15px;cursor:pointer}
+.dnd35-portrait-editor-card footer button:last-child{background:#57452b;color:#fff1d1}
+.dnd35-portrait-preview{width:min(100%,360px);aspect-ratio:4/5;margin:12px auto 18px;overflow:hidden;background:#090909;border:1px solid #66563a;display:grid;place-items:center}
+.dnd35-portrait-preview img{width:100%;height:100%;object-fit:cover;transform-origin:center;will-change:transform}
+.dnd35-portrait-controls{display:grid;gap:14px;margin:12px 0 20px}
+.dnd35-portrait-controls label{display:grid;grid-template-columns:1fr auto;gap:7px;color:#d7c7a7;font-size:12px}
+.dnd35-portrait-controls input{grid-column:1/-1;width:100%;accent-color:#c6a36a}
+.dnd35-portrait-controls output{color:#fff}
+@media(max-width:520px){.dnd35-portrait-editor{padding:10px}.dnd35-portrait-editor-card{padding:14px}.dnd35-portrait-preview{width:min(100%,300px)}}
 </style>
 </body>
 </html>
