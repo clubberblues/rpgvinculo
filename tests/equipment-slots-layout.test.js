@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const ficha = readFileSync(new URL("../ficha.html", import.meta.url), "utf8");
+
+test("15 equipment slots render inside the central equipment topic in a 3x5 grid", () => {
+  const slotsStart = ficha.indexOf("var defs=[", ficha.indexOf("function dnd35EquipmentSlotsMarkup"));
+  assert.notEqual(slotsStart, -1, "slot definitions should exist");
+  const slotsEnd = ficha.indexOf("];", slotsStart);
+  assert.notEqual(slotsEnd, -1, "slot definitions should close");
+  const slotDefinitions = ficha.slice(slotsStart, slotsEnd);
+  assert.equal((slotDefinitions.match(/\['[^']+'/g) || []).length, 15, "exactly 15 persistent slots should be defined");
+
+  assert.match(
+    ficha,
+    /\['equipment','Equipamento',dnd35EquipmentMarkup\(state\)\]/,
+    "the actual central Equipment topic must render the slot and inventory markup"
+  );
+  assert.match(
+    ficha,
+    /\.dnd35-slot-grid\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\);grid-template-rows:repeat\(3,/,
+    "the slot grid must use exactly five columns and three rows"
+  );
+});
