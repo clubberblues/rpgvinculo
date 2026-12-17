@@ -39,8 +39,11 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(sketchSlot\)/, "inventory items reuse the monochrome equipment sketch language until individual item art is created");
   assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentMarkup"), ficha.indexOf("async function dnd35ToggleCampaignEquipment")), /dnd35ManualEquipmentMarkup|dnd35ManualEquipmentState|dnd35-delivered-list/, "the equipment topic must not append manual lists or the old list-style inventory");
   assert.match(ficha, /function dnd35EquipmentSlotPlaceholder\(slot\)/, "each empty slot should have a representative silhouette renderer");
-  assert.match(ficha, /drawings\[slot\]/, "placeholder silhouettes should be selected by the actual slot type");
+  assert.match(ficha, /drawings\[slot\]/, "placeholder sketches should be selected by the actual slot type");
+  assert.match(ficha, /escudo:\x27<path/, "secondary hand uses a shield sketch, not a glove");
+  assert.match(ficha, /inventario:\x27<path/, "unclassified inventory items still receive a neutral sketch");
+  assert.match(ficha, /var inventoryHtml=\x27<div class="dnd35-inventory-grid">/, "the spatial inventory grid remains visible even when empty");
   assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(key\)/, "empty equipment squares should render their own silhouette");
-  assert.match(ficha, /dnd35-slot-placeholder\{display:block;width:48%/, "placeholder silhouettes should remain subtle and centered inside the square");
+  assert.match(ficha, /dnd35-slot-placeholder\{display:block;width:72%/, "placeholder silhouettes should remain subtle and centered inside the square");
   assert.match(ficha, /is-filled \.dnd35-slot-placeholder-wrap\{display:none\}/, "equipped items should replace the empty-slot silhouette");
 });
