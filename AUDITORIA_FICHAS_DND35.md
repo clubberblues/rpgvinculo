@@ -2546,3 +2546,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A saída mantém a proporção livre definida pelo usuário e é limitada a 2000 px no maior lado para equilibrar qualidade e tamanho. Cancelar não altera a arte existente; confirmar continua usando o fluxo de upload já existente.
 - Ajustes de interação por ponteiro funcionam com mouse e toque. Nenhuma regra ou dado de jogo foi alterado.
 - Commit da ficha: `3bbc7886a39030d1b66e3313d9df20d01a8bb65b`.
+
+## 2026-12-16 — Integração da loja da campanha com equipamento ativo na ficha D&D 3.5
+
+- Mantido o fluxo existente de loja: o Mestre publica itens selecionados do catálogo srd_equipment; o jogador compra pela loja da campanha; a RPC srd_campaign_shop_buy debita o ouro, registra a compra e insere/atualiza srd_character_equipment com equipado=false. Não foi criado catálogo, loja ou inventário paralelo.
+- A seção da ficha passou a apresentar os itens comprados/recebidos como inventário da campanha, com quantidade, descrição e propriedades catalogadas. Itens equipáveis exibem controle discreto para equipar/desequipar; itens de uso geral continuam no inventário sem receber efeitos não auditados.
+- Equipar um item desativa outro item equipado do mesmo grupo funcional (arma, armadura, escudo ou acessório), evitando duas armas ativas, duas armaduras ou dois escudos simultâneos. Desequipar remove o estado ativo.
+- A CA continua sendo calculada pela RPC D&D 3.5 existente, que consulta srd_character_equipment.equipado, soma separadamente bônus de armadura e escudo e aplica o limite máximo de Destreza da armadura. A ficha recarrega os dados e o cálculo após cada alteração.
+- A arma equipada passa a preencher a primeira linha de Ataques com nome, dano, crítico, incremento de alcance e tipo de dano vindos do catálogo. Bônus de ataque e resolução de ações permanecem fora da automação, conforme escopo do projeto.
+- A penalidade de armadura de itens do catálogo é exibida no inventário; sua integração automática com perícias/ataques ainda requer classificação validada de proficiência por categoria de armadura/escudo e não foi inferida nesta alteração.
+- Alteração de interface em ficha.html; sem alteração de schema ou funções SQL. Validação estática, workflows e teste real autenticado ainda precisam ser confirmados.
