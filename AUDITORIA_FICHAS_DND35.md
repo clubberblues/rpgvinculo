@@ -2720,3 +2720,14 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Preservados estrutura, grids, dimensões, posicionamento, conteúdo, regras, cálculos e interações. Não foi criado seletor, tema alternativo ou preferência por usuário.
 - Commit de aplicação: 3014eac1a44984095f97a3254f9c8d4cc35ef835.
 - Aguardar/confirmar publicação do GitHub Pages e executar validação visual na ficha autenticada; a criação do commit, por si só, não comprova que o deploy já terminou.
+
+
+## 2026-12-17 — Correção da diferença visual entre lobby e ficha aberta na mesa
+
+- Causa identificada: `mesa.html` abria `ficha.html?char=...` sem `ruleset=dnd35`, enquanto o lobby abria `ficha.html?ruleset=dnd35&char=...`. A mesa podia carregar a interface legada em vez da ficha D&D 3.5.
+- Corrigido o iframe da mesa para abrir com `ruleset=dnd35`.
+- Na ficha de campanha, o documento e o `#root` agora deixam o fundo transparente para o backdrop aparecer também dentro do iframe.
+- Aplicado acabamento translúcido com bordas/reflexos discretos às caixas dos indicadores, PV/CA/iniciativa/deslocamento/BBA, atributos e demais cartões numéricos da ficha de campanha.
+- Mantidas estrutura, proporções, dados e funcionalidades.
+- Commits: mesa `105c43dbfb8fe26331e3f55d37b66e54fed16886`; ficha `e40d0f1f3852a8b97d63fc459c326b90a39488dd`.
+- Verificação estática dos arquivos atuais: URL com `ruleset=dnd35` confirmada; CSS final presente e chaves balanceadas. Publicação Pages e conferência visual real no navegador ainda não confirmadas nesta etapa.
