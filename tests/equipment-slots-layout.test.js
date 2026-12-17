@@ -44,6 +44,6 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   assert.match(ficha, /inventario:\x27<path/, "unclassified inventory items still receive a neutral sketch");
   assert.match(ficha, /var inventoryHtml=\x27<div class="dnd35-inventory-grid">/, "the spatial inventory grid remains visible even when empty");
   assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(key\)/, "empty equipment squares should render their own silhouette");
-  assert.match(ficha, /\\.dnd35-slot-placeholder\\{display:block;width:72%/, "placeholder sketches should be centered and legible inside the square");
+  assert.ok(ficha.includes('.dnd35-slot-placeholder{display:block;width:72%'), "placeholder sketches should be centered and legible inside the square");
   assert.match(ficha, /is-filled \.dnd35-slot-placeholder-wrap\{display:none\}/, "equipped items should replace the empty-slot silhouette");
 });
