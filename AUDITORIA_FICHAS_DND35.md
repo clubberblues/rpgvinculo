@@ -2731,3 +2731,13 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Mantidas estrutura, proporções, dados e funcionalidades.
 - Commits: mesa `105c43dbfb8fe26331e3f55d37b66e54fed16886`; ficha `e40d0f1f3852a8b97d63fc459c326b90a39488dd`.
 - Verificação estática dos arquivos atuais: URL com `ruleset=dnd35` confirmada; CSS final presente e chaves balanceadas. Publicação Pages e conferência visual real no navegador ainda não confirmadas nesta etapa.
+
+
+## 2026-12-17 — Refinamento do vidro nas caixas de status e atributos
+
+- Feedback do usuário: as caixas já estavam translúcidas, mas a película cinza uniforme fazia o resultado parecer plástico fosco, não vidro.
+- Refinado o acabamento das caixas de PV, CA, iniciativa, deslocamento, BBA, atributos e indicadores relacionados: removida a aparência cinza homogênea; reduzida a tinta escura de base; adicionados reflexos diagonais muito sutis, bordas claras/reflexivas, brilho interno superior e sombra externa leve.
+- Mantida a transparência para que o cenário/fundo continue visível através das superfícies. Desfoque reduzido para preservar a leitura do que está atrás do vidro.
+- Nenhuma alteração de estrutura, dimensões, espaçamento, conteúdo, cálculos ou comportamento.
+- Commit: 969de733e61ac87689a9e75f96dab2bd09f0277e.
+- Aguardando teste visual do usuário; commit não comprova publicação do Pages nem validação em navegador.
