@@ -2693,3 +2693,7 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Adicionados testes para transparência, ausência de gradientes, cantos retos, desfoque e quebra de texto.
 - Implementação preserva o seletor para retornar ao tema original.
 - Commits desta revisão: CSS `43bb24f0`, HTML `6ca83050`, testes `3c145e11`. A publicação e os workflows desta revisão devem ser confirmados antes de considerar a validação encerrada.
+
+
+- Revisão complementar: aplicada a mesma contenção de texto às janelas externas do inventário, detalhes de itens e caixas de diálogo; os cartões do inventário também receberam superfícies transparentes sem cantos arredondados.
+- URL da folha atualizada para `vinculo-theme-obsidian-glass.css?v=3` para invalidar o cache após a revisão complementar.
