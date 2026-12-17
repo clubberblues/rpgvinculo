@@ -5455,7 +5455,15 @@ function dnd35LanguageNormalize(value){
     button.disabled=true;
     try{
       if(next){
-        var conflicts=slot==='acessorio'?[]:(state.equipment||[]).filter(function(row){return row.equipado&&String(row.equipment_id)!==id&&dnd35EquipmentSlotClient(row)===slot;}).map(function(row){return String(row.equipment_id);});
+        var conflicts=[],equippedRows=(state.equipment||[]).filter(function(row){return row.equipado&&String(row.equipment_id)!==id;});
+        if(slot==='anel'){
+          var rings=equippedRows.filter(function(row){return dnd35EquipmentSlotClient(row)==='anel';});
+          if(rings.length>=2)throw new Error('O personagem já está usando os dois anéis permitidos em D&D 3.5.');
+        }else if(slot==='arma'||slot==='maos'){
+          conflicts=equippedRows.filter(function(row){var other=dnd35EquipmentSlotClient(row);return other==='arma'||other==='maos';}).map(function(row){return String(row.equipment_id);});
+        }else{
+          conflicts=equippedRows.filter(function(row){return dnd35EquipmentSlotClient(row)===slot;}).map(function(row){return String(row.equipment_id);});
+        }
         if(conflicts.length){
           var clear=await sb.from('srd_character_equipment').update({equipado:false}).eq('character_id',characterId).in('equipment_id',conflicts);
           if(clear.error)throw clear.error;
