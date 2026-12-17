@@ -39,12 +39,11 @@ test("15 equipment slots render inside the central equipment topic in a 3x5 grid
   assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(sketchSlot\)/, "inventory items reuse the monochrome equipment sketch language until individual item art is created");
   assert.doesNotMatch(ficha.slice(ficha.indexOf("function dnd35EquipmentMarkup"), ficha.indexOf("async function dnd35ToggleCampaignEquipment")), /dnd35ManualEquipmentMarkup|dnd35ManualEquipmentState|dnd35-delivered-list/, "the equipment topic must not append manual lists or the old list-style inventory");
   assert.match(ficha, /function dnd35EquipmentSlotPlaceholder\(slot\)/, "each empty slot should have a representative silhouette renderer");
-  assert.ok(ficha.includes(".dnd35-slot-art{display:block;width:72%"), "generated bitmap illustrations are centered inside each square");
-  assert.match(ficha, /var positions=\{arma:0,escudo:1,armadura:2,cabeca:3,olhos:4,pescoco:5,ombros:6,torso:7,bracos:8,maos:9,luvas:10,cintura:11,pes:12,anel_1:13,anel_2:14,inventario:0\}/, "original illustration sprite maps each slot to its own tile");
-  assert.match(ficha, /data:image\\/jpeg;base64,/, "slots display generated bitmap artwork rather than hand-redrawn vector placeholders");
-  assert.match(ficha, /background-size:240px 144px/, "the 5-by-3 artwork sprite retains its tile dimensions");
-  assert.match(ficha, /dnd35-slot-art/, "empty slots render the generated artwork component");
+  assert.match(ficha, /drawings\[slot\]/, "placeholder sketches should be selected by the actual slot type");
+  assert.match(ficha, /escudo:\x27<path/, "secondary hand uses a shield sketch, not a glove");
+  assert.match(ficha, /inventario:\x27<path/, "unclassified inventory items still receive a neutral sketch");
   assert.match(ficha, /var inventoryHtml=\x27<div class="dnd35-inventory-grid">/, "the spatial inventory grid remains visible even when empty");
   assert.match(ficha, /dnd35EquipmentSlotPlaceholder\(key\)/, "empty equipment squares should render their own silhouette");
+  assert.ok(ficha.includes('.dnd35-slot-placeholder{display:block;width:72%'), "placeholder sketches should be centered and legible inside the square");
   assert.match(ficha, /is-filled \.dnd35-slot-placeholder-wrap\{display:none\}/, "equipped items should replace the empty-slot silhouette");
 });
