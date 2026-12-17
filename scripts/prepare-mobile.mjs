@@ -34,7 +34,6 @@ const files = [
   'mesa.html',
   'dice.html',
   'vinculo-ui.css',
-  'vinculo-theme-obsidian-glass.css',
   'vinculo-ui.js',
   'friends-vtt-ui.js',
   'fundo-livro.png',
