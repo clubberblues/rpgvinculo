@@ -6820,3 +6820,47 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   }
 }
 </style>
+
+
+<style id="VINCULO_EQUIPMENT_BACKPACK_VISUAL_BALANCE_V1">
+/* Equilibra visualmente os 15 slots com a mochila 5 x 6 sem alterar a escala das artes. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  align-items:center;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-slot-grid{
+  align-self:center;
+  grid-template-rows:repeat(3,auto);
+  row-gap:clamp(7px,1.1vw,12px);
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap{
+  display:grid;
+  grid-template-rows:minmax(0,1fr) minmax(18px,auto);
+  align-content:start;
+  justify-items:center;
+  align-items:start;
+  gap:3px;
+  min-width:0;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot{
+  width:100%;
+  aspect-ratio:1/1;
+  min-width:0;
+  min-height:0;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-slot-label{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  width:100%;
+  min-height:18px;
+  line-height:1.05;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-slot-label{
+    min-height:18px;
+    font-size:6px;
+  }
+}
+</style>
