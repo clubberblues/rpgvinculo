@@ -7,7 +7,7 @@ const theme = readFileSync(new URL("../vinculo-theme-obsidian-glass.css", import
 const mobilePrepare = readFileSync(new URL("../scripts/prepare-mobile.mjs", import.meta.url), "utf8");
 
 test("Obsidian Glass is an optional presentation layer with persistent rollback", () => {
-  const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=2"');
+  const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=3"');
   assert.notEqual(themeLink, -1, "the independent theme stylesheet must load");
   const headEnd = ficha.indexOf("</head>");
   const lastHeadStyle = ficha.lastIndexOf("</style>", headEnd);
