@@ -6997,3 +6997,35 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-details{max-height:200px}
 }
 </style>
+
+
+<style id="VINCULO_REMOVE_NESTED_EQUIPMENT_FRAME_V1">
+/* A composição inteira tem uma única moldura; a coluna de equipamento não cria outra caixa. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-delivered-equipment,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  margin:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  border:1px solid #65583f!important;
+  border-top:2px solid #b99c64!important;
+  border-radius:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>h3,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory>h3{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-details{
+  border:1px solid #65583f!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+</style>
