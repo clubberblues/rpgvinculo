@@ -5467,19 +5467,16 @@ function dnd35LanguageNormalize(value){
       return '<article class="dnd35-inventory-item" style="--item-w:'+size.width+';--item-h:'+size.height+'" data-grid-width="'+size.width+'" data-grid-height="'+size.height+'" aria-label="'+esc(name)+', ocupa '+footprint+' espaços"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+dnd35EquipmentSlotPlaceholder(sketchSlot)+'</span><strong>'+esc(name)+'</strong><small>× '+Number(item.quantidade||1)+' · '+footprint+' '+(footprint===1?'espaço':'espaços')+'</small>'+action+'</article>';
     }).join('')+'</div>'+(inventory.length?'':'<p class="dnd35-inventory-empty">Inventário vazio.</p>');
     var equipped=delivered.filter(function(item){return !!item.equipado;});
-    var equippedDetails=equipped.map(function(item){
+    var equippedRows=equipped.map(function(item){
       var name=dnd35TranslateCatalogText(item.nome||'Equipamento');
-      var details=[];
-      function add(label,value){if(value!==undefined&&value!==null&&String(value).trim()!=='')details.push('<span><b>'+label+'</b> '+esc(String(value))+'</span>');}
-      add('Dano:',item.dano||item.damage);
-      add('Crítico:',item.critico||item.critical||item.crit_range);
-      add('CA:',item.bonus_ca||item.bonus_armadura||item.ca);
-      add('Bônus:',item.bonus||item.bonus_magico);
-      add('Peso:',item.peso||item.weight);
-      var description=item.descricao_pt||item.descricao||item.description_pt||item.description||item.resumo;
-      return '<article class="dnd35-equipped-detail"><strong>'+esc(name)+'</strong>'+(details.length?'<div class="dnd35-equipped-properties">'+details.join('')+'</div>':'')+(description?'<p>'+esc(dnd35TranslateCatalogText(description))+'</p>':'')+'</article>';
+      var slot=dnd35EquipmentSlotClient(item)||'—';
+      var slotLabel=({arma:'Arma',escudo:'Mão secundária',armadura:'Armadura',cabeca:'Cabeça',olhos:'Olhos',pescoco:'Pescoço',ombros:'Ombros',torso:'Torso',bracos:'Braços',maos:'Mãos',luvas:'Luvas',cintura:'Cintura',pes:'Pés',anel:'Anel'})[slot]||slot;
+      var description=item.descricao_pt||item.descricao||item.description_pt||item.description||item.resumo||'—';
+      var damage=item.dano||item.damage||'—';
+      var critical=item.critico||item.critical||item.crit_range||'—';
+      return '<tr><td class="dnd35-equipped-slot-cell">'+esc(slotLabel)+'</td><td class="dnd35-equipped-description-cell"><strong>'+esc(name)+'</strong><span>'+esc(dnd35TranslateCatalogText(description))+'</span></td><td class="dnd35-equipped-damage-cell">'+esc(String(damage))+'</td><td class="dnd35-equipped-critical-cell">'+esc(String(critical))+'</td></tr>';
     }).join('');
-    var detailsHtml='<section class="dnd35-equipped-details">'+(equippedDetails||'<p class="dnd35-equipped-empty">Nenhum equipamento equipado.</p>')+'</section>';
+    var detailsHtml='<section class="dnd35-equipped-details"><table class="dnd35-equipped-table"><thead><tr><th>Espaço</th><th>Equipamento / descrição</th><th>Dano</th><th>Crítico</th></tr></thead><tbody>'+(equippedRows||'<tr><td colspan="4" class="dnd35-equipped-empty">Nenhum equipamento equipado.</td></tr>')+'</tbody></table></section>';
     return '<section class="dnd35-delivered-equipment"><div class="dnd35-equipment-inventory-layout"><section class="dnd35-equipment-column"><h3>Equipamento</h3>'+dnd35EquipmentSlotsMarkup(delivered)+detailsHtml+'</section><section class="dnd35-inventory"><h3>Inventário</h3>'+inventoryHtml+'</section></div></section>';
   }
   async function dnd35ToggleCampaignEquipment(button,state){
@@ -7027,5 +7024,49 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   border:1px solid #65583f!important;
   border-radius:0!important;
   box-shadow:none!important;
+}
+</style>
+
+<style id="VINCULO_EQUIPPED_ITEMS_GAMIFIED_TABLE_V1">
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-details{
+  min-height:130px;max-height:260px;overflow:auto;padding:0;
+  border:1px solid #756342;background:linear-gradient(180deg,#171916,#101210);
+  box-shadow:inset 0 0 14px #0008;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table{
+  width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;
+  color:#e8dfca;font:11px Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th{
+  padding:8px 6px;text-align:left;color:#d9bd7e;
+  background:linear-gradient(180deg,#3a3020,#211d16);
+  border-bottom:1px solid #94794a;border-right:1px solid #76603b;
+  font:700 8px Cinzel,Georgia,serif;letter-spacing:.08em;text-transform:uppercase;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:last-child{border-right:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(1){width:17%}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(2){width:47%}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(3){width:20%}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(4){width:16%}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table td{
+  padding:7px 6px;vertical-align:top;border-bottom:1px solid #b99c642b;
+  border-right:1px solid #b99c6422;overflow-wrap:anywhere;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table tr:nth-child(even) td{background:#b99c6408}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table td:last-child{border-right:0}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-slot-cell{color:#c6aa72;font:700 9px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-description-cell strong{display:block;color:#f0d9a2;font:600 12px Cinzel,Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-description-cell span{display:block;margin-top:3px;color:#bdb5a4;font:10px/1.3 Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-damage-cell,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-critical-cell{color:#e4d3ae;font:600 11px Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-empty{text-align:center;color:#a99b7d;font:italic 11px Georgia,serif}
+@media(max-width:680px){
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table{font-size:9px}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th{font-size:7px;padding:6px 3px}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table td{padding:6px 3px}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(1){width:18%}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(2){width:42%}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(3){width:22%}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th:nth-child(4){width:18%}
 }
 </style>
