@@ -5413,7 +5413,7 @@ function dnd35LanguageNormalize(value){
     return ({arma:'Mão principal',armadura:'Armadura',escudo:'Escudo',anel:'Anel',cabeca:'Cabeça',olhos:'Olhos',pescoco:'Pescoço',ombros:'Ombros',torso:'Torso',bracos:'Braços',maos:'Mãos',cintura:'Cintura',pes:'Pés'})[slot]||'Equipamento';
   }
   function dnd35EquipmentSlotsMarkup(delivered){
-    var defs=[['arma','Mão principal'],['escudo','Mão secundária · Escudo'],['armadura','Armadura'],['cabeca','Cabeça'],['olhos','Olhos'],['pescoco','Pescoço'],['ombros','Ombros'],['torso','Torso'],['bracos','Braços'],['maos','Item empunhado'],['luvas','Luvas e manoplas'],['cintura','Cintura'],['pes','Pés'],['anel_1','Anel 1'],['anel_2','Anel 2']];
+    var defs=[['arma','Mão principal'],['escudo','Mão secundária'],['armadura','Armadura'],['cabeca','Cabeça'],['olhos','Olhos'],['pescoco','Pescoço'],['ombros','Ombros'],['torso','Torso'],['bracos','Braços'],['maos','Item empunhado'],['luvas','Luvas e manoplas'],['cintura','Cintura'],['pes','Pés'],['anel_1','Anel 1'],['anel_2','Anel 2']];
     var occupied={};
     (delivered||[]).filter(function(item){return !!item.equipado;}).forEach(function(item){
       var slot=dnd35EquipmentSlotClient(item),key=slot;
@@ -5423,7 +5423,7 @@ function dnd35LanguageNormalize(value){
       if(slot&&!occupied[key])occupied[key]=item;
     });
     var slots=defs.map(function(def){
-      var key=def[0],item=occupied[key]||(key==='escudo'?occupied.maos_off:null)||(key==='arma'?occupied.arma_off:null);
+      var key=def[0],item=occupied[key]||(key==='escudo'?(occupied.arma_off||occupied.maos_off):null)||(key==='arma'?occupied.arma_off:null);
       var label=def[1],name=item?dnd35TranslateCatalogText(item.nome||'Item sem nome'):'';
       var action=item?'<button type="button" class="dnd35-slot-remove" data-srd-equipment-toggle="'+esc(item.equipment_id)+'" aria-label="Desequipar '+esc(name)+'">Desequipar</button>':'';
       return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'"><div class="dnd35-equip-slot">'+(item?'<strong>'+esc(name)+'</strong>':'')+action+'</div><small class="dnd35-slot-label">'+esc(label)+'</small>'+(item?'':'<small class="dnd35-slot-empty">Vazio</small>')+'</article>';
