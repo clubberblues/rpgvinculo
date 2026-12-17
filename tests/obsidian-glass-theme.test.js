@@ -8,7 +8,9 @@ const theme = readFileSync(new URL("../vinculo-theme-obsidian-glass.css", import
 test("Obsidian Glass is an optional presentation layer with persistent rollback", () => {
   const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=1"');
   assert.notEqual(themeLink, -1, "the independent theme stylesheet must load");
-  assert.ok(themeLink > ficha.lastIndexOf("</style>"), "the new theme must load after the previous visual cascade");
+  const headEnd = ficha.indexOf("</head>");
+  const lastHeadStyle = ficha.lastIndexOf("</style>", headEnd);
+  assert.ok(themeLink > lastHeadStyle && themeLink < headEnd, "the new theme must load after the styles in the document head");
   assert.match(ficha, /localStorage\.getItem\('vinculo\.ficha\.theme'\)/, "the saved theme must be restored on page load");
   assert.match(ficha, /localStorage\.setItem\(key,next\)/, "the selection must persist between visits");
   assert.match(ficha, /data-vinculo-theme/, "the root document must expose the selected theme");
