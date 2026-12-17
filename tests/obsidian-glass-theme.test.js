@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const ficha = readFileSync(new URL("../ficha.html", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../vinculo-theme-obsidian-glass.css", import.meta.url), "utf8");
+const mobilePrepare = readFileSync(new URL("../scripts/prepare-mobile.mjs", import.meta.url), "utf8");
 
 test("Obsidian Glass is an optional presentation layer with persistent rollback", () => {
   const themeLink = ficha.indexOf('href="vinculo-theme-obsidian-glass.css?v=1"');
@@ -15,6 +16,7 @@ test("Obsidian Glass is an optional presentation layer with persistent rollback"
   assert.match(ficha, /localStorage\.setItem\(key,next\)/, "the selection must persist between visits");
   assert.match(ficha, /data-vinculo-theme/, "the root document must expose the selected theme");
   assert.match(ficha, /id="vx-theme-toggle"/, "the ficha must expose a theme switch");
+  assert.ok(mobilePrepare.includes("'vinculo-theme-obsidian-glass.css'"), "Android must package the theme stylesheet with ficha.html");
   assert.match(ficha, /'Obsidian Glass':'Original'/, "the switch must identify the active theme");
 });
 
