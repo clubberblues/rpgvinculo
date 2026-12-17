@@ -42,4 +42,6 @@ test("Obsidian Glass revision 2 uses transparent square window panes and wraps o
   assert.doesNotMatch(revision, /linear-gradient\(/, "the revised glass panels and controls must not use gradients");
   assert.match(revision, /overflow-wrap:\s*anywhere/, "long text must wrap within the available box width");
   assert.match(revision, /min-width:\s*0\s*!important/, "nested grid and flex contents must be allowed to shrink");
+  assert.match(revision, /\.inv-theme/, "inventory overlay must use the same glass language");
+  assert.match(revision, /\.mochila-lista/, "inventory overlay text must be constrained to its container");
 });
