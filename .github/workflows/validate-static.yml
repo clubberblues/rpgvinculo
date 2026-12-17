@@ -6,6 +6,7 @@ on:
     paths:
       - '*.html'
       - '*.js'
+      - 'vinculo-theme-obsidian-glass.css'
       - 'ranger-creation-v1.js'
       - 'criacao-patrulheiro.html'
       - 'bard-creation-v1.js'
@@ -20,6 +21,7 @@ on:
     paths:
       - '*.html'
       - '*.js'
+      - 'vinculo-theme-obsidian-glass.css'
       - 'ranger-creation-v1.js'
       - 'criacao-patrulheiro.html'
       - 'bard-creation-v1.js'
