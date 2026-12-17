@@ -28,10 +28,10 @@ test("15 equipment slots render with the generated bitmap art atlas", () => {
   assert.match(ficha, /function dnd35EquipmentSlotPosition\(slot\)/, "each equipment slot must calculate its atlas cell");
   assert.match(ficha, /var atlas=\{arma:0,escudo:1,armadura:2/, "atlas must map the equipment types to their individual images");
   assert.match(ficha, /escudo:1/, "secondary hand must use the shield image");
-  assert.match(ficha, /background-image:url\("\.\/assets\/equipment-slots\.webp"\)/, "the approved generated bitmap atlas must load from assets");
+  assert.match(ficha, /background-image:url\(\.\/assets\/equipment-slots\.webp\)/, "the approved generated bitmap atlas must load from assets");
   assert.match(ficha, /background-size:500% 300%/, "each of the 15 images must be cropped from the atlas");
   assert.ok(ficha.includes("var tileStyle=item?'':' style=\"background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'"), "the illustration must be painted directly on the equipment slot");
-  assert.ok(ficha.includes('class="dnd35-equip-slot"'+tileStyle'), "the image and slot must be the same visual element");
+  assert.ok(ficha.includes("<div class=\\"dnd35-equip-slot\\"'+tileStyle+'>"), "the image style must be applied to the slot element itself");
   assert.ok(!ficha.includes("dnd35-slot-placeholder-wrap"), "there must be no second inner square");
   assert.ok(ficha.includes(".dnd35-equip-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:0;aspect-ratio:1/1;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;box-shadow:none!important;outline:0!important;overflow:hidden;text-align:center}"), "the illustration itself must be the slot, with no frame, backing square, padding or shadow");
   assert.ok(ficha.includes(".dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:transparent!important;background-size:500% 300%;background-repeat:no-repeat;filter:grayscale(1);opacity:1}"), "empty artwork must fill the slot without a frame or backing square");
