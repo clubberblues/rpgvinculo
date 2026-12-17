@@ -2651,3 +2651,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Removido o contêiner interno `.dnd35-slot-placeholder-wrap`: não existe mais um quadrado dentro de outro.
 - Ao equipar um item, a arte vazia é removida e o mesmo elemento exibe o item.
 - Testes atualizados para impedir a reintrodução do quadrado interno.
+
+
+### Correção visual dos slots sem moldura — 17/12/2026
+
+- Corrigido o erro da implementação anterior: o elemento do slot ainda desenhava borda, fundo escuro e preenchimento interno, fazendo a ilustração parecer encaixada numa moldura.
+- Removidos borda, fundo, sombra, contorno e padding do próprio slot. A ilustração do atlas passa a ocupar diretamente o quadrado responsivo; não há moldura externa nem quadrado interno.
+- Removido o texto adicional “Vazio” sob a ilustração. O rótulo do tipo de equipamento permanece fora do espaço ilustrado.
+- Ao equipar, a arte placeholder é removida sem recriar fundo ou moldura no mesmo espaço.
+- Teste atualizado para exigir ausência de borda, fundo, sombra, padding e texto de vazio.
