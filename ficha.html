@@ -2468,6 +2468,42 @@ body:has(#root.dnd35-view-mode){display:block!important;padding:0!important;min-
 }
 </style>
 
+
+<style id="VINCULO_INVENTORY_MONEY_AND_LOAD_STATUS_V1">
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-status-row{
+  display:grid;grid-template-columns:minmax(76px,.72fr) minmax(0,1.6fr);
+  gap:10px;align-items:center;margin:7px 0 0;padding:7px 2px 2px;
+  border-top:1px solid #65583f;color:#d8cfba;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-wallet-stat,
+#root.dnd35-mode.dnd35-view-mode .dnd35-load-stat{
+  display:flex;align-items:center;gap:7px;min-width:0;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-wallet-coin{
+  display:flex;flex:0 0 17px;width:17px;height:17px;color:#d4b46d;opacity:.9;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-wallet-coin svg{width:100%;height:100%;display:block}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-stat-copy{display:grid;min-width:0;gap:2px}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-stat-copy small{
+  color:#a99770;font:700 7px/1.2 Cinzel,Georgia,serif;letter-spacing:.09em;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-wallet-stat strong{
+  color:#e0c27e;font:700 12px/1.15 Cinzel,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-load-stat{
+  padding-left:9px;border-left:1px solid #65583f;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-load-stat strong{
+  color:#e0d5bd;font:700 10px/1.2 Cinzel,Georgia,serif;font-variant-numeric:tabular-nums;white-space:normal;
+}
+@media(max-width:420px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-status-row{grid-template-columns:minmax(70px,.65fr) minmax(0,1.6fr);gap:7px}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-load-stat{padding-left:7px}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-inventory-stat-copy small{font-size:6.5px}
+  #root.dnd35-mode.dnd35-view-mode .dnd35-load-stat strong{font-size:9px}
+}
+</style>
+
 </head>
 <body>
 
@@ -4293,7 +4329,7 @@ function dnd35WizardSpellcraftNote(state,skillId){
  return '<p class="dnd35-note">'+esc(notes.join(' '))+'</p>';
 }
 function dnd35RenderSkills(state, attrs, creating, classMap) {
-    var ranks=dnd35Objeto(state.sheet.pericias),budget=dnd35PericiaBudget(state,attrs),spent=dnd35PericiaCostTotal(state,ranks,classMap),manualArmorPenaltyState=dnd35ManualProtectionPenaltyData(state);
+    var ranks=dnd35Objeto(state.sheet.pericias),budget=dnd35PericiaBudget(state,attrs),spent=dnd35PericiaCostTotal(state,ranks,classMap),manualArmorPenaltyState=dnd35ManualProtectionPenaltyData(state),carryingLoad=creating?{checkPenalty:0}:dnd35CampaignLoad(state),skillPenaltyState=Object.assign({},manualArmorPenaltyState,{standard:Math.max(manualArmorPenaltyState.standard,carryingLoad.checkPenalty)});
     var level=Math.max(1,Number(state.sheet.nivel)||1),html=creating?'<p class="dnd35-note">Atuação e Conhecimento têm especialidades próprias. Ofício e Profissão também: cada atividade escolhida recebe graduações e consome seus próprios pontos.</p>':'';
     if(manualArmorPenaltyState.unknown)html+='<p class="dnd35-note">Há proteção equipada sem categoria de proficiência definida. Informe se é armadura leve, média ou pesada, ou escudo comum/de corpo, para que a ficha possa verificar a penalidade corretamente.</p>';
     var sorted=state.skills.slice().sort(function(a,b){var ac=!!classMap[String(a.id)],bc=!!classMap[String(b.id)];return ac===bc?String(a.nome).localeCompare(String(b.nome),'pt-BR'):(ac?-1:1);});
@@ -4302,7 +4338,7 @@ function dnd35RenderSkills(state, attrs, creating, classMap) {
       if(['srd35_skill_perform','srd35_skill_knowledge','oficio','profissao'].indexOf(id)>=0&&(creating||rank<=0))return;
       var isLanguage=String(skill.id)==='srd35_skill_speak_language',max=isLanguage?budget:(isClass?level+3:(level+3)/2),options='';
       if(creating){var step=isLanguage?1:(isClass?1:0.5);for(var v=0;v<=max+0.001;v+=step)options+='<option value="'+v+'"'+(Math.abs(v-rank)<0.001?' selected':'')+'>'+v+'</option>';}
-      var abilityMod=dnd35Modificador(attrs[ability]),classBonus=isClass&&rank>=1?3:0,racialBonus=window.DND35RaceRules?window.DND35RaceRules.skill(state.raca,skill.nome):0,familiarId=String(state.identidade&&state.identidade.familiar_id||''),familiarSkillBonus=state.identidade&&state.identidade.familiar_proximo===false?0:((({bat:{ouvir:3},cat:{'mover se em silencio':3},lizard:{escalar:3},raven:{avaliacao:3},snake_small_viper:{blefar:3}}[familiarId]||{})[dnd35Norm(skill.nome)]||0)+((state.identidade&&state.identidade.familiar_alertness&&['ouvir','observar'].indexOf(dnd35Norm(skill.nome))>=0)?2:0)+((familiarId==='hawk'&&state.identidade&&state.identidade.familiar_vision_condition==='bright'&&dnd35Norm(skill.nome)==='observar')?3:0)+((familiarId==='owl'&&state.identidade&&state.identidade.familiar_vision_condition==='dim'&&dnd35Norm(skill.nome)==='observar')?3:0)),specializationBonus=0,sizeName=String(state.raca&&state.raca.tamanho||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),skillName=String(skill.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),sizeBonus=/^pequeno$|^small$/.test(sizeName)&&skillName==='esconder-se'?4:0,synergyInfo=dnd35SkillSynergyInfo(ranks,id),featSkillBonus=dnd35PassiveFeatSkillBonus(state,skill),skillArmorPenalty=dnd35SkillArmorPenalty(manualArmorPenaltyState,skill),computed=rank+abilityMod+classBonus+racialBonus+sizeBonus+familiarSkillBonus+specializationBonus+featSkillBonus+synergyInfo.total-skillArmorPenalty,labels=[],situationalNote=skillName==='esconder-se'&&window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='gnomo'?'<p class="dnd35-note">Gnomo: +4 adicional em Esconder-se somente em terrenos arborizados; aplique esse bônus quando a situação ocorrer.</p>':'';
+      var abilityMod=dnd35Modificador(attrs[ability]),classBonus=isClass&&rank>=1?3:0,racialBonus=window.DND35RaceRules?window.DND35RaceRules.skill(state.raca,skill.nome):0,familiarId=String(state.identidade&&state.identidade.familiar_id||''),familiarSkillBonus=state.identidade&&state.identidade.familiar_proximo===false?0:((({bat:{ouvir:3},cat:{'mover se em silencio':3},lizard:{escalar:3},raven:{avaliacao:3},snake_small_viper:{blefar:3}}[familiarId]||{})[dnd35Norm(skill.nome)]||0)+((state.identidade&&state.identidade.familiar_alertness&&['ouvir','observar'].indexOf(dnd35Norm(skill.nome))>=0)?2:0)+((familiarId==='hawk'&&state.identidade&&state.identidade.familiar_vision_condition==='bright'&&dnd35Norm(skill.nome)==='observar')?3:0)+((familiarId==='owl'&&state.identidade&&state.identidade.familiar_vision_condition==='dim'&&dnd35Norm(skill.nome)==='observar')?3:0)),specializationBonus=0,sizeName=String(state.raca&&state.raca.tamanho||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),skillName=String(skill.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),sizeBonus=/^pequeno$|^small$/.test(sizeName)&&skillName==='esconder-se'?4:0,synergyInfo=dnd35SkillSynergyInfo(ranks,id),featSkillBonus=dnd35PassiveFeatSkillBonus(state,skill),skillArmorPenalty=dnd35SkillArmorPenalty(skillPenaltyState,skill),computed=rank+abilityMod+classBonus+racialBonus+sizeBonus+familiarSkillBonus+specializationBonus+featSkillBonus+synergyInfo.total-skillArmorPenalty,labels=[],situationalNote=skillName==='esconder-se'&&window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='gnomo'?'<p class="dnd35-note">Gnomo: +4 adicional em Esconder-se somente em terrenos arborizados; aplique esse bônus quando a situação ocorrer.</p>':'';
       labels.push(isClass?'Perícia de classe':'Fora de classe');
       if(skill.treinada_apenas)labels.push('Somente treinada');
       if(skill.penalidade_armadura)labels.push('Penalidade de armadura');if(synergyInfo.total)labels.push('Sinergia +'+synergyInfo.total);if(synergyInfo.universal.length)situationalNote+='<p class="dnd35-note">Sinergias aplicadas: '+esc(synergyInfo.universal.join(' · '))+'</p>';if(synergyInfo.conditional.length)situationalNote+='<p class="dnd35-note">Sinergia condicional: '+esc(synergyInfo.conditional.join(' '))+'</p>';situationalNote+=dnd35WizardSpellcraftNote(state,id);
@@ -5255,7 +5291,7 @@ function dnd35LanguageNormalize(value){
   function dnd35PesoKg35(item){
     var details=item&&item.detalhes||{};if(typeof details==='string'){try{details=JSON.parse(details);}catch(e){details={};}}
     var weightText=String(details.weight||''),imperial=/\blb\.?/i.test(weightText)||details.source_dataset==='olimot/srd-v3.5-md';
-    return ((Number(item&&item.peso)||0)*(imperial?0.5:1)).toLocaleString('pt-BR',{maximumFractionDigits:1});
+    return ((Number(item&&item.peso)||0)*(imperial?0.45359237:1)).toLocaleString('pt-BR',{maximumFractionDigits:2});
   }
   var DND35_MANUAL_EQUIPMENT_SECTIONS=[
     {id:'weapons',title:'Armas',subtitle:'Registre cada arma e suas particularidades.',icon:'⚔',fields:[['nome','Nome da arma'],['quantidade','Quantidade'],['detalhes','Dano, crítico, alcance, tipo e observações']]},
@@ -5271,10 +5307,74 @@ function dnd35LanguageNormalize(value){
     identity.equipment_notes=saved;s.equipamentoInicial=s.equipamentoInicial||{metodo:'ouro',resultados:[]};s.equipamentoInicial.metodo='ouro';return saved;
   }
   function dnd35CarryingCapacity(strength,size){
-    var table={1:[1.5,3,5],2:[3,6.5,10],3:[5,10,15],4:[6.5,13,20],5:[8,16.5,25],6:[10,20,30],7:[11.5,23,35],8:[13,26.5,40],9:[15,30,45],10:[16.5,33,50],11:[19,38,57.5],12:[21.5,43,65],13:[25,50,75],14:[29,58,87.5],15:[33,66.5,100],16:[38,76.5,115],17:[43,86.5,130],18:[50,100,150],19:[58,116.5,175],20:[66.5,133,200],21:[76.5,153,230],22:[86.5,173,260],23:[100,200,300],24:[116.5,233,350],25:[133,266.5,400],26:[153,306.5,460],27:[173,346.5,520],28:[200,400,600],29:[233,466.5,700]};
-    var str=Math.max(1,Math.floor(Number(strength)||10)),baseStrength=str>29?20+((str-20)%10):str,multiplier=str>29?Math.pow(4,Math.floor((str-20)/10)):1,base=table[baseStrength]||table[10],factor=1,n=dnd35Norm(size);
-    if(n==='minúsculo'||n==='minuscule'||n==='fine')factor=.125;else if(n==='diminuto'||n==='diminutive')factor=.25;else if(n==='miudo'||n==='tiny')factor=.5;else if(n==='pequeno'||n==='small')factor=.75;else if(n==='grande'||n==='large')factor=2;else if(n==='enorme'||n==='huge')factor=4;else if(n==='imenso'||n==='gargantuan')factor=8;else if(n==='colossal')factor=16;
-    return base.map(function(v){return Math.round(v*multiplier*factor*10)/10;});
+    // Capacidade pesada da tabela oficial (libras); leve = 1/3 e média = 2/3.
+    var tableLb={1:10,2:20,3:30,4:40,5:50,6:60,7:70,8:80,9:90,10:100,11:115,12:130,13:150,14:175,15:200,16:230,17:260,18:300,19:350,20:400,21:460,22:520,23:600,24:700,25:800,26:920,27:1040,28:1200,29:1400};
+    var str=Math.max(1,Math.floor(Number(strength)||10)),baseStrength=str>29?20+((str-20)%10):str,multiplier=str>29?Math.pow(4,Math.floor((str-20)/10)):1,heavyLb=(tableLb[baseStrength]||tableLb[10])*multiplier,factor=1,n=dnd35Norm(size);
+    if(n==='minusculo'||n==='minuscule'||n==='fine')factor=.125;else if(n==='diminuto'||n==='diminutive')factor=.25;else if(n==='miudo'||n==='tiny')factor=.5;else if(n==='pequeno'||n==='small')factor=.75;else if(n==='grande'||n==='large')factor=2;else if(n==='enorme'||n==='huge')factor=4;else if(n==='imenso'||n==='gargantuan')factor=8;else if(n==='colossal')factor=16;
+    var heavyKg=heavyLb*factor*0.45359237;
+    return [heavyKg/3,heavyKg*2/3,heavyKg].map(function(v){return Math.round(v*100)/100;});
+  }
+  function dnd35CurrentGold(state){
+    var sheet=state&&state.sheet||{},character=state&&state.character||{},initial=sheet.equipamento_inicial||{};
+    if(sheet.ouro!=null&&sheet.ouro!=='')return Math.max(0,Number(sheet.ouro)||0);
+    if(character.ouro!=null&&character.ouro!=='')return Math.max(0,Number(character.ouro)||0);
+    if(initial.ouro_inicial!=null)return Math.max(0,Number(initial.ouro_inicial)||0);
+    var wealth=dnd35StartWealth(state&&state.classe),roll=Array.isArray(initial.resultados)?initial.resultados:[];
+    return roll.length===wealth[0]?roll.reduce(function(sum,value){return sum+(Number(value)||0);},0)*wealth[1]:0;
+  }
+  function dnd35EquipmentWeightKg(item){
+    var details=item&&(item.detalhes||item.catalog&&item.catalog.detalhes)||{};
+    if(typeof details==='string'){try{details=JSON.parse(details);}catch(e){details={};}}
+    var weightText=String(details.weight||details.weight_text||'').trim().toLowerCase(),raw=item&&item.peso;
+    if((raw==null||String(raw).trim()==='')&&details.weight_lb!=null)raw=details.weight_lb;
+    var weightMatch=weightText.match(/(-?\d+(?:[.,]\d+)?)/);
+    if((raw==null||String(raw).trim()==='')&&weightMatch)raw=weightMatch[1];
+    var value=Number(String(raw==null?'':raw).replace(',','.'));
+    if((raw==null||String(raw).trim()===''||!Number.isFinite(value))&&/^(?:—|–|-|n\/a|negligible)$/.test(weightText))return 0;
+    if(!Number.isFinite(value)||value<0)return null;
+    if(value===0&&!weightText&&details.weight_lb==null&&details.source_dataset==='olimot/srd-v3.5-md')return null;
+    if(value===0&&!weightText&&details.weight_lb==null&&String(raw)==='0')return null;
+    var pounds=details.weight_lb!=null||/\b(?:lb|lbs|pound|pounds)\b/i.test(weightText)||details.source_dataset==='olimot/srd-v3.5-md';
+    var ounces=/\b(?:oz|ounce|ounces)\b/i.test(weightText);
+    if(ounces)return value*0.028349523125;
+    return value*(pounds?0.45359237:1);
+  }
+  function dnd35CampaignLoad(state){
+    var attrs=dnd35Objeto(state&&state.sheet&&state.sheet.atributos),strength=Math.max(1,Number(attrs.FOR)||10);
+    var size=state&&state.raca&&state.raca.tamanho,capacity=dnd35CarryingCapacity(strength,size),totalKg=0,unknown=0,known=0;
+    (Array.isArray(state&&state.equipment)?state.equipment:[]).forEach(function(item){
+      var kg=dnd35EquipmentWeightKg(item),quantity=Math.max(1,Number(item&&item.quantidade)||1);
+      if(kg==null){unknown++;return;}
+      totalKg+=kg*quantity;known++;
+    });
+    var notes=state&&state.identidade&&state.identidade.equipment_notes||{};
+    Object.keys(notes&&typeof notes==='object'?notes:{}).forEach(function(section){
+      (Array.isArray(notes[section])?notes[section]:[]).forEach(function(entry){
+        if(!entry||!String(entry.nome||'').trim())return;
+        var raw=String(entry.peso_kg==null?'':entry.peso_kg).trim(),kg=Number(raw.replace(',','.')),quantity=Number(String(entry.quantidade||'1').replace(',','.'));
+        if(!raw||!Number.isFinite(kg)||kg<0){unknown++;return;}
+        totalKg+=kg*(Number.isFinite(quantity)&&quantity>0?quantity:1);known++;
+      });
+    });
+    var initial=state&&state.sheet&&state.sheet.equipamento_inicial||{},identity=state&&state.identidade||{};
+    var outfit=String(initial.traje||identity.traje||identity.starting_clothing||'').trim();
+    if(outfit){
+      var outfitWeights={'traje de artesao':4,'traje de artista':4,'traje de explorador':8,'traje de monge':2,'traje de plebeu':2,'traje de estudioso':6,'traje de viajante':5};
+      var outfitWeight=outfitWeights[dnd35Norm(outfit)];
+      if(outfitWeight==null)unknown++;else{totalKg+=outfitWeight*0.45359237;known++;}
+    }
+    var gold=dnd35CurrentGold(state);
+    totalKg+=(gold/50)*0.45359237;
+    var category=totalKg<=capacity[0]?'light':totalKg<=capacity[1]?'medium':totalKg<=capacity[2]?'heavy':'overloaded';
+    return {strength:strength,capacity:capacity,totalKg:totalKg,unknown:unknown,known:known,complete:unknown===0,category:category,checkPenalty:category==='medium'?3:(category==='heavy'||category==='overloaded'?6:0),maxDex:category==='medium'?3:category==='heavy'?1:category==='overloaded'?0:99,gold:gold};
+  }
+  function dnd35FormatKg(value){
+    return Number(value||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function dnd35InventoryStatusMarkup(state){
+    var gold=dnd35CurrentGold(state),load=dnd35CampaignLoad(state),loadText=(load.complete?'':'≥ ')+dnd35FormatKg(load.totalKg)+' / '+dnd35FormatKg(load.capacity[0])+' kg';
+    var moneyIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14.9 8.7c-.6-.7-1.5-1-2.7-1-1.4 0-2.4.7-2.4 1.8 0 2.9 5.1 1.1 5.1 4.1 0 1.2-1.1 2-2.7 2-1.2 0-2.2-.4-2.9-1.2M12.2 6v12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
+    return '<div class="dnd35-inventory-status-row"><div class="dnd35-wallet-stat" title="Saldo atual em peças de ouro"><span class="dnd35-wallet-coin">'+moneyIcon+'</span><span class="dnd35-inventory-stat-copy"><small>DINHEIRO</small><strong>'+esc(gold.toLocaleString('pt-BR',{maximumFractionDigits:2}))+' po</strong></span></div><div class="dnd35-load-stat" title="Peso transportado / limite de carga leve"><span class="dnd35-inventory-stat-copy"><small>CARGA</small><strong>'+esc(loadText)+'</strong></span></div></div>';
   }
   function dnd35ManualEquipmentLoadMarkup(s,notes){
     var attrs=s.criacao?dnd35AtributosIniciais(s.raca,s.baseAtributos,s.identidade):dnd35Objeto(s.sheet&&s.sheet.atributos),str=Number(attrs.FOR)||10,capacity=dnd35CarryingCapacity(str,s.raca&&s.raca.tamanho),total=0,weighted=0,unweighted=0;
@@ -5474,7 +5574,7 @@ function dnd35LanguageNormalize(value){
       var visual=imageUrl?'<img class="dnd35-inventory-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':dnd35EquipmentSlotPlaceholder(sketchSlot);
       var action=slot?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'"':' disabled';
       return '<button type="button" class="dnd35-inventory-item"'+action+' title="'+esc(name)+'" aria-label="'+(slot?'Equipar ':'Item não equipável: ')+esc(name)+'"><span class="dnd35-inventory-item-sketch" aria-hidden="true">'+visual+'</span></button>';
-    }).join('')+'</div>'+(inventory.length?'':'<p class="dnd35-inventory-empty">Inventário vazio.</p>');
+    }).join('')+'</div>'+dnd35InventoryStatusMarkup(state);
     var equipped=delivered.filter(function(item){return !!item.equipado;});
     var equippedRows=equipped.map(function(item){
       var name=dnd35TranslateCatalogText(item.nome||'Equipamento');
@@ -5580,6 +5680,7 @@ function dnd35LanguageNormalize(value){
     var attrs = dnd35Objeto(state.sheet.atributos), baseAttrs = state.baseAtributos || {FOR:10,DES:10,CON:10,INT:10,SAB:10,CAR:10};
     if (creating) attrs = dnd35AtributosIniciais(state.raca,baseAttrs,state.identidade);
     if (!Object.keys(attrs).length) attrs = dnd35AtributosIniciais(state.raca);
+    var carryingLoad=creating?null:dnd35CampaignLoad(state);
     var points = dnd35PontosCompra(baseAttrs), level = Math.max(1,Number(state.sheet.nivel)||1), conMod = dnd35Modificador(attrs.CON);
     var dadoVida = Math.max(1,Number(state.classe.dado_vida)||8), familiarIsToad=String(state.identidade&&state.identidade.familiar_id||'')==='toad',familiarHpBonus=familiarIsToad&&!(state.identidade&&state.identidade.familiar_proximo===false)?3:0,featHpBonus=dnd35PassiveFeatStatBonus(state,'hit_points'),hpCalc=Math.max(1,dadoVida+conMod+familiarHpBonus+featHpBonus),storedHpMax=Number(state.sheet.pv_max)||hpCalc,hpMax=Math.max(1,storedHpMax+(familiarIsToad&&state.identidade&&state.identidade.familiar_pv_aplicado?(familiarHpBonus?0:-3):familiarHpBonus));
     var hpAtual=state.sheet.pv_atual==null?hpMax:Number(state.sheet.pv_atual),ajustes=dnd35Objeto(state.raca.ajustes_atributos);
@@ -5593,7 +5694,7 @@ function dnd35LanguageNormalize(value){
     var racialUniversalReflex=window.DND35RaceRules?window.DND35RaceRules.save(state.raca,'reflexos',''):0,familiarReflexBonus=String(state.identidade&&state.identidade.familiar_id||'')==='weasel'&&!(state.identidade&&state.identidade.familiar_proximo===false)?2:0;
     var willBase=saveBase(saveGood(['bardo','clérigo','clerigo','druida','monge','paladino','feiticeiro','sorcerer','mago','wizard'],['vontade_progression','will_progression']),level);
     var racialUniversalWill=window.DND35RaceRules?window.DND35RaceRules.save(state.raca,'vontade',''):0;
-    var startingEquipmentHtml=dnd35StartMarkup(state);var caData=state.caData||null,manualProtection=(dnd35ManualEquipmentState(state).protection||[]).filter(function(x){return x.equipado;}),manualArmorBonus=manualProtection.filter(function(x){return x.tipo_protecao==='armadura';}).reduce(function(max,x){return Math.max(max,Number(x.bonus_ca)||0);},0)+manualProtection.filter(function(x){return x.tipo_protecao==='escudo';}).reduce(function(max,x){return Math.max(max,Number(x.bonus_ca)||0);},0),manualMaxDex=manualProtection.filter(function(x){return x.tipo_protecao==='armadura';}).reduce(function(value,x){var n=String(x.max_des||'').trim()===''?99:Math.max(0,Number(x.max_des)||0);return Math.min(value,n);},99),manualDexApplied=caData?(caData.dexterity_lost?0:Math.min(Number(caData.dexterity_modifier)||0,Number(caData.max_dexterity_bonus==null?99:caData.max_dexterity_bonus),manualMaxDex)):Math.min(dexMod,manualMaxDex),manualDexDelta=manualDexApplied-(caData?Number(caData.dexterity_applied)||0:dexMod),caSizeModifier=caData?Number(caData.size_modifier)||0:sizeBonus,caFinal=(caData?Number(caData.final_ac):(10+dexMod+sizeBonus))+manualArmorBonus+manualDexDelta,caTouch=10+manualDexApplied+caSizeModifier+(caData?Number(caData.effect_modifier)||0:0),caFlatfooted=10+(caData?Number(caData.armor_bonus)||0:0)+(caData?Number(caData.shield_bonus)||0:0)+manualArmorBonus+caSizeModifier+(caData?Number(caData.effect_modifier)||0:0)+(caData&&caData.uncanny_dodge&&!caData.dexterity_lost?manualDexApplied:0),caSigned=function(value){var n=Number(value)||0;return (n>=0?'+':'')+n;},caSummary=caData?['Base 10','Armadura '+caSigned(caData.armor_bonus),'Escudo '+caSigned(caData.shield_bonus),'DES '+caSigned(caData.dexterity_applied),'Tamanho '+caSigned(caData.size_modifier),'Efeitos '+caSigned(caData.effect_modifier),caData.trap_sense_bonus?'Sentido para Armadilhas '+caSigned(caData.trap_sense_bonus):''].filter(Boolean).join(' · '):'10 + DES'+(sizeBonus?' + tamanho +1':'');var racialConditionalHtml=window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='elfo'?'<p class="dnd35-note">Elfo: +2 nos testes de resistência contra efeitos de Encantamento. Bônus situacional; não altera a Vontade geral.</p>':'',familiarConditionalHtml=String(state.identidade&&state.identidade.familiar_id||'')?'<p class="dnd35-note">Familiar: o benefício especial exige que esteja a até aproximadamente 1.609 m; bônus de visão e Prontidão dependem das condições descritas na escolha.</p>':'';var statusHtml='<section class="dnd35-panel"><h2>Defesas e Status</h2><div class="dnd35-meta"><div class="dnd35-stat"><small>'+(caData?'CA efetiva':'CA base')+'</small><strong>'+caFinal+'</strong><small>'+esc(caSummary)+(manualArmorBonus?' · proteção manual +'+manualArmorBonus:'')+'</small></div><div class="dnd35-stat"><small>CA de toque</small><strong>'+caTouch+'</strong><small>Sem armadura e escudo</small></div><div class="dnd35-stat"><small>CA desprevenido</small><strong>'+caFlatfooted+'</strong><small>Sem DES, salvo Esquiva Sobrenatural</small></div><div class="dnd35-stat"><small>Fortitude</small><strong>'+(fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus>=0?'+':'')+(fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus)+'</strong><small>base '+fortBase+' + CON '+fortMod+(fortitudeFeatBonus?' · talentos +'+fortitudeFeatBonus:'')+'</small></div><div class="dnd35-stat"><small>Reflexos</small><strong>'+(reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus>=0?'+':'')+(reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus)+'</strong><small>base '+reflexBase+' + DES '+reflexMod+(reflexFeatBonus?' · talentos +'+reflexFeatBonus:'')+'</small></div><div class="dnd35-stat"><small>Vontade</small><strong>'+(willBase+willMod+racialUniversalWill+willFeatBonus>=0?'+':'')+(willBase+willMod+racialUniversalWill+willFeatBonus)+'</strong><small>base '+willBase+' + SAB '+willMod+(willFeatBonus?' · talentos +'+willFeatBonus:'')+'</small></div>'+(window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='elfo'?'<div class="dnd35-stat"><small>Contra Encantamento</small><strong>+2</strong><small>Bônus racial nos testes de resistência</small></div>':'')+(String(state.classe&&state.classe.id)==='barbaro'?'<div class="dnd35-stat"><small>Leitura</small><strong>'+(state.identidade&&state.identidade.alfabetizado?'Alfabetizado':'Iletrado')+'</strong><small>'+(state.identidade&&state.identidade.alfabetizado?'Lê e escreve os idiomas conhecidos.':'Não lê nem escreve; a alfabetização custa 2 pontos de perícia.')+'</small></div>':'')+'</div></section>';
+    var startingEquipmentHtml=dnd35StartMarkup(state);var caData=state.caData||null,manualProtection=(dnd35ManualEquipmentState(state).protection||[]).filter(function(x){return x.equipado;}),manualArmorBonus=manualProtection.filter(function(x){return x.tipo_protecao==='armadura';}).reduce(function(max,x){return Math.max(max,Number(x.bonus_ca)||0);},0)+manualProtection.filter(function(x){return x.tipo_protecao==='escudo';}).reduce(function(max,x){return Math.max(max,Number(x.bonus_ca)||0);},0),manualMaxDex=manualProtection.filter(function(x){return x.tipo_protecao==='armadura';}).reduce(function(value,x){var n=String(x.max_des||'').trim()===''?99:Math.max(0,Number(x.max_des)||0);return Math.min(value,n);},99),manualDexApplied=caData?(caData.dexterity_lost?0:Math.min(Number(caData.dexterity_modifier)||0,Number(caData.max_dexterity_bonus==null?99:caData.max_dexterity_bonus),manualMaxDex,carryingLoad?carryingLoad.maxDex:99)):Math.min(dexMod,manualMaxDex,carryingLoad?carryingLoad.maxDex:99),manualDexDelta=manualDexApplied-(caData?Number(caData.dexterity_applied)||0:dexMod),caSizeModifier=caData?Number(caData.size_modifier)||0:sizeBonus,caFinal=(caData?Number(caData.final_ac):(10+dexMod+sizeBonus))+manualArmorBonus+manualDexDelta,caTouch=10+manualDexApplied+caSizeModifier+(caData?Number(caData.effect_modifier)||0:0),caFlatfooted=10+(caData?Number(caData.armor_bonus)||0:0)+(caData?Number(caData.shield_bonus)||0:0)+manualArmorBonus+caSizeModifier+(caData?Number(caData.effect_modifier)||0:0)+(caData&&caData.uncanny_dodge&&!caData.dexterity_lost?manualDexApplied:0),caSigned=function(value){var n=Number(value)||0;return (n>=0?'+':'')+n;},caSummary=caData?['Base 10','Armadura '+caSigned(caData.armor_bonus),'Escudo '+caSigned(caData.shield_bonus),'DES '+caSigned(caData.dexterity_applied),'Tamanho '+caSigned(caData.size_modifier),'Efeitos '+caSigned(caData.effect_modifier),caData.trap_sense_bonus?'Sentido para Armadilhas '+caSigned(caData.trap_sense_bonus):''].filter(Boolean).join(' · '):'10 + DES'+(sizeBonus?' + tamanho +1':'');var racialConditionalHtml=window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='elfo'?'<p class="dnd35-note">Elfo: +2 nos testes de resistência contra efeitos de Encantamento. Bônus situacional; não altera a Vontade geral.</p>':'',familiarConditionalHtml=String(state.identidade&&state.identidade.familiar_id||'')?'<p class="dnd35-note">Familiar: o benefício especial exige que esteja a até aproximadamente 1.609 m; bônus de visão e Prontidão dependem das condições descritas na escolha.</p>':'';var statusHtml='<section class="dnd35-panel"><h2>Defesas e Status</h2><div class="dnd35-meta"><div class="dnd35-stat"><small>'+(caData?'CA efetiva':'CA base')+'</small><strong>'+caFinal+'</strong><small>'+esc(caSummary)+(manualArmorBonus?' · proteção manual +'+manualArmorBonus:'')+'</small></div><div class="dnd35-stat"><small>CA de toque</small><strong>'+caTouch+'</strong><small>Sem armadura e escudo</small></div><div class="dnd35-stat"><small>CA desprevenido</small><strong>'+caFlatfooted+'</strong><small>Sem DES, salvo Esquiva Sobrenatural</small></div><div class="dnd35-stat"><small>Fortitude</small><strong>'+(fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus>=0?'+':'')+(fortBase+fortMod+racialUniversalSave+familiarFortBonus+fortitudeFeatBonus)+'</strong><small>base '+fortBase+' + CON '+fortMod+(fortitudeFeatBonus?' · talentos +'+fortitudeFeatBonus:'')+'</small></div><div class="dnd35-stat"><small>Reflexos</small><strong>'+(reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus>=0?'+':'')+(reflexBase+reflexMod+racialUniversalReflex+familiarReflexBonus+reflexFeatBonus)+'</strong><small>base '+reflexBase+' + DES '+reflexMod+(reflexFeatBonus?' · talentos +'+reflexFeatBonus:'')+'</small></div><div class="dnd35-stat"><small>Vontade</small><strong>'+(willBase+willMod+racialUniversalWill+willFeatBonus>=0?'+':'')+(willBase+willMod+racialUniversalWill+willFeatBonus)+'</strong><small>base '+willBase+' + SAB '+willMod+(willFeatBonus?' · talentos +'+willFeatBonus:'')+'</small></div>'+(window.DND35RaceRules&&window.DND35RaceRules.id(state.raca)==='elfo'?'<div class="dnd35-stat"><small>Contra Encantamento</small><strong>+2</strong><small>Bônus racial nos testes de resistência</small></div>':'')+(String(state.classe&&state.classe.id)==='barbaro'?'<div class="dnd35-stat"><small>Leitura</small><strong>'+(state.identidade&&state.identidade.alfabetizado?'Alfabetizado':'Iletrado')+'</strong><small>'+(state.identidade&&state.identidade.alfabetizado?'Lê e escreve os idiomas conhecidos.':'Não lê nem escreve; a alfabetização custa 2 pontos de perícia.')+'</small></div>':'')+'</div></section>';
     statusHtml=statusHtml.replace('</div></section>','</div>'+racialConditionalHtml+familiarConditionalHtml+'</section>');
     var levelupNotice=!creating&&Number(state.sheet.niveis_pendentes)>0?'<div class="dnd35-note" role="status">Há avanço de nível disponível. Conclua as escolhas abaixo para aplicar cada nível.</div>':'';var wizardPendingSpellLevel=!creating?dnd35WizardMissingLearningLevel(state):0,wizardLearningNotice=wizardPendingSpellLevel?'<div class="dnd35-note dnd35-warning" role="status"><b>Aprendizado pendente:</b> registre as duas magias gratuitas do nível '+wizardPendingSpellLevel+' no grimório. O próximo avanço ficará bloqueado até concluir essa escolha. <button type="button" class="dnd35-btn dnd35-btn--secondary" data-grimoire-open>Abrir grimório <span class="dnd35-pending-dot" role="img" aria-label="Escolhas de magia pendentes" title="Escolhas de magia pendentes"></span></button></div>':'';var levelupPanel=!creating?dnd35LevelupMarkup(state,attrs):'';
     var spellsHtml=dnd35GrimoireRender(state,attrs,level,creating);
