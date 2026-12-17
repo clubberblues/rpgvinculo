@@ -2635,3 +2635,11 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Itens no inventário recebem esboço neutro ou da categoria enquanto não houver arte individual do item. Ao equipar, o registro sai da grade de inventário e ocupa o slot de equipamento correspondente; ao desequipar, retorna ao inventário.
 - `ficha.html` atualizado; `tests/equipment-slots-layout.test.js` atualizado para validar os 15 slots, estilo de esboço, escudo na mão secundária, grade vazia e dimensões dos itens.
 - Última validação de workflow conhecida no commit anterior `918b2e1`: teste de sintaxe JS passou e smoke test de páginas públicas passou; validação estática falhou em 3 testes (incluindo sintaxe do teste de equipamento, corrigida posteriormente, e dois testes preexistentes de perícias e upload de arte). As mudanças subsequentes em `ficha.html` ainda aguardam CI e inspeção visual autenticada.
+
+
+### Correção da arte dos slots — 2026-12-16
+
+- A solicitação correta é reutilizar as ilustrações bitmap originais geradas para os 15 slots, sem redesenhá-las em SVG ou vetorizar o conteúdo.
+- ficha.html agora usa um sprite bitmap derivado das ilustrações aprovadas, com 15 quadros posicionados por slot: mão principal, mão secundária/escudo, armadura, cabeça, olhos, pescoço, ombros, torso, braços, item empunhado, luvas, cintura, pés e dois anéis.
+- A arte original é aplicada como imagem de fundo recortada por posição; não é uma nova interpretação vetorial. A grade, as dimensões dos slots e o comportamento de equipamento/inventário foram preservados.
+- Teste de layout atualizado para verificar o sprite bitmap e o mapeamento dos 15 quadros. Aguardando execução concluída do CI e validação visual da ficha autenticada.
