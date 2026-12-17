@@ -2570,3 +2570,9 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 
 - Ajuste visual solicitado em 2026-12-16: os 15 slots devem ocupar exatamente três fileiras de cinco colunas dentro do tópico Equipamento central da ficha; não alterar a posição do tópico. Em telas estreitas, preservar as três fileiras de cinco com células mais compactas e rolagem horizontal do painel, em vez de reempilhar os slots.
 - Relato do usuário: a publicação anterior não refletiu a alteração no site. A implementação só será considerada entregue após validar o HTML publicado, além da execução dos workflows.
+
+- Correção do problema de publicação/integração relatado pelo usuário: a primeira implementação havia alterado `dnd35EquipmentMarkup`, mas a ficha real V4 monta o tópico central por `gamePanels[4][2]`, que continuava usando apenas `gameEquipmentRows`. Por isso os slots não apareciam na ficha efetivamente renderizada. Corrigido o ponto de integração: o tópico central `vx-topic-equipment` agora renderiza `dnd35EquipmentMarkup(state)`, mantendo o título existente "Equipamento".
+- Grade ajustada para exatamente 3 fileiras × 5 colunas, com cartões compactos em orientação vertical. O painel permanece dentro da coluna central da ficha; inventário e controles ficam abaixo da grade.
+- Teste de regressão criado em `tests/equipment-slots-layout.test.js`: verifica os 15 slots, o vínculo com o tópico central real e a grade 3×5.
+- Commit da integração/grade: `0a1a88ae4207fda8854546bc525fa2a325037d54`. Commit do teste de regressão: será registrado após criação.
+- A verificação pública do site anterior passou no smoke test, mas isso só confirma disponibilidade das páginas, não a presença do painel após autenticação. A validação visual autenticada ainda não foi possível nesta sessão; não declarar a mudança confirmada no navegador até conferir a ficha logada.
