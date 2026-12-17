@@ -2560,7 +2560,7 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
  
 ## 2026-12-16 — Slots permanentes de equipamento na ficha
 
-- A seção de equipamento da ficha de campanha agora apresenta uma grade persistente de espaços visuais no estilo RPG: mão principal, mão secundária/escudo, armadura, cabeça, olhos, pescoço, ombros, torso, braços, mãos, cintura, pés e dois espaços de anel.
+- A seção de equipamento da ficha de campanha agora apresenta uma grade persistente de espaços visuais no estilo RPG: mão principal, mão secundária/escudo, armadura, cabeça, olhos, pescoço, ombros, torso, braços, item empunhado, luvas/manoplas, cintura, pés e dois espaços de anel.
 - Os espaços permanecem visíveis quando vazios; quando um item compatível está equipado, o slot mostra seu nome e permite retirá-lo diretamente.
 - O inventário da campanha permanece abaixo da grade e continua exibindo os itens adquiridos, suas descrições e propriedades. A ação Equipar/Desequipar permanece disponível na lista.
 - A classificação de acessórios mágicos usa categorias e nomes do catálogo D&D 3.5; itens genéricos de “wondrous_items” não são automaticamente tratados como vestíveis. Foram contemplados os tipos de itens identificados no catálogo: óculos/olhos, elmos/chapéus/tiaras, amuletos/periapto/medalhões, capas/broches, vestimentas, braçadeiras/braceletes, luvas/manoplas, cintos e botas/sapatilhas.
