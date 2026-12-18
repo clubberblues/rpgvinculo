@@ -8028,3 +8028,101 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
              inset 0 -1px rgba(0,0,0,.48)!important;
 }
 </style>
+
+
+<style id="VINCULO_EQUIPAMENTO_PALETA_UNIFICADA_20261218">
+/* Equipamento: mesma paleta carvão + ouro envelhecido do restante da ficha.
+   Mantém intactos a grade, os slots, as artes dos itens e suas interações. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  color:var(--text-light)!important;
+  background:linear-gradient(145deg,#1a1b1e,#141517)!important;
+  border:1px solid var(--border-subtle)!important;
+  border-top:1px solid var(--border-gold)!important;
+  border-radius:3px!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),inset 0 0 18px rgba(0,0,0,.58),0 4px 12px rgba(0,0,0,.32)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>h3,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory>h3{
+  color:var(--text-light)!important;
+  border-bottom:1px solid var(--border-subtle)!important;
+  background:transparent!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-slot-grid,
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-details{
+  color:var(--text-light)!important;
+  background-color:#0c0d0e!important;
+  border-color:var(--border-subtle)!important;
+  outline-color:var(--border-subtle)!important;
+  box-shadow:inset 0 0 16px rgba(0,0,0,.62)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid{
+  background-image:
+    linear-gradient(to right,rgba(140,118,72,.20) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(140,118,72,.20) 1px,transparent 1px)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap{
+  background-color:#1a1b1e!important;
+  border-color:var(--border-subtle)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),inset 0 -1px rgba(0,0,0,.5)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-slot-label,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table td{
+  color:var(--text-light)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table th{
+  color:var(--text-light)!important;
+  background:linear-gradient(180deg,#1a1b1e,#141517)!important;
+  border-color:var(--border-subtle)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table td{
+  border-color:rgba(140,118,72,.18)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-table tr:nth-child(even) td{
+  background:rgba(140,118,72,.045)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-slot-cell,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-description-cell strong,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-damage-cell,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-critical-cell{
+  color:var(--text-light)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-description-cell span,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-detail p,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-properties{
+  color:var(--text-muted)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-properties b{
+  color:var(--border-gold)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipped-empty{
+  color:var(--text-muted)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle{
+  color:var(--text-light)!important;
+  background:#1a1b1e!important;
+  border:1px solid var(--border-subtle)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle:hover,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-toggle.is-equipped{
+  color:#f0e6d2!important;
+  background:#29251d!important;
+  border-color:var(--border-gold)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equip-slot-wrap::after{
+  color:var(--text-light)!important;
+  background:#141517!important;
+  border-color:var(--border-gold)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:hover:not(:disabled),
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle]:hover{
+  background-color:rgba(140,118,72,.12)!important;
+  outline-color:var(--border-gold)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-inventory-grid .dnd35-inventory-item:focus-visible,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot[data-srd-equipment-toggle]:focus-visible{
+  outline-color:var(--border-gold)!important;
+}
+</style>
