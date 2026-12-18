@@ -7847,121 +7847,152 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 </style>
 
 
-<style id="VINCULO_REFERENCIA_GOTICA_ASSETS_20261218">
-/* Referência visual: pedra escura, metal envelhecido, molduras góticas e pergaminho. */
+
+
+<style id="VINCULO_PALETA_DARK_FANTASY_MAPPED_20261218">
+:root{
+ --bg-page:#0c0d0e;--bg-card:#141517;--bg-card-inner:#1a1b1e;
+ --border-gold:#8c7648;--border-subtle:rgba(140,118,72,.35);
+ --text-light:#e6dfd1;--text-muted:#9a9284;
+ --hp-red-dark:#4a1212;--hp-red-bright:#9e2a2b;
+ --parchment-bg:#dfd3bc;--parchment-text:#1c1915;
+}
 #root.dnd35-mode.dnd35-view-mode{
-  background-image:
-    linear-gradient(rgba(5,7,8,.35),rgba(5,7,8,.58)),
-    url("assets/vinculo-stone-texture.svg")!important;
-  background-repeat:repeat!important;background-size:auto,500px 500px!important;
+ color:var(--text-light)!important;
+ background-color:var(--bg-page)!important;
+ background-image:radial-gradient(ellipse at 50% 0%,#29231a22,transparent 58%)!important;
 }
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet{
-  background:rgba(8,10,11,.28)!important;
-  border:0!important;box-shadow:none!important;
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet{
+ color:var(--text-light)!important;background:transparent!important;
 }
+/* Painéis principais reais da ficha: .vx-topic, .vx-ability-band e .vx-reference-saves. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-hero,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-ability-band,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-saves{
-  border:13px solid transparent!important;
-  border-image-source:url("assets/vinculo-gothic-frame.svg")!important;
-  border-image-slice:30!important;
-  border-image-width:13px!important;
-  border-image-repeat:stretch!important;
-  border-radius:0!important;
-  background-clip:padding-box!important;
-  box-shadow:inset 0 0 24px rgba(0,0,0,.42),0 8px 22px rgba(0,0,0,.38)!important;
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-saves,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic{
+ position:relative!important;min-width:0!important;
+ border:1px solid var(--border-subtle)!important;
+ border-image:none!important;border-radius:3px!important;
+ background:linear-gradient(145deg,var(--bg-card-inner),var(--bg-card))!important;
+ box-shadow:inset 0 0 18px rgba(0,0,0,.65),0 4px 12px rgba(0,0,0,.5)!important;
 }
 #root.dnd35-mode.dnd35-view-mode .vx-reference-hero{
-  padding:8px 10px!important;margin-bottom:9px!important;
-  background:linear-gradient(180deg,rgba(30,30,27,.94),rgba(12,14,15,.96))!important;
+ padding:12px!important;margin:0 0 10px!important;
+ border-color:var(--border-gold)!important;
 }
 #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
-  padding:3px!important;background:rgba(17,18,18,.92)!important;
+ padding:7px!important;gap:5px!important;
+ border-color:var(--border-gold)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article{
+ min-width:0!important;padding:7px 9px!important;
+ background:transparent!important;border-right:1px solid var(--border-subtle)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article:last-child{border-right:0!important}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals small{color:var(--text-muted)!important}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals strong{color:var(--text-light)!important}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals em{color:#b8ad9a!important}
+/* Filete superior discreto para as caixas principais. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic:before,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-ability-band:before,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-saves:before{
+ content:"";position:absolute;top:0;left:12px;right:12px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--border-gold),transparent);
+ pointer-events:none;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic{
+ padding:13px 14px!important;margin:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-content{
+ min-width:0!important;background:transparent!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet h2,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet h3{
+ color:var(--border-gold)!important;letter-spacing:.12em!important;
+ text-transform:uppercase!important;font-size:.9rem!important;
+ border-bottom:1px solid var(--border-subtle)!important;
+ padding-bottom:6px!important;margin:0 0 12px!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet :is(p,li,label,span){color:var(--text-light)}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet :is(small,.muted){color:var(--text-muted)!important}
+/* Perícias: seletor real emitido no HTML da ficha: .vx-topic.vx-topic-skills. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills{
+ color:var(--parchment-text)!important;
+ background:var(--parchment-bg)!important;
+ border:2px solid #5a4a2d!important;border-image:none!important;
+ border-radius:2px!important;padding:15px 16px!important;
+ box-shadow:inset 0 0 30px rgba(90,74,45,.35),0 4px 12px rgba(0,0,0,.45)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills:before{display:none!important}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills h2,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills h3,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills h4{
+ color:#2b2113!important;border-bottom-color:rgba(43,33,19,.3)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills :is(table,.vx-data-table){
+ width:100%!important;border-collapse:collapse!important;
+ color:var(--parchment-text)!important;background:transparent!important;
+ font-size:.82rem!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills :is(thead,tbody,tr,th,td){
+ background:transparent!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills th{
+ color:#3d2f1a!important;font-weight:700!important;
+ border-bottom:2px solid rgba(61,47,26,.4)!important;
+ padding:6px 4px!important;text-align:left!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills td{
+ color:#1c1915!important;padding:5px 4px!important;
+ border-bottom:1px solid rgba(61,47,26,.15)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills tr:hover{
+ background:rgba(90,74,45,.1)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills :is(input,select,textarea){
+ color:#1c1915!important;background:#eee3ce!important;border:1px solid #806b4b!important;
+}
+/* PV: barra real .dnd35-v4-hpbar e preenchimento <i> gerado por percentual. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-hpbar{
+ height:12px!important;background:#111!important;
+ border:1px solid #3a2a2a!important;border-radius:2px!important;
+ overflow:hidden!important;margin-top:6px!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-v4-hpbar i{
+ display:block!important;height:100%!important;
+ background:linear-gradient(90deg,var(--hp-red-dark),var(--hp-red-bright))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+/* Retrato real: figure.vx-portrait.vx-adventurer-art. Moldura simples, sem border-image. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-left .vx-adventurer-art{
+ position:relative!important;min-width:0!important;overflow:hidden!important;
+ padding:5px!important;background:#0a0a0b!important;
+ border:2px solid var(--border-gold)!important;border-image:none!important;
+ outline:4px solid var(--bg-card)!important;
+ box-shadow:0 6px 20px rgba(0,0,0,.85),inset 0 0 15px rgba(0,0,0,.6)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-left .vx-adventurer-art img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;object-fit:cover!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-left .vx-adventurer-art .dnd35-v4-art-change{
+ z-index:2!important;
 }
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-ability-band,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-saves,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic:not(.vx-topic-skills){
-  background:
-    linear-gradient(145deg,rgba(37,37,34,.97),rgba(13,15,16,.98))!important;
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-saves{
+ padding:12px 14px!important;
 }
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills{
-  color:#302719!important;
-  background:
-    linear-gradient(rgba(219,204,171,.88),rgba(192,174,137,.92)),
-    url("assets/vinculo-parchment-texture.svg")!important;
-  background-size:auto,500px 500px!important;
-  border-image-source:url("assets/vinculo-gothic-frame.svg")!important;
-  box-shadow:inset 0 0 28px rgba(78,54,27,.22),0 8px 22px rgba(0,0,0,.38)!important;
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .dnd35-v4-attribute{
+ background:var(--bg-card-inner)!important;
+ border:1px solid var(--border-subtle)!important;
 }
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills h2,
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills h3,
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills h4,
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills :is(p,span,small,label,td,th,strong){
-  color:#352a1d!important;text-shadow:none!important;
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-saves>div>span{
+ background:var(--bg-card-inner)!important;border:1px solid var(--border-subtle)!important;
 }
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills :is(table,thead,tbody,tr,th,td){
-  background:transparent!important;border-color:rgba(78,58,34,.35)!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills :is(input,select){
-  color:#302719!important;background:rgba(246,235,210,.72)!important;border-color:#806b4b!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-topic-skills button{
-  color:#f1e5cc!important;background:linear-gradient(#514330,#28231b)!important;
-  border-color:#8d7957!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-name h1{
-  font-family:Cinzel,Georgia,serif!important;font-weight:700!important;
-  letter-spacing:.04em!important;text-transform:uppercase!important;
-  text-shadow:0 2px 3px #000,0 0 14px rgba(193,168,121,.18)!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-name .dnd35-kicker{
-  color:#c9b78f!important;font-family:Cinzel,Georgia,serif!important;
-  letter-spacing:.16em!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet h2{
-  color:#e0d0ad!important;font-family:Cinzel,Georgia,serif!important;
-  letter-spacing:.1em!important;text-align:center!important;
-  border-bottom:1px solid rgba(178,151,105,.48)!important;
-  text-shadow:0 1px 5px #000!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-facts>div{
-  background:linear-gradient(180deg,rgba(29,29,27,.96),rgba(12,13,13,.98))!important;
-  border:1px solid #74664d!important;box-shadow:inset 0 1px rgba(230,213,177,.12)!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-facts small{color:#b9aa8a!important}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-facts strong{color:#eee5d3!important}
-#root.dnd35-mode.dnd35-view-mode .vx-adventurer-art{
-  border:13px solid transparent!important;
-  border-image:url("assets/vinculo-gothic-frame.svg") 30 / 13px / 0 stretch!important;
-  background:
-    radial-gradient(ellipse at 50% 50%,rgba(186,168,132,.16),transparent 72%),
-    rgba(8,10,11,.6)!important;
-  box-shadow:0 12px 30px #0009!important;
-}
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-ability-band .dnd35-v4-attribute,
-#root.dnd35-mode.dnd35-view-mode .vx-reference-saves>div>span{
-  border:1px solid #71634b!important;
-  background:linear-gradient(145deg,#34322c,#171918)!important;
-  box-shadow:inset 0 1px rgba(236,218,178,.12),inset 0 -2px #080909!important;
-}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
-  border:1px solid #857451!important;
-  background:linear-gradient(145deg,#282721,#0e1111)!important;
-  box-shadow:inset 0 0 22px #0009,0 5px 14px #0008!important;
-}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap{
-  background:rgba(131,112,76,.26)!important;border:1px solid rgba(180,157,111,.5)!important;
-}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{
-  background-color:rgba(13,15,15,.82)!important;border-color:#76684e!important;
-}
-@media(max-width:760px){
- #root.dnd35-mode.dnd35-view-mode .vx-reference-hero,
- #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals,
- #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-ability-band,
- #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic,
- #root.dnd35-mode.dnd35-view-mode .vx-reference-saves{border-width:9px!important;border-image-width:9px!important}
+@media(max-width:700px){
+ #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic{padding:11px!important}
+ #root.dnd35-mode.dnd35-view-mode .vx-reference-left .vx-adventurer-art{outline-width:2px!important}
 }
 </style>
