@@ -7056,6 +7056,21 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 .dnd35-portrait-hint{margin:10px 0 14px;color:#b9b2a5;font-size:12px}
 @media(max-width:600px){.dnd35-portrait-editor{padding:6px}.dnd35-portrait-editor-card{padding:12px}.dnd35-portrait-workspace{max-height:62vh;padding:5px}.dnd35-crop-frame i{width:17px;height:17px}.dnd35-portrait-editor-card footer button{padding:10px 12px}}
 </style>
+
+<style id="VINCULO_EQUIPMENT_SLOTS_VERTICAL_SPACING_20261218">
+/* Respira entre as fileiras dos slots. Mantém largura, colunas e proporção quadrada intactas. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+  row-gap:clamp(10px,1vw,13px)!important;
+  column-gap:2px!important;
+}
+@media(max-width:650px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+    row-gap:9px!important;
+    column-gap:2px!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
