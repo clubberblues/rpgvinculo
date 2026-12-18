@@ -7076,11 +7076,12 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 
 
 <style id="VINCULO_EQUIPMENT_SLOTS_MATCH_INVENTORY_CELLS_ONLY_20261218">
-/* 15 slots em 3 colunas x 5 fileiras: amplia a grade e aproveita a largura útil da caixa. */
+/* 15 slots em 3x5; a moldura ganha respiro interno sem reduzir os quadrados. */
 #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
-  width:64%!important;
-  max-width:64%!important;
+  width:calc(64% + 24px)!important;
+  max-width:calc(64% + 24px)!important;
   box-sizing:border-box!important;
+  padding:10px 12px 12px!important;
   margin:0 auto 10px!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   grid-template-rows:repeat(5,auto)!important;
@@ -7100,8 +7101,9 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 }
 @media(max-width:680px){
   #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
-    width:64%!important;
-    max-width:64%!important;
+    width:calc(64% + 24px)!important;
+    max-width:calc(64% + 24px)!important;
+    padding:9px 12px 11px!important;
     row-gap:11px!important;
     column-gap:7px!important;
   }
