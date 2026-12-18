@@ -7996,3 +7996,17 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
  #root.dnd35-mode.dnd35-view-mode .vx-reference-left .vx-adventurer-art{outline-width:2px!important}
 }
 </style>
+
+<style id="VINCULO_EQUIPAMENTO_INVENTARIO_TITULOS_ALINHADOS">
+/* Mantém "Inventário" na mesma linha visual do cabeçalho "Equipamento" da tabela ao lado. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory h3{
+ display:flex!important;align-items:center!important;
+ min-height:34px!important;height:34px!important;
+ box-sizing:border-box!important;margin:0 0 8px!important;
+ padding:0 0 7px!important;line-height:1!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout .dnd35-equipped-table thead th{
+ height:34px!important;box-sizing:border-box!important;
+ vertical-align:middle!important;padding-top:0!important;padding-bottom:7px!important;
+}
+</style>
