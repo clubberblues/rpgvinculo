@@ -8217,3 +8217,114 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
   text-shadow:0 0 7px rgba(184,145,69,.16);
 }
 </style>
+
+
+<style id="VINCULO_VITAIS_LAYOUT_HORIZONTAL_20261218">
+/* Reorganiza PV, CA, Iniciativa, Deslocamento e BBA dentro de cada módulo. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
+  align-items:stretch!important;
+  gap:8px!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;
+  grid-template-rows:auto auto auto!important;
+  grid-template-areas:
+    "label label"
+    "value detail"
+    "extra extra"!important;
+  align-content:center!important;
+  align-items:center!important;
+  column-gap:8px!important;
+  row-gap:4px!important;
+  min-width:0!important;
+  min-height:88px!important;
+  padding:10px 11px 9px!important;
+  border:1px solid rgba(140,118,72,.38)!important;
+  border-top:2px solid #8c7648!important;
+  border-radius:3px!important;
+  background:linear-gradient(145deg,#1a1b1e,#111213)!important;
+  box-shadow:inset 0 1px 8px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.22)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article>small{
+  grid-area:label!important;
+  display:block!important;
+  margin:0!important;
+  color:#c4ad7e!important;
+  font:700 9px Cinzel,Georgia,serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article>strong{
+  grid-area:value!important;
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#eee4d0!important;
+  font:700 clamp(20px,2vw,27px) Cinzel,Georgia,serif!important;
+  line-height:1.05!important;
+  font-variant-numeric:tabular-nums!important;
+  white-space:nowrap!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article>em{
+  grid-area:detail!important;
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#b9ad98!important;
+  font:italic 10px/1.3 'EB Garamond',Georgia,serif!important;
+  text-align:right!important;
+  overflow-wrap:anywhere!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article>.vx-vital-formula{
+  grid-area:extra!important;
+  justify-self:start!important;
+  margin:1px 0 0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article>.dnd35-v4-hpbar{
+  grid-area:extra!important;
+  align-self:center!important;
+  width:100%!important;
+  height:4px!important;
+  margin:2px 0 0!important;
+  overflow:hidden!important;
+  border-radius:4px!important;
+  background:#34312a!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article.dnd35-v4-hp>strong{
+  color:#e6c17a!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article.dnd35-v4-hp>.dnd35-v4-hpbar{
+  grid-area:extra!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .vx-vital-formula summary{
+  color:#a99772!important;
+  font:600 8px Cinzel,Georgia,serif!important;
+  letter-spacing:.04em!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-vitals .vx-vital-formula p{
+  color:#c9bea9!important;
+  text-align:left!important;
+}
+@media(max-width:900px){
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
+    width:100%!important;margin:8px 0 12px!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:600px){
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals>article{
+    min-height:82px!important;padding:9px!important;
+  }
+}
+@media(max-width:360px){
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-vitals{
+    grid-template-columns:1fr!important;
+  }
+}
+</style>
