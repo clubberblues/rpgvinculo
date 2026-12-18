@@ -2752,3 +2752,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Arquivos: `assets/equipment-slots-glass.svg` e `ficha.html`.
 - Commits: atlas `f31078eb4fa0ea9078acf8345f738a7de94e5169`; ficha `c54e55584215dd6e76c2a60f2e3e2d08fafe522e`.
 - Validação de código estático ainda necessária; publicação do Pages e inspeção visual no navegador não confirmadas.
+
+
+## 2026-12-17 — Integração efetiva do atlas bitmap nos slots
+
+- Corrigida a divergência entre a ficha e o teste de layout: o HTML ainda apontava para o antigo atlas SVG de pictogramas, embora o atlas bitmap `assets/equipment-slots.webp` já estivesse versionado no repositório.
+- Os 15 slots vazios agora carregam o atlas bitmap aprovado, com recorte 5×3 pela posição de cada categoria. O filtro monocromático que apagava a cor/detalhe da arte foi removido.
+- Mantido o grid único com divisórias translúcidas e reflexos discretos, integrado à paleta carvão/prata/dourado da ficha. Mantidos dimensões, posições, rótulos, mapeamento, interação de equipar/desequipar e mochila.
+- O atlas antigo `assets/equipment-slots-glass.svg` deixa de ser usado pela ficha; nenhuma arte vetorial simplificada é aplicada aos slots.
+- Commit da correção em `ficha.html`: `3f03abf9e9507bb2fabec13e642ed4ae2dd45be4`. A validação automatizada e a conferência visual publicada devem ser confirmadas antes de encerrar.
