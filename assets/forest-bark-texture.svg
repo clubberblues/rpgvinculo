@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="wood" x2="1" y2="1"><stop stop-color="#100d09"/><stop offset=".42" stop-color="#302116"/><stop offset=".72" stop-color="#1b140e"/><stop offset="1" stop-color="#090806"/></linearGradient>
+ <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".018 .12" numOctaves="4" seed="17" stitchTiles="stitch" result="n"/>
+  <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+  <feComponentTransfer in="g"><feFuncR type="gamma" amplitude=".75" exponent="1.35" offset="0"/><feFuncG type="gamma" amplitude=".58" exponent="1.4" offset="0"/><feFuncB type="gamma" amplitude=".4" exponent="1.4" offset="0"/></feComponentTransfer>
+  <feBlend in="SourceGraphic" mode="soft-light"/>
+ </filter>
+ <filter id="fine"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#wood)"/>
+<g fill="none" stroke-linecap="round" opacity=".34">
+ <path d="M-40 130 C180 60 260 190 470 120S800 40 1060 150" stroke="#68452b" stroke-width="25"/>
+ <path d="M-30 260 C170 210 260 310 480 250S830 180 1050 270" stroke="#070605" stroke-width="18"/>
+ <path d="M-20 440 C180 350 330 490 540 410S820 360 1050 450" stroke="#68472d" stroke-width="32"/>
+ <path d="M-40 650 C170 560 300 700 520 630S830 570 1060 680" stroke="#090705" stroke-width="24"/>
+ <path d="M-20 850 C180 760 330 900 540 820S850 780 1050 880" stroke="#65442a" stroke-width="30"/>
+ <path d="M0 170 C240 110 340 230 560 160S850 110 1024 190M0 500 C220 430 340 550 560 480S850 430 1024 520M0 740 C220 670 360 790 580 720S850 680 1024 760" stroke="#b0804b" stroke-width="2" opacity=".5"/>
+</g>
+<g opacity=".13" filter="url(#grain)"><rect width="1024" height="1024" fill="#8b603a"/></g>
+<rect width="1024" height="1024" filter="url(#fine)" opacity=".5"/>
+</svg>

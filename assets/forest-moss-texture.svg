@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <filter id="m"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="4" seed="29" stitchTiles="stitch"/><feColorMatrix values=".25 0 0 0 .02 .25 0 0 0 .035 .1 0 0 0 .01 0 0 0 1 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .32"/></feComponentTransfer></filter>
+ <radialGradient id="shade"><stop stop-color="#425038" stop-opacity=".38"/><stop offset="1" stop-color="#182017" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#shade)"/>
+<rect width="1024" height="1024" filter="url(#m)"/>
+<g fill="none" stroke="#617044" stroke-width="2" opacity=".13">
+ <path d="M-20 880 Q180 720 310 830T650 770T1040 840M-20 120Q160 240 290 130T620 190T1040 100"/>
+ <path d="M80 1024Q220 800 360 870T680 820T980 900"/>
+</g>
+</svg>
