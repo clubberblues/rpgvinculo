@@ -7076,17 +7076,16 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 
 
 <style id="VINCULO_EQUIPMENT_SLOTS_MATCH_INVENTORY_CELLS_ONLY_20261218">
-/* Ajusta exclusivamente a grade dos 15 slots.
-   Cada célula ocupa a mesma largura de uma célula 5x6 do inventário.
-   A caixa, a mochila e a tabela de equipados permanecem intactas. */
+/* 15 slots em 3 colunas x 5 fileiras, mantendo cada quadrado na escala de uma célula da mochila. */
 #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
-  width:83.333333%!important;
-  max-width:83.333333%!important;
+  width:50%!important;
+  max-width:50%!important;
+  box-sizing:border-box!important;
   margin:0 auto 10px!important;
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  grid-template-rows:repeat(3,auto)!important;
-  row-gap:clamp(14px,1.5vw,20px)!important;
-  column-gap:0!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(5,auto)!important;
+  row-gap:clamp(9px,1.15vw,14px)!important;
+  column-gap:clamp(7px,.8vw,11px)!important;
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap{
   grid-template-rows:auto!important;
@@ -7099,9 +7098,10 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 }
 @media(max-width:680px){
   #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
-    width:min(100%,420px)!important;
-    max-width:420px!important;
-    row-gap:12px!important;
+    width:min(60%,252px)!important;
+    max-width:252px!important;
+    row-gap:10px!important;
+    column-gap:8px!important;
   }
 }
 </style>
