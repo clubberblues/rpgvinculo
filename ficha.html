@@ -7738,4 +7738,56 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 #root.dnd35-mode.dnd35-view-mode :is(button,.dnd35-button):not(:disabled):hover{
   filter:brightness(1.16);
 }
+
+/* Unificação das caixas: todos os cartões e painéis seguem o mesmo grafite profundo. */
+#root.dnd35-mode.dnd35-view-mode :is(
+  .dnd35-panel,.dnd35-language-panel,.dnd35-identity-panel,
+  .dnd35-feature-card,.dnd35-skill,.dnd35-specialization-card,
+  .dnd35-feat-card,.dnd35-feat-owned,.dnd35-feat-picker,
+  .dnd35-familiar-card,.dnd35-class-resource-panel,
+  .dnd35-spell-card,.dnd35-spell-line,.dnd35-spell-detail-grid,
+  .dnd35-spell-step-board,.dnd35-grimoire-box,
+  .dnd35-armory-panel,.dnd35-manual-entry-list,
+  .dnd35-delivered-equipment,.dnd35-levelup-section,
+  .dnd35-levelup-skill,.dnd35-next-features,
+  .dnd35-choice-card,.dnd35-selection-section,
+  .dnd35-review-feat,.dnd35-review-spell,.dnd35-review-equipment,
+  .dnd35-combat-summary,.dnd35-attack-panel,
+  .dnd35-tab-panel,.dnd35-build-panel,.dnd35-tutorial-card,
+  .vx-data-table,.vx-prepared-spell,.vx-feature-level
+){
+  color:#d2d5da!important;
+  background:linear-gradient(145deg,rgba(29,31,36,.98),rgba(16,17,21,.99) 58%,rgba(11,12,15,.99))!important;
+  border-color:rgba(91,99,110,.48)!important;
+  box-shadow:inset 0 1px 0 rgba(238,242,248,.055),inset 0 -1px 0 rgba(0,0,0,.68),0 6px 18px rgba(0,0,0,.30)!important;
+}
+#root.dnd35-mode.dnd35-view-mode :is(
+  .dnd35-skill-expanded,.dnd35-skill-rules,.dnd35-feat-requirements,
+  .dnd35-spell-card-back,.dnd35-spell-description,
+  .dnd35-level-decision-list,.dnd35-choice-section-head,
+  .dnd35-spell-empty,.dnd35-list
+){
+  color:#c5cad2!important;
+  background:rgba(8,9,12,.72)!important;
+  border-color:rgba(86,94,105,.38)!important;
+}
+#root.dnd35-mode.dnd35-view-mode :is(
+  .dnd35-panel h1,.dnd35-panel h2,.dnd35-panel h3,.dnd35-panel h4,
+  .dnd35-feature-card h1,.dnd35-feature-card h2,.dnd35-feature-card h3,
+  .dnd35-skill strong,.dnd35-feat-card strong,.dnd35-spell-card strong,
+  .dnd35-familiar-card strong,.dnd35-choice-card strong,
+  .dnd35-review-feat strong,.dnd35-review-spell strong
+){color:#e1e4e9!important}
+#root.dnd35-mode.dnd35-view-mode :is(
+  .dnd35-panel small,.dnd35-feature-card small,.dnd35-skill small,
+  .dnd35-feat-card small,.dnd35-spell-card small,.dnd35-familiar-card small,
+  .dnd35-review-feat small,.dnd35-review-spell small
+){color:#aab1bb!important}
+#root.dnd35-mode.dnd35-view-mode :is(
+  .dnd35-tabs,.dnd35-feat-slotbar,.dnd35-spell-meta,
+  .dnd35-skill-meta,.dnd35-choice-section-head
+){
+  background:rgba(9,10,13,.88)!important;
+  border-color:rgba(91,99,110,.42)!important;
+}
 </style>
