@@ -6069,7 +6069,7 @@ function dnd35LanguageNormalize(value){
        Não chama os antigos renderizadores de cartões; consome apenas estado e regras já calculadas. */
     var gameSkillRanks=dnd35Objeto(state.sheet.pericias),gameSkillSigned=function(value){var n=Number(value)||0;return (n>=0?'+':'')+n;},gameSkillEntries=(state.skills||[]).slice().sort(function(a,b){return String(a.nome).localeCompare(String(b.nome),'pt-BR');}).map(function(skill){
       var sid=String(skill.id),rank=Number(gameSkillRanks[sid]||0),ability=String(skill.atributo||'INT').toUpperCase(),mod=dnd35Modificador(attrs[ability]),isClass=!!classMap[sid],classBonus=isClass&&rank>=1?3:0,racial=window.DND35RaceRules?window.DND35RaceRules.skill(state.raca,skill.nome):0,synergy=dnd35SkillSynergyInfo(gameSkillRanks,sid),featBonus=dnd35PassiveFeatSkillBonus(state,skill),armor=dnd35SkillArmorPenalty(dnd35ManualProtectionPenaltyData(state),skill),total=rank+mod+classBonus+racial+featBonus+synergy.total-armor;
-      return '<tr><td class="vx-skill-name">'+esc(skill.nome)+'</td><td class="vx-skill-number">'+rank+'</td><td class="vx-skill-number">'+gameSkillSigned(mod)+'</td><td class="vx-skill-number">'+gameSkillSigned(classBonus)+'</td><td class="vx-skill-number">'+gameSkillSigned(racial)+'</td><td class="vx-skill-number">'+gameSkillSigned(featBonus)+'</td><td class="vx-skill-number">'+gameSkillSigned(synergy.total)+'</td><td class="vx-skill-number">'+gameSkillSigned(-armor)+'</td><td class="vx-skill-total">'+gameSkillSigned(total)+'</td></tr>';
+      return '<tr'+(isClass?' class="vx-skill-class"':'')+'><td class="vx-skill-name">'+esc(skill.nome)+'</td><td class="vx-skill-number">'+rank+'</td><td class="vx-skill-number">'+gameSkillSigned(mod)+'</td><td class="vx-skill-number">'+gameSkillSigned(classBonus)+'</td><td class="vx-skill-number">'+gameSkillSigned(racial)+'</td><td class="vx-skill-number">'+gameSkillSigned(featBonus)+'</td><td class="vx-skill-number">'+gameSkillSigned(synergy.total)+'</td><td class="vx-skill-number">'+gameSkillSigned(-armor)+'</td><td class="vx-skill-total">'+gameSkillSigned(total)+'</td></tr>';
     }),gameSkillRows=gameSkillEntries.join(''),gameSkillMid=Math.ceil(gameSkillEntries.length/2),gameSkillTableHead='<table class="vx-data-table vx-skills-compact"><thead><tr><th>Perícia</th><th title="Graduações">Gr</th><th title="Modificador de atributo">At</th><th title="Bônus de perícia de classe">Cl</th><th title="Bônus racial">Rc</th><th title="Bônus de talento">Tl</th><th title="Bônus de sinergia">Sn</th><th title="Penalidade de armadura">Ar</th><th title="Total">To</th></tr></thead><tbody>',gameSkillTables='<div class="vx-skills-columns"><div>'+gameSkillTableHead+gameSkillEntries.slice(0,gameSkillMid).join('')+'</tbody></table></div><div>'+gameSkillTableHead+gameSkillEntries.slice(gameSkillMid).join('')+'</tbody></table></div></div>';
     var gameFeatSource=(state.featPicks||[]).map(function(p){return (state.feats||[]).find(function(x){return String(x.id)===String(p&&p.id);});}).filter(Boolean);
     if(!gameFeatSource.length)gameFeatSource=(state.feats||[]).filter(function(x){return (Array.isArray(state.sheet.talentos)?state.sheet.talentos:[]).some(function(id){return String(id)===String(x.id)||String(id)===String(x.slug);});});
@@ -8186,5 +8186,34 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 }
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-topic-skills :is(small,.muted){
   color:var(--text-muted)!important;
+}
+</style>
+
+
+<style id="VINCULO_PERICIAS_DESTAQUE_CLASSE_TOTAL_20261218">
+/* Destaque de leitura: perícias de classe e coluna Total em ouro envelhecido. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-skills-compact tr.vx-skill-class{
+  background:linear-gradient(90deg,rgba(184,145,69,.17),rgba(140,118,72,.055) 72%,transparent)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-skills-compact tr.vx-skill-class td.vx-skill-name{
+  color:#e6c77f!important;
+  font-weight:700!important;
+  text-shadow:0 0 8px rgba(184,145,69,.18);
+  border-left:2px solid #b8954f!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-skills-compact th:last-child{
+  color:#e6c77f!important;
+  background:rgba(184,145,69,.12)!important;
+  border-left:1px solid rgba(184,145,69,.32)!important;
+  border-right:1px solid rgba(184,145,69,.22)!important;
+  border-bottom-color:#a88a50!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-skills-compact td.vx-skill-total{
+  color:#f0d28d!important;
+  background:rgba(184,145,69,.085)!important;
+  border-left:1px solid rgba(184,145,69,.28)!important;
+  border-right:1px solid rgba(184,145,69,.18)!important;
+  font-weight:700!important;
+  text-shadow:0 0 7px rgba(184,145,69,.16);
 }
 </style>
