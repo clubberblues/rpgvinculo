@@ -1790,7 +1790,7 @@ body.dnd35-game-overlay-open{overflow:hidden}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:0;aspect-ratio:1/1;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;box-shadow:none!important;outline:0!important;overflow:hidden;text-align:center}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{background-image:none!important;background-color:transparent!important;filter:none;opacity:1}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:transparent!important;background-size:500% 300%;background-repeat:no-repeat;filter:none;opacity:1}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{background-color:transparent!important;background-size:300% 500%;background-repeat:no-repeat;filter:none;opacity:1}
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;color:#e9e0cf;font:600 11px/1.15 Georgia,serif}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-label{color:#bca477;font:700 8px/1.1 Cinzel,Georgia,serif;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
 #root.dnd35-mode.dnd35-view-mode .dnd35-slot-empty{display:none}
@@ -2781,7 +2781,7 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{
   background-repeat:no-repeat!important;
-  background-size:500% 300%!important;
+  background-size:300% 500%!important;
   filter:none!important;
   opacity:.94!important;
 }
@@ -5818,8 +5818,8 @@ function dnd35LanguageNormalize(value){
   function dnd35EquipmentSlotPosition(slot){
     var atlas={arma:0,escudo:1,armadura:2,cabeca:3,olhos:4,pescoco:5,ombros:6,torso:7,bracos:8,maos:9,luvas:10,cintura:11,pes:12,anel_1:13,anel_2:14};
     var index=Object.prototype.hasOwnProperty.call(atlas,slot)?atlas[slot]:9;
-    var col=index%5,row=Math.floor(index/5);
-    return ((col/4)*100)+'% '+((row/2)*100)+'%';
+    var col=index%3,row=Math.floor(index/3);
+    return ((col/2)*100)+'% '+((row/4)*100)+'%';
   }
   function dnd35EquipmentSlotsMarkup(delivered){
     var defs=[['arma','Mão principal'],['escudo','Mão secundária'],['armadura','Armadura'],['cabeca','Cabeça'],['olhos','Olhos'],['pescoco','Pescoço'],['ombros','Ombros'],['torso','Torso'],['bracos','Braços'],['maos','Item empunhado'],['luvas','Luvas e manoplas'],['cintura','Cintura'],['pes','Pés'],['anel_1','Anel 1'],['anel_2','Anel 2']];
@@ -5838,7 +5838,7 @@ function dnd35LanguageNormalize(value){
       var imageAlt=item&&(item.imagem_alt||item.catalog&&item.catalog.imagem_alt)||name;
       var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'';
       var toggleAttrs=item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="Desequipar '+esc(name)+'"':'';
-      var tileStyle=item?'':' style="background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:500% 300%;background-position:'+dnd35EquipmentSlotPosition(key)+'"';
+      var tileStyle=item?'':' style="background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:300% 500%;background-position:'+dnd35EquipmentSlotPosition(key)+'"';
       return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' role="img" aria-label="'+esc(label)+'"')+tileStyle+'>'+visual+'</div></article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
@@ -8486,7 +8486,7 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{
   background-color:#202326!important;
   background-repeat:no-repeat!important;
-  background-size:500% 300%!important;
+  background-size:300% 500%!important;
   filter:grayscale(1) contrast(1.12)!important;
   opacity:1!important;
 }
