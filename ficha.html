@@ -7193,7 +7193,6 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 <script id="VINCULO_TEMP_EQUIPMENT_SLOT_CALIBRATOR">
 (function(){
   'use strict';
-  var PARAM='calibrar-slots';
   var KEY='vinculo_equipment_slot_calibration_v1';
   var defs=[
     ['arma','Mão principal'],['escudo','Mão secundária'],['armadura','Armadura'],
@@ -7201,7 +7200,6 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
     ['torso','Torso'],['bracos','Braços'],['maos','Mãos'],['luvas','Luvas'],
     ['cintura','Cintura'],['pes','Pés'],['anel_1','Anel esquerdo'],['anel_2','Anel direito']
   ];
-  if(new URLSearchParams(location.search).get(PARAM)!=='1') return;
   var data={};
   try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){data={};}
   var current=0, objectUrl=null;
