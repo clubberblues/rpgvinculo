@@ -2797,6 +2797,24 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
   outline-offset:-2px!important;
 }
 </style>
+
+<style id="VINCULO_EQUIPMENT_SLOT_INDIVIDUAL_ICON_RENDER_20261219">
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{
+  background-image:none!important;
+  background-size:auto!important;
+  background-position:center!important;
+  filter:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-empty-slot-icon{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  overflow:visible;
+  pointer-events:none;
+}
+</style>
 </head>
 <body>
 
@@ -5815,12 +5833,6 @@ function dnd35LanguageNormalize(value){
     var label=({arma:'ARMA',escudo:'MÃO SECUNDÁRIA',armadura:'ARMADURA',cabeca:'CABEÇA',olhos:'OLHOS',pescoco:'PESCOÇO',ombros:'OMBROS',torso:'TORSO',bracos:'BRAÇOS',maos:'MÃOS',luvas:'LUVAS',cintura:'CINTURA',pes:'PÉS',anel:'ANEL',anel_1:'ANEL',anel_2:'ANEL'})[slot]||'ITEM';
     return '<span class="dnd35-slot-placeholder" aria-hidden="true" style="display:grid;place-items:center;width:100%;height:100%;max-width:64px;max-height:64px;color:#c9c5ba;font:700 9px Cinzel,Georgia,serif;letter-spacing:.08em;text-align:center;overflow-wrap:anywhere">'+esc(label)+'</span>';
   }
-  function dnd35EquipmentSlotPosition(slot){
-    var atlas={arma:0,escudo:1,armadura:2,cabeca:3,olhos:4,pescoco:5,ombros:6,torso:7,bracos:8,maos:9,luvas:10,cintura:11,pes:12,anel_1:13,anel_2:14};
-    var index=Object.prototype.hasOwnProperty.call(atlas,slot)?atlas[slot]:9;
-    var col=index%3,row=Math.floor(index/3);
-    return ((col/2)*100)+'% '+((row/4)*100)+'%';
-  }
   function dnd35EquipmentSlotsMarkup(delivered){
     var defs=[['arma','Mão principal'],['escudo','Mão secundária'],['armadura','Armadura'],['cabeca','Cabeça'],['olhos','Olhos'],['pescoco','Pescoço'],['ombros','Ombros'],['torso','Torso'],['bracos','Braços'],['maos','Item empunhado'],['luvas','Luvas e manoplas'],['cintura','Cintura'],['pes','Pés'],['anel_1','Anel 1'],['anel_2','Anel 2']];
     var occupied={};
@@ -5836,10 +5848,9 @@ function dnd35LanguageNormalize(value){
       var label=def[1],name=item?dnd35TranslateCatalogText(item.nome||'Item sem nome'):'';
       var imageUrl=item&&(item.imagem_url||item.catalog&&item.catalog.imagem_url)||'';
       var imageAlt=item&&(item.imagem_alt||item.catalog&&item.catalog.imagem_alt)||name;
-      var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'';
+      var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'<svg class="dnd35-empty-slot-icon" viewBox="0 0 32 32" aria-hidden="true"><use href="./assets/equipment-slot-icons.svg#slot-'+esc(key)+'" xlink:href="./assets/equipment-slot-icons.svg#slot-'+esc(key)+'"></use></svg>';
       var toggleAttrs=item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="Desequipar '+esc(name)+'"':'';
-      var tileStyle=item?'':' style="background-image:url(./assets/equipment-slots.webp);background-repeat:no-repeat;background-size:300% 500%;background-position:'+dnd35EquipmentSlotPosition(key)+'"';
-      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' role="img" aria-label="'+esc(label)+'"')+tileStyle+'>'+visual+'</div></article>';
+      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' role="img" aria-label="'+esc(label)+'"')+'>'+visual+'</div></article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
   }
