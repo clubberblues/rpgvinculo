@@ -5430,7 +5430,7 @@ function dnd35LanguageNormalize(value){
         for(var pi=0;pi<preparedRows.length;pi++){var item=preparedRows[pi];if(Number(item.slot_level)===prepCircle&&(item.source_track==='special'?'special':'class')===track)matching.push({item:item,index:pi});}
         var occupied=matching[slotIndex],targetKey=prepCircle+':'+track+':'+slotIndex,active=!!(prepTarget&&Number(prepTarget.slotLevel)===prepCircle&&prepTarget.sourceTrack===track&&Number(prepTarget.slotIndex)===slotIndex);
         if(occupied){var spell=(state.srdSpells||[]).find(function(x){return String(x.id)===String(occupied.item.spell_id);}),spellName=spell?dnd35SpellNamePt(spell):'Magia não encontrada',spellEffect=spell?dnd35WizardCatalogEffect(spell,state.srdSpells||[]):'—';slotRows+='<tr class="dnd35-catalog-spell-row is-prepared"><td><span class="dnd35-prepared-spell-name dnd35-prepared-handwriting" style="--write-chars:'+Math.max(1,Array.from(spellName).length)+'">'+esc(spellName)+'</span><button type="button" class="dnd35-preparation-remove" data-preparation-remove="'+occupied.index+'" aria-label="Remover '+esc(spellName)+' da preparação">×</button></td><td><span class="dnd35-prepared-effect dnd35-prepared-handwriting" style="--write-chars:'+Math.max(1,Array.from(spellEffect).length)+'">'+esc(spellEffect)+'</span></td></tr>';}
-        else{slotRows+='<tr class="dnd35-catalog-spell-row dnd35-preparation-empty'+(active?' is-active':'')+'"><td><button type="button" class="dnd35-preparation-add'+(active?' is-active':'')+'" data-preparation-slot="'+esc(targetKey)+'" aria-pressed="'+(active?'true':'false')+'">＋</button><span class="dnd35-preparation-hint">'+(active?'Escolha no Grimório':'Espaço disponível')+'</span></td><td>—</td></tr>';}
+        else{slotRows+='<tr class="dnd35-catalog-spell-row dnd35-preparation-empty'+(active?' is-active':'')+'"><td style="height:112px!important;min-height:112px!important;vertical-align:middle!important;"><button type="button" class="dnd35-preparation-add'+(active?' is-active':'')+'" data-preparation-slot="'+esc(targetKey)+'" aria-pressed="'+(active?'true':'false')+'" style="all:unset!important;box-sizing:border-box!important;display:inline-flex!important;flex:0 0 96px!important;width:96px!important;min-width:96px!important;max-width:96px!important;height:96px!important;min-height:96px!important;max-height:96px!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0 14px 0 0!important;border:2px solid #e7c56f!important;border-radius:50%!important;background:radial-gradient(circle at 35% 28%,rgba(255,239,190,.58),rgba(174,125,42,.42) 58%,rgba(77,52,20,.5))!important;color:#ffe09a!important;font:400 78px/1 Georgia,serif!important;text-align:center!important;cursor:pointer!important;text-shadow:0 0 10px rgba(255,220,135,.95)!important;box-shadow:0 0 0 2px rgba(205,161,73,.2),0 0 22px rgba(225,186,91,.58),inset 0 0 12px rgba(255,230,167,.28)!important;">＋</button><span class="dnd35-preparation-hint">'+(active?'Escolha no Grimório':'Espaço disponível')+'</span></td><td>—</td></tr>';}
       }
       for(var normalIndex=0;normalIndex<normalSlots;normalIndex++)appendPreparationSlot('class',normalIndex);
       for(var specialIndex=0;specialIndex<specialSlots;specialIndex++)appendPreparationSlot('special',specialIndex);
@@ -9370,4 +9370,37 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-prepared-spell-name{font-size:18px!important;font-weight:700!important;}
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-prepared-effect{font-size:16px!important;font-weight:500!important;}
 @media(max-width:700px){.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-preparation-add{flex-basis:58px!important;width:58px!important;min-width:58px!important;height:58px!important;min-height:58px!important;font-size:46px!important;}.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-prepared-handwriting{font-size:15px!important;}.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-prepared-spell-name{font-size:16px!important;}}
+</style>
+
+<style id="dnd35-grimoire-final-overrides-20261219">
+/* A preparação deve destacar o livro, sem alterar nem desfocar a arte de fundo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout.open.is-preparing-selection{
+  background-color:transparent!important;
+  background-image:linear-gradient(rgba(4,6,6,.20),rgba(4,6,6,.20)),url('./Gemini_Generated_Image_04072a75412185a2.jpeg')!important;
+  background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.dnd35-grimoire-modal.dnd35-catalog-layout.open.is-preparing-selection{
+  background-color:transparent!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.dnd35-grimoire-modal.dnd35-catalog-layout.open.is-preparing-selection .dnd35-catalog-modalhead,
+.dnd35-grimoire-modal.dnd35-catalog-layout.open.is-preparing-selection .dnd35-catalog-pane-left,
+.dnd35-grimoire-modal.dnd35-catalog-layout.open.is-preparing-selection .dnd35-catalog-pane-right{
+  filter:blur(7px) brightness(.42)!important;opacity:.12!important;pointer-events:none!important;
+}
+.dnd35-grimoire-modal.dnd35-catalog-layout.open.is-preparing-selection .dnd35-catalog-pane-middle{
+  filter:none!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:60!important;
+}
+/* Nomes já preparados ficam dourados no Grimório central. */
+.dnd35-grimoire-modal.dnd35-catalog-layout.open .dnd35-catalog-pane-middle .dnd35-catalog-spell-row.is-prepared [data-catalog-prepare-spell],
+.dnd35-grimoire-modal.dnd35-catalog-layout.open .dnd35-catalog-pane-middle .dnd35-catalog-spell-row.is-prepared .dnd35-prepare-spell-name{
+  color:#f5d27d!important;font-weight:700!important;text-shadow:0 0 8px rgba(242,199,105,.55),0 0 18px rgba(224,174,76,.3)!important;
+}
+/* Proteção adicional para telas estreitas: escala menor, mas ainda claramente visível. */
+@media(max-width:700px){
+ .dnd35-grimoire-modal.dnd35-catalog-layout.open .dnd35-catalog-pane-right .dnd35-preparation-add{
+  width:72px!important;min-width:72px!important;max-width:72px!important;height:72px!important;min-height:72px!important;max-height:72px!important;font-size:58px!important;
+ }
+}
 </style>
