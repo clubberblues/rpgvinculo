@@ -8504,3 +8504,23 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 }
 </style>
 
+
+
+<style id="VINCULO_EQUIPMENT_SLOT_SPACING_MATCH_REFERENCE_20261218">
+/* Afasta os quadrados como na referência, compensando a largura para preservar a escala de cada slot. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+  width:calc(60% + 42px)!important;
+  max-width:calc(60% + 42px)!important;
+  column-gap:8px!important;
+  row-gap:10px!important;
+}
+@media(max-width:680px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+    width:calc(60% + 42px)!important;
+    max-width:calc(60% + 42px)!important;
+    column-gap:7px!important;
+    row-gap:9px!important;
+  }
+}
+</style>
+
