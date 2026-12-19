@@ -9042,3 +9042,34 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead button:hover{color:#fff0c9!important;background:rgba(12,14,14,.42)!important}
 #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-columns{padding-top:clamp(18px,2.1vw,30px)!important}
 </style>
+
+
+<style id="dnd35-grimoire-remove-only-outer-frame-20261219">
+/* Remove somente a moldura externa; as bordas das três páginas permanecem intactas. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-grimoire-box.dnd35-catalog-frame{
+  border:0!important;border-color:transparent!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;outline:0!important;
+}
+/* X discreto, fora da página direita, no canto superior externo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame>.dnd35-catalog-modalhead{
+  position:absolute!important;top:-8px!important;right:-38px!important;z-index:30!important;
+  display:block!important;width:28px!important;height:28px!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;pointer-events:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame>.dnd35-catalog-modalhead button{
+  display:grid!important;place-items:center!important;width:26px!important;height:26px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:rgba(12,14,14,.16)!important;color:rgba(227,200,135,.82)!important;
+  font:19px/1 Georgia,serif!important;box-shadow:none!important;cursor:pointer!important;pointer-events:auto!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame>.dnd35-catalog-modalhead button:hover{
+  color:#fff0c9!important;background:rgba(12,14,14,.32)!important;
+}
+@media(max-width:850px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame>.dnd35-catalog-modalhead{
+    top:2px!important;right:2px!important;
+  }
+}
+</style>
