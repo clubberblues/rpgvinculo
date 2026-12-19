@@ -5374,6 +5374,7 @@ function dnd35LanguageNormalize(value){
       .replace(/^você consegue\s+/i,'Permite ')
       .replace(/^você\s+/i,'');
     phrase=phrase.replace(/\s+/g,' ').trim();
+    if(phrase)phrase=phrase.charAt(0).toLocaleUpperCase('pt-BR')+phrase.slice(1);
     if(phrase.length>104)phrase=phrase.slice(0,101).replace(/[\s,;:.!?-]+$/,'')+'…';
     if(!/[.!?…]$/.test(phrase))phrase+='.';
     return phrase;
