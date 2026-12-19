@@ -4450,10 +4450,11 @@ function dnd35TranslateCatalogText(value){
   function dnd35SpellDescriptionMetadata(spell,catalog,visited){
     var source=String(spell&&spell.descricao_pt||'').replace(/\r/g,''),lines=source.split('\n').map(function(line){return line.trim();}),metadata={},body=[],first=true;
     var labels=[
+      ['Nível','Nível'],['Nivel','Nível'],['Level','Nível'],
       ['Componentes','Componentes'],['Componente','Componentes'],
       ['Tempo de Execução','Tempo de conjuração'],['Tempo de Conjuração','Tempo de conjuração'],
       ['Alcance','Alcance'],['Alvo','Alvo'],['Alvos','Alvos'],['Área','Área'],
-      ['Efeito','Efeito'],['Efeitos','Efeitos'],['Duração','Duração'],
+      ['Efeito','Efeito'],['Efeitos','Efeito'],['Duração','Duração'],
       ['Teste de Resistência','Teste de resistência'],['Resistência à Magia','Resistência à magia'],
       ['Componente Material Arcano','Componente Material Arcano'],['Componente Material','Componente Material'],
       ['Foco','Foco'],['Custo em XP','Custo em XP']
@@ -5315,18 +5316,25 @@ function dnd35LanguageNormalize(value){
     return circle===0?1:Math.max(1,2*circle-1);
   }
   function dnd35WizardCatalogEffect(spell,catalog){
-    var parsed=dnd35SpellDescriptionMetadata(spell,catalog),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{};
-    var value=metadata['Efeito']||metadata['Efeitos']||spell.efeito_pt||spell.efeito||spell.dano||spell.damage||source['Effect']||source['Efeito']||'';
-    if(!value){
-      var body=(parsed.body||[]).join(' ').replace(/\s+/g,' ').trim();
-      if(body){
-        var damage=body.match(/[^.!?]{0,65}\b\d+d\d+(?:\s*[+-]\s*\d+)?[^.!?]{0,75}/i);
-        value=damage?damage[0].trim():body.split(/[.!?]\s/)[0];
-      }
+    var parsed=dnd35SpellDescriptionMetadata(spell,catalog),metadata=parsed.metadata||{},raw=String(spell&&spell.descricao_pt||'').replace(/\r/g,'');
+    var body=Array.isArray(parsed.body)?parsed.body.slice():[];
+    if(!body.length&&raw){
+      body=raw.split('\n').map(function(line){return line.trim();}).filter(function(line){
+        if(!line)return false;
+        return !/^(nível|nivel|level|componentes?|tempo de execução|tempo de conjuração|alcance|alvos?|área|efeitos?|duração|teste de resistência|resistência à magia|componente material(?: arcano)?|foco|custo em xp)\s*:/i.test(line);
+      });
     }
-    value=dnd35SpellFieldValuePt(value,'Effect')||'Efeito não cadastrado';
-    value=String(value).replace(/\s+/g,' ').trim();
-    return value.length>132?value.slice(0,129).trim()+'…':value;
+    body=body.filter(function(line){return !/^(nível|nivel|level)\s*:/i.test(String(line||'').trim());});
+    var prose=body.join(' ').replace(/\s+/g,' ').trim();
+    var sentences=prose.match(/[^.!?]+(?:[.!?]+|$)/g)||[];
+    sentences=sentences.map(function(part){return part.trim();}).filter(Boolean);
+    var damageSentence=sentences.find(function(part){return /\b\d+d\d+(?:\s*[+-]\s*\d+)?\b/i.test(part);});
+    var value=damageSentence||sentences[0]||metadata['Efeito']||'';
+    value=String(value).replace(/^(?:Descrição|Efeito)\s*:\s*/i,'').replace(/\s+/g,' ').trim();
+    if(!value)return '—';
+    var max=88;
+    if(value.length>max)value=value.slice(0,max-1).replace(/[\s,;:.!?-]+$/,'')+'…';
+    return value;
   }
   function dnd35WizardCatalogDetailMarkup(spell,state){
     var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{},level=dnd35SpellLevel(spell,'wizard');
@@ -7192,14 +7200,15 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 
 
 <style id="dnd35-grimoire-three-column-catalog">
+/* Interface em vidro: transparência real, permitindo ver a ficha sob o painel. */
 #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout,
 .dnd35-grimoire-modal.dnd35-catalog-layout{
   position:fixed!important;inset:0!important;z-index:1400!important;
   display:none!important;place-items:center!important;
   padding:clamp(8px,1.8vw,24px)!important;
-  background:rgba(4,6,6,.72)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(.82)!important;
-  backdrop-filter:blur(16px) saturate(.82)!important;
+  background:rgba(4,6,6,.22)!important;
+  -webkit-backdrop-filter:blur(7px) saturate(.86)!important;
+  backdrop-filter:blur(7px) saturate(.86)!important;
   box-sizing:border-box!important;
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout.open,
@@ -7212,21 +7221,23 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   max-height:none!important;min-height:0!important;
   display:flex!important;flex-direction:column!important;
   overflow:hidden!important;padding:0!important;
-  border:1px solid rgba(196,164,103,.54)!important;border-radius:4px!important;
-  background:transparent!important;color:#eee8dc!important;
-  box-shadow:0 24px 90px rgba(0,0,0,.48)!important;
+  border:1px solid rgba(211,184,128,.58)!important;border-radius:4px!important;
+  background:rgba(13,16,15,.13)!important;color:#eee8dc!important;
+  -webkit-backdrop-filter:blur(21px) saturate(.88)!important;
+  backdrop-filter:blur(21px) saturate(.88)!important;
+  box-shadow:0 24px 90px rgba(0,0,0,.34)!important;
 }
 #root.dnd35-mode.dnd35-view-mode .dnd35-catalog-modalhead,
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   flex:0 0 auto;min-height:56px;padding:9px 18px;
-  border-bottom:1px solid rgba(196,164,103,.36);background:transparent;
+  border-bottom:1px solid rgba(196,164,103,.30);background:rgba(255,255,255,.018)!important;
 }
 .dnd35-catalog-modalhead h2{margin:0;color:#d9bb7b;font:600 18px/1.2 Cinzel,Georgia,serif;letter-spacing:.13em}
 .dnd35-catalog-modalhead button{
   width:34px;height:34px;padding:0;border:1px solid rgba(196,164,103,.45);
-  border-radius:50%;background:transparent;color:#e1c68f;
-  font:24px/1 Georgia,serif;cursor:pointer
+  border-radius:50%;background:transparent!important;color:#e1c68f;
+  font:24px/1 Georgia,serif;cursor:pointer;box-shadow:none!important
 }
 .dnd35-catalog-columns{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -7236,10 +7247,10 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 .dnd35-catalog-pane{
   min-width:0;min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;
   box-sizing:border-box;padding:clamp(10px,1.05vw,16px);
-  border:1px solid rgba(196,164,103,.43);border-radius:3px;
-  background:rgba(230,224,211,.018);
-  -webkit-backdrop-filter:blur(13px) saturate(.78);
-  backdrop-filter:blur(13px) saturate(.78);
+  border:1px solid rgba(196,164,103,.38);border-radius:3px;
+  background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.009) 48%,rgba(0,0,0,.035))!important;
+  -webkit-backdrop-filter:blur(17px) saturate(.84);
+  backdrop-filter:blur(17px) saturate(.84);
   scrollbar-width:thin;scrollbar-color:rgba(191,161,107,.55) transparent;
 }
 .dnd35-catalog-pane-left>h2{
@@ -7262,41 +7273,66 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 }
 .dnd35-catalog-circle.is-locked>header h3,
 .dnd35-catalog-circle.is-locked>header span{color:rgba(209,197,174,.48)}
-.dnd35-catalog-circle table{width:100%;margin-top:4px;border:0;border-collapse:collapse;table-layout:fixed}
-.dnd35-catalog-circle th{
-  padding:5px 5px 4px;color:rgba(214,197,158,.64);text-align:left;
-  font:600 8px/1.25 Cinzel,Georgia,serif;letter-spacing:.07em
-}
-.dnd35-catalog-circle th:first-child{width:43%}
+.dnd35-catalog-circle table,
+.dnd35-catalog-circle thead,
+.dnd35-catalog-circle tbody,
+.dnd35-catalog-circle tr,
+.dnd35-catalog-circle th,
 .dnd35-catalog-circle td{
-  padding:5px;border-top:1px solid rgba(220,211,193,.075);
-  color:#f0eee8;vertical-align:top;font:12px/1.38 'EB Garamond',Georgia,serif;
-  overflow-wrap:anywhere
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;border-radius:0!important
 }
-.dnd35-catalog-circle td:first-child{width:43%}
-.dnd35-catalog-circle td:last-child{color:#e7e2d8}
+.dnd35-catalog-circle table{
+  width:100%;margin-top:4px;border:0;border-collapse:collapse;
+  table-layout:fixed!important
+}
+.dnd35-catalog-circle th{
+  padding:5px 5px 4px;color:rgba(214,197,158,.58);text-align:left;
+  font:600 8px/1.25 Cinzel,Georgia,serif;letter-spacing:.07em;
+  border:0!important;white-space:nowrap
+}
+.dnd35-catalog-circle th:first-child,
+.dnd35-catalog-circle td:first-child{width:42%}
+.dnd35-catalog-circle th:last-child,
+.dnd35-catalog-circle td:last-child{width:58%}
+.dnd35-catalog-circle td{
+  height:25px;max-height:25px;padding:4px 5px;
+  border:0!important;border-bottom:1px solid rgba(220,211,193,.075)!important;
+  color:#f0eee8;vertical-align:middle;
+  font:12px/1.25 'EB Garamond',Georgia,serif;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis
+}
 .dnd35-catalog-spell-row button{
-  display:inline;padding:0;border:0;border-bottom:1px solid transparent;
-  background:transparent;color:#f4f1e9;text-align:left;
-  font:600 11px/1.35 Cinzel,Georgia,serif;cursor:pointer
+  display:inline!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;outline-offset:2px;
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;color:#f4f1e9!important;
+  text-align:left!important;text-decoration:none!important;
+  font:600 11px/1.25 Cinzel,Georgia,serif!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  cursor:pointer!important
 }
-.dnd35-catalog-spell-row button:hover{color:#e4c887;border-bottom-color:rgba(218,188,126,.68)}
+.dnd35-catalog-spell-row button:hover{
+  color:#e4c887!important;text-decoration:underline!important;
+  text-underline-offset:3px
+}
 .dnd35-catalog-spell-row.is-locked{opacity:.43}
 .dnd35-catalog-spell-row.is-forbidden{opacity:.34}
 .dnd35-catalog-empty-row td{color:rgba(235,229,216,.52);font-style:italic}
 .dnd35-catalog-description-overlay{
   position:absolute;inset:0;z-index:8;display:grid;place-items:center;
-  padding:20px;box-sizing:border-box;background:rgba(2,4,4,.28);
+  padding:20px;box-sizing:border-box;background:rgba(2,4,4,.18);
   -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)
 }
 .dnd35-catalog-description-overlay[hidden]{display:none!important}
 .dnd35-catalog-description-content{
   width:min(680px,94%);max-height:min(76vh,740px);overflow:auto;
   border:1px solid rgba(216,184,119,.65);border-radius:5px;
-  background:rgba(18,21,20,.48);
-  -webkit-backdrop-filter:blur(22px) saturate(1.08);
-  backdrop-filter:blur(22px) saturate(1.08);
-  box-shadow:0 20px 70px rgba(0,0,0,.55);
+  background:rgba(15,18,17,.28)!important;
+  -webkit-backdrop-filter:blur(23px) saturate(1.08);
+  backdrop-filter:blur(23px) saturate(1.08);
+  box-shadow:0 20px 70px rgba(0,0,0,.40);
   scrollbar-width:thin;scrollbar-color:rgba(191,161,107,.55) transparent
 }
 .dnd35-catalog-description-card{padding:clamp(16px,2.2vw,28px);color:#eee9dd}
@@ -7311,7 +7347,7 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 .dnd35-catalog-description-close{
   flex:0 0 30px;width:30px;height:30px;margin:-4px -4px 0 0;
   border:1px solid rgba(216,184,119,.52);border-radius:50%;
-  background:transparent;color:#e3c887;font:22px/1 Georgia,serif;cursor:pointer
+  background:transparent!important;color:#e3c887;font:22px/1 Georgia,serif;cursor:pointer
 }
 .dnd35-catalog-detail-fields{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 15px;
