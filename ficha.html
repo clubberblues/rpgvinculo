@@ -9013,3 +9013,32 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
   }
 }
 </style>
+
+
+<style id="dnd35-grimoire-front-facing-pages-20261219">
+/* Correção da orientação: as páginas laterais agora se voltam para quem observa o livro. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left{transform:rotateY(7deg)!important;transform-origin:100% 50%!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right{transform:rotateY(-7deg)!important;transform-origin:0% 50%!important}
+@media(max-width:850px){
+ #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left{transform:rotateY(4deg)!important}
+ #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right{transform:rotateY(-4deg)!important}
+}
+/* Remove a caixa externa e o cabeçalho textual: ficam apenas as três folhas e o controle de fechar. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame{
+ border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;
+ box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead{
+ position:absolute!important;top:2px!important;right:clamp(12px,1.8vw,26px)!important;z-index:12!important;
+ display:block!important;width:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead h2{display:none!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead button{
+ display:grid!important;place-items:center!important;width:28px!important;height:28px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:50%!important;background:rgba(12,14,14,.20)!important;color:#e3c887!important;
+ font:21px/1 Georgia,serif!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important;cursor:pointer!important;pointer-events:auto!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead button:hover{color:#fff0c9!important;background:rgba(12,14,14,.42)!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-columns{padding-top:clamp(18px,2.1vw,30px)!important}
+</style>
