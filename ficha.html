@@ -5362,9 +5362,14 @@ function dnd35LanguageNormalize(value){
     if(/^você pode sussurrar mensagens e receber respostas sussurradas/i.test(phrase))return 'Permite trocar mensagens sussurradas à distância.';
     if(/^esta magia faz um objeto brilhar como uma tocha/i.test(phrase))return 'Faz um objeto brilhar como uma tocha.';
     if(/^você detecta auras mágicas/i.test(phrase))return 'Detecta a presença de auras mágicas.';
+    var magicPrefix=phrase.match(/^(?:a|uma) magia\s+/i);
+    if(magicPrefix){
+      var afterMagicPrefix=phrase.slice(magicPrefix[0].length),normalizedAfter=afterMagicPrefix.toLocaleLowerCase('pt-BR'),normalizedName=name.toLocaleLowerCase('pt-BR');
+      if(normalizedAfter.indexOf(normalizedName+' ')===0)afterMagicPrefix=afterMagicPrefix.slice(name.length).trim();
+      phrase=afterMagicPrefix;
+    }
     phrase=phrase
       .replace(/^esta magia\s+/i,'')
-      .replace(/^a magia(?:\s+[^,]+?)?\s+/i,'')
       .replace(/^você pode\s+/i,'Permite ')
       .replace(/^você consegue\s+/i,'Permite ')
       .replace(/^você\s+/i,'');
