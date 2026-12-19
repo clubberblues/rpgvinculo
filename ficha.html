@@ -8839,3 +8839,79 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 
 
 
+
+
+<style id="dnd35-catalog-final-glass-override">
+/* Precedência final: impede que a antiga paleta sólida do modal de cartas alcance o novo catálogo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-grimoire-box.dnd35-catalog-frame{
+  background:rgba(13,16,15,.13)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.008) 48%,rgba(0,0,0,.035))!important;
+  border:1px solid rgba(211,184,128,.58)!important;
+  border-radius:4px!important;
+  box-shadow:0 24px 90px rgba(0,0,0,.34)!important;
+  -webkit-backdrop-filter:blur(21px) saturate(.88)!important;
+  backdrop-filter:blur(21px) saturate(.88)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead{
+  background:rgba(255,255,255,.018)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane{
+  background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.009) 48%,rgba(0,0,0,.035))!important;
+  border:1px solid rgba(196,164,103,.38)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:blur(17px) saturate(.84)!important;
+  backdrop-filter:blur(17px) saturate(.84)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle table,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle thead,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle tbody,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle tr,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle th,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle td{
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;border-radius:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle table{
+  width:100%!important;table-layout:fixed!important;border:0!important;border-collapse:collapse!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle th,
+#root.dnd35.mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle td{
+  border-left:0!important;border-right:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-circle td{
+  height:25px!important;max-height:25px!important;padding:4px 5px!important;
+  border-top:0!important;border-bottom:1px solid rgba(220,211,193,.075)!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  vertical-align:middle!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-spell-row button{
+  display:inline!important;width:auto!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;border:0!important;border-radius:0!important;
+  outline-offset:2px!important;box-shadow:none!important;
+  color:#f4f1e9!important;text-align:left!important;text-decoration:none!important;
+  font:600 11px/1.25 Cinzel,Georgia,serif!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  cursor:pointer!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-spell-row button:hover{
+  background:transparent!important;background-image:none!important;
+  color:#e4c887!important;text-decoration:underline!important;text-underline-offset:3px!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-spell-row td:last-child{
+  color:#f0eee8!important;font:12px/1.25 'EB Garamond',Georgia,serif!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-content{
+  background:rgba(15,18,17,.28)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.008) 55%,rgba(0,0,0,.04))!important;
+  border-color:rgba(216,184,119,.65)!important;
+  -webkit-backdrop-filter:blur(23px) saturate(1.08)!important;
+  backdrop-filter:blur(23px) saturate(1.08)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-close{
+  background:transparent!important;background-image:none!important;
+  border:1px solid rgba(216,184,119,.52)!important;
+  color:#e3c887!important;box-shadow:none!important;
+}
+</style>
