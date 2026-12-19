@@ -9073,3 +9073,28 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
   }
 }
 </style>
+
+
+<style id="dnd35-grimoire-glass-only-inside-pages-20261219">
+/* O vidro pertence exclusivamente às três folhas, nunca ao fundo da janela inteira. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* O invólucro externo permanece neutro e sem camada translúcida. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame{
+  background:transparent!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+/* O efeito de vidro continua aplicado individualmente às páginas. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right{
+  -webkit-backdrop-filter:blur(17px) saturate(.84)!important;
+  backdrop-filter:blur(17px) saturate(.84)!important;
+}
+</style>
