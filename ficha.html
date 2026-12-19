@@ -8444,3 +8444,63 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
   }
 }
 </style>
+
+
+<style id="VINCULO_EQUIPMENT_SLOTS_TIBIA_STYLE_REFERENCE_20261218">
+/* Referência visual enviada: tiles metálicos cinza, com relevo e fundo rebaixado.
+   Mantém os 15 slots e dimensiona cada quadrado como uma célula de 1/5 da mochila. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+  width:calc(60% + 26px)!important;
+  max-width:calc(60% + 26px)!important;
+  box-sizing:border-box!important;
+  padding:10px 12px 12px!important;
+  margin:0 auto 10px!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(5,auto)!important;
+  column-gap:0!important;
+  row-gap:clamp(12px,1.35vw,17px)!important;
+  background:#08090b!important;
+  border:1px solid #343a40!important;
+  box-shadow:inset 0 3px 15px rgba(0,0,0,.9),0 2px 7px rgba(0,0,0,.55)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap{
+  min-width:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+  border:1px solid #62676c!important;
+  border-radius:3px!important;
+  background-color:#202326!important;
+  background-clip:padding-box!important;
+  box-shadow:
+    inset 1px 1px 1px rgba(255,255,255,.20),
+    inset -1px -1px 2px rgba(0,0,0,.78),
+    0 1px 2px rgba(0,0,0,.55)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{
+  background-color:#202326!important;
+  background-repeat:no-repeat!important;
+  background-size:500% 300%!important;
+  filter:grayscale(1) contrast(1.12)!important;
+  opacity:1!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column .dnd35-equip-slot-wrap.is-filled .dnd35-equip-slot{
+  background-color:#202326!important;
+}
+@media(max-width:680px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+    width:calc(60% + 26px)!important;
+    max-width:calc(60% + 26px)!important;
+    padding:9px 12px 11px!important;
+    row-gap:11px!important;
+    column-gap:0!important;
+  }
+}
+</style>
+
