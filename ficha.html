@@ -5855,7 +5855,7 @@ function dnd35LanguageNormalize(value){
       var imageAlt=item&&(item.imagem_alt||item.catalog&&item.catalog.imagem_alt)||name;
       var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'<img class="dnd35-empty-slot-icon" src="https://grrgwxcagvvafdmzsmro.supabase.co/storage/v1/object/public/midia/dnd35/equipment-slots/'+esc(key)+'.png?v='+Date.now()+'" onerror="this.onerror=null;this.src=\'./assets/equipment-slot-icons/'+esc(key)+'.svg\'" alt="" aria-hidden="true">';
       var toggleAttrs=item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="Desequipar '+esc(name)+'"':'';
-      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-key="'+esc(key)+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' role="button" tabindex="0" title="Clique para adicionar a imagem deste slot" aria-label="Personalizar imagem: '+esc(label)+'"')+'>'+visual+'</div></article>';
+      return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' aria-label="'+esc(label)+'"')+'>'+visual+'</div></article>';
     }).join('');
     return '<div class="dnd35-slot-grid">'+slots+'</div>';
   }
@@ -8546,69 +8546,6 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 
 
 
-<style id="VINCULO_GLOBAL_EQUIPMENT_SLOT_EDITOR">
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot{cursor:pointer}
-#root.dnd35-mode.dnd35-view-mode .dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot:focus-visible{outline:1px solid #c9a050!important;outline-offset:2px}
-#vinculo-global-slot-editor{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.84);backdrop-filter:blur(9px);color:#eee4d0;font-family:Georgia,serif}
-#vinculo-global-slot-editor.open{display:flex}
-#vinculo-global-slot-editor .vgse-card{width:min(900px,100%);max-height:95vh;overflow:auto;padding:16px;background:#171613;border:1px solid #8c7648;box-shadow:0 20px 70px #000}
-#vinculo-global-slot-editor header,#vinculo-global-slot-editor footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#vinculo-global-slot-editor h2{margin:4px 0;color:#ead7ad;font:700 18px Cinzel,Georgia,serif}
-#vinculo-global-slot-editor p,#vinculo-global-slot-editor small{color:#b9b2a5;font-size:12px}
-#vinculo-global-slot-editor button,#vinculo-global-slot-editor label{padding:9px 12px;border:1px solid #806b46;border-radius:3px;background:#29251e;color:#ead7ad;font:700 10px Cinzel,Georgia,serif;cursor:pointer}
-#vinculo-global-slot-editor button.primary{background:#57452b;color:#fff1d1}
-#vinculo-global-slot-editor select{width:100%;padding:9px;background:#0c0d0e;color:#eee4d0;border:1px solid #625337}
-#vinculo-global-slot-editor input[type=file]{display:none}
-#vinculo-global-slot-editor .vgse-layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(220px,.8fr);gap:18px;align-items:start}
-#vinculo-global-slot-editor .vgse-stage-wrap{display:flex;justify-content:center;align-items:center;padding:18px;background:#090909;border:1px solid #51452f}
-#vinculo-global-slot-editor .vgse-stage{position:relative;width:min(100%,360px);height:auto;background:#0c0d0e;border:1px solid #62676c;overflow:hidden}
-#vinculo-global-slot-editor .vgse-stage>img{width:100%;height:100%;object-fit:contain;display:block}
-#vinculo-global-slot-editor .vgse-crop{position:absolute;left:10%;top:10%;width:80%;height:80%;box-sizing:border-box;border:2px solid #f3d18f;box-shadow:0 0 0 999px rgba(0,0,0,.58);cursor:move;touch-action:none}
-#vinculo-global-slot-editor .vgse-crop:after{content:"";position:absolute;inset:33.333%;border:1px solid #ffffff55;pointer-events:none}
-#vinculo-global-slot-editor .vgse-handle{position:absolute;right:-7px;bottom:-7px;width:14px;height:14px;background:#f3d18f;border:2px solid #211b12;cursor:nwse-resize}
-#vinculo-global-slot-editor .vgse-preview{width:150px;aspect-ratio:1;margin:12px auto 0;background:#0c0d0e;border:1px solid #62676c;display:grid;place-items:center;overflow:hidden}
-#vinculo-global-slot-editor .vgse-preview img{width:100%;height:100%;object-fit:contain}
-#vinculo-global-slot-editor .vgse-status{min-height:18px;margin:10px 0;color:#d7b66f;font-size:12px}
-#vinculo-global-slot-editor .vgse-brightness{margin:16px 0;padding:12px;border:1px solid #51452f;background:#100f0d}\n#vinculo-global-slot-editor .vgse-brightness label{display:flex;justify-content:space-between;align-items:center;padding:0;border:0;background:transparent;color:#ead7ad}\n#vinculo-global-slot-editor .vgse-brightness input{display:block;width:100%;margin-top:12px;accent-color:#c9a050;cursor:pointer}
-@media(max-width:620px){#vinculo-global-slot-editor .vgse-layout{grid-template-columns:1fr}#vinculo-global-slot-editor .vgse-stage{width:min(100%,300px)}}
-</style>
-<script id="VINCULO_GLOBAL_EQUIPMENT_SLOT_EDITOR">
-(function(){
-'use strict';
-var API_URL='https://grrgwxcagvvafdmzsmro.supabase.co';
-var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdycmd3eGNhZ3Z2YWZkbXpzbXJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAyNTY4MTQsImV4cCI6MjEwNTgzMjgxNH0.hqLiYynGXHwyUtqcbGTTa2orSStm7ko2C5R03QNmqtQ';
-if(!window.supabase)return;
-var client=window.supabase.createClient(API_URL,KEY);
-var defs=[['arma','Mão principal'],['escudo','Mão secundária'],['armadura','Armadura'],['cabeca','Cabeça'],['olhos','Olhos'],['pescoco','Pescoço'],['ombros','Ombros'],['torso','Torso'],['bracos','Braços'],['maos','Mãos'],['luvas','Luvas e manoplas'],['cintura','Cintura'],['pes','Pés'],['anel_1','Anel 1'],['anel_2','Anel 2']];
-var allowed=false,active=0,source=null,sourceUrl=null,rect={x:10,y:10,w:80,h:80},drag=null,brightness=100,zoom=100;
-var modal=document.createElement('div');modal.id='vinculo-global-slot-editor';
-modal.innerHTML='<section class="vgse-card" role="dialog" aria-modal="true" aria-label="Editor global dos slots"><header><div><small>VISUAL GLOBAL DO VÍNCULO · COMPARTILHADO ENTRE TODAS AS CONTAS</small><h2>Imagens dos slots de equipamento</h2></div><button type="button" data-close>Fechar</button></header><p>Escolha um slot, envie uma imagem e ajuste manualmente o enquadramento dentro do quadrado. Ao salvar, a imagem passa a aparecer em todas as fichas.</p><div class="vgse-layout"><div><div class="vgse-selected-slot" data-selected-slot></div><div class="vgse-stage-wrap"><div class="vgse-stage"><img data-source alt="Imagem enviada"><div class="vgse-crop" data-crop><span class="vgse-handle"></span></div></div></div><div class="vgse-preview"><span data-empty>Prévia do slot</span><img data-preview style="display:none" alt=""></div></div><div><label>Enviar PNG, JPEG ou GIF<input type="file" accept="image/png,image/jpeg,image/gif" data-file></label><p>Arraste o quadro para escolher a posição. Arraste a alça inferior direita para alterar o tamanho da área quadrada.</p><div class="vgse-brightness"><label for="vgse-zoom-range">Tamanho da imagem <output data-zoom-value>100%</output></label><input id="vgse-zoom-range" type="range" min="20" max="200" step="1" value="100" data-zoom><small>Amplie ou reduza a imagem dentro do slot; a área selecionada continua podendo ser movida e ajustada.</small></div><div class="vgse-brightness"><label for="vgse-brightness-range">Brilho <output data-brightness-value>100%</output></label><input id="vgse-brightness-range" type="range" min="20" max="150" step="1" value="100" data-brightness></div><div class="vgse-status" data-status>Selecione uma imagem para começar.</div><footer><button type="button" data-reset>Reiniciar enquadramento</button><button type="button" class="primary" data-save disabled>Salvar imagem global</button></footer></div></div></section>';
-document.body.appendChild(modal);
-var $=function(q){return modal.querySelector(q);};
 
-function status(t){$('[data-status]').textContent=t;}
-function paint(){var c=$('[data-crop]');c.style.left=rect.x+'%';c.style.top=rect.y+'%';c.style.width=rect.w+'%';c.style.height=rect.h+'%';}
-function clearSource(){if(sourceUrl)URL.revokeObjectURL(sourceUrl);sourceUrl=null;source=null;$('[data-source]').removeAttribute('src');$('[data-preview]').style.display='none';$('[data-empty]').style.display='block';$('[data-save]').disabled=true;}
-function point(e){var r=$('[data-source]').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100};}
-$('[data-crop]').addEventListener('pointerdown',function(e){if(!source)return;var h=e.target.closest('.vgse-handle');drag={resize:!!h,start:point(e),rect:{x:rect.x,y:rect.y,w:rect.w,h:rect.h}};e.preventDefault();try{this.setPointerCapture(e.pointerId)}catch(_){}});
-$('[data-crop]').addEventListener('pointermove',function(e){if(!drag)return;var p=point(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y,r=drag.rect;if(drag.resize){var stage=$('.vgse-stage'),ratio=stage.clientWidth/stage.clientHeight,size=Math.max(12,r.w+Math.max(dx,dy*ratio)),max=Math.min(100-r.x,(100-r.y)*ratio);size=Math.min(size,max);rect.w=size;rect.h=size/ratio;}else{rect.x=Math.max(0,Math.min(100-r.w,r.x+dx));rect.y=Math.max(0,Math.min(100-r.h,r.y+dy));}paint();updatePreview();});
-$('[data-crop]').addEventListener('pointerup',function(){drag=null;});
-$('[data-crop]').addEventListener('pointercancel',function(){drag=null;});
-$('[data-file]').addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';if(!f)return;if(!/^image\/(png|jpeg|gif)$/.test(f.type)){status('Formato não suportado.');return;}clearSource();source=f;sourceUrl=URL.createObjectURL(f);var img=$('[data-source]');img.onload=function(){var stage=$('.vgse-stage'),w=Math.min(360,360*img.naturalWidth/img.naturalHeight),h=w*img.naturalHeight/img.naturalWidth;stage.style.width=w+'px';stage.style.height=h+'px';var side=Math.min(80,80*h/w);rect={x:(100-side)/2,y:(100-side*w/h)/2,w:side,h:side*w/h};paint();$('[data-save]').disabled=false;status(f.type==='image/gif'?'GIF carregado. A imagem será salva como PNG estático (primeiro quadro).':'Imagem carregada. Ajuste o enquadramento antes de salvar.');updatePreview();};img.onerror=function(){clearSource();status('Não foi possível abrir essa imagem.');};img.src=sourceUrl;});
-function renderSlotImage(img,size){var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),sx=rect.x/100*img.naturalWidth,sy=rect.y/100*img.naturalHeight,sw=rect.w/100*img.naturalWidth,sh=rect.h/100*img.naturalHeight,drawSize=size*zoom/100,offset=(size-drawSize)/2;canvas.width=size;canvas.height=size;ctx.clearRect(0,0,size,size);ctx.filter='brightness('+brightness+'%)';ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,sx,sy,sw,sh,offset,offset,drawSize,drawSize);ctx.filter='none';return canvas;}
-function updatePreview(){if(!source)return;var canvas=renderSlotImage($('[data-source]'),240);$('[data-preview]').src=canvas.toDataURL('image/png');$('[data-preview]').style.display='block';$('[data-empty]').style.display='none';}
-$('[data-crop]').addEventListener('pointerup',updatePreview);
-$('[data-reset]').addEventListener('click',function(){var stage=$('.vgse-stage'),ratio=stage.clientWidth/stage.clientHeight,side=Math.min(80,80*ratio);zoom=100;$('[data-zoom]').value='100';$('[data-zoom-value]').textContent='100%';rect={x:(100-side)/2,y:(100-side/ratio)/2,w:side,h:side/ratio};paint();updatePreview();});
-$('[data-brightness]').addEventListener('input',function(){brightness=Number(this.value)||100;$('[data-brightness-value]').textContent=brightness+'%';updatePreview();});
-$('[data-zoom]').addEventListener('input',function(){zoom=Number(this.value)||100;$('[data-zoom-value]').textContent=zoom+'%';if(!source)return;var stage=$('.vgse-stage'),ratio=stage.clientWidth/stage.clientHeight,baseW=Math.min(80,80*ratio),w=baseW*100/zoom,h=w/ratio,cx=rect.x+rect.w/2,cy=rect.y+rect.h/2;w=Math.min(w,100,100*ratio);h=w/ratio;rect={x:Math.max(0,Math.min(100-w,cx-w/2)),y:Math.max(0,Math.min(100-h,cy-h/2)),w:w,h:h};paint();updatePreview();});
-function openForSlot(key){var index=defs.findIndex(function(d){return d[0]===key;});if(index<0||!allowed)return;active=index;brightness=100;zoom=100;$('[data-brightness]').value='100';$('[data-brightness-value]').textContent='100%';$('[data-zoom]').value='100';$('[data-zoom-value]').textContent='100%';clearSource();$('[data-selected-slot]').textContent=defs[active][1];status('Envie uma imagem do seu dispositivo para este slot.');modal.classList.add('open');$('[data-file]').click();}
-document.addEventListener('click',function(e){var slot=e.target.closest('.dnd35-equip-slot-wrap.is-empty');if(!slot||!allowed)return;var grid=slot.closest('.dnd35-slot-grid');if(!grid)return;e.preventDefault();e.stopPropagation();openForSlot(slot.getAttribute('data-slot-key'));},true);
-document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.dnd35-equip-slot-wrap.is-empty .dnd35-equip-slot')&&allowed){e.preventDefault();e.stopPropagation();openForSlot(e.target.closest('.dnd35-equip-slot-wrap').getAttribute('data-slot-key'));}},true);
-$('[data-close]').addEventListener('click',function(){modal.classList.remove('open');clearSource();});
-modal.addEventListener('click',function(e){if(e.target===modal){modal.classList.remove('open');clearSource();}});
-$('[data-save]').addEventListener('click',async function(){if(!source)return;this.disabled=true;status('Salvando imagem compartilhada...');try{var img=$('[data-source]'),canvas=document.createElement('canvas'),sx=Math.round(rect.x/100*img.naturalWidth),sy=Math.round(rect.y/100*img.naturalHeight),sw=Math.max(1,Math.round(rect.w/100*img.naturalWidth)),sh=Math.max(1,Math.round(rect.h/100*img.naturalHeight));var outputSize=Math.max(512,Math.min(8192,Math.max(sw,sh)));canvas=renderSlotImage(img,outputSize);var blob=await new Promise(function(resolve){canvas.toBlob(resolve,'image/png');});if(!blob)throw new Error('Falha ao preparar PNG.');var auth=await client.auth.getUser();if(auth.error||!auth.data.user)throw new Error('Entre novamente para salvar.');var path='dnd35/equipment-slots/'+defs[active][0]+'.png';var up=await client.storage.from('midia').upload(path,blob,{upsert:true,contentType:'image/png',cacheControl:'60'});if(up.error)throw up.error;status('Imagem salva. Atualizando este slot em todas as fichas...');var fresh=API_URL+'/storage/v1/object/public/midia/'+path+'?v='+Date.now();document.querySelectorAll('.dnd35-equip-slot-wrap[data-slot-key="'+defs[active][0]+'"] .dnd35-empty-slot-icon').forEach(function(im){im.src=fresh;});status('Salvo globalmente. Outras contas verão a mesma imagem ao abrir a ficha.');}catch(e){console.error(e);status('Não foi possível salvar: '+(e.message||e));}finally{this.disabled=false;}});
-async function canEdit(){try{var a=await client.auth.getUser();if(a.error||!a.data.user)return false;var uid=a.data.user.id;var own=await client.from('campaigns').select('id').eq('owner_id',uid).limit(1);if(own.data&&own.data.length)return true;var gm=await client.from('members').select('campaign_id').eq('user_id',uid).eq('role','GM').limit(1);return !!(gm.data&&gm.data.length);}catch(e){return false;}}
-canEdit().then(function(v){allowed=v;if(allowed)document.body.classList.add('vinculo-can-edit-global-slots');});
-})();
-</script>
+
 
