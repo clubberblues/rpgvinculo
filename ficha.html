@@ -7262,6 +7262,24 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
 }
 </style>
 
+<style id="dnd35-grimoire-fullscreen-background">
+/* Fundo do Grimório expandido: somente o plano de fundo muda; colunas e tipografia permanecem. */
+html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),
+body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
+  width:100%!important;height:100%!important;overflow:hidden!important;
+}
+.dnd35-grimoire-modal.dnd35-catalog-layout{
+  background:
+    linear-gradient(rgba(4,6,6,.22),rgba(4,6,6,.22)),
+    url('./assets/grimoire-background.webp') center center / cover no-repeat!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame{
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+</style>
 
 <style id="dnd35-grimoire-three-column-catalog">
 /* Interface em vidro: transparência real, permitindo ver a ficha sob o painel. */
