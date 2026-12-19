@@ -5306,6 +5306,69 @@ function dnd35LanguageNormalize(value){
     }
     return null;
   }
+
+  function dnd35WizardCatalogCircleLevel(state,circle){
+    for(var level=1;level<=20;level++){
+      var count=dnd35SpellProgressionCount(state,'slots_by_level',level,circle);
+      if(count!==null&&count>=0)return level;
+    }
+    return circle===0?1:Math.max(1,2*circle-1);
+  }
+  function dnd35WizardCatalogEffect(spell,catalog){
+    var parsed=dnd35SpellDescriptionMetadata(spell,catalog),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{};
+    var value=metadata['Efeito']||metadata['Efeitos']||spell.efeito_pt||spell.efeito||spell.dano||spell.damage||source['Effect']||source['Efeito']||'';
+    if(!value){
+      var body=(parsed.body||[]).join(' ').replace(/\s+/g,' ').trim();
+      if(body){
+        var damage=body.match(/[^.!?]{0,65}\b\d+d\d+(?:\s*[+-]\s*\d+)?[^.!?]{0,75}/i);
+        value=damage?damage[0].trim():body.split(/[.!?]\s/)[0];
+      }
+    }
+    value=dnd35SpellFieldValuePt(value,'Effect')||'Efeito não cadastrado';
+    value=String(value).replace(/\s+/g,' ').trim();
+    return value.length>132?value.slice(0,129).trim()+'…':value;
+  }
+  function dnd35WizardCatalogDetailMarkup(spell,state){
+    var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{},level=dnd35SpellLevel(spell,'wizard');
+    var fields=[
+      ['Tempo de conjuração',metadata['Tempo de conjuração']||source['Casting Time']||source['Tempo de Conjuração']],
+      ['Alcance',metadata['Alcance']||spell.alcance||source['Range']||source['Alcance']],
+      ['Alvo',metadata['Alvo']||metadata['Alvos']||spell.alvo||source['Target']||source['Targets']||source['Alvo']],
+      ['Área',metadata['Área']||spell.area||source['Area']||source['Área']],
+      ['Efeito',metadata['Efeito']||metadata['Efeitos']||source['Effect']||source['Efeito']],
+      ['Duração',metadata['Duração']||spell.duracao||source['Duration']||source['Duração']],
+      ['Componentes',metadata['Componentes']||spell.componentes||source['Components']||source['Componentes']],
+      ['Teste de resistência',metadata['Teste de resistência']||source['Saving Throw']||source['Teste de Resistência']],
+      ['Resistência à magia',metadata['Resistência à magia']||source['Spell Resistance']||source['Resistência à Magia']],
+      ['Componente material',metadata['Componente Material']||metadata['Componente Material Arcano']],
+      ['Foco',metadata['Foco']],
+      ['Custo em XP',metadata['Custo em XP']]
+    ].filter(function(row){return row[1]!==undefined&&row[1]!==null&&String(row[1]).trim()!=='';});
+    var raw=String(spell&&spell.descricao_pt||'').trim(),body=Array.isArray(parsed.body)?parsed.body.slice():[];
+    if(!body.length&&raw)body=raw.split(/\n+/).filter(Boolean);
+    var paragraphs=body.join('\n').split(/\n\s*\n/).map(function(part){return part.trim();}).filter(Boolean);
+    var description=paragraphs.length?paragraphs.map(function(part){return '<p>'+esc(part)+'</p>';}).join(''):'<p>Descrição completa em português ainda não cadastrada para esta magia.</p>';
+    var title=dnd35SpellNamePt(spell),school=dnd35SpellSchoolNamePt(spell.escola||'Universal');
+    return '<article class="dnd35-catalog-description-card"><header><div><span class="dnd35-catalog-description-kicker">'+(level===0?'TRUQUE':level+'º CÍRCULO')+' · '+esc(school.toLocaleUpperCase('pt-BR'))+'</span><h2>'+esc(title)+'</h2></div><button type="button" class="dnd35-catalog-description-close" data-catalog-detail-close aria-label="Fechar descrição">×</button></header>'+(fields.length?'<div class="dnd35-catalog-detail-fields">'+fields.map(function(row){return '<div><small>'+esc(row[0])+'</small><span>'+esc(dnd35SpellFieldValuePt(row[1],row[0]))+'</span></div>';}).join('')+'</div>':'')+'<div class="dnd35-catalog-description-body"><h3>Descrição da magia</h3>'+description+'</div></article>';
+  }
+  function dnd35WizardCatalogModalMarkup(state,attrs,charLevel,creating,availability){
+    var catalog=(state.srdSpells||[]).filter(function(sp){var level=dnd35SpellLevel(sp,'wizard');return dnd35SpellMatchesClass(sp,'wizard')&&level>=0&&level<=9;});
+    catalog.sort(function(a,b){var levelDiff=dnd35SpellLevel(a,'wizard')-dnd35SpellLevel(b,'wizard');if(levelDiff)return levelDiff;return dnd35SpellNamePt(a).localeCompare(dnd35SpellNamePt(b),'pt-BR');});
+    var prohibited=state.identidade&&Array.isArray(state.identidade.wizard_prohibited_schools)?state.identidade.wizard_prohibited_schools:[];
+    var intelligence=Number(attrs&&attrs.INT||10),columns='';
+    for(var circle=0;circle<=9;circle++){
+      var requiredLevel=dnd35WizardCatalogCircleLevel(state,circle),requiredIntelligence=10+circle,unlocked=Number(charLevel)>=requiredLevel&&intelligence>=requiredIntelligence;
+      var entries=catalog.filter(function(sp){return dnd35SpellLevel(sp,'wizard')===circle;});
+      var rows=entries.map(function(sp){
+        var school=dnd35SpellSchoolKey(sp.escola),forbidden=prohibited.indexOf(school)>=0,locked=!unlocked||forbidden,id=String(sp.id),name=dnd35SpellNamePt(sp),effect=dnd35WizardCatalogEffect(sp,state.srdSpells||[]);
+        return '<tr class="dnd35-catalog-spell-row'+(locked?' is-locked':'')+(forbidden?' is-forbidden':'')+'"><td><button type="button" data-catalog-spell-open="'+esc(id)+'" aria-label="Ver descrição de '+esc(name)+'">'+esc(name)+'</button></td><td>'+esc(effect)+'</td></tr>';
+      }).join('');
+      if(!rows)rows='<tr class="dnd35-catalog-empty-row"><td colspan="2">Nenhuma magia cadastrada neste círculo.</td></tr>';
+      columns+='<section class="dnd35-catalog-circle'+(unlocked?' is-unlocked':' is-locked')+'"><header><h3>'+(circle===0?'0º CÍRCULO — TRUQUES':circle+'º CÍRCULO')+'</h3><span>MAGO '+requiredLevel+' · INT '+requiredIntelligence+'</span></header><table><thead><tr><th>MAGIA</th><th>DANO / EFEITO</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
+    }
+    return '<div class="dnd35-grimoire-modal dnd35-catalog-layout '+(state.grimoireOpen?'open':'')+'" data-grimoire-modal role="dialog" aria-modal="true" aria-label="Grimório e catálogo de magias"><div class="dnd35-grimoire-box dnd35-catalog-frame"><header class="dnd35-catalog-modalhead"><h2>GRIMÓRIO</h2><button type="button" data-grimoire-close aria-label="Fechar Grimório">×</button></header><div class="dnd35-catalog-columns"><section class="dnd35-catalog-pane dnd35-catalog-pane-left" aria-label="Catálogo de magias"><h2>CATÁLOGO</h2><div class="dnd35-catalog-list">'+columns+'</div></section><section class="dnd35-catalog-pane dnd35-catalog-pane-middle" aria-label="Espaço reservado para o Grimório"></section><section class="dnd35-catalog-pane dnd35-catalog-pane-right" aria-label="Espaço reservado para a Preparação"></section></div><div class="dnd35-catalog-description-overlay" data-catalog-description-overlay hidden><div class="dnd35-catalog-description-content" data-catalog-description-content></div></div></div></div>';
+  }
+
   function dnd35GrimoireRender(state,attrs,charLevel,creating) {
     var avail=dnd35GrimoireAvailability(state,attrs,charLevel),s=dnd35SpellState(state),prohibitedSchools=state.identidade&&Array.isArray(state.identidade.wizard_prohibited_schools)?state.identidade.wizard_prohibited_schools:[],spells=(state.srdSpells||[]).filter(function(sp){var lvl=dnd35SpellLevel(sp,avail.key);return dnd35SpellMatchesClass(sp,avail.key)&&lvl>=0&&lvl<=avail.catalogMax;});
     if(creating&&avail.key==='wizard'){var cantrips=spells.filter(function(sp){return dnd35SpellLevel(sp,avail.key)===0&&prohibitedSchools.indexOf(dnd35SpellSchoolKey(sp.escola))<0;}).map(function(sp){return String(sp.id);});s.conhecidas=Array.from(new Set(s.conhecidas.concat(cantrips)));}
@@ -5392,14 +5455,15 @@ function dnd35LanguageNormalize(value){
       return '<article class="dnd35-spell-card dnd35-school-'+esc(schoolKey)+' '+cardState+'" data-spell-card data-school="'+esc(schoolKey)+'" data-level="'+lvl+'"><div class="dnd35-spell-card-inner"><div class="dnd35-spell-card-face dnd35-spell-card-front"><header class="dnd35-spell-card-head"><span class="dnd35-school-icon" aria-hidden="true">'+schoolIcon+'</span><div class="dnd35-spell-card-title"><h3>'+esc(spellName)+'</h3>'+(hasPortugueseName?'':'<small class="dnd35-source-language">Nome em português pendente</small>')+'<div class="dnd35-spell-tags"><span>'+(lvl===0?'Truque':lvl+'º círculo')+'</span><span>'+esc(dnd35SpellSchoolNamePt(sp.escola||'Universal'))+'</span></div></div>'+(forbidden?'<b class="dnd35-forbidden-tag">ESCOLA PROIBIDA</b>':(lvl===0?'<b class="dnd35-spell-lock" title="Truque automático">🔒</b>':''))+'</header><button type="button" class="dnd35-spell-flip" data-spell-flip>Ver descrição e detalhes ↻</button></div><div class="dnd35-spell-card-face dnd35-spell-card-back"><h3>'+esc(spellName)+'</h3><div class="dnd35-spell-detail-grid">'+detailRows.map(function(row){return '<div><small>'+esc(row[0])+'</small><b>'+esc(row[1])+'</b></div>';}).join('')+'</div><div class="dnd35-spell-description-label">Descrição</div><p class="dnd35-spell-description">'+esc(hasPortugueseDescription?spellDescription:'Descrição em português pendente de transcrição do Livro do Jogador.')+'</p><button type="button" class="dnd35-spell-flip" data-spell-flip>Voltar ao card ↻</button></div></div>'+(controls?'<div class="dnd35-spell-controls">'+controls+'</div>':'')+'</article>';
     }).join('')+'</div>';
     var wizardBookCount=s.conhecidas.filter(function(id){var sp=spells.find(function(x){return String(x.id)===String(id);});return sp&&dnd35SpellLevel(sp,avail.key)===1;}).length;var wizardBookQuota=avail.key==='wizard'&&avail.catalogMax>=1?3+Math.max(0,dnd35Modificador(Number(attrs.INT)||10)):0;var wizardCanPrepare=knownCount>0;var wizardBookBoard=avail.key==='wizard'&&wizardStage==='book'?(creating?'<section class="dnd35-spell-step-board"><div class="dnd35-step-board-head"><b>📖 Montagem inicial do grimório</b><strong>'+wizardBookCount+' / '+wizardBookQuota+'</strong></div><div class="dnd35-book-slots">'+Array.from({length:Math.min(12,wizardBookQuota)},function(_,i){return '<span data-book-slot class="dnd35-book-slot '+(i<wizardBookCount?'filled':'')+'">'+(i<wizardBookCount?'✦':'')+'</span>';}).join('')+'</div><small>Escolha as magias de 1º círculo que farão parte do livro inicial.</small></section>':'<section class="dnd35-spell-step-board"><div class="dnd35-step-board-head"><b>📖 Grimório pessoal</b><strong>'+knownCount+' magia(s)</strong></div><small>Este é o seu acervo permanente. Para acrescentar novas fórmulas, use “Aprender nova magia”. As magias preparadas ficam em uma etapa separada.</small></section>'):'',wizardDailyBoard=avail.key==='wizard'&&wizardStage==='prepare'?(function(){var rows='',dailyTotal=0;for(var circle=0;circle<=avail.max;circle++){var total=Number(avail.slots[circle]||0);dailyTotal+=total;if(!total)continue;var preparedRows=s.preparadas.filter(function(p){return Number(p.slot_level)===circle;}),spent=preparedRows.filter(function(p){return !!p.expended;}).length,ready=preparedRows.length-spent,free=Math.max(0,total-preparedRows.length),baseTotal=Number(avail.baseSlots[circle]||0),specialTotal=Math.max(0,total-baseTotal),cells=Array.from({length:total},function(_,i){var slot=preparedRows[i];return '<i data-daily-cell class="'+(slot?'filled':'')+(slot&&slot.expended?' spent':'')+'">'+(slot?'✦':'')+'</i>';}).join('');rows+='<article class="dnd35-daily-level" data-daily-level="'+circle+'" data-daily-total="'+total+'"><b>'+(circle===0?'Truques':'Círculo '+circle)+'</b><span><strong data-daily-count>'+preparedRows.length+' / '+total+'</strong> espaços preparados</span><div class="dnd35-daily-cells">'+cells+'</div><small>Prontas: '+ready+' · Gastas: '+spent+' · Livres: '+free+'</small><small>Comuns: '+baseTotal+(specialTotal?' · Especialização: +'+specialTotal:'')+'</small></article>';}var statusText=!wizardCanAddPreparation?'É necessário concluir 8 horas de descanso antes da primeira preparação do Mago.':(wizardStudyPending?(wizardPreparedAt>wizardRestAt?'É necessário registrar um novo descanso longo antes de preparar novamente.':(wizardPrepDirty?'Salve a seleção de magias antes de concluir o estudo.':(s.preparadas.length?'Estudo pendente: após salvar as escolhas, conclua o período de estudo para liberar a conjuração.':'Selecione e salve ao menos uma magia para estudar o grimório.'))):(wizardCanReorganize?'Descanso concluído: você pode reorganizar as magias antes de iniciar o estudo.':'Preparação concluída. Você pode completar espaços ainda vazios, mas não substituir magias preparadas ou gastas sem novo descanso.'));var studyAction=wizardStudyReady?'<button type="button" class="dnd35-grimoire-action" data-grimoire-study>Concluir estudo do grimório</button>':'';return '<section class="dnd35-spell-step-board"><div class="dnd35-step-board-head"><b>✦ Preparação diária</b><strong>'+s.preparadas.length+' / '+dailyTotal+' espaços</strong></div><p>'+statusText+'</p><div class="dnd35-daily-slots" style="display:grid">'+(rows||'<p>Nenhum espaço de magia disponível neste nível.</p>')+'</div>'+studyAction+'<small>Após 8 horas de descanso, estudar o grimório leva 1 hora para preparar toda a capacidade diária. Uma preparação parcial leva tempo proporcional, com mínimo de 15 minutos. A Inteligência concede espaços bônus; o Mago especialista recebe um espaço adicional por círculo na escola escolhida. A conjuração pela mesa consome automaticamente uma ocorrência preparada.</small></section>';})():'';var wizardLearningLevel=dnd35WizardMissingLearningLevel(state)||charLevel,learnedThisLevel=((s.aprendidasPorNivel||{})[String(wizardLearningLevel)]||[]).length,levelLearningRemaining=Math.max(0,2-learnedThisLevel),wizardSpecializedName=(DND35_WIZARD_SCHOOLS.find(function(x){return x.id===String(state.identidade&&state.identidade.wizard_specialization||'');})||{}).name,learnSourceMode=state.grimoireLearnSource||(levelLearningRemaining>0?'level':'copy'),wizardLearnBoard=avail.key==='wizard'&&wizardStage==='learn'?'<section class="dnd35-learn-board"><b>Aprender magia</b><p><strong>Progressão:</strong> '+levelLearningRemaining+' escolha(s) restante(s) no nível '+wizardLearningLevel+'. '+(wizardSpecializedName?'<strong>Especialização:</strong> +2 em Identificar Magia para aprender magias de '+esc(wizardSpecializedName)+'. ':'')+'Magias copiadas exigem autorização do Mestre e validação da fonte, do teste de Identificar Magia, do tempo e do custo.</p><label for="wizard-learn-source">Forma de aprendizado</label><select id="wizard-learn-source" data-grimoire-learn-source><option value="level" '+(learnSourceMode==='level'?'selected':'')+(charLevel<2||levelLearningRemaining===0?' disabled':'')+'>Magias gratuitas do avanço · '+levelLearningRemaining+' restantes</option><option value="copy" '+(learnSourceMode==='copy'?'selected':'')+'>Cópia de pergaminho ou grimório · aprovação do Mestre</option></select><div data-grimoire-copy-fields '+(learnSourceMode==='copy'?'':'hidden')+'><label>Origem<select data-grimoire-copy-source><option value="scroll">Pergaminho</option><option value="spellbook">Outro grimório</option></select></label><label>Identificação da fonte<input type="text" maxlength="400" data-grimoire-copy-description placeholder="Ex.: pergaminho encontrado na biblioteca da torre"></label><small>A aprovação é registrada pelo Mestre; o sistema não realiza teste, tempo ou custo de cópia.</small></div><span class="dnd35-learn-count" data-grimoire-learn-count>'+state.grimoireLearnSelection.length+' magia(s) selecionada(s)</span></section>':'',modal='<div class="dnd35-grimoire-modal '+(state.grimoireOpen?'open':'')+'" data-grimoire-modal role="dialog" aria-modal="true" aria-label="Catálogo de magias SRD"><div class="dnd35-grimoire-box"><div class="dnd35-grimoire-modalhead"><h2>'+esc(bookTitle.toLocaleUpperCase('pt-BR'))+' · '+esc(classNames[avail.key]||'SRD 3.5')+'</h2><button class="dnd35-grimoire-close" type="button" data-grimoire-close aria-label="Fechar">Fechar ×</button></div>'+(avail.key==='wizard'?'<nav class="dnd35-spell-steps"><button type="button" data-grimoire-stage="book" class="'+(wizardStage==='book'?'active':'')+'">Meu grimório</button><button type="button" data-grimoire-stage="learn" class="'+(wizardStage==='learn'?'active':'')+'" '+(creating?'hidden':'')+'>Aprender magia</button><button type="button" data-grimoire-stage="prepare" '+(creating?'hidden':(!wizardCanPrepare?'disabled':''))+' class="'+(wizardStage==='prepare'?'active':'')+'">Preparar e organizar</button></nav>':'')+wizardBookBoard+wizardDailyBoard+wizardLearnBoard+'<div class="dnd35-grimoire-tools"><input type="search" data-spell-search placeholder="Buscar por nome, escola ou descrição" aria-label="Buscar magias"><select data-spell-filter-level aria-label="Filtrar por círculo"><option value="">Todos os círculos</option>'+Array.from(new Set(visibleSpells.map(function(sp){return dnd35SpellLevel(sp,avail.key);}))).sort(function(a,b){return a-b;}).map(function(l){return '<option value="'+l+'">'+(l===0?'Truques':l+'º círculo')+'</option>';}).join('')+'</select><select data-spell-filter-school aria-label="Filtrar por escola"><option value="">Todas as escolas</option>'+Array.from(new Set(visibleSpells.map(function(sp){return dnd35SpellSchoolKey(sp.escola);}))).sort().map(function(k){return '<option value="'+esc(k)+'">'+esc(dnd35SpellSchoolNamePt(k))+'</option>';}).join('')+'</select><span>'+visibleSpells.length+' magia(s) · círculos 0–'+(avail.key==='wizard'?avail.catalogMax:avail.max)+'</span></div><div class="dnd35-grimoire-body"><p class="dnd35-grimoire-guide">'+(avail.key==='wizard'?'<strong>Mago:</strong> na criação, registre as magias do grimório inicial. Durante a campanha, escolha quais ficam preparadas e remova uma ocorrência quando utilizar.':'<strong>Como escolher:</strong> '+(avail.key==='sorcerer'?'registre as magias conhecidas; não use “preparar”. A ficha não controla usos por dia, consumo de espaços ou descanso; isso fica sob controle da narrativa.':(isSpontaneous?'registre magias conhecidas; não use “preparar”. Cada conjuração consome um espaço de magia.':'marque “Preparar” e confira o círculo do espaço. Magias de círculo baixo podem usar espaço superior, mas não o contrário.')))+'</p>'+catalog+'</div><div class="dnd35-grimoire-footer">'+(avail.key==='wizard'&&creating&&wizardStage==='book'?'<button class="dnd35-grimoire-save" type="button" data-grimoire-stage-next '+(wizardBookCount!==wizardBookQuota?'disabled':'')+'>Concluir grimório inicial ✓</button>':(avail.key==='wizard'&&wizardStage==='prepare'?'<button class="dnd35-grimoire-back" type="button" data-grimoire-stage-back>← Voltar ao grimório</button>':''))+(avail.key==='wizard'&&wizardStage==='learn'?'<button class="dnd35-learn-confirm" type="button" data-grimoire-learn-confirm '+(learnSourceMode!=='level'||state.grimoireLearnSelection.length!==levelLearningRemaining?'disabled':'')+(learnSourceMode!=='level'?' hidden':'')+'>Registrar par do nível</button><button class="dnd35-learn-confirm" type="button" data-grimoire-copy-approve '+(learnSourceMode!=='copy'||state.grimoireLearnSelection.length!==1?'disabled':'')+(learnSourceMode!=='copy'?' hidden':'')+'>Aprovar cópia (Mestre)</button>':(avail.key==='wizard'&&wizardStage==='book'?'':'<button class="dnd35-grimoire-save" type="button" data-grimoire-save>'+(creating?'Concluir':'Salvar seleções')+'</button>'))+'</div></div></div>';
-    return section+modal;
+    var catalogLayout=avail.key==='wizard'&&state.grimoireLayout==='catalog'&&wizardStage==='book'?dnd35WizardCatalogModalMarkup(state,attrs,charLevel,creating,avail):'';
+    return section+(catalogLayout||modal);
   }
   function dnd35GrimoireUpdateWizardBoard(state){var modal=document.querySelector('[data-grimoire-modal]');if(!modal||!state||!state.grimoireState)return;var attrs=state.criacao?dnd35AtributosIniciais(state.raca,state.baseAtributos,state.identidade):(state.sheet.atributos||{}),s=state.grimoireState,spells=state.srdSpells||[],quota=3+Math.max(0,dnd35Modificador(Number(attrs.INT)||10)),count=(s.conhecidas||[]).filter(function(id){var sp=spells.find(function(x){return String(x.id)===String(id);});return sp&&dnd35SpellLevel(sp,'wizard')===1;}).length,knownCount=(s.conhecidas||[]).length,filled=modal.querySelector('.dnd35-step-board-head strong'),next=modal.querySelector('[data-grimoire-stage-next]');if(filled)filled.textContent=state.criacao?count+' / '+quota:knownCount+' magia(s)';if(next)next.disabled=state.criacao&&count!==quota;var stageButton=modal.querySelector('[data-grimoire-stage="prepare"]');if(stageButton)stageButton.disabled=state.criacao||knownCount===0;modal.querySelectorAll('[data-book-slot]').forEach(function(slot,index){slot.classList.toggle('filled',index<count);slot.textContent=index<count?'✦':'';});modal.querySelectorAll('[data-daily-level]').forEach(function(box){var level=Number(box.dataset.dailyLevel),used=(s.preparadas||[]).filter(function(p){return Number(p.slot_level)===level;}).length,total=Number(box.dataset.dailyTotal||0),counter=box.querySelector('[data-daily-count]');if(counter)counter.textContent=used+' / '+total;box.querySelectorAll('[data-daily-cell]').forEach(function(cell,index){cell.classList.toggle('filled',index<used);cell.textContent=index<used?'✦':'';});});}
   function dnd35GrimoireBind(state) {
     var opens=document.querySelectorAll('[data-grimoire-open]'),learnOpens=document.querySelectorAll('[data-grimoire-learn-open]'),close=document.querySelector('[data-grimoire-close]'),modal=document.querySelector('[data-grimoire-modal]');
-    opens.forEach(function(open){open.addEventListener('click',function(){state.grimoireOpen=true;state.grimoireStage='book';state.grimoireLearnSelection=[];renderizarFichaSRD35();});});learnOpens.forEach(function(learnOpen){learnOpen.addEventListener('click',function(){state.grimoireOpen=true;state.grimoireStage='learn';state.grimoireLearnSelection=[];renderizarFichaSRD35();});});
-    if(close)close.addEventListener('click',function(){state.grimoireOpen=false;renderizarFichaSRD35();});
-    if(modal)modal.addEventListener('click',function(e){if(e.target===modal){state.grimoireOpen=false;renderizarFichaSRD35();}});
+    opens.forEach(function(open){open.addEventListener('click',function(){var pending=!!open.closest('.dnd35-warning');state.grimoireOpen=true;state.grimoireStage=pending?'learn':'book';state.grimoireLayout=pending?'legacy':'catalog';state.grimoireLearnSelection=[];renderizarFichaSRD35();});});learnOpens.forEach(function(learnOpen){learnOpen.addEventListener('click',function(){state.grimoireOpen=true;state.grimoireStage='learn';state.grimoireLayout='legacy';state.grimoireLearnSelection=[];renderizarFichaSRD35();});});
+    if(close)close.addEventListener('click',function(){state.grimoireOpen=false;state.grimoireLayout='';renderizarFichaSRD35();});
+    if(modal)modal.addEventListener('click',function(e){var descriptionBackdrop=e.target.closest&&e.target.closest('[data-catalog-description-overlay]');if(descriptionBackdrop&&e.target===descriptionBackdrop){descriptionBackdrop.hidden=true;return;}var descriptionButton=e.target.closest&&e.target.closest('[data-catalog-spell-open]');if(descriptionButton){var spellId=String(descriptionButton.dataset.catalogSpellOpen||''),spell=(state.srdSpells||[]).find(function(item){return String(item.id)===spellId;}),overlay=modal.querySelector('[data-catalog-description-overlay]'),content=modal.querySelector('[data-catalog-description-content]');if(spell&&overlay&&content){content.innerHTML=dnd35WizardCatalogDetailMarkup(spell,state);overlay.hidden=false;}return;}if(e.target.closest&&e.target.closest('[data-catalog-detail-close]')){var detailOverlay=modal.querySelector('[data-catalog-description-overlay]');if(detailOverlay)detailOverlay.hidden=true;return;}if(e.target===modal){state.grimoireOpen=false;state.grimoireLayout='';renderizarFichaSRD35();}});
     function magiasRestantesPorNivel(){var level=dnd35WizardMissingLearningLevel(state)||Math.max(1,Number(state.sheet&&state.sheet.nivel)||1),map=state.grimoireState&&state.grimoireState.aprendidasPorNivel||{},rows=Array.isArray(map[String(level)])?map[String(level)]:[];return level<2?0:Math.max(0,2-rows.length);}
     document.querySelectorAll('[data-spell-learn]').forEach(function(input){input.addEventListener('change',function(){var id=String(input.dataset.spellLearn),selected=state.grimoireLearnSelection||[],at=selected.indexOf(id),source=document.querySelector('[data-grimoire-learn-source]');if(input.checked&&at<0){if(source&&source.value==='level'&&selected.length>=magiasRestantesPorNivel()){input.checked=false;var status=document.querySelector('[data-grimoire-status]');if(status)status.textContent='Você já selecionou o limite de magias permitido pela progressão deste nível. Para outras aquisições, use cópia com aprovação do Mestre.';return;}selected.push(id);}if(!input.checked&&at>=0)selected.splice(at,1);state.grimoireLearnSelection=selected;var count=document.querySelector('[data-grimoire-learn-count]');if(count)count.textContent=selected.length+' magia(s) selecionada(s)';var confirm=document.querySelector('[data-grimoire-learn-confirm]'),approve=document.querySelector('[data-grimoire-copy-approve]');if(confirm)confirm.disabled=!source||source.value!=='level'||selected.length!==magiasRestantesPorNivel();if(approve)approve.disabled=!source||source.value!=='copy'||selected.length!==1;});});var learnSource=document.querySelector('[data-grimoire-learn-source]');
     if(learnSource)learnSource.addEventListener('change',function(){
@@ -7123,6 +7187,159 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
     row-gap:11px!important;
     column-gap:7px!important;
   }
+}
+</style>
+
+
+<style id="dnd35-grimoire-three-column-catalog">
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout,
+.dnd35-grimoire-modal.dnd35-catalog-layout{
+  position:fixed!important;inset:0!important;z-index:1400!important;
+  display:none!important;place-items:center!important;
+  padding:clamp(8px,1.8vw,24px)!important;
+  background:rgba(4,6,6,.72)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(.82)!important;
+  backdrop-filter:blur(16px) saturate(.82)!important;
+  box-sizing:border-box!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout.open,
+.dnd35-grimoire-modal.dnd35-catalog-layout.open{display:grid!important}
+#root.dnd35-mode.dnd35-view-mode .dnd35-catalog-frame,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-frame{
+  position:relative!important;isolation:isolate!important;
+  width:min(1600px,calc(100vw - 32px))!important;
+  height:min(920px,calc(100vh - 32px))!important;
+  max-height:none!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;padding:0!important;
+  border:1px solid rgba(196,164,103,.54)!important;border-radius:4px!important;
+  background:transparent!important;color:#eee8dc!important;
+  box-shadow:0 24px 90px rgba(0,0,0,.48)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-catalog-modalhead,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-modalhead{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  flex:0 0 auto;min-height:56px;padding:9px 18px;
+  border-bottom:1px solid rgba(196,164,103,.36);background:transparent;
+}
+.dnd35-catalog-modalhead h2{margin:0;color:#d9bb7b;font:600 18px/1.2 Cinzel,Georgia,serif;letter-spacing:.13em}
+.dnd35-catalog-modalhead button{
+  width:34px;height:34px;padding:0;border:1px solid rgba(196,164,103,.45);
+  border-radius:50%;background:transparent;color:#e1c68f;
+  font:24px/1 Georgia,serif;cursor:pointer
+}
+.dnd35-catalog-columns{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(9px,1.1vw,17px);flex:1 1 auto;min-height:0;
+  padding:clamp(10px,1.2vw,18px);box-sizing:border-box
+}
+.dnd35-catalog-pane{
+  min-width:0;min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;
+  box-sizing:border-box;padding:clamp(10px,1.05vw,16px);
+  border:1px solid rgba(196,164,103,.43);border-radius:3px;
+  background:rgba(230,224,211,.018);
+  -webkit-backdrop-filter:blur(13px) saturate(.78);
+  backdrop-filter:blur(13px) saturate(.78);
+  scrollbar-width:thin;scrollbar-color:rgba(191,161,107,.55) transparent;
+}
+.dnd35-catalog-pane-left>h2{
+  margin:1px 0 15px;color:#d9bb7b;text-align:center;
+  font:700 clamp(15px,1.35vw,20px)/1.3 Cinzel,Georgia,serif;letter-spacing:.15em
+}
+.dnd35-catalog-list{display:flex;flex-direction:column;gap:17px}
+.dnd35-catalog-circle{min-width:0}
+.dnd35-catalog-circle>header{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:0 0 6px;border-bottom:1px solid rgba(198,164,103,.34)
+}
+.dnd35-catalog-circle>header h3{
+  margin:0;color:#d9bb7b;font:700 clamp(10px,.92vw,13px)/1.35 Cinzel,Georgia,serif;
+  letter-spacing:.045em
+}
+.dnd35-catalog-circle>header span{
+  flex:0 0 auto;color:#d9bb7b;text-align:right;
+  font:600 clamp(8px,.72vw,10px)/1.35 Cinzel,Georgia,serif;white-space:nowrap
+}
+.dnd35-catalog-circle.is-locked>header h3,
+.dnd35-catalog-circle.is-locked>header span{color:rgba(209,197,174,.48)}
+.dnd35-catalog-circle table{width:100%;margin-top:4px;border:0;border-collapse:collapse;table-layout:fixed}
+.dnd35-catalog-circle th{
+  padding:5px 5px 4px;color:rgba(214,197,158,.64);text-align:left;
+  font:600 8px/1.25 Cinzel,Georgia,serif;letter-spacing:.07em
+}
+.dnd35-catalog-circle th:first-child{width:43%}
+.dnd35-catalog-circle td{
+  padding:5px;border-top:1px solid rgba(220,211,193,.075);
+  color:#f0eee8;vertical-align:top;font:12px/1.38 'EB Garamond',Georgia,serif;
+  overflow-wrap:anywhere
+}
+.dnd35-catalog-circle td:first-child{width:43%}
+.dnd35-catalog-circle td:last-child{color:#e7e2d8}
+.dnd35-catalog-spell-row button{
+  display:inline;padding:0;border:0;border-bottom:1px solid transparent;
+  background:transparent;color:#f4f1e9;text-align:left;
+  font:600 11px/1.35 Cinzel,Georgia,serif;cursor:pointer
+}
+.dnd35-catalog-spell-row button:hover{color:#e4c887;border-bottom-color:rgba(218,188,126,.68)}
+.dnd35-catalog-spell-row.is-locked{opacity:.43}
+.dnd35-catalog-spell-row.is-forbidden{opacity:.34}
+.dnd35-catalog-empty-row td{color:rgba(235,229,216,.52);font-style:italic}
+.dnd35-catalog-description-overlay{
+  position:absolute;inset:0;z-index:8;display:grid;place-items:center;
+  padding:20px;box-sizing:border-box;background:rgba(2,4,4,.28);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)
+}
+.dnd35-catalog-description-overlay[hidden]{display:none!important}
+.dnd35-catalog-description-content{
+  width:min(680px,94%);max-height:min(76vh,740px);overflow:auto;
+  border:1px solid rgba(216,184,119,.65);border-radius:5px;
+  background:rgba(18,21,20,.48);
+  -webkit-backdrop-filter:blur(22px) saturate(1.08);
+  backdrop-filter:blur(22px) saturate(1.08);
+  box-shadow:0 20px 70px rgba(0,0,0,.55);
+  scrollbar-width:thin;scrollbar-color:rgba(191,161,107,.55) transparent
+}
+.dnd35-catalog-description-card{padding:clamp(16px,2.2vw,28px);color:#eee9dd}
+.dnd35-catalog-description-card>header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.dnd35-catalog-description-kicker{
+  display:block;margin-bottom:7px;color:#d2b477;
+  font:600 9px/1.3 Cinzel,Georgia,serif;letter-spacing:.12em
+}
+.dnd35-catalog-description-card h2{
+  margin:0;color:#e3c887;font:600 clamp(17px,2vw,24px)/1.25 Cinzel,Georgia,serif
+}
+.dnd35-catalog-description-close{
+  flex:0 0 30px;width:30px;height:30px;margin:-4px -4px 0 0;
+  border:1px solid rgba(216,184,119,.52);border-radius:50%;
+  background:transparent;color:#e3c887;font:22px/1 Georgia,serif;cursor:pointer
+}
+.dnd35-catalog-detail-fields{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 15px;
+  margin:17px 0;padding:13px 0;border-top:1px solid rgba(216,184,119,.27);
+  border-bottom:1px solid rgba(216,184,119,.27)
+}
+.dnd35-catalog-detail-fields>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.dnd35-catalog-detail-fields small{color:#d2b477;font:600 8px/1.3 Cinzel,Georgia,serif;letter-spacing:.06em}
+.dnd35-catalog-detail-fields span{color:#f0ece4;font:14px/1.4 'EB Garamond',Georgia,serif}
+.dnd35-catalog-description-body h3{
+  margin:12px 0 8px;color:#d9bb7b;font:600 12px/1.35 Cinzel,Georgia,serif
+}
+.dnd35-catalog-description-body p{
+  margin:0 0 10px;color:#f0ece4;font:15px/1.58 'EB Garamond',Georgia,serif;
+  white-space:pre-line
+}
+@media(max-width:850px){
+  .dnd35-catalog-columns{grid-template-columns:repeat(3,minmax(270px,1fr));overflow-x:auto}
+  .dnd35-catalog-frame{width:calc(100vw - 16px)!important}
+}
+@media(max-width:520px){
+  .dnd35-catalog-modalhead{min-height:46px;padding:6px 11px}
+  .dnd35-catalog-modalhead h2{font-size:15px}
+  .dnd35-catalog-columns{gap:8px;padding:8px}
+  .dnd35-catalog-pane{padding:9px}
+  .dnd35-catalog-description-overlay{padding:10px}
+  .dnd35-catalog-description-content{width:100%;max-height:82vh}
+  .dnd35-catalog-detail-fields{grid-template-columns:1fr}
 }
 </style>
 
