@@ -8958,3 +8958,58 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
   color:#e3c887!important;box-shadow:none!important;
 }
 </style>
+
+
+<style id="dnd35-grimoire-open-book-perspective-20261219">
+/* As três áreas passam a formar uma abertura de livro: a lombada fica ao centro e as laterais recuam para fora. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-columns{
+  perspective:1800px!important;
+  perspective-origin:50% 46%!important;
+  transform-style:preserve-3d!important;
+  overflow:visible!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane{
+  position:relative!important;
+  transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  will-change:transform;
+  transition:transform .28s ease,box-shadow .28s ease!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left{
+  transform:rotateY(-7deg)!important;
+  transform-origin:100% 50%!important;
+  box-shadow:inset -13px 0 19px -17px rgba(0,0,0,.92),inset -1px 0 rgba(222,195,143,.19),-5px 8px 18px rgba(0,0,0,.13)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle{
+  transform:none!important;
+  transform-origin:50% 50%!important;
+  z-index:2!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right{
+  transform:rotateY(7deg)!important;
+  transform-origin:0% 50%!important;
+  box-shadow:inset 13px 0 19px -17px rgba(0,0,0,.92),inset 1px 0 rgba(222,195,143,.19),5px 8px 18px rgba(0,0,0,.13)!important;
+}
+/* Mantém os textos e controles no mesmo plano da respectiva página; só a janela de descrição fica frontal. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-overlay{
+  transform:none!important;
+}
+@media(max-width:850px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-columns{
+    perspective:1500px!important;
+    perspective-origin:50% 50%!important;
+  }
+  #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left{
+    transform:rotateY(-4deg)!important;
+  }
+  #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right{
+    transform:rotateY(4deg)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane{
+    transition:none!important;
+  }
+}
+</style>
