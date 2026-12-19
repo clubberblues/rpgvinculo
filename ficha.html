@@ -2811,7 +2811,12 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
   height:100%!important;
   max-width:100%!important;
   max-height:100%!important;
-  overflow:visible;
+  object-fit:contain!important;
+  object-position:center center!important;
+  margin:0 auto!important;
+  padding:0!important;
+  transform:none!important;
+  overflow:hidden;
   pointer-events:none;
 }
 </style>
@@ -5848,7 +5853,7 @@ function dnd35LanguageNormalize(value){
       var label=def[1],name=item?dnd35TranslateCatalogText(item.nome||'Item sem nome'):'';
       var imageUrl=item&&(item.imagem_url||item.catalog&&item.catalog.imagem_url)||'';
       var imageAlt=item&&(item.imagem_alt||item.catalog&&item.catalog.imagem_alt)||name;
-      var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'<svg class="dnd35-empty-slot-icon" viewBox="0 0 32 32" aria-hidden="true"><use href="./assets/equipment-slot-icons.svg#slot-'+esc(key)+'" xlink:href="./assets/equipment-slot-icons.svg#slot-'+esc(key)+'"></use></svg>';
+      var visual=item?(imageUrl?'<img class="dnd35-equipped-item-image" src="'+esc(imageUrl)+'" alt="'+esc(imageAlt)+'" loading="lazy">':'<strong>'+esc(name)+'</strong>'):'<img class="dnd35-empty-slot-icon" src="./assets/equipment-slot-icons/'+esc(key)+'.svg" alt="" aria-hidden="true">';
       var toggleAttrs=item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="Desequipar '+esc(name)+'"':'';
       return '<article class="dnd35-equip-slot-wrap '+(item?'is-filled':'is-empty')+'" data-slot-tooltip="'+esc(label)+'"><div class="dnd35-equip-slot"'+(item?' data-srd-equipment-toggle="'+esc(item.equipment_id)+'" role="button" tabindex="0" title="Clique para desequipar" aria-label="'+esc(label)+': '+esc(name)+'"':' role="img" aria-label="'+esc(label)+'"')+'>'+visual+'</div></article>';
     }).join('');
