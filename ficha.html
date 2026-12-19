@@ -6168,7 +6168,7 @@ function dnd35LanguageNormalize(value){
       ['attributes','Atributos','<div class="vx-attribute-grid">'+ATR.map(function(sigla){var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);return '<div class="vx-attribute"><small>'+esc(ROT[sigla]||sigla)+'</small><strong>'+value+'</strong><span>'+(mod>=0?'+':'')+mod+'</span></div>';}).join('')+'</div>'+(levelupSections.attributes||'')],
       ['skills','Perícias','<div class="vx-topic-intro">'+reviewSkillView.spent+' / '+reviewSkillView.budget+' pontos gastos · modificadores discriminados</div>'+(gameSkillEntries.length?gameSkillTables:'<p class="vx-empty">Nenhuma perícia cadastrada.</p>')+(levelupSections.skills||'')],
       ['feats','Talentos',(gameFeatRows||'<p class="vx-empty">Nenhum talento selecionado.</p>')+(levelupSections.feats||'')],
-      ['magic','Magias','<div class="vx-magic-head vx-magic-head-clean"><div><small>ESCOLA DE ESPECIALIZAÇÃO</small><strong class="'+(String(state.identidade&&state.identidade.wizard_specialization||'universalista')==='universalista'?'vx-school-universal':'vx-school-specialized')+'">'+esc((DND35_WIZARD_SCHOOLS.find(function(x){return x.id===String(state.identidade&&state.identidade.wizard_specialization||'universalista');})||{name:'Universalista'}).name)+'</strong></div></div><table class="vx-data-table vx-magic-table"><thead><tr><th>Magia</th><th>Dano / Efeito</th><th>Ação</th></tr></thead><tbody>'+(gamePreparedTableRows||'<tr><td colspan="3" class="vx-magic-empty">Nenhuma magia preparada.</td></tr>')+'</tbody></table>'],
+      ['magic','Magias','<div class="vx-magic-head vx-magic-head-clean"><div><small>ESCOLA DE ESPECIALIZAÇÃO</small><strong class="'+(String(state.identidade&&state.identidade.wizard_specialization||'universalista')==='universalista'?'vx-school-universal':'vx-school-specialized')+'">'+esc((DND35_WIZARD_SCHOOLS.find(function(x){return x.id===String(state.identidade&&state.identidade.wizard_specialization||'universalista');})||{name:'Universalista'}).name)+'</strong></div></div>'+(dnd35SpellClassKey(state.classe.nome||state.classe.class_key||state.classe.id)==='wizard'?'<div class="vx-magic-grimoire-entry"><button type="button" class="vx-magic-grimoire-open" data-vx-open-grimoire>Abrir Grimório</button></div>':'')+'<table class="vx-data-table vx-magic-table"><thead><tr><th>Magia</th><th>Dano / Efeito</th><th>Ação</th></tr></thead><tbody>'+(gamePreparedTableRows||'<tr><td colspan="3" class="vx-magic-empty">Nenhuma magia preparada.</td></tr>')+'</tbody></table>'],
       ['equipment','Equipamento',dnd35EquipmentMarkup(state)],
       ['combat','Combate','<table class="vx-data-table vx-combat-table"><tbody>'+[['Classe de Armadura',caFinal],['Toque',caTouch],['Desprevenido',caFlatfooted],['Iniciativa',(initiativeValue>=0?'+':'')+initiativeValue],['BBA',(babValue>=0?'+':'')+babValue],['Agarrar',(grappleValue>=0?'+':'')+grappleValue],['Fortitude',(gameFort>=0?'+':'')+gameFort],['Reflexos',(gameRef>=0?'+':'')+gameRef],['Vontade',(gameWill>=0?'+':'')+gameWill],['Corpo a corpo',(meleeBase>=0?'+':'')+meleeBase],['À distância',(rangedBase>=0?'+':'')+rangedBase]].map(function(x){return '<tr><th>'+x[0]+'</th><td><strong>'+x[1]+'</strong></td></tr>';}).join('')+'</tbody></table>'+attackMarkup],
       ['features','Características',gameFeatureRows+(levelupSections.features||'')+identitySummaryHtml]
@@ -6216,7 +6216,7 @@ function dnd35LanguageNormalize(value){
       (creating?'<div class="dnd35-stage-actions dnd35-inline-finish"><span class="dnd35-status" id="dnd35-status" role="status" aria-live="polite">Confira os campos e conclua sua ficha quando estiver pronto.</span><button type="button" class="dnd35-save" id="dnd35-save">Concluir ficha ✓</button></div>':'')+'</div>';
     if(!creating)html=campaignSheetHtml;
     if(creating){html=html.replace(/ hidden(?=[ >])/g,'');html=html.replace(/ data-creation-step="[^"]*"/g,'');}
-    var root=document.getElementById('root'); root.classList.add('dnd35-mode'); root.classList.toggle('dnd35-view-mode',!creating); root.innerHTML=html;if(!creating&&Number(state.sheet.niveis_pendentes)>0)dnd35LevelupBind(state);
+    if(!creating&&spellAccess.key==='wizard')html+=dnd35WizardCatalogModalMarkup(state,attrs,level,false,spellAccess); var root=document.getElementById('root'); root.classList.add('dnd35-mode'); root.classList.toggle('dnd35-view-mode',!creating); root.innerHTML=html;if(!creating&&Number(state.sheet.niveis_pendentes)>0)dnd35LevelupBind(state); var grimoireEntry=root.querySelector('[data-vx-open-grimoire]');if(grimoireEntry)grimoireEntry.addEventListener('click',function(){state.grimoireOpen=true;state.grimoireStage='book';state.grimoireLayout='catalog';state.grimoireLearnSelection=[];renderizarFichaSRD35();}); var catalogModal=root.querySelector('.dnd35-catalog-layout[data-grimoire-modal]');if(catalogModal)catalogModal.addEventListener('click',function(event){var close=event.target.closest('[data-grimoire-close]');if(close){state.grimoireOpen=false;state.grimoireLayout='';renderizarFichaSRD35();return;}var spellButton=event.target.closest('[data-catalog-spell-open]');if(spellButton){var spell=(state.srdSpells||[]).find(function(item){return String(item.id)===String(spellButton.dataset.catalogSpellOpen||'');}),overlay=catalogModal.querySelector('[data-catalog-description-overlay]'),content=catalogModal.querySelector('[data-catalog-description-content]');if(spell&&overlay&&content){content.innerHTML=dnd35WizardCatalogDetailMarkup(spell,state);overlay.hidden=false;}return;}if(event.target.closest('[data-catalog-detail-close]')){var detailOverlay=catalogModal.querySelector('[data-catalog-description-overlay]');if(detailOverlay)detailOverlay.hidden=true;return;}var backdrop=event.target.closest('[data-catalog-description-overlay]');if(backdrop&&event.target===backdrop){backdrop.hidden=true;return;}if(event.target===catalogModal){state.grimoireOpen=false;state.grimoireLayout='';renderizarFichaSRD35();}});
     if(!creating){
       var gameOverlay=root.querySelector('[data-game-sheet-overlay]');
       root.querySelectorAll('[data-game-sheet-open]').forEach(function(button){
@@ -7340,6 +7340,27 @@ body:has(.ficha.dnd35-mode){background:radial-gradient(ellipse at 50% -12%,#2732
   .dnd35-catalog-description-overlay{padding:10px}
   .dnd35-catalog-description-content{width:100%;max-height:82vh}
   .dnd35-catalog-detail-fields{grid-template-columns:1fr}
+}
+</style>
+
+
+<style id="dnd35-magic-box-grimoire-entry">
+#root.dnd35-mode.dnd35-view-mode .vx-topic-magic .vx-magic-grimoire-entry{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  width:100%!important;margin:5px 0 9px!important;padding:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-topic-magic .vx-magic-grimoire-open{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:150px!important;padding:5px 15px 6px!important;
+  border:0!important;border-bottom:1px solid rgba(190,158,99,.72)!important;
+  border-radius:0!important;background:transparent!important;
+  color:#dfc58d!important;box-shadow:none!important;
+  font:600 10px/1.35 Cinzel,Georgia,serif!important;letter-spacing:.09em!important;
+  text-transform:uppercase!important;cursor:pointer!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-topic-magic .vx-magic-grimoire-open:hover{
+  color:#f2dfb4!important;border-bottom-color:#e7cb91!important;
+  background:rgba(197,164,103,.055)!important;
 }
 </style>
 
