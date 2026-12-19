@@ -5316,27 +5316,64 @@ function dnd35LanguageNormalize(value){
     return circle===0?1:Math.max(1,2*circle-1);
   }
   function dnd35WizardCatalogEffect(spell,catalog){
-    var parsed=dnd35SpellDescriptionMetadata(spell,catalog),metadata=parsed.metadata||{},raw=String(spell&&spell.descricao_pt||'').replace(/\r/g,'');
-    var body=Array.isArray(parsed.body)?parsed.body.slice():[];
-    if(!body.length&&raw){
-      body=raw.split('\n').map(function(line){return line.trim();}).filter(function(line){
-        if(!line)return false;
-        return !/^(nível|nivel|level|componentes?|tempo de execução|tempo de conjuração|alcance|alvos?|área|efeitos?|duração|teste de resistência|resistência à magia|componente material(?: arcano)?|foco|custo em xp)\s*:/i.test(line);
-      });
-    }
-    body=body.filter(function(line){return !/^(nível|nivel|level)\s*:/i.test(String(line||'').trim());});
+    var raw=String(spell&&spell.descricao_pt||'').replace(/\r/g,'');
+    if(!raw.trim())return 'Efeito em português pendente';
+    var lines=raw.split('\n'),body=[],seenContent=false;
+    var technical=/^(nível|nivel|level|componentes?|tempo de execução|tempo de conjuração|alcance|alvos?|alvo ou área|área|efeitos?|duração|teste de resistência|resistência à magia|componente material(?: arcano)?|foco|custo em xp)\s*:/i;
+    var school=/^(abjuração|adivinhação|conjuração|encantamento|evocação|ilusão|necromancia|transmutação|universal)(?:\s*\([^)]*\))?(?:\s*\[[^\]]+\])?$/i;
+    lines.forEach(function(line){
+      line=line.trim();
+      if(!line||technical.test(line))return;
+      if(!seenContent&&school.test(line)){seenContent=true;return;}
+      seenContent=true;body.push(line);
+    });
     var prose=body.join(' ').replace(/\s+/g,' ').trim();
-    var sentences=prose.match(/[^.!?]+(?:[.!?]+|$)/g)||[];
-    sentences=sentences.map(function(part){return part.trim();}).filter(Boolean);
-    var damageSentence=sentences.find(function(part){return /\b\d+d\d+(?:\s*[+-]\s*\d+)?\b/i.test(part);});
-    var value=damageSentence||sentences[0]||metadata['Efeito']||'';
-    value=String(value).replace(/^(?:Descrição|Efeito)\s*:\s*/i,'').replace(/\s+/g,' ').trim();
-    if(!value)return '—';
-    var max=88;
-    if(value.length>max)value=value.slice(0,max-1).replace(/[\s,;:.!?-]+$/,'')+'…';
-    return value;
+    var sentences=(prose.match(/[^.!?]+(?:[.!?]+|$)/g)||[]).map(function(part){return part.trim();}).filter(Boolean);
+    var name=typeof dnd35SpellNamePt==='function'?dnd35SpellNamePt(spell):String(spell.nome_pt||spell.nome||'A magia');
+    if(!name||name==='Nome em português pendente')name=String(spell.nome_pt||spell.nome||'A magia');
+    var damageFilter=/(?:\d+d\d+(?:\s*[+-]\s*\d+)?|\d+)\s+(?:(?:(?:pontos?|ponto)\s+de\s+|de\s+))?dano\b/i;
+    var damagePattern=/(?:\d+d\d+(?:\s*[+-]\s*\d+)?|\d+)\s+(?:(?:(?:pontos?|ponto)\s+de\s+|de\s+))?dano(?:\s+(?:por|de)\s+[A-Za-zÀ-ÿ]+)?(?:\s+por\s+nível(?:\s+de\s+conjurador)?)?(?:\s*\(máximo(?:\s+de)?\s+\d+d\d+\))?/gi;
+    var damageSentences=sentences.filter(function(sentence){return damageFilter.test(sentence);});
+    if(damageSentences.length){
+      var clauses=[];
+      damageSentences.slice(0,3).forEach(function(sentence){
+        var matches=sentence.match(damagePattern)||[];
+        matches.forEach(function(item){
+          item=item.replace(/por nível de conjurador/ig,'por nível').replace(/\(máximo de\s+/ig,'(máx. ');
+          if(clauses.indexOf(item)<0)clauses.push(item);
+        });
+      });
+      if(clauses.length){
+        var first=damageSentences[0],lead='';
+        var direct=first.match(/^(A esfera|O raio|O projétil|Cada criatura(?: na área)?|Cada toque|Cada míssil)\s+(?:também\s+)?(causa|causam|sofre|sofrem)\b/i);
+        if(direct)lead=direct[1]+' '+direct[2].toLowerCase();
+        else if(/\bCada toque\b/i.test(first)&&/\bque causa\b/i.test(first))lead='Cada toque causa';
+        else if(/\bprojétil\b/i.test(first)&&/\bcausando\b/i.test(first))lead='Cada projétil causa';
+        else if(/\braio\b/i.test(first)&&/\bcausando\b/i.test(first))lead='O raio causa';
+        else if(/\besfera\b/i.test(first)&&/\bcausando\b/i.test(first))lead='A esfera causa';
+        else lead='A magia '+name+' causa';
+        return lead+' '+clauses.join(' e também ')+'.';
+      }
+    }
+    var phrase=sentences[0]||'';
+    if(!phrase)return 'Efeito em português pendente';
+    if(/^várias cópias ilusórias suas surgem/i.test(phrase))return 'Cria cópias ilusórias que confundem os inimigos.';
+    if(/^você aponta o dedo para um objeto e pode erguê-lo/i.test(phrase))return 'Permite erguer e mover um objeto à distância.';
+    if(/^você pode sussurrar mensagens e receber respostas sussurradas/i.test(phrase))return 'Permite trocar mensagens sussurradas à distância.';
+    if(/^esta magia faz um objeto brilhar como uma tocha/i.test(phrase))return 'Faz um objeto brilhar como uma tocha.';
+    if(/^você detecta auras mágicas/i.test(phrase))return 'Detecta a presença de auras mágicas.';
+    phrase=phrase
+      .replace(/^esta magia\s+/i,'')
+      .replace(/^a magia(?:\s+[^,]+?)?\s+/i,'')
+      .replace(/^você pode\s+/i,'Permite ')
+      .replace(/^você consegue\s+/i,'Permite ')
+      .replace(/^você\s+/i,'');
+    phrase=phrase.replace(/\s+/g,' ').trim();
+    if(phrase.length>104)phrase=phrase.slice(0,101).replace(/[\s,;:.!?-]+$/,'')+'…';
+    if(!/[.!?…]$/.test(phrase))phrase+='.';
+    return phrase;
   }
-  function dnd35WizardCatalogDetailMarkup(spell,state){
+    function dnd35WizardCatalogDetailMarkup(spell,state){
     var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{},level=dnd35SpellLevel(spell,'wizard');
     var fields=[
       ['Tempo de conjuração',metadata['Tempo de conjuração']||source['Casting Time']||source['Tempo de Conjuração']],
