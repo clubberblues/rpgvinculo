@@ -2791,3 +2791,15 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Mantidos PV em destaque, barra de XP e demais valores/cálculos; não houve alteração nas regras ou nas fórmulas.
 - Commit de `ficha.html`: `a23dc77f56855bf714574fbda7b32b7611b30835`; commit dos testes: `60d8ea72fd4be5a9f1b1a82321f28bbfa40a4f86`.
 - A validação visual no navegador e os workflows de publicação ainda precisam ser confirmados.
+
+
+## 2026-12-20 — Tabela de composição dos atributos do Mago
+
+- A caixa Atributos agora apresenta uma tabela única, diretamente sobre a superfície de vidro, sem cartões internos: Atributo, Base, Raça, Idade, Aumento por nível, Outros efeitos, Valor final e Modificador.
+- srd_character_sheets.atributos continua sendo o total final autoritativo usado pelas regras. A nova coluna JSONB atributos_fontes mantém a decomposição dos seis atributos sem alterar os valores finais.
+- A criação de personagem grava exatamente os valores de compra, ajustes raciais e modificadores de idade. A rotina transacional de avanço grava cada aumento de atributo nos níveis 4, 8, 12, 16 e 20 na origem “nível”.
+- As fichas preexistentes foram recompostas usando os valores finais, ajustes raciais, idade registrada e decisões de aumento por nível já persistidas. Essas fichas recebem origem: legado_reconstruido; a composição recomposta não altera o total final da ficha.
+- Verificação SQL: 4 fichas existentes receberam a composição; em todas as seis habilidades, a soma Base + Raça + Idade + Nível + Outros coincide com o atributo final (0 fichas com divergência). Confirmado também que criação e avanço persistem a origem.
+- Migrações: 20261220150000_dnd35_mage_attribute_source_breakdown.sql e 20261220150500_dnd35_fix_empty_level_attribute_sources.sql.
+- Commits: tabela em ficha.html — d703a318baf9f721ffc0024921e8721b19e9908f; correção de concatenação — 0026b07bf8a338a84a5c8f643325eb5472d50d67; ajuste de legibilidade — 2c86e2c389ff3b6a21e91bc7ed451969d56046cf; migrações — eaf35d86a58e5936c8d738fd8b8831094b1e55d3 e 82a2d43aed28cef9351437a45f8a171907be6147.
+- Ainda falta confirmar o workflow de publicação e fazer inspeção visual real da ficha no navegador. A progressão prática nível por nível do Mago permanece para a etapa posterior já combinada.
