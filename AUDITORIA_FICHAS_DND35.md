@@ -2773,3 +2773,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - A área de ataques já existente foi mantida dentro do painel de Combate.
 - Commit de `ficha.html`: `35bdee7d7f1cdf09a2652a643a2f451f9d4d66b5`. Blob SHA após atualização: `a96afd6d7257de788f7f039e506840fd5ddf9c56`.
 - Validação estática após refetch: 2 scripts inline analisados, sem erros de sintaxe; confirmadas as classes do painel interativo, as três colunas iguais e a remoção da faixa global antiga de indicadores. Ainda falta inspeção visual real no navegador e confirmação do deploy do GitHub Pages.
+
+
+### Ajuste do painel de Combate: XP e agrupamento visual — 20/12/2026
+
+- Removido o cartão clicável duplicado de XP; permanece a barra de progresso dourada, com XP acumulado e meta do próximo nível no cabeçalho da barra.
+- Os indicadores agora são agrupados sob quatro categorias explícitas: **Defesa** (CA, CA de toque e CA desprevenido), **Indicadores** (Iniciativa, Deslocamento, BBA e Agarrar), **Resistências** (Fortitude, Reflexos e Vontade) e **Ataques** (Corpo a corpo e À distância).
+- Removidas as molduras e fundos individuais dos indicadores. Os itens ficam no mesmo painel, separados por linhas finas douradas; as explicações flutuantes ao clicar permanecem.
+- Commit de `ficha.html`: `cb5c495e623c606c4b19ac91247c468b3d36ac48`; commit dos testes: `bb55a9458e26c7f10108100513e9fc85c5eb98ef`.
+- Validação estática após refetch: 2 scripts inline sem erros de sintaxe; verificadas a remoção do cartão duplicado, a presença da barra e as quatro categorias. Teste automatizado novo adicionado; execução e inspeção visual/publicação ainda precisam ser confirmadas.
