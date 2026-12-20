@@ -7759,7 +7759,7 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
 </style>
 
 <style id="VINCULO_FICHA_GRIMOIRE_GLASS_COLUMNS_20261220">
-/* Identidade visual do Grimório aplicada à ficha: laterais em perspectiva e superfícies de vidro. */
+/* Superfícies de vidro do Grimório: preserva o acabamento das caixas sem deformar cada painel. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>.vx-topic,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>.vx-topic,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center>.vx-topic,
@@ -7773,25 +7773,23 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
   -webkit-backdrop-filter:blur(17px) saturate(.84)!important;
   backdrop-filter:blur(17px) saturate(.84)!important;
 }
-/* Cada coluna lateral é inclinada como um único plano contínuo.
-   Assim, todas as caixas e a arte compartilham exatamente a mesma perspectiva,
-   sem ângulos locais diferentes nem aparência de peças desconectadas. */
+/* Ângulo fixo: a coluna esquerda (arte, Informações básicas e Características)
+   espelha exatamente a inclinação da coluna direita (Perícias).
+   Sem perspective(), para não variar a deformação visual ao longo da altura/rolagem. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left{
-  transform:perspective(1100px) rotateY(3.2deg)!important;
-  transform-origin:left center!important;
-  transform-style:preserve-3d!important;
+  transform:rotateY(3.2deg)!important;
+  transform-origin:left 50%!important;
 }
-/* Coluna central permanece como eixo reto da composição. */
+/* A coluna central é o eixo reto do conjunto. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center{
   transform:none!important;
 }
-/* Plano único espelhado na direita, com o mesmo ângulo e profundidade. */
+/* Mesmo módulo angular, espelhado, para Perícias. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right{
-  transform:perspective(1100px) rotateY(-3.2deg)!important;
-  transform-origin:right center!important;
-  transform-style:preserve-3d!important;
+  transform:rotateY(-3.2deg)!important;
+  transform-origin:right 50%!important;
 }
-/* Nenhuma caixa interna recebe uma transformação própria: todas seguem o plano da coluna. */
+/* Não aplicar rotações locais às caixas: todas acompanham o plano da coluna. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>*,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center>*,
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>*{
@@ -7804,6 +7802,7 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>.vx-topic:before{
   opacity:0!important;
 }
+/* Em tela estreita as colunas viram uma pilha; não há páginas laterais para inclinar. */
 @media(max-width:700px){
   #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left,
   #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right{transform:none!important}
