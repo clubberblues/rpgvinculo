@@ -7800,6 +7800,34 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
 }
 </style>
 
+
+<style id="VINCULO_FICHA_OBSIDIAN_COMPASS_BACKGROUND_20261220">
+/* Arte Obsidian Compass como plano de fundo da ficha de campanha, seguindo o tratamento do Grimório. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet{
+  position:relative!important;
+  isolation:isolate!important;
+  background-color:#090b0d!important;
+  background-image:linear-gradient(rgba(5,7,8,.34),rgba(5,7,8,.48)),url('./obsidian_compass_grimoire_4k.png')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+}
+/* Mantém as caixas translúcidas para que a arte permaneça visível por trás delas. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-left>.vx-topic,
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-center>.vx-topic,
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-center>.vx-ability-band,
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-center>.vx-reference-hero,
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-right>.vx-topic{
+  background-color:rgba(10,13,14,.24)!important;
+}
+@media(max-width:700px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet{
+    background-position:center top!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="VINCULO_EQUIPMENT_SLOT_FRAME_DARK_GRAY_20261218">
