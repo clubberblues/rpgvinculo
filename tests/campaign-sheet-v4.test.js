@@ -326,7 +326,7 @@ test('perícias exibem em colunas todos os componentes do total', () => {
   }
   assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
   assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
-  assert.match(ficha, /total=rank\\+mod\\+classBonus\\+racial\\+featBonus\\+synergy\\.total-armor/);
+  assert.match(ficha, /total=rank\+mod\+classBonus\+racial\+featBonus\+synergy\.total-armor/);
   assert.match(ficha, /vx-skills-columns/);
   assert.match(ficha, /vx-skill-investment/);
 });
