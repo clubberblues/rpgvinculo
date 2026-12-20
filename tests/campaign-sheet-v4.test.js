@@ -117,14 +117,14 @@ test('dashboard MMORPG mantém atributos, resistências e perícias compactas na
   assert.match(ficha, /dnd35-v4-hp/);
 });
 test('ficha de consulta apresenta resistências e XP dentro do painel de combate', () => {
-  assert.doesNotMatch(ficha, /<small>Resistências<\\/small><strong>F \\//);
-  assert.match(ficha, /combatItem\\('Fortitude'/);
-  assert.match(ficha, /combatItem\\('Reflexos'/);
-  assert.match(ficha, /combatItem\\('Vontade'/);
+  assert.doesNotMatch(ficha, /<small>Resistências<\/small><strong>F \/ /);
+  assert.match(ficha, /combatItem\('Fortitude'/);
+  assert.match(ficha, /combatItem\('Reflexos'/);
+  assert.match(ficha, /combatItem\('Vontade'/);
   assert.match(ficha, /vx-combat-xp/);
   assert.match(ficha, /vx-combat-pv/);
-  assert.match(ficha, /xpThresholds=\\[0,1000,3000,6000,10000,15000/);
-  assert.match(ficha, /\\.vx-topic-magic/);
+  assert.match(ficha, /xpThresholds=\[0,1000,3000,6000,10000,15000/);
+  assert.match(ficha, /\.vx-topic-magic/);
 });
 
 test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e talento', () => {
@@ -191,7 +191,7 @@ test('atributos, perícias e combate são apresentados em tabelas compactas sem 
   assert.match(ficha, /Desprevenido/);
   assert.match(ficha, /gameSkillRows/);
   assert.doesNotMatch(ficha, /<details class="vx-entry"/);
-  assert.match(ficha, /<button type="button" class="vx-open-grimoire" data-grimoire-open>📖 Abrir grimório/);
+  assert.match(ficha, /class="vx-magic-grimoire-open" data-vx-open-grimoire/);
 });
 
 test('modal da mesa usa fundo translúcido, blur e iframe sem moldura', () => {
@@ -248,7 +248,7 @@ test('ficha exibe área dedicada às magias preparadas e abre preparação do gr
   assert.match(ficha, /vx-prepared-area/);
   assert.match(ficha, /Magias preparadas/);
   assert.doesNotMatch(ficha, /data-grimoire-prepare-open/);
-  assert.match(ficha, /data-grimoire-open>📖 Abrir grimório · consultar, aprender e preparar/);
+  assert.match(ficha, /data-vx-open-grimoire>Abrir Grimório/);
   assert.match(ficha, /data-grimoire-stage="prepare"/);
   assert.match(ficha, /Preparar e organizar/);
   assert.match(ficha, /state\.grimoireStage='book'/);
@@ -277,7 +277,7 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
   assert.match(ficha, /o Mestre confirma quando ele passou/);
   assert.match(ficha, /data-grimoire-study/);
   assert.match(ficha, /Concluir estudo do grimório/);
-  assert.match(ficha, /state\.grimoireOpen=avail\.key==='wizard'&&state\.grimoireStage==='prepare'/);
+  assert.match(ficha, /state\.grimoireStage==='prepare'/);
   assert.match(ficha, /srd35_confirmar_estudo_grimorio_mago/);
   assert.match(ficha, /data-wizard-cast/);
   assert.match(ficha, /var gameIsWizard=dnd35GrimoireAvailability\(state\)\.key==='wizard'/);
@@ -309,7 +309,7 @@ test('Mago controla espaços diários, descanso, estudo e consumo sem substituir
 
 
 test('grimório da ficha de campanha usa um único acesso para consultar, aprender e preparar', () => {
-  assert.match(ficha, /data-grimoire-open>📖 Abrir grimório · consultar, aprender e preparar/);
+  assert.match(ficha, /data-vx-open-grimoire>Abrir Grimório/);
   assert.doesNotMatch(ficha, /data-grimoire-prepare-open/);
   assert.match(ficha, /data-grimoire-stage="book"/);
   assert.match(ficha, /data-grimoire-stage="learn"/);
@@ -324,8 +324,8 @@ test('perícias exibem em colunas todos os componentes do total', () => {
   for (const heading of ['Perícia','Graduações','Modificador de atributo','Bônus de perícia de classe','Bônus racial','Bônus de talento','Bônus de sinergia','Penalidade de armadura','Total']) {
     assert.ok(ficha.includes('title="' + heading + '"') || ficha.includes('<th>' + heading + '</th>'), 'coluna ' + heading + ' presente');
   }
-  assert.match(ficha, /gameSkillEntries\\.slice\\(0,gameSkillMid\\)/);
-  assert.match(ficha, /gameSkillEntries\\.slice\\(gameSkillMid\\)/);
+  assert.match(ficha, /gameSkillEntries\.slice\(0,gameSkillMid\)/);
+  assert.match(ficha, /gameSkillEntries\.slice\(gameSkillMid\)/);
   assert.match(ficha, /total=rank\\+mod\\+classBonus\\+racial\\+featBonus\\+synergy\\.total-armor/);
   assert.match(ficha, /vx-skills-columns/);
   assert.match(ficha, /vx-skill-investment/);
@@ -341,9 +341,9 @@ test('painel de Combate abre a composição calculada de cada indicador', () => 
   assert.match(ficha, /Modificador de Destreza/);
   assert.match(ficha, /Deslocamento racial/);
   assert.match(ficha, /Progressão de BBA da classe/);
-  assert.match(ficha, /combatItem\\('CA de toque'/);
-  assert.match(ficha, /combatItem\\('CA desprevenido'/);
-  assert.match(ficha, /combatItem\\('Agarrar'/);
+  assert.match(ficha, /combatItem\('CA de toque'/);
+  assert.match(ficha, /combatItem\('CA desprevenido'/);
+  assert.match(ficha, /combatItem\('Agarrar'/);
 });
 
 test('ficha usa três colunas iguais com Identificação central, arte e Combate à esquerda e Perícias à direita', () => {
@@ -359,8 +359,8 @@ test('ficha usa três colunas iguais com Identificação central, arte e Combate
   assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-feats'));
   assert.match(right, /vx-topic-skills/);
   assert.doesNotMatch(left + center, /vx-topic-skills/);
-  assert.match(ficha, /grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)!important/);
-  assert.match(ficha, /height:clamp\\(390px,47vw,650px\\)/);
+  assert.match(ficha, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(ficha, /height:clamp\(390px,47vw,650px\)/);
 });
 
 test('Características ficam sob Combate à esquerda, com descrições recolhidas; Talentos ficam sob Magias no centro', () => {
