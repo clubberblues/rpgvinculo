@@ -7773,18 +7773,18 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
   -webkit-backdrop-filter:blur(17px) saturate(.84)!important;
   backdrop-filter:blur(17px) saturate(.84)!important;
 }
-/* Coluna esquerda: inclinação sutil para fora, sem alterar dimensões ou fluxo. */
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>.vx-topic{
-  transform:perspective(1400px) rotateY(1.15deg)!important;
+/* Laterais com perspectiva visível e simétrica: cada elemento da coluna recebe o mesmo ângulo. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>*{
+  transform:perspective(1100px) rotateY(3.2deg)!important;
   transform-origin:left center!important;
 }
-/* Coluna central: eixo reto, sem inclinação. */
+/* Coluna central permanece como eixo reto da composição. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center>*{
   transform:none!important;
 }
-/* Coluna direita: inclinação oposta, simétrica à esquerda. */
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>.vx-topic{
-  transform:perspective(1400px) rotateY(-1.15deg)!important;
+/* Inclinação espelhada na direita; mesma intensidade e perspectiva da esquerda. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>*{
+  transform:perspective(1100px) rotateY(-3.2deg)!important;
   transform-origin:right center!important;
 }
 /* Remove o filete lateral sólido antigo, mantendo os conteúdos e separadores internos. */
@@ -7794,13 +7794,9 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>.vx-topic:before{
   opacity:0!important;
 }
-@media(max-width:1120px){
-  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>.vx-topic,
-  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>.vx-topic{transform:none!important}
-}
 @media(max-width:700px){
-  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>.vx-topic,
-  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>.vx-topic{transform:none!important}
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>*,
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>*{transform:none!important}
 }
 </style>
 
