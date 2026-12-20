@@ -392,3 +392,12 @@ test('alterar arte sincroniza arte_url e retrato_url para os dois renderizadores
   assert.ok(ficha.includes('data-dnd35-portrait-area'));
   assert.ok(ficha.includes('ch.retrato_url'));
 });
+
+test('cabeçalho de identificação não exibe faixa Vínculo D&D 3.5 nem Dado de Vida', () => {
+  const start = ficha.indexOf("identityPanel='<section");
+  const end = ficha.indexOf("var campaignSheetHtml", start);
+  const identity = ficha.slice(start, end);
+  assert.doesNotMatch(identity, /dnd35-kicker/);
+  assert.doesNotMatch(identity, /VÍNCULO · D&amp;D 3\.5/);
+  assert.match(identity, /heroStats\.filter\(function\(item\)\{return item\[0\]!=='XP'&&item\[0\]!=='Dado de Vida';\}\)/);
+});
