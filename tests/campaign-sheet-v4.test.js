@@ -401,3 +401,14 @@ test('cabeçalho de identificação não exibe faixa Vínculo D&D 3.5 nem Dado d
   assert.doesNotMatch(identity, /VÍNCULO · D&amp;D 3\.5/);
   assert.match(identity, /heroStats\.filter\(function\(item\)\{return item\[0\]!=='XP'&&item\[0\]!=='Dado de Vida';\}\)/);
 });
+
+
+test('Combate mantém apenas a barra de XP e organiza indicadores por categorias sem cartões individuais', () => {
+  assert.match(ficha, /combatXP='<div class="vx-combat-resource vx-combat-xp">[\s\S]*?<div class="vx-combat-bar"><i style="width:'\+xpProgress/);
+  assert.doesNotMatch(ficha, /combatItem\('XP',xpTotal/);
+  for (const category of ['Defesa','Indicadores','Resistências','Ataques']) {
+    assert.ok(ficha.includes('vx-combat-category">' + category + '</h3>'), 'categoria ' + category + ' presente');
+  }
+  assert.match(ficha, /VINCULO_COMBAT_CATEGORIZED_FLAT/);
+  assert.match(ficha, /\.vx-combat-detail\{border:0;border-bottom:1px solid rgba\(185,155,96,\.28\);/);
+});
