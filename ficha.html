@@ -2833,6 +2833,13 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle tbody td:last-child{
   font-family:'Quicksand',sans-serif!important;font-size:12px!important;font-weight:500!important;line-height:1.5!important;
 }
+/* Quicksand em DANO / EFEITO tanto no Catálogo quanto no Grimório, sobrepondo regras antigas. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle tbody td:last-child,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle tbody td:last-child *,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:last-child,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:last-child *{
+ font-family:'Quicksand',sans-serif!important;font-weight:500!important;letter-spacing:0!important;
+}
 </style>
 </head>
 <body>
@@ -5396,18 +5403,22 @@ function dnd35LanguageNormalize(value){
     function dnd35WizardGrimoireEffect(spell,catalog){
     var phrase=dnd35WizardCatalogEffect(spell,catalog);
     if(!phrase||phrase==='Efeito em português pendente')return phrase||'Efeito em português pendente';
-    phrase=phrase
-      .replace(/^A magia .{1,55}? causa /i,'Causa ')
-      .replace(/^Permite /i,'Deixa você ')
-      .replace(/^Detecta a presença de /i,'Mostra se há ')
+    phrase=phrase.replace(/…+/g,'').replace(/\s+/g,' ').trim();
+    phrase=phrase.replace(/^A magia .{1,70}? causa /i,'Causa ')
+      .replace(/^Deixa você /i,'Permite ')
       .replace(/ pontos de dano/ig,' de dano')
       .replace(/ por nível de conjurador/ig,' por nível')
-      .replace(/resistência à magia/ig,'defesa contra magia')
       .replace(/criaturas afetadas/ig,'alvos');
-    phrase=phrase.replace(/\s+/g,' ').trim();
-    if(phrase.length>112)phrase=phrase.slice(0,109).replace(/[\s,;:.!?-]+$/,'')+'…';
-    if(!/[.!?…]$/.test(phrase))phrase+='.';
-    return phrase;
+    var first=(phrase.match(/^[^.!?]+[.!?]?/)||[phrase])[0].trim();
+    first=first.replace(/\s+(?:Além disso|Adicionalmente|Enquanto isso|No entanto|A magia também)\b[\s\S]*$/i,'');
+    if(first.length>104){
+      var cut=first.slice(0,105),boundary=Math.max(cut.lastIndexOf(';'),cut.lastIndexOf(','));
+      if(boundary>=48)first=cut.slice(0,boundary).trim();
+      else{var lastSpace=cut.lastIndexOf(' ');if(lastSpace>=55)first=cut.slice(0,lastSpace).trim();}
+    }
+    first=first.replace(/[\s,;:.!?-]+$/,'');
+    if(first)first=first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1);
+    return first?first+'.':'Efeito em português pendente';
   }
   function dnd35WizardCatalogDetailMarkup(spell,state){
     var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{},level=dnd35SpellLevel(spell,'wizard');
