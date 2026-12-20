@@ -9959,3 +9959,33 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
   background-repeat:no-repeat!important;
 }
 </style>
+
+
+<style id="VINCULO_FICHA_OBSIDIAN_BACKGROUND_SPECIFICITY_FIX_20261220">
+/* O fundo fica no painel geral da ficha, atrás das três colunas e das caixas de vidro.
+   Este seletor inclui todas as classes reais do elemento e supera a regra antiga
+   do one-sheet que declarava background:transparent!important. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
+  background-color:#090b0d!important;
+  background-image:linear-gradient(rgba(5,7,8,.20),rgba(5,7,8,.30)),url('./obsidian_compass_grimoire_4k.png')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+  isolation:isolate!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet:before,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet:after{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* As caixas permanecem translúcidas: não recebem a imagem individualmente. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-left>.vx-topic,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-topic,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-ability-band,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-reference-hero,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-right>.vx-topic{
+  background-color:rgba(10,13,14,.22)!important;
+}
+</style>
