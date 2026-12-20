@@ -10092,3 +10092,22 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
   box-shadow:none!important;
 }
 </style>
+
+<style id="VINCULO_REMOVE_SHARED_EQUIPMENT_INVENTORY_BLUE_PANEL_20261220">
+/* A caixa azul é o fundo do contêiner compartilhado que envolve slots + inventário.
+   Não é o fundo dos slots nem o preenchimento das células do inventário. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* Evita que uma camada decorativa do próprio contêiner volte a desenhar o retângulo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout::before,
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout::after{
+  content:none!important;
+  display:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+</style>
