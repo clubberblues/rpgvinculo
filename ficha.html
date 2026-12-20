@@ -6379,10 +6379,23 @@ function dnd35LanguageNormalize(value){
       ['features','Características',gameFeatureRows+(levelupSections.features||'')+identitySummaryHtml]
     ];
     var gamePanelMarkup=gamePanels.map(function(panel){return '<section class="vx-topic vx-topic-'+panel[0]+'"><h2>'+panel[1]+'</h2><div class="vx-topic-content">'+panel[2]+'</div></section>';}).join('');
-    var attributeBand=ATR.map(function(sigla){
-      var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);
-      return '<div class="dnd35-v4-attribute"><small>'+esc(ROT[sigla]||sigla)+'</small><strong>'+value+'</strong><span>'+(mod>=0?'+':'')+mod+'</span></div>';
-    }).join('');
+    var attributeSources=dnd35Objeto(state.sheet.atributos_fontes),
+      attributeSourceNumber=function(group,sigla,fallback){
+        var source=dnd35Objeto(attributeSources[group]),raw=source[sigla];
+        return raw==null?(fallback==null?0:Number(fallback)):(Number(raw)||0);
+      },
+      attributeDeltaLabel=function(value){value=Number(value)||0;return value>0?'+'+value:value<0?'−'+Math.abs(value):'—';},
+      attributeRows=ATR.map(function(sigla){
+        var value=Number(attrs[sigla]==null?10:attrs[sigla]),
+          base=attributeSourceNumber('base',sigla,value),
+          racial=attributeSourceNumber('racial',sigla,0),
+          aging=attributeSourceNumber('idade',sigla,0),
+          levelIncrease=attributeSourceNumber('nivel',sigla,0),
+          other=attributeSourceNumber('outros',sigla,0),
+          mod=dnd35Modificador(value);
+        return '<tr><th scope="row">'+esc(ROT[sigla]||sigla)+'</th><td>'+base+'</td><td>'+attributeDeltaLabel(racial)+'</td><td>'+attributeDeltaLabel(aging)+'</td><td>'+attributeDeltaLabel(levelIncrease)+'</td><td>'+attributeDeltaLabel(other)+'</td><td class="vx-attribute-final"><strong>'+value+'</strong></td><td class="vx-attribute-mod"><strong>'+(mod>=0?'+':'')+mod+'</strong></td></tr>';
+      }).join(''),
+      attributeBand='<div class="vx-attribute-breakdown-wrap"><table class="vx-attribute-breakdown" aria-label="Composição dos atributos"><thead><tr><th scope="col">Atributo</th><th scope="col" title="Valor-base">Base</th><th scope="col" title="Ajuste racial">Raça</th><th scope="col" title="Ajuste por idade">Idade</th><th scope="col" title="Aumento por nível">Nível</th><th scope="col" title="Outros efeitos">Outros</th><th scope="col" title="Valor final">Final</th><th scope="col" title="Modificador">Mod.</th></tr></thead><tbody>'+attributeRows+'</tbody></table></div>'+(attributeSources.origem==='legado_reconstruido'?'<p class="vx-attribute-source-note">Composição recomposta a partir dos registros anteriores da ficha.</p>':'');
     var hpAdjustment=hpMax-storedHpMax,
       hpFormula='PV-base registrado pela progressão de Dados de Vida e Constituição: '+storedHpMax+'; ajuste atual de familiar: '+(hpAdjustment>=0?'+':'')+hpAdjustment+'; PV máximo = '+hpMax+'. PV atual: '+hpAtual+'/'+hpMax+'.',
       caFormula=caSummary+(manualArmorBonus?' · proteção manual '+caSigned(manualArmorBonus):'')+(manualDexDelta?' · ajuste de DES por proteção manual '+caSigned(manualDexDelta):'')+' = '+caFinal,
@@ -6431,7 +6444,7 @@ function dnd35LanguageNormalize(value){
     var campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4 vx-one-sheet vx-reference-sheet">'+
         '<div class="vx-reference-body vx-mmorpg-dashboard">'+
           '<div class="vx-reference-left"><figure class="vx-portrait vx-adventurer-art" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-v4-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait>'+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></figure>'+equipmentPanel+'<section class="vx-topic vx-topic-features"><h2>Características</h2><div class="vx-topic-content">'+gamePanels[6][2]+'</div></section></div>'+
-          '<div class="vx-reference-center">'+identityPanel+'<section class="vx-ability-band"><h2>Atributos'+(pendingLevelup.attributes?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="dnd35-v4-attributes">'+attributeBand+'</div>'+(levelupSections.attributes||'')+'</section>'+combatPanel+'<section class="vx-topic vx-topic-magic"><h2>Magias'+((pendingLevelup.magic||wizardPendingSpellLevel)?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[3][2]+(levelupSections.magic||'')+'</div></section><section class="vx-topic vx-topic-feats"><h2>Talentos'+(pendingLevelup.feats?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[2][2]+'</div></section></div>'+
+          '<div class="vx-reference-center">'+identityPanel+'<section class="vx-ability-band"><h2>Atributos'+(pendingLevelup.attributes?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2>'+attributeBand+'+(levelupSections.attributes||'')+'</section>'+combatPanel+'<section class="vx-topic vx-topic-magic"><h2>Magias'+((pendingLevelup.magic||wizardPendingSpellLevel)?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[3][2]+(levelupSections.magic||'')+'</div></section><section class="vx-topic vx-topic-feats"><h2>Talentos'+(pendingLevelup.feats?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[2][2]+'</div></section></div>'+
           '<div class="vx-reference-right"><section class="vx-topic vx-topic-skills"><h2>Perícias'+(pendingLevelup.skills?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[1][2]+'</div></section></div>'+
         '</div><div class="vx-progression-inline">'+(levelupSections.progression||'')+'</div></div>';
 
@@ -7811,6 +7824,20 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
 </style>
 
 
+
+<style id="VINCULO_DND35_ATTRIBUTE_SOURCE_TABLE_20261220">
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band table.vx-attribute-breakdown{width:100%;min-width:0;border:0;border-collapse:collapse;table-layout:fixed;background:transparent!important;color:inherit;font-variant-numeric:tabular-nums;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown thead th{padding:7px 2px 6px;border:0;border-bottom:1px solid rgba(190,157,94,.34);background:transparent!important;color:rgba(218,195,151,.78);font-size:9px;font-weight:600;letter-spacing:.025em;text-align:center;white-space:nowrap;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown tbody th,#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown tbody td{padding:7px 2px;border:0;border-bottom:1px solid rgba(210,190,153,.13);background:transparent!important;text-align:center;white-space:nowrap;font-size:11px;line-height:1.15;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown tbody th{color:rgba(235,224,204,.9);font-size:10px;font-weight:600;text-align:left;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown .vx-attribute-final{color:#f0d6a0;font-weight:700;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown .vx-attribute-final strong{font-size:13px;font-weight:700;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown .vx-attribute-mod{color:rgba(220,190,130,.94);font-weight:700;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown .vx-attribute-mod strong{font-size:12px;font-weight:700;}
+#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-source-note{margin:7px 0 0;color:rgba(210,194,166,.58);font-size:9px;line-height:1.35;}
+@media(max-width:900px){#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown thead th{font-size:8px;}#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown tbody th,#root.dnd35-mode.dnd35-view-mode .vx-ability-band .vx-attribute-breakdown tbody td{font-size:10px;padding:6px 1px;}}
+</style>
 </body>
 
 <style id="VINCULO_EQUIPMENT_SLOT_FRAME_DARK_GRAY_20261218">
