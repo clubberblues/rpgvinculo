@@ -7773,19 +7773,29 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
   -webkit-backdrop-filter:blur(17px) saturate(.84)!important;
   backdrop-filter:blur(17px) saturate(.84)!important;
 }
-/* Laterais com perspectiva visível e simétrica: cada elemento da coluna recebe o mesmo ângulo. */
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>*{
+/* Cada coluna lateral é inclinada como um único plano contínuo.
+   Assim, todas as caixas e a arte compartilham exatamente a mesma perspectiva,
+   sem ângulos locais diferentes nem aparência de peças desconectadas. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left{
   transform:perspective(1100px) rotateY(3.2deg)!important;
   transform-origin:left center!important;
+  transform-style:preserve-3d!important;
 }
 /* Coluna central permanece como eixo reto da composição. */
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center>*{
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center{
   transform:none!important;
 }
-/* Inclinação espelhada na direita; mesma intensidade e perspectiva da esquerda. */
-#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>*{
+/* Plano único espelhado na direita, com o mesmo ângulo e profundidade. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right{
   transform:perspective(1100px) rotateY(-3.2deg)!important;
   transform-origin:right center!important;
+  transform-style:preserve-3d!important;
+}
+/* Nenhuma caixa interna recebe uma transformação própria: todas seguem o plano da coluna. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>*,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-center>*,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>*{
+  transform:none!important;
 }
 /* Remove o filete lateral sólido antigo, mantendo os conteúdos e separadores internos. */
 #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>.vx-topic:before,
@@ -7795,8 +7805,8 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
   opacity:0!important;
 }
 @media(max-width:700px){
-  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left>*,
-  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right>*{transform:none!important}
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-left,
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-sheet .vx-reference-right{transform:none!important}
 }
 </style>
 
