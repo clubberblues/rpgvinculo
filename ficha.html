@@ -5336,7 +5336,7 @@ function dnd35LanguageNormalize(value){
     }
     return circle===0?1:Math.max(1,2*circle-1);
   }
-  function dnd35WizardCatalogEffect(spell,catalog){
+  function dnd35WizardCatalogEffect(spell,catalog,compact){
     var raw=String(spell&&spell.descricao_pt||'').replace(/\r/g,'');
     if(!raw.trim())return 'Efeito em português pendente';
     var lines=raw.split('\n'),body=[],seenContent=false;
@@ -5396,12 +5396,12 @@ function dnd35LanguageNormalize(value){
       .replace(/^você\s+/i,'');
     phrase=phrase.replace(/\s+/g,' ').trim();
     if(phrase)phrase=phrase.charAt(0).toLocaleUpperCase('pt-BR')+phrase.slice(1);
-    if(phrase.length>104)phrase=phrase.slice(0,101).replace(/[\s,;:.!?-]+$/,'')+'…';
+    if(!compact&&phrase.length>104)phrase=phrase.slice(0,101).replace(/[\s,;:.!?-]+$/,'')+'…';
     if(!/[.!?…]$/.test(phrase))phrase+='.';
     return phrase;
   }
     function dnd35WizardGrimoireEffect(spell,catalog){
-    var phrase=dnd35WizardCatalogEffect(spell,catalog);
+    var phrase=dnd35WizardCatalogEffect(spell,catalog,true);
     if(!phrase||phrase==='Efeito em português pendente')return phrase||'Efeito em português pendente';
     phrase=phrase.replace(/…+/g,'').replace(/\s+/g,' ').trim();
     phrase=phrase.replace(/^A magia .{1,70}? causa /i,'Causa ')
