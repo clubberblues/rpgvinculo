@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Vinculo - Ficha</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.1/dist/cropper.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -2818,6 +2818,16 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
   transform:none!important;
   overflow:hidden;
   pointer-events:none;
+}
+</style>
+<style id="dnd35-spell-descriptions-quicksand">
+/* Quicksand aplicada somente ao texto descritivo das magias. */
+.ficha.dnd35-mode .dnd35-spell-description,
+.ficha.dnd35-mode .dnd35-spell-card-back .dnd35-spell-description,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-body p{
+  font-family:'Quicksand',sans-serif!important;
+  font-weight:500!important;
+  line-height:1.65!important;
 }
 </style>
 </head>
