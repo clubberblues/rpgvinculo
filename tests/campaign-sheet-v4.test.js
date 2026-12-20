@@ -334,7 +334,7 @@ test('painel de Combate abre a composição calculada de cada indicador', () => 
   for (const marker of ['hpFormula','caFormula','initiativeFormula','speedFormula','babFormula']) {
     assert.ok(ficha.includes(marker), marker + ' definido');
   }
-  assert.match(ficha, /class="vx-combat-detail"/);
+  assert.match(ficha, /class="vx-combat-detail/);
   assert.match(ficha, /class="vx-combat-popover"/);
   assert.match(ficha, /<summary>/);
   assert.match(ficha, /PV-base registrado pela progressão de Dados de Vida e Constituição/);
@@ -351,9 +351,9 @@ test('ficha usa três colunas iguais com Identificação central, arte e Combate
   const left = body.slice(body.indexOf('vx-reference-left'), body.indexOf('vx-reference-center'));
   const center = body.slice(body.indexOf('vx-reference-center'), body.indexOf('vx-reference-right'));
   const right = body.slice(body.indexOf('vx-reference-right'), body.indexOf('vx-progression-inline'));
-  assert.ok(left.indexOf('vx-adventurer-art') < left.indexOf('vx-topic-combat'));
-  assert.ok(left.indexOf('vx-topic-combat') < left.indexOf('vx-topic-features'));
-  assert.ok(center.indexOf('vx-topic-identification') < center.indexOf('vx-ability-band'));
+  assert.ok(left.indexOf('vx-adventurer-art') < left.indexOf('combatPanel'));
+  assert.ok(left.indexOf('combatPanel') < left.indexOf('vx-topic-features'));
+  assert.ok(center.indexOf('identityPanel') < center.indexOf('vx-ability-band'));
   assert.ok(center.indexOf('vx-ability-band') < center.indexOf('vx-topic-equipment'));
   assert.ok(center.indexOf('vx-topic-equipment') < center.indexOf('vx-topic-magic'));
   assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-feats'));
