@@ -5423,7 +5423,7 @@ function dnd35LanguageNormalize(value){
     var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{};
     var raw=metadata['Teste de resistência']||source['Saving Throw']||source['Teste de Resistência']||'';
     var resistance=String(raw||'').trim();
-    if(!resistance||/^(none|no|nenhum|não|nao)$/i.test(resistance))return {dc:'—',resistance:'Sem resistência'};
+    if(!resistance||/^(none|no|nenhum|não|nao)$/i.test(resistance))return {dc:'—',resistance:'—'};
     var translated=dnd35SpellFieldValuePt(resistance,'Teste de resistência')||resistance;
     var intelligence=Number(attrs&&attrs.INT||10),modifier=Math.floor((intelligence-10)/2),dc=10+Number(circle||0)+modifier;
     var school=dnd35FeatParamNorm(dnd35SpellSchoolNamePt(spell&&spell.escola||'Universal'));
