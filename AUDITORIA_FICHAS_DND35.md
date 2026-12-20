@@ -2761,3 +2761,15 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Mantido o grid único com divisórias translúcidas e reflexos discretos, integrado à paleta carvão/prata/dourado da ficha. Mantidos dimensões, posições, rótulos, mapeamento, interação de equipar/desequipar e mochila.
 - O atlas antigo `assets/equipment-slots-glass.svg` deixa de ser usado pela ficha; nenhuma arte vetorial simplificada é aplicada aos slots.
 - Commit da correção em `ficha.html`: `3f03abf9e9507bb2fabec13e642ed4ae2dd45be4`. A validação automatizada e a conferência visual publicada devem ser confirmadas antes de encerrar.
+
+
+## Reorganização da ficha em três colunas e painel de Combate — 20/12/2026
+
+- Atualizada a montagem da ficha de campanha em `ficha.html` para a distribuição aprovada: arte do aventureiro no topo da coluna esquerda; nova caixa COMBATE logo abaixo; Características na sequência; IDENTIFICAÇÃO no topo da coluna central; Atributos, Equipamentos, Magias e Talentos permanecem na coluna central; Perícias ocupa a coluna direita desde o topo.
+- As três colunas foram definidas com larguras iguais (`repeat(3, minmax(0, 1fr))`) em telas de layout desktop/tablet. Em telas estreitas, permanece o empilhamento responsivo.
+- A caixa de Atributos, a caixa de Equipamentos, a arte e as estruturas internas existentes foram mantidas; a alteração é de composição/realocação. A identidade visual existente do site foi preservada.
+- PV e XP passaram para o painel COMBATE, com barras próprias: PV vermelho profundo (`#A9433F`) e XP dourado envelhecido (`#B18B50`). A barra de XP usa os marcos de experiência de D&D 3.5 para mostrar a progressão até o próximo nível (nível 20 fica no máximo).
+- O painel reúne CA, CA de toque, CA desprevenido, Iniciativa, Deslocamento, BBA, Agarrar, Fortitude, Reflexos, Vontade, Corpo a corpo e À distância. Cada tópico abre, ao clicar no nome, um detalhe compacto com componentes e valores calculados para a ficha.
+- A área de ataques já existente foi mantida dentro do painel de Combate.
+- Commit de `ficha.html`: `35bdee7d7f1cdf09a2652a643a2f451f9d4d66b5`. Blob SHA após atualização: `a96afd6d7257de788f7f039e506840fd5ddf9c56`.
+- Validação estática após refetch: 2 scripts inline analisados, sem erros de sintaxe; confirmadas as classes do painel interativo, as três colunas iguais e a remoção da faixa global antiga de indicadores. Ainda falta inspeção visual real no navegador e confirmação do deploy do GitHub Pages.
