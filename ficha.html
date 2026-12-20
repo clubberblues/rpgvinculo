@@ -9939,3 +9939,23 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
   #root.dnd35-mode.dnd35-view-mode .vx-combat-popover{width:min(280px,calc(100vw - 48px))}
 }
 </style>
+
+
+<style id="VINCULO_FICHA_OBSIDIAN_BACKGROUND_VISIBILITY_FIX_20261220">
+/* O pseudo-elemento de vidro do layout-base aplicava blur sobre o fundo inteiro,
+   escondendo a arte Obsidian Compass. Nesta ficha, o desfoque fica nas caixas,
+   não sobre a imagem de fundo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet:before{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+/* Reafirma a imagem no próprio painel da ficha após as regras gerais de layout. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet{
+  background-color:#090b0d!important;
+  background-image:linear-gradient(rgba(5,7,8,.28),rgba(5,7,8,.38)),url('./obsidian_compass_grimoire_4k.png')!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+</style>
