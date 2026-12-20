@@ -2833,8 +2833,9 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle tbody td:last-child{
   font-family:'Quicksand',sans-serif!important;font-size:12px!important;font-weight:500!important;line-height:1.5!important;
 }
-/* Fonte da coluna Dano / Efeito do Grimório. */
-.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:last-child{
+/* Colunas de CD e Resistência do Grimório. */
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:nth-child(2),
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:nth-child(3){
   font-family:'Quicksand',sans-serif!important;
 }
 </style>
@@ -5417,6 +5418,27 @@ function dnd35LanguageNormalize(value){
     if(first)first=first.charAt(0).toLocaleUpperCase('pt-BR')+first.slice(1);
     return first?first+'.':'Efeito em português pendente';
   }
+  function dnd35WizardSpellSaveInfo(spell,state,attrs,circle){
+    var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{};
+    var raw=metadata['Teste de resistência']||source['Saving Throw']||source['Teste de Resistência']||'';
+    var resistance=String(raw||'').trim();
+    if(!resistance||/^(none|no|nenhum|não|nao)$/i.test(resistance))return {dc:'—',resistance:'Sem resistência'};
+    var translated=dnd35SpellFieldValuePt(resistance,'Teste de resistência')||resistance;
+    var intelligence=Number(attrs&&attrs.INT||10),modifier=Math.floor((intelligence-10)/2),dc=10+Number(circle||0)+modifier;
+    var school=dnd35FeatParamNorm(dnd35SpellSchoolNamePt(spell&&spell.escola||'Universal'));
+    var records=dnd35SavedFeatRecords(state).concat(Array.isArray(state&&state.featPicks)?state.featPicks:[],Array.isArray(state&&state.selectedFeats)?state.selectedFeats:[]);
+    var focused=false,greater=false;
+    records.forEach(function(record){
+      if(!record)return;
+      var id=String(record.id||record||''),choice=record.parametro||record.parameter||record.escola||record.escolha||record.valor||'';
+      if(dnd35FeatParamNorm(choice)!==school)return;
+      if(id==='srd35_feat_spell_focus')focused=true;
+      if(id==='srd35_feat_greater_spell_focus')greater=true;
+    });
+    if(focused)dc+=1;
+    if(greater)dc+=1;
+    return {dc:'CD '+dc,resistance:translated};
+  }
   function dnd35WizardCatalogDetailMarkup(spell,state){
     var parsed=dnd35SpellDescriptionMetadata(spell,state.srdSpells||[]),metadata=parsed.metadata||{},technical=dnd35SpellParse(spell&&spell.dados_tecnicos)||{},source=technical.source_field_values||{},level=dnd35SpellLevel(spell,'wizard');
     var fields=[
@@ -5456,8 +5478,8 @@ function dnd35LanguageNormalize(value){
       columns+='<section class="dnd35-catalog-circle'+(unlocked?' is-unlocked':' is-locked')+'"><header><h3>'+(circle===0?'0º CÍRCULO — TRUQUES':circle+'º CÍRCULO')+'</h3><span>MAGO '+requiredLevel+' · INT '+requiredIntelligence+'</span></header><table><thead><tr><th>MAGIA</th><th>DANO / EFEITO</th></tr></thead><tbody>'+rows+'</tbody></table></section>';
       var knownEntries=entries.filter(function(sp){return knownIds.indexOf(String(sp.id))>=0;});
       if(knownEntries.length){
-        var knownRows=knownEntries.map(function(sp){var name=dnd35SpellNamePt(sp),effect=dnd35WizardGrimoireEffect(sp,state.srdSpells||[]),prepared=preparedSpellIds.indexOf(String(sp.id))>=0;return '<tr class="dnd35-catalog-spell-row is-known'+(prepared?' is-prepared':'')+'"><td><button type="button" class="dnd35-prepare-spell-name" data-catalog-prepare-spell="'+esc(String(sp.id))+'" data-spell-circle="'+circle+'" aria-label="Selecionar '+esc(name)+' para preparação">'+esc(name)+'</button></td><td>'+esc(effect)+'</td></tr>';}).join('');
-        primordioColumns+='<section class="dnd35-catalog-circle is-unlocked"><header><h3>'+(circle===0?'0º CÍRCULO — TRUQUES':circle+'º CÍRCULO')+'</h3><span>'+knownEntries.length+' '+(knownEntries.length===1?'MAGIA':'MAGIAS')+'</span></header><table><thead><tr><th>MAGIA</th><th>DANO / EFEITO</th></tr></thead><tbody>'+knownRows+'</tbody></table></section>';
+        var knownRows=knownEntries.map(function(sp){var name=dnd35SpellNamePt(sp),save=dnd35WizardSpellSaveInfo(sp,state,{INT:intelligence},circle),prepared=preparedSpellIds.indexOf(String(sp.id))>=0;return '<tr class="dnd35-catalog-spell-row is-known'+(prepared?' is-prepared':'')+'"><td><button type="button" class="dnd35-prepare-spell-name" data-catalog-prepare-spell="'+esc(String(sp.id))+'" data-spell-circle="'+circle+'" aria-label="Selecionar '+esc(name)+' para preparação">'+esc(name)+'</button></td><td>'+esc(save.dc)+'</td><td>'+esc(save.resistance)+'</td></tr>';}).join('');
+        primordioColumns+='<section class="dnd35-catalog-circle is-unlocked"><header><h3>'+(circle===0?'0º CÍRCULO — TRUQUES':circle+'º CÍRCULO')+'</h3><span>'+knownEntries.length+' '+(knownEntries.length===1?'MAGIA':'MAGIAS')+'</span></header><table><thead><tr><th>MAGIA</th><th>CD</th><th>RESISTÊNCIA</th></tr></thead><tbody>'+knownRows+'</tbody></table></section>';
       }
     }
     var preparedRows=spellState.preparadas||[],specialization=String(state.identidade&&state.identidade.wizard_specialization||'universalista');
