@@ -116,15 +116,15 @@ test('dashboard MMORPG mantém atributos, resistências e perícias compactas na
   assert.match(ficha, /vx-topic-magic/);
   assert.match(ficha, /dnd35-v4-hp/);
 });
-test('ficha de consulta elimina abreviações de resistência e destaca XP e grimório com contraste', () => {
-  assert.doesNotMatch(ficha, /<small>Resistências<\/small><strong>F /);
-  assert.match(ficha, /Fortitude <strong>/);
-  assert.match(ficha, /Reflexos <strong>/);
-  assert.match(ficha, /Vontade <strong>/);
-  assert.match(ficha, /vx-fact-xp/);
-  assert.match(ficha, /\.vx-topic-magic/);
-  assert.match(ficha, /background:#111416!important;color:#eee9df!important/);
-  assert.match(ficha, /\.dnd35-spell-card-back h3/);
+test('ficha de consulta apresenta resistências e XP dentro do painel de combate', () => {
+  assert.doesNotMatch(ficha, /<small>Resistências<\\/small><strong>F \\//);
+  assert.match(ficha, /combatItem\\('Fortitude'/);
+  assert.match(ficha, /combatItem\\('Reflexos'/);
+  assert.match(ficha, /combatItem\\('Vontade'/);
+  assert.match(ficha, /vx-combat-xp/);
+  assert.match(ficha, /vx-combat-pv/);
+  assert.match(ficha, /xpThresholds=\\[0,1000,3000,6000,10000,15000/);
+  assert.match(ficha, /\\.vx-topic-magic/);
 });
 
 test('as escolhas de progressão aparecem nos tópicos de atributo, perícia e talento', () => {
@@ -330,38 +330,38 @@ test('perícias exibem em colunas todos os componentes do total', () => {
   assert.match(ficha, /vx-skills-columns/);
   assert.match(ficha, /vx-skill-investment/);
 });
-test('PV, CA, iniciativa, deslocamento e BBA revelam a composição do resultado', () => {
+test('painel de Combate abre a composição calculada de cada indicador', () => {
   for (const marker of ['hpFormula','caFormula','initiativeFormula','speedFormula','babFormula']) {
     assert.ok(ficha.includes(marker), marker + ' definido');
   }
-  assert.match(ficha, /class="vx-vital-formula"/);
-  assert.match(ficha, /<summary>Ver fórmula<\/summary>/);
+  assert.match(ficha, /class="vx-combat-detail"/);
+  assert.match(ficha, /class="vx-combat-popover"/);
+  assert.match(ficha, /<summary>/);
   assert.match(ficha, /PV-base registrado pela progressão de Dados de Vida e Constituição/);
   assert.match(ficha, /Modificador de Destreza/);
   assert.match(ficha, /Deslocamento racial/);
   assert.match(ficha, /Progressão de BBA da classe/);
+  assert.match(ficha, /combatItem\\('CA de toque'/);
+  assert.match(ficha, /combatItem\\('CA desprevenido'/);
+  assert.match(ficha, /combatItem\\('Agarrar'/);
 });
 
-
-test('arte vertical ocupa a antiga coluna de atributos; cabeçalho e dashboard reorganizados', () => {
+test('ficha usa três colunas iguais com Identificação central, arte e Combate à esquerda e Perícias à direita', () => {
   const body = ficha.slice(ficha.indexOf('var campaignSheetHtml'), ficha.indexOf("var heroHtml"));
-  const hero = body.slice(body.indexOf('vx-reference-hero'), body.indexOf('vx-reference-vitals'));
   const left = body.slice(body.indexOf('vx-reference-left'), body.indexOf('vx-reference-center'));
   const center = body.slice(body.indexOf('vx-reference-center'), body.indexOf('vx-reference-right'));
   const right = body.slice(body.indexOf('vx-reference-right'), body.indexOf('vx-progression-inline'));
-  assert.doesNotMatch(hero, /vx-portrait/);
   assert.ok(left.indexOf('vx-adventurer-art') < left.indexOf('vx-topic-combat'));
   assert.ok(left.indexOf('vx-topic-combat') < left.indexOf('vx-topic-features'));
-  assert.ok(center.indexOf('vx-ability-band') < center.indexOf('vx-reference-saves'));
-  assert.ok(center.indexOf('vx-reference-saves') < center.indexOf('vx-topic-equipment'));
+  assert.ok(center.indexOf('vx-topic-identification') < center.indexOf('vx-ability-band'));
+  assert.ok(center.indexOf('vx-ability-band') < center.indexOf('vx-topic-equipment'));
   assert.ok(center.indexOf('vx-topic-equipment') < center.indexOf('vx-topic-magic'));
   assert.ok(center.indexOf('vx-topic-magic') < center.indexOf('vx-topic-feats'));
   assert.match(right, /vx-topic-skills/);
   assert.doesNotMatch(left + center, /vx-topic-skills/);
-  assert.match(ficha, /VINCULO_ADVENTURER_PORTRAIT_LAYOUT_20261216/);
-  assert.match(ficha, /height:clamp\(390px,47vw,650px\)/);
+  assert.match(ficha, /grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)!important/);
+  assert.match(ficha, /height:clamp\\(390px,47vw,650px\\)/);
 });
-
 
 test('Características ficam sob Combate à esquerda, com descrições recolhidas; Talentos ficam sob Magias no centro', () => {
   const body = ficha.slice(ficha.indexOf('var campaignSheetHtml'), ficha.indexOf('var heroHtml'));
