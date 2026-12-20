@@ -10065,3 +10065,30 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
   box-shadow:none!important;
 }
 </style>
+
+<style id="VINCULO_EQUIPMENT_BLUE_WRAPPER_REMOVAL_20261220">
+/* O retângulo azul é a superfície compartilhada da composição entregue, não os ícones/tiles individuais. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.vx-reference-sheet .vx-topic-equipment .vx-topic-content .dnd35-delivered-equipment,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.vx-reference-sheet .vx-topic-equipment .vx-topic-content .dnd35-delivered-equipment>.dnd35-equipment-inventory-layout,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.vx-reference-sheet .vx-topic-equipment .vx-topic-content .dnd35-delivered-equipment .dnd35-equipment-column,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.vx-reference-sheet .vx-topic-equipment .vx-topic-content .dnd35-delivered-equipment .dnd35-inventory{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* Remove o preenchimento do retângulo atrás dos slots, mas mantém cada slot metálico intacto. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.vx-reference-sheet .vx-topic-equipment .vx-topic-content .dnd35-delivered-equipment .dnd35-equipment-column>.dnd35-slot-grid{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+/* No grid do inventário, remove só a cor de base; preserva os traços dourados das células. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.vx-reference-sheet .vx-topic-equipment .vx-topic-content .dnd35-delivered-equipment .dnd35-inventory-grid{
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+</style>
