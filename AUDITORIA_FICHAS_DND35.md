@@ -2782,3 +2782,12 @@ Conferir os pré-requisitos e as exceções de classe/nível; em especial, verif
 - Removidas as molduras e fundos individuais dos indicadores. Os itens ficam no mesmo painel, separados por linhas finas douradas; as explicações flutuantes ao clicar permanecem.
 - Commit de `ficha.html`: `cb5c495e623c606c4b19ac91247c468b3d36ac48`; commit dos testes: `bb55a9458e26c7f10108100513e9fc85c5eb98ef`.
 - Validação estática após refetch: 2 scripts inline sem erros de sintaxe; verificadas a remoção do cartão duplicado, a presença da barra e as quatro categorias. Teste automatizado novo adicionado; execução e inspeção visual/publicação ainda precisam ser confirmadas.
+
+
+### Refinamento do painel de Combate após retorno visual — 20/12/2026
+
+- Removidos os títulos de categoria (Defesa, Indicadores, Resistências e Ataques). Os grupos são distinguidos somente por linhas horizontais douradas finas, sem rótulos intermediários.
+- Removidas as caixas individuais dos indicadores: cada item apresenta somente seu nome e, logo abaixo, o valor. O conteúdo explicativo permanece acessível ao clicar no item.
+- Mantidos PV em destaque, barra de XP e demais valores/cálculos; não houve alteração nas regras ou nas fórmulas.
+- Commit de `ficha.html`: `a23dc77f56855bf714574fbda7b32b7611b30835`; commit dos testes: `60d8ea72fd4be5a9f1b1a82321f28bbfa40a4f86`.
+- A validação visual no navegador e os workflows de publicação ainda precisam ser confirmados.
