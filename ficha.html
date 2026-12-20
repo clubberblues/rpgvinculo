@@ -10002,3 +10002,41 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
     inset 0 0 24px rgba(0,0,0,.32)!important;
 }
 </style>
+
+<style id="VINCULO_EQUIPMENT_GLASS_ONLY_SURFACES_20261220">
+/* Remove somente os fundos sólidos do equipamento; textos e slots ficam sobre o vidro existente. */
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-delivered-equipment .dnd35-equipment-inventory-layout,
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-delivered-equipment .dnd35-equipment-column,
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-delivered-equipment .dnd35-inventory{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* Retira a caixa escura que servia de fundo aos slots; os quadrados individuais permanecem intactos. */
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-equipment-column>.dnd35-slot-grid{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+/* A área reservada do inventário mantém a grade, mas perde o preenchimento azulado. */
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-inventory-grid{
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+/* A tabela e seu cabeçalho/linhas passam a mostrar diretamente o vidro de fundo. */
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-equipped-details{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-equipped-table th,
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-equipped-table td,
+#root.dnd35-mode.dnd35-view-mode .vx-topic-equipment .dnd35-equipped-table tr:nth-child(even) td{
+  background:transparent!important;
+  background-image:none!important;
+}
+</style>
