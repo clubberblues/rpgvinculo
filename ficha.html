@@ -9517,3 +9517,24 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
 }
 .dnd35-grimoire-modal.dnd35-catalog-layout.open .dnd35-catalog-pane-right .dnd35-prepared-spell-name{font-family:'Cinzel',Georgia,serif!important;}
 </style>
+
+<style id="dnd35-quicksand-catalog-and-detail-fields-20261220">
+/* Tipografia uniforme: somente as áreas solicitadas usam Quicksand. */
+/* Catálogo esquerdo: toda a segunda coluna (Dano / Efeito), inclusive textos internos. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle table tbody td:nth-child(2),
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle table tbody td:nth-child(2) *{
+  font-family:'Quicksand',sans-serif!important;
+}
+/* Grimório central: toda a terceira coluna (Resistência), inclusive textos internos. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle table tbody td:nth-child(3),
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle table tbody td:nth-child(3) *{
+  font-family:'Quicksand',sans-serif!important;
+}
+/* Informações técnicas da magia: rótulos e valores (conjuração, alvo, componentes,
+   resistência, teste de resistência, foco, alcance e demais campos existentes). */
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-detail-fields,
+#root.dnd35-mode.dnd35-view-mode .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-detail-fields *{
+  font-family:'Quicksand',sans-serif!important;
+}
+</style>
+
