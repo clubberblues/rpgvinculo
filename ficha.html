@@ -10048,3 +10048,20 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
   background-image:none!important;
 }
 </style>
+
+<style id="VINCULO_EQUIPMENT_TOPIC_TRUE_BACKGROUND_FIX_20261220">
+/* Correção da superfície externa: a regra geral .vx-reference-sheet .vx-topic aplicava um gradiente grafite/azulado ao painel inteiro. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-body>.vx-reference-center>section.vx-topic.vx-topic-equipment{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* O conteúdo interno também não deve recriar o retângulo; o acabamento dos slots e a grade ficam preservados. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-body>.vx-reference-center>section.vx-topic.vx-topic-equipment>.vx-topic-content{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+</style>
