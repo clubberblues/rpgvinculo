@@ -2821,22 +2821,33 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
 }
 </style>
 <style id="dnd35-spell-descriptions-quicksand">
-/* Quicksand aplicada somente ao texto descritivo das magias. */
-.ficha.dnd35-mode .dnd35-spell-description,
-.ficha.dnd35-mode .dnd35-spell-card-back .dnd35-spell-description,
-.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-body p{
+/* Quicksand uniforme nas tabelas do Catálogo e do Grimório. */
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle table,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle table *,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle table,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle table *,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right .dnd35-catalog-circle table,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-right .dnd35-catalog-circle table *{
   font-family:'Quicksand',sans-serif!important;
-  font-weight:500!important;
-  line-height:1.65!important;
 }
-/* A coluna de efeito do catálogo usa Quicksand; o Grimório mantém resumo próprio. */
-.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle tbody td:last-child{
-  font-family:'Quicksand',sans-serif!important;font-size:12px!important;font-weight:500!important;line-height:1.5!important;
-}
-/* Colunas de CD e Resistência do Grimório. */
+/* Leitura do efeito no Catálogo e dos valores CD/Resistência no Grimório. */
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-left .dnd35-catalog-circle tbody td:last-child,
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:nth-child(2),
 .dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-pane-middle .dnd35-catalog-circle tbody td:nth-child(3){
+  font-size:12px!important;font-weight:500!important;line-height:1.5!important;
+}
+/* Todo o informativo aberto ao clicar em uma magia usa a mesma Quicksand. */
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-card,
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-card *{
   font-family:'Quicksand',sans-serif!important;
+}
+.dnd35-grimoire-modal.dnd35-catalog-layout .dnd35-catalog-description-body p{
+  font-weight:500!important;line-height:1.65!important;
+}
+/* Descrições de magia exibidas também fora do catálogo. */
+.ficha.dnd35-mode .dnd35-spell-description,
+.ficha.dnd35-mode .dnd35-spell-card-back .dnd35-spell-description{
+  font-family:'Quicksand',sans-serif!important;font-weight:500!important;line-height:1.65!important;
 }
 </style>
 </head>
