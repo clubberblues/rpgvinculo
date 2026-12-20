@@ -8693,6 +8693,47 @@ body:has(#root.dnd35-mode.dnd35-view-mode){
 </style>
 
 
+
+<style id="VINCULO_EQUIPMENT_HEADER_ALIGNMENT_AND_SLOT_FRAME_REMOVAL_20261220">
+/* Inventário compartilha a linha superior do tópico Equipamento; preserva o espaço da grade. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout{
+  position:relative!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory{
+  padding-top:42px!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory>h3{
+  position:absolute!important;
+  top:-36px!important;
+  left:calc(54.5% + 8px)!important;
+  right:0!important;
+  display:flex!important;
+  align-items:center!important;
+  height:24px!important;
+  min-height:24px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  font-size:10px!important;
+  line-height:1!important;
+  letter-spacing:.12em!important;
+}
+/* Remove apenas a moldura retangular externa dos 15 slots; os quadrados individuais permanecem. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-equipment-column>.dnd35-slot-grid{
+  padding:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:680px){
+  #root.dnd35-mode.dnd35-view-mode .dnd35-equipment-inventory-layout>.dnd35-inventory>h3{
+    left:calc(54.5% + 4px)!important;
+  }
+}
+</style>
+
 <style id="VINCULO_EQUIPAMENTO_PALETA_UNIFICADA_20261218">
 /* Equipamento: mesma paleta carvão + ouro envelhecido do restante da ficha.
    Mantém intactos a grade, os slots, as artes dos itens e suas interações. */
