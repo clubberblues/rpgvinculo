@@ -6322,6 +6322,7 @@ function dnd35LanguageNormalize(value){
       initiativeFormula='Modificador de Destreza '+caSigned(dexMod)+(initiativeFeatBonus?' + bônus de talentos '+caSigned(initiativeFeatBonus):'')+' = '+caSigned(initiativeValue),
       baseSpeed=Number(state.raca.deslocamento)||0,
       effectiveSpeed=state.deslocamentoEfetivo==null?baseSpeed:Number(state.deslocamentoEfetivo),
+      speedFormula='Deslocamento racial '+baseSpeed+' m; Bárbaro elegível recebe +3 m antes das reduções; armadura média/pesada ou carga média/pesada reduz o deslocamento em faixas (anão ignora essa redução). Resultado do cálculo de carga e armadura: '+effectiveSpeed+' m.',
       babFormula='Progressão de BBA da classe '+String(state.classe.nome||'')+' no nível '+level+' = '+caSigned(babValue)+'.',
       xpThresholds=[0,1000,3000,6000,10000,15000,21000,28000,36000,45000,55000,66000,78000,91000,105000,120000,136000,153000,171000,190000],
       xpTotal=Math.max(0,Number(state.sheet.xp)||0),
@@ -6345,7 +6346,7 @@ function dnd35LanguageNormalize(value){
       '</div>',
       combatMetrics='<div class="vx-combat-group">'+
         combatItem('Iniciativa',caSigned(initiativeValue),[['Destreza',caSigned(dexMod)],['Talentos',caSigned(initiativeFeatBonus)],['Resultado',caSigned(initiativeValue)]])+
-        combatItem('Deslocamento',effectiveSpeed+' m',[['Deslocamento racial',baseSpeed+' m'],['Deslocamento efetivo',effectiveSpeed+' m'],['Raça/tamanho',state.raca.nome+' · '+(state.raca.tamanho||'—')],['Regra aplicada','Reduções por armadura e carga consideradas no deslocamento efetivo']])+
+        combatItem('Deslocamento',effectiveSpeed+' m',[['Deslocamento racial',baseSpeed+' m'],['Deslocamento efetivo',effectiveSpeed+' m'],['Raça/tamanho',state.raca.nome+' · '+(state.raca.tamanho||'—')],['Regra aplicada',speedFormula]])+
         combatItem('BBA',caSigned(babValue),[['Classe',state.classe.nome],['Nível',level],['Progressão base de ataque',caSigned(babValue)]])+
         combatItem('Agarrar',caSigned(grappleValue),[['BBA',caSigned(babValue)],['Força',caSigned(dnd35Modificador(attrs.FOR))],['Modificador de tamanho',caSigned(grappleSizeModifier)],['Talentos',caSigned(dnd35PassiveFeatStatBonus(state,'grapple'))],['Resultado',caSigned(grappleValue)]])+
       '</div>',
@@ -6360,7 +6361,8 @@ function dnd35LanguageNormalize(value){
       '</div>',
       combatPanel='<section class="vx-topic vx-topic-combat"><h2>Combate</h2><div class="vx-topic-content">'+combatPV+combatXP+combatDefense+combatMetrics+combatSaves+combatAttacks+attackMarkup+'</div></section>',
       identityPanel='<section class="vx-reference-hero vx-topic vx-topic-identification"><div class="vx-reference-identity"><div class="vx-reference-name"><span class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</span><h1>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h1><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · '+(state.identidade&&state.identidade.tendencia?esc(state.identidade.tendencia):'Tendência não registrada')+'</p></div><div class="vx-reference-facts">'+heroStats.filter(function(item){return item[0]!=='XP';}).map(function(item){return '<div class="vx-fact"><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div></div></section>',
-      campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4 vx-one-sheet vx-reference-sheet">'+
+      ;
+    var campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4 vx-one-sheet vx-reference-sheet">'+
         '<div class="vx-reference-body vx-mmorpg-dashboard">'+
           '<div class="vx-reference-left"><figure class="vx-portrait vx-adventurer-art" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-v4-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait>'+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></figure>'+combatPanel+'<section class="vx-topic vx-topic-features"><h2>Características</h2><div class="vx-topic-content">'+gamePanels[6][2]+'</div></section></div>'+
           '<div class="vx-reference-center">'+identityPanel+'<section class="vx-ability-band"><h2>Atributos'+(pendingLevelup.attributes?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="dnd35-v4-attributes">'+attributeBand+'</div>'+(levelupSections.attributes||'')+'</section><section class="vx-topic vx-topic-equipment"><h2>Equipamento'+(equipmentGrantPending?'<i class="dnd35-pending-dot" aria-label="Nova entrega"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[4][2]+'</div></section><section class="vx-topic vx-topic-magic"><h2>Magias'+((pendingLevelup.magic||wizardPendingSpellLevel)?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[3][2]+(levelupSections.magic||'')+'</div></section><section class="vx-topic vx-topic-feats"><h2>Talentos'+(pendingLevelup.feats?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[2][2]+'</div></section></div>'+
