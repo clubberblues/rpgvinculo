@@ -6316,20 +6316,56 @@ function dnd35LanguageNormalize(value){
       var value=Number(attrs[sigla]==null?10:attrs[sigla]),mod=dnd35Modificador(value);
       return '<div class="dnd35-v4-attribute"><small>'+esc(ROT[sigla]||sigla)+'</small><strong>'+value+'</strong><span>'+(mod>=0?'+':'')+mod+'</span></div>';
     }).join('');
-    var hpAdjustment=hpMax-storedHpMax,hpFormula='PV-base registrado pela progressão de Dados de Vida e Constituição: '+storedHpMax+'; ajuste atual de familiar: '+(hpAdjustment>=0?'+':'')+hpAdjustment+'; PV máximo = '+hpMax+'. PV atual: '+hpAtual+'/'+hpMax+'.',caFormula=caSummary+(manualArmorBonus?' · proteção manual '+caSigned(manualArmorBonus):'')+(manualDexDelta?' · ajuste de DES por proteção manual '+caSigned(manualDexDelta):'')+' = '+caFinal,initiativeFormula='Modificador de Destreza '+caSigned(dexMod)+(initiativeFeatBonus?' + bônus de talentos '+caSigned(initiativeFeatBonus):'')+' = '+caSigned(initiativeValue),baseSpeed=Number(state.raca.deslocamento)||0,effectiveSpeed=state.deslocamentoEfetivo==null?baseSpeed:Number(state.deslocamentoEfetivo),speedFormula='Deslocamento racial '+baseSpeed+' m; Bárbaro elegível recebe +3 m antes das reduções; armadura média/pesada ou carga média/pesada reduz o deslocamento em faixas (anão ignora essa redução). Resultado do cálculo de carga e armadura: '+effectiveSpeed+' m.',babFormula='Progressão de BBA da classe '+String(state.classe.nome||'')+' no nível '+level+' = '+caSigned(babValue)+'.',vitalFormula=function(value){return '<details class="vx-vital-formula"><summary>Ver fórmula</summary><p>'+esc(value)+'</p></details>';};
-    var vitalBand=
-      '<article class="dnd35-v4-hp"><small>PV</small><strong>'+hpAtual+' <span>/ '+hpMax+'</span></strong><div class="dnd35-v4-hpbar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div>'+vitalFormula(hpFormula)+'</article>'+
-      '<article><small>CA</small><strong>'+caFinal+'</strong><em>Toque '+caTouch+' · Desprevenido '+caFlatfooted+'</em>'+vitalFormula(caFormula)+'</article>'+
-      '<article><small>Iniciativa</small><strong>'+(initiativeValue>=0?'+':'')+initiativeValue+'</strong><em>DES '+(dexMod>=0?'+':'')+dexMod+'</em>'+vitalFormula(initiativeFormula)+'</article>'+
-      '<article><small>Deslocamento</small><strong>'+esc(effectiveSpeed)+' m</strong><em>'+esc(state.raca.tamanho||'—')+'</em>'+vitalFormula(speedFormula)+'</article>'+
-      '<article><small>BBA</small><strong>'+(babValue>=0?'+':'')+babValue+'</strong><em>Agarrar '+(grappleValue>=0?'+':'')+grappleValue+'</em>'+vitalFormula(babFormula)+'</article>';
-    var campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4 vx-one-sheet vx-reference-sheet">'+
-      '<section class="vx-reference-hero"><div class="vx-reference-identity"><div class="vx-reference-name"><span class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</span><h1>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h1><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · '+(state.identidade&&state.identidade.tendencia?esc(state.identidade.tendencia):'Tendência não registrada')+'</p></div><div class="vx-reference-facts">'+heroStats.map(function(item){return '<div class="vx-fact'+(item[0]==='XP'?' vx-fact-xp':'')+'"><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div></div></section>'+
-      '<section class="vx-reference-vitals">'+vitalBand+'</section>'+
-      '<div class="vx-reference-body vx-mmorpg-dashboard">'+
-        '<div class="vx-reference-left"><figure class="vx-portrait vx-adventurer-art" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-v4-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait>'+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></figure><section class="vx-topic vx-topic-combat"><h2>Combate e ataques</h2><div class="vx-topic-content">'+gamePanels[5][2]+'</div></section><section class="vx-topic vx-topic-features"><h2>Características</h2><div class="vx-topic-content">'+gamePanels[6][2]+'</div></section></div>'+
-        '<div class="vx-reference-center"><section class="vx-ability-band"><h2>Atributos'+(pendingLevelup.attributes?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="dnd35-v4-attributes">'+attributeBand+'</div>'+(levelupSections.attributes||'')+'</section><section class="vx-reference-saves"><h2>Resistências</h2><div><span>Fortitude <strong>'+(gameFort>=0?'+':'')+gameFort+'</strong></span><span>Reflexos <strong>'+(gameRef>=0?'+':'')+gameRef+'</strong></span><span>Vontade <strong>'+(gameWill>=0?'+':'')+gameWill+'</strong></span></div></section><section class="vx-topic vx-topic-equipment"><h2>Equipamento'+(equipmentGrantPending?'<i class="dnd35-pending-dot" aria-label="Nova entrega"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[4][2]+'</div></section><section class="vx-topic vx-topic-magic"><h2>Magias'+((pendingLevelup.magic||wizardPendingSpellLevel)?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[3][2]+(levelupSections.magic||'')+'</div></section><section class="vx-topic vx-topic-feats"><h2>Talentos'+(pendingLevelup.feats?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[2][2]+'</div></section></div>'+
-        '<div class="vx-reference-right"><section class="vx-topic vx-topic-skills"><h2>Perícias'+(pendingLevelup.skills?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[1][2]+'</div></section></div></div><div class="vx-progression-inline">'+(levelupSections.progression||'')+'</div></div>';
+    var hpAdjustment=hpMax-storedHpMax,
+      hpFormula='PV-base registrado pela progressão de Dados de Vida e Constituição: '+storedHpMax+'; ajuste atual de familiar: '+(hpAdjustment>=0?'+':'')+hpAdjustment+'; PV máximo = '+hpMax+'. PV atual: '+hpAtual+'/'+hpMax+'.',
+      caFormula=caSummary+(manualArmorBonus?' · proteção manual '+caSigned(manualArmorBonus):'')+(manualDexDelta?' · ajuste de DES por proteção manual '+caSigned(manualDexDelta):'')+' = '+caFinal,
+      initiativeFormula='Modificador de Destreza '+caSigned(dexMod)+(initiativeFeatBonus?' + bônus de talentos '+caSigned(initiativeFeatBonus):'')+' = '+caSigned(initiativeValue),
+      baseSpeed=Number(state.raca.deslocamento)||0,
+      effectiveSpeed=state.deslocamentoEfetivo==null?baseSpeed:Number(state.deslocamentoEfetivo),
+      babFormula='Progressão de BBA da classe '+String(state.classe.nome||'')+' no nível '+level+' = '+caSigned(babValue)+'.',
+      xpThresholds=[0,1000,3000,6000,10000,15000,21000,28000,36000,45000,55000,66000,78000,91000,105000,120000,136000,153000,171000,190000],
+      xpTotal=Math.max(0,Number(state.sheet.xp)||0),
+      xpStart=xpThresholds[Math.max(0,Math.min(19,level-1))],
+      xpNext=level<20?xpThresholds[level]:xpStart,
+      xpProgress=level>=20?100:Math.max(0,Math.min(100,(xpTotal-xpStart)/Math.max(1,xpNext-xpStart)*100)),
+      xpTargetLabel=level>=20?'Nível máximo':xpNext.toLocaleString('pt-BR')+' XP',
+      combatRows=function(rows){return '<table class="vx-combat-breakdown"><tbody>'+rows.map(function(row){return '<tr><th>'+esc(row[0])+'</th><td>'+esc(String(row[1]))+'</td></tr>';}).join('')+'</tbody></table>';},
+      combatItem=function(label,value,rows,wide){return '<details class="vx-combat-detail'+(wide?' is-wide':'')+'"><summary><span>'+esc(label)+'</span><strong>'+esc(String(value))+'</strong></summary><div class="vx-combat-popover"><b>'+esc(label)+'</b>'+combatRows(rows)+'</div></details>';},
+      armorBonus=caData?Number(caData.armor_bonus)||0:0,
+      shieldBonus=caData?Number(caData.shield_bonus)||0:0,
+      dexterityApplied=caData?Number(caData.dexterity_applied)||0:manualDexApplied,
+      sizeModifier=caData?Number(caData.size_modifier)||0:sizeBonus,
+      effectModifier=caData?Number(caData.effect_modifier)||0:0,
+      combatPV='<div class="vx-combat-resource vx-combat-pv"><div><small>PONTOS DE VIDA</small><strong>'+hpAtual+' <i>/ '+hpMax+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div>'+combatItem('PV',hpAtual+' / '+hpMax,[['PV-base da progressão',storedHpMax],['Ajuste de familiar',caSigned(hpAdjustment)],['PV máximo',hpMax],['PV atual',hpAtual]],true)+'</div>',
+      combatXP='<div class="vx-combat-resource vx-combat-xp"><div><small>EXPERIÊNCIA</small><strong>'+xpTotal.toLocaleString('pt-BR')+' <i>/ '+xpTargetLabel+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+xpProgress+'%"></i></div>'+combatItem('XP',xpTotal.toLocaleString('pt-BR')+' XP', [['XP acumulado',xpTotal.toLocaleString('pt-BR')+' XP'],['Início do nível '+level,xpStart.toLocaleString('pt-BR')+' XP'],['Próximo nível',level>=20?'Nível máximo':xpNext.toLocaleString('pt-BR')+' XP'],['Progresso',Math.round(xpProgress)+'%']],true)+'</div>',
+      combatDefense='<div class="vx-combat-group vx-combat-defense">'+
+        combatItem('CA',caFinal,[['Base',10],['Armadura',caSigned(armorBonus)],['Escudo',caSigned(shieldBonus)],['Destreza aplicada',caSigned(dexterityApplied)],['Tamanho',caSigned(sizeModifier)],['Efeitos',caSigned(effectModifier)],['Proteção manual',caSigned(manualArmorBonus)],['Ajuste manual de DES',caSigned(manualDexDelta)],['Resultado',caFinal]])+
+        combatItem('CA de toque',caTouch,[['Base',10],['Destreza aplicada',caSigned(manualDexApplied)],['Tamanho',caSigned(caSizeModifier)],['Efeitos aplicáveis',caSigned(effectModifier)],['Resultado',caTouch]])+
+        combatItem('CA desprevenido',caFlatfooted,[['Base',10],['Armadura',caSigned(armorBonus)],['Escudo',caSigned(shieldBonus)],['Proteção manual',caSigned(manualArmorBonus)],['Tamanho',caSigned(caSizeModifier)],['Efeitos',caSigned(effectModifier)],['Destreza mantida por Esquiva Sobrenatural',caData&&caData.uncanny_dodge&&!caData.dexterity_lost?caSigned(manualDexApplied):'Não'],['Resultado',caFlatfooted]])+
+      '</div>',
+      combatMetrics='<div class="vx-combat-group">'+
+        combatItem('Iniciativa',caSigned(initiativeValue),[['Destreza',caSigned(dexMod)],['Talentos',caSigned(initiativeFeatBonus)],['Resultado',caSigned(initiativeValue)]])+
+        combatItem('Deslocamento',effectiveSpeed+' m',[['Deslocamento racial',baseSpeed+' m'],['Deslocamento efetivo',effectiveSpeed+' m'],['Raça/tamanho',state.raca.nome+' · '+(state.raca.tamanho||'—')],['Regra aplicada','Reduções por armadura e carga consideradas no deslocamento efetivo']])+
+        combatItem('BBA',caSigned(babValue),[['Classe',state.classe.nome],['Nível',level],['Progressão base de ataque',caSigned(babValue)]])+
+        combatItem('Agarrar',caSigned(grappleValue),[['BBA',caSigned(babValue)],['Força',caSigned(dnd35Modificador(attrs.FOR))],['Modificador de tamanho',caSigned(grappleSizeModifier)],['Talentos',caSigned(dnd35PassiveFeatStatBonus(state,'grapple'))],['Resultado',caSigned(grappleValue)]])+
+      '</div>',
+      combatSaves='<div class="vx-combat-group vx-combat-saves">'+
+        combatItem('Fortitude',caSigned(gameFort),[['Progressão base',caSigned(fortBase)],['Constituição',caSigned(fortMod)],['Bônus racial',caSigned(racialUniversalSave)],['Familiar',caSigned(familiarFortBonus)],['Talentos',caSigned(fortitudeFeatBonus)],['Resultado',caSigned(gameFort)]])+
+        combatItem('Reflexos',caSigned(gameRef),[['Progressão base',caSigned(reflexBase)],['Destreza',caSigned(reflexMod)],['Bônus racial',caSigned(racialUniversalReflex)],['Familiar',caSigned(familiarReflexBonus)],['Talentos',caSigned(reflexFeatBonus)],['Resultado',caSigned(gameRef)]])+
+        combatItem('Vontade',caSigned(gameWill),[['Progressão base',caSigned(willBase)],['Sabedoria',caSigned(willMod)],['Bônus racial',caSigned(racialUniversalWill)],['Talentos',caSigned(willFeatBonus)],['Resultado',caSigned(gameWill)]])+
+      '</div>',
+      combatAttacks='<div class="vx-combat-group vx-combat-attacks">'+
+        combatItem('Corpo a corpo',caSigned(meleeBase),[['BBA',caSigned(babValue)],['Força',caSigned(dnd35Modificador(attrs.FOR))],['Tamanho',caSigned(sizeBonus)],['Ataque-base',caSigned(meleeBase)]])+
+        combatItem('À distância',caSigned(rangedBase),[['BBA',caSigned(babValue)],['Destreza',caSigned(dexMod)],['Tamanho',caSigned(sizeBonus)],['Ataque-base',caSigned(rangedBase)]])+
+      '</div>',
+      combatPanel='<section class="vx-topic vx-topic-combat"><h2>Combate</h2><div class="vx-topic-content">'+combatPV+combatXP+combatDefense+combatMetrics+combatSaves+combatAttacks+attackMarkup+'</div></section>',
+      identityPanel='<section class="vx-reference-hero vx-topic vx-topic-identification"><div class="vx-reference-identity"><div class="vx-reference-name"><span class="dnd35-kicker">VÍNCULO · D&amp;D 3.5</span><h1>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</h1><p>'+esc(state.raca.nome)+' · '+esc(state.classe.nome)+' · '+(state.identidade&&state.identidade.tendencia?esc(state.identidade.tendencia):'Tendência não registrada')+'</p></div><div class="vx-reference-facts">'+heroStats.filter(function(item){return item[0]!=='XP';}).map(function(item){return '<div class="vx-fact"><small>'+esc(item[0])+'</small><strong>'+esc(item[1])+'</strong></div>';}).join('')+'</div></div></section>',
+      campaignSheetHtml='<div class="dnd35-page dnd35-campaign-sheet dnd35-campaign-sheet-v4 vx-one-sheet vx-reference-sheet">'+
+        '<div class="vx-reference-body vx-mmorpg-dashboard">'+
+          '<div class="vx-reference-left"><figure class="vx-portrait vx-adventurer-art" data-dnd35-portrait-area>'+gamePortrait+'<label class="dnd35-v4-art-change"><input type="file" accept="image/png,image/jpeg,image/webp" data-dnd35-portrait>'+(portraitSrc?'Alterar arte':'Adicionar arte')+'</label></figure>'+combatPanel+'<section class="vx-topic vx-topic-features"><h2>Características</h2><div class="vx-topic-content">'+gamePanels[6][2]+'</div></section></div>'+
+          '<div class="vx-reference-center">'+identityPanel+'<section class="vx-ability-band"><h2>Atributos'+(pendingLevelup.attributes?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="dnd35-v4-attributes">'+attributeBand+'</div>'+(levelupSections.attributes||'')+'</section><section class="vx-topic vx-topic-equipment"><h2>Equipamento'+(equipmentGrantPending?'<i class="dnd35-pending-dot" aria-label="Nova entrega"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[4][2]+'</div></section><section class="vx-topic vx-topic-magic"><h2>Magias'+((pendingLevelup.magic||wizardPendingSpellLevel)?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[3][2]+(levelupSections.magic||'')+'</div></section><section class="vx-topic vx-topic-feats"><h2>Talentos'+(pendingLevelup.feats?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[2][2]+'</div></section></div>'+
+          '<div class="vx-reference-right"><section class="vx-topic vx-topic-skills"><h2>Perícias'+(pendingLevelup.skills?'<i class="dnd35-pending-dot" aria-label="Escolha pendente"></i>':'')+'</h2><div class="vx-topic-content">'+gamePanels[1][2]+'</div></section></div>'+
+        '</div><div class="vx-progression-inline">'+(levelupSections.progression||'')+'</div></div>';
 
     var heroHtml='<section class="dnd35-panel dnd35-review-hero"><h2>Herói</h2><div class="dnd35-review-grid"><article><small>Personagem</small><strong>'+esc(state.nomeDraft||state.character&&state.character.nome||'Sem nome')+'</strong></article><article><small>Raça</small><strong>'+esc(state.raca.nome)+'</strong></article><article><small>Classe</small><strong>'+esc(state.classe.nome)+'</strong></article><article><small>Nível</small><strong>'+level+'</strong></article><article><small>Pontos de vida</small><strong>'+hpAtual+' / '+hpMax+'</strong></article><article><small>Experiência</small><strong>'+Math.max(0,Number(state.sheet.xp)||0)+' XP</strong></article></div></section>';
     var reviewPages=[
@@ -9619,4 +9655,137 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
   border-radius:0!important;
 }
 /* Slots individuais, grade da mochila e tabela mantêm seus próprios contornos. */
+</style>
+
+<style id="VINCULO_THREE_COLUMN_COMBAT_LAYOUT_20261220">
+/* Distribuição aprovada: três colunas iguais; somente realocação das caixas existentes. */
+#root.dnd35-mode.dnd35-view-mode .vx-reference-body{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:clamp(12px,1.35vw,19px)!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-left,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-center,
+#root.dnd35-mode.dnd35-view-mode .vx-reference-right{
+  min-width:0!important;
+  width:auto!important;
+  grid-column:auto!important;
+  align-content:start!important;
+  grid-auto-rows:max-content!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-hero.vx-topic-identification{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-hero.vx-topic-identification .vx-reference-identity{
+  display:block!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-hero.vx-topic-identification .vx-reference-name{
+  display:block!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-hero.vx-topic-identification .vx-reference-name h1{
+  font-size:clamp(22px,2vw,34px)!important;
+  overflow-wrap:anywhere!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-reference-hero.vx-topic-identification .vx-reference-facts{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px 12px!important;
+  margin-top:12px!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-topic-combat{
+  overflow:visible!important;
+  position:relative!important;
+  z-index:4!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-topic-combat .vx-topic-content{
+  overflow:visible!important;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource{
+  display:grid;
+  gap:5px;
+  margin:2px 0 12px;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource>div:first-child{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource small{
+  color:#c5ad7c;font:700 9px Cinzel,Georgia,serif;letter-spacing:.13em;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource strong{
+  color:#f0edf3;font:600 17px Cinzel,Georgia,serif;white-space:nowrap;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource strong i{
+  color:#bdb5a7;font:italic 10px Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-bar{
+  height:5px;overflow:hidden;background:rgba(220,224,238,.13);border-radius:1px;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-bar i{display:block;height:100%}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv .vx-combat-bar i{background:#A9433F}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp .vx-combat-bar i{background:#B18B50}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource>.vx-combat-detail{margin-top:0}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-group{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-defense{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-saves{grid-template-columns:repeat(3,minmax(0,1fr))}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail{
+  position:relative;min-width:0;border:1px solid rgba(140,118,72,.38);
+  border-top:1px solid #8c7648;background:rgba(17,19,20,.56);
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:4px;min-height:49px;padding:7px 8px;cursor:pointer;list-style:none;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary::-webkit-details-marker{display:none}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary:after{
+  content:"＋";position:absolute;right:6px;top:5px;color:#b99b60;font-size:10px;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail[open]>summary:after{content:"−"}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary span{
+  color:#bca77e;font:700 8px/1.2 Cinzel,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary strong{
+  color:#f0edf3;font:600 16px/1.1 Cinzel,Georgia,serif;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-popover{
+  position:absolute;left:0;top:calc(100% + 5px);z-index:80;
+  width:min(280px,calc(100vw - 42px));max-height:250px;overflow:auto;
+  padding:10px 11px;border:1px solid rgba(185,155,96,.72);
+  background:rgba(16,18,18,.97);box-shadow:0 12px 28px rgba(0,0,0,.65);
+  color:#e8e1d3;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail:nth-child(3n) .vx-combat-popover,
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail:nth-child(3n + 2) .vx-combat-popover{
+  left:auto;right:0;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-popover>b{
+  display:block;margin-bottom:7px;color:#d8bd82;font:700 10px Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-breakdown{
+  width:100%;border-collapse:collapse;font:11px/1.35 Quicksand, sans-serif;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-breakdown th,
+#root.dnd35-mode.dnd35-view-mode .vx-combat-breakdown td{
+  padding:4px 2px;border-bottom:1px solid rgba(220,224,238,.12);
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-breakdown th{
+  color:#bdb5a7;text-align:left;font-weight:500;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-breakdown td{
+  color:#e7d5ac;text-align:right;font-weight:700;white-space:nowrap;
+}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail.is-wide{grid-column:1/-1}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-attacks .vx-combat-detail{min-height:50px}
+@media(max-width:700px){
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-body{display:flex!important;flex-direction:column!important}
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-left,
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-center,
+  #root.dnd35-mode.dnd35-view-mode .vx-reference-right{width:100%!important}
+  #root.dnd35-mode.dnd35-view-mode .vx-combat-defense{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #root.dnd35-mode.dnd35-view-mode .vx-combat-popover{width:min(280px,calc(100vw - 48px))}
+}
 </style>
