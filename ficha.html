@@ -7811,33 +7811,6 @@ body:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open){
 </style>
 
 
-<style id="VINCULO_FICHA_OBSIDIAN_COMPASS_BACKGROUND_20261220">
-/* Arte Obsidian Compass como plano de fundo da ficha de campanha, seguindo o tratamento do Grimório. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet{
-  position:relative!important;
-  isolation:isolate!important;
-  background-color:#090b0d!important;
-  background-image:linear-gradient(rgba(5,7,8,.34),rgba(5,7,8,.48)),url('./obsidian_compass_vertical_light.png')!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
-}
-/* Mantém as caixas translúcidas para que a arte permaneça visível por trás delas. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-left>.vx-topic,
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-center>.vx-topic,
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-center>.vx-ability-band,
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-center>.vx-reference-hero,
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet .vx-reference-right>.vx-topic{
-  background-color:rgba(10,13,14,.24)!important;
-}
-@media(max-width:700px){
-  #root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet{
-    background-position:center top!important;
-  }
-}
-</style>
-
 </body>
 
 <style id="VINCULO_EQUIPMENT_SLOT_FRAME_DARK_GRAY_20261218">
@@ -9942,56 +9915,6 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
 </style>
 
 
-<style id="VINCULO_FICHA_OBSIDIAN_BACKGROUND_VISIBILITY_FIX_20261220">
-/* O pseudo-elemento de vidro do layout-base aplicava blur sobre o fundo inteiro,
-   escondendo a arte Obsidian Compass. Nesta ficha, o desfoque fica nas caixas,
-   não sobre a imagem de fundo. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet:before{
-  background:transparent!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-/* Reafirma a imagem no próprio painel da ficha após as regras gerais de layout. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-campaign-sheet-v4.vx-reference-sheet{
-  background-color:#090b0d!important;
-  background-image:linear-gradient(rgba(5,7,8,.28),rgba(5,7,8,.38)),url('./obsidian_compass_vertical_light.png')!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-}
-</style>
-
-
-<style id="VINCULO_FICHA_OBSIDIAN_BACKGROUND_SPECIFICITY_FIX_20261220">
-/* O fundo fica no painel geral da ficha, atrás das três colunas e das caixas de vidro.
-   Este seletor inclui todas as classes reais do elemento e supera a regra antiga
-   do one-sheet que declarava background:transparent!important. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
-  background-color:#090b0d!important;
-  background-image:url('./obsidian_compass_vertical_light.png')!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
-  isolation:isolate!important;
-}
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet:before,
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet:after{
-  background:transparent!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-/* As caixas permanecem translúcidas: não recebem a imagem individualmente. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-left>.vx-topic,
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-topic,
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-ability-band,
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-reference-hero,
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-right>.vx-topic{
-  background-color:rgba(10,13,14,.22)!important;
-}
-</style>
-
-
 <style id="VINCULO_FICHA_OBSIDIAN_INNER_EDGE_SHADOW_20261220">
 /* Mesma sombra interna aplicada ao cenário do Grimório, agora nas quatro bordas do fundo Obsidian da ficha. */
 #root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
@@ -10127,53 +10050,35 @@ html:has(.dnd35-grimoire-modal.dnd35-catalog-layout.open),body:has(.dnd35-grimoi
 }
 </style>
 
-
-<style id="VINCULO_FICHA_OBSIDIAN_PRESERVE_ORIGINAL_RATIO_20261220">
-/* Exibe a arte original inteira, sem recorte, sem deformação e sem camada de cor.
-   contain preserva a proporção nativa; a sombra interna do painel continua independente. */
+<style id="VINCULO_FICHA_OBSIDIAN_NATIVE_RATIO_20261220">
+/*
+  Imagem original: 3840 x 6800 px.
+  Proporção intrínseca: 3840 / 6800 = 0.56470588.
+  O background-size usa 100% da largura e altura automática: os dois eixos
+  escalam pelo mesmo fator, sem crop, esticamento, compressão ou conversão.
+*/
 #root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
-  background-color:#090b0d!important;
-  background-image:url('./obsidian_compass_vertical_light.png')!important;
-  background-position:center center!important;
-  background-size:contain!important;
-  background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
-}
-</style>
-
-<style id="VINCULO_FICHA_OBSIDIAN_EXTERNAL_VERTICAL_ART_20261220">
-/* Preserva a arte vertical integral, sem recorte, sem deformação e sem camada de cor. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
-  background-color:#090b0d!important;
-  background-image:url('./obsidian_compass_vertical_light.png')!important;
-  background-position:center center!important;
-  background-size:contain!important;
-  background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
-}
-</style>
-
-<style id="VINCULO_FICHA_OBSIDIAN_BACKGROUND_FILL_FIX_20261220">
-/* Preenche toda a área da ficha com a arte vertical, preservando a proporção e sem filtros/camadas. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
-  background-color:#090b0d!important;
-  background-image:url('./obsidian_compass_vertical_light.png')!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-attachment:scroll!important;
-}
-</style>
-
-
-<style id="VINCULO_FICHA_OBSIDIAN_WIDTH_FIRST_20261220">
-/* Mantém a largura já aprovada e deixa a altura acompanhar a proporção nativa da arte vertical 1:2. */
-#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet{
+  position:relative!important;
+  isolation:isolate!important;
   background-color:#090b0d!important;
   background-image:url('./obsidian_compass_vertical_light.png')!important;
   background-position:center top!important;
   background-size:100% auto!important;
   background-repeat:no-repeat!important;
   background-attachment:scroll!important;
+}
+/* Desfoque apenas nas caixas de vidro; nunca sobre a arte de fundo. */
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet:before,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet:after{
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-left>.vx-topic,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-topic,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-ability-band,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-center>.vx-reference-hero,
+#root.dnd35-mode.dnd35-view-mode .dnd35-page.dnd35-campaign-sheet.dnd35-campaign-sheet-v4.vx-one-sheet.vx-reference-sheet .vx-reference-right>.vx-topic{
+  background-color:rgba(10,13,14,.22)!important;
 }
 </style>
