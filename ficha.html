@@ -5424,6 +5424,11 @@ function dnd35LanguageNormalize(value){
     var raw=metadata['Teste de resistência']||source['Saving Throw']||source['Teste de Resistência']||'';
     var resistance=String(raw||'').trim();
     if(!resistance||/^(none|no|nenhum|não|nao)$/i.test(resistance))return {dc:'—',resistance:'—'};
+    if(/^(see text|veja texto)$/i.test(resistance)){
+      var descriptionText=(Array.isArray(parsed.body)?parsed.body.join(' '):'')+' '+dnd35SpellDescriptionPt(spell);
+      var explicitSave=/\\b(?:teste\\s+de\\s+resistência(?:\\s+de)?\\s+(?:fortitude|reflexos|vontade)|teste\\s+de\\s+(?:fortitude|reflexos|vontade)|(?:fortitude|reflexos|vontade)\\s+(?:anula|parcial|reduz|metade|nega)|(?:fortitude|reflexos|vontade)\\s+save\\s+(?:negates|half|partial))\\b/i.test(descriptionText);
+      if(!explicitSave)return {dc:'—',resistance:'—'};
+    }
     var translated=dnd35SpellFieldValuePt(resistance,'Teste de resistência')||resistance;
     var intelligence=Number(attrs&&attrs.INT||10),modifier=Math.floor((intelligence-10)/2),dc=10+Number(circle||0)+modifier;
     var school=dnd35FeatParamNorm(dnd35SpellSchoolNamePt(spell&&spell.escola||'Universal'));
@@ -5566,7 +5571,7 @@ function dnd35LanguageNormalize(value){
         ['Teste de resistência',dnd35SpellFieldValuePt(spellMetaValue('Teste de resistência',techFields['Saving Throw']||techFields['Teste de Resistência']),'Saving Throw')],
         ['Resistência à magia',dnd35SpellFieldValuePt(spellMetaValue('Resistência à magia',techFields['Spell Resistance']||techFields['Resistência à Magia']),'Spell Resistance')]
       ].filter(function(row){return row[1]!==undefined&&row[1]!==null&&String(row[1]).trim()!=='';});
-      if(avail.key==='wizard'){var dcBonuses=dnd35SpellDcBonuses(state,schoolKey),spellDc=10+lvl+dnd35Modificador(Number(attrs.INT)||10)+dcBonuses.total;detailRows.push(['CD para resistir',String(spellDc)+(dcBonuses.labels.length?' · '+dcBonuses.labels.join(', '):'')]);}if(avail.key==='wizard'&&wizardStage==='learn'&&String(state.identidade&&state.identidade.wizard_specialization||'universalista')===schoolKey)detailRows.push(['Identificar Magia para aprender','+2 · escola especializada']);
+      if(avail.key==='wizard'&&dnd35WizardSpellSaveInfo(sp,state,attrs,lvl).dc!=='—'){var dcBonuses=dnd35SpellDcBonuses(state,schoolKey),spellDc=10+lvl+dnd35Modificador(Number(attrs.INT)||10)+dcBonuses.total;detailRows.push(['CD para resistir',String(spellDc)+(dcBonuses.labels.length?' · '+dcBonuses.labels.join(', '):'')]);}if(avail.key==='wizard'&&wizardStage==='learn'&&String(state.identidade&&state.identidade.wizard_specialization||'universalista')===schoolKey)detailRows.push(['Identificar Magia para aprender','+2 · escola especializada']);
       var savingThrow=dnd35SpellFieldValuePt(spellMetaValue('Teste de resistência',techFields['Saving Throw']||techFields['Teste de Resistência']||'—'),'Saving Throw'),
           spellDescription=dnd35SpellDescriptionPt(sp),
           spellName=dnd35SpellNamePt(sp),
