@@ -2866,6 +2866,21 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
 #root.dnd35-mode.dnd35-view-mode .vx-combat-xp{padding-bottom:4px;margin-bottom:8px;border-bottom:1px solid rgba(185,155,96,.58)}
 @media(max-width:650px){#root.dnd35-mode.dnd35-view-mode .vx-combat-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}}
 </style>
+
+<style id="VINCULO_COMBAT_RESOURCE_REFINEMENT">
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-detail{border:0!important;background:transparent!important;box-shadow:none!important}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-detail>summary{display:flex;flex-direction:column;align-items:stretch;gap:5px;min-height:0;padding:0;cursor:pointer}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-heading small{color:#c5ad7c;font:700 9px Cinzel,Georgia,serif;letter-spacing:.13em}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-heading strong{color:#f0edf3;font:600 17px Cinzel,Georgia,serif;white-space:nowrap}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-heading strong i{color:#bdb5a7;font:italic 10px Georgia,serif}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-pv-detail .vx-combat-popover{z-index:30}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp{gap:5px;padding:0 0 8px;margin:2px 0 12px;border-bottom:1px solid rgba(185,155,96,.58)}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp-footer{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp-footer small{color:#c5ad7c;font:700 9px Cinzel,Georgia,serif;letter-spacing:.13em}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp-footer strong{color:#f0edf3;font:600 13px Cinzel,Georgia,serif;white-space:nowrap}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp-footer strong i{color:#bdb5a7;font:italic 10px Georgia,serif}
+</style>
 </head>
 <body>
 
@@ -6363,8 +6378,8 @@ function dnd35LanguageNormalize(value){
       dexterityApplied=caData?Number(caData.dexterity_applied)||0:manualDexApplied,
       sizeModifier=caData?Number(caData.size_modifier)||0:sizeBonus,
       effectModifier=caData?Number(caData.effect_modifier)||0:0,
-      combatPV='<div class="vx-combat-resource vx-combat-pv"><div><small>PONTOS DE VIDA</small><strong>'+hpAtual+' <i>/ '+hpMax+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div>'+combatItem('PV',hpAtual+' / '+hpMax,[['PV-base da progressão',storedHpMax],['Ajuste de familiar',caSigned(hpAdjustment)],['PV máximo',hpMax],['PV atual',hpAtual]],true)+'</div>',
-      combatXP='<div class="vx-combat-resource vx-combat-xp"><div><small>EXPERIÊNCIA</small><strong>'+xpTotal.toLocaleString('pt-BR')+' <i>/ '+xpTargetLabel+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+xpProgress+'%"></i></div></div>',
+      combatPV='<div class="vx-combat-resource vx-combat-pv"><details class="vx-combat-detail vx-combat-pv-detail"><summary><span class="vx-combat-pv-heading"><small>PONTOS DE VIDA</small><strong>'+hpAtual+' <i>/ '+hpMax+'</i></strong></span><div class="vx-combat-bar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div></summary><div class="vx-combat-popover"><b>Pontos de Vida</b>'+combatRows([['PV-base da progressão',storedHpMax],['Ajuste de familiar',caSigned(hpAdjustment)],['PV máximo',hpMax],['PV atual',hpAtual]])+'</div></details></div>',
+      combatXP='<div class="vx-combat-resource vx-combat-xp"><div class="vx-combat-bar"><i style="width:'+xpProgress+'%"></i></div><div class="vx-combat-xp-footer"><small>EXPERIÊNCIA</small><strong>'+xpTotal.toLocaleString('pt-BR')+' <i>/ '+xpTargetLabel+'</i></strong></div></div>',
       combatDefense='<div class="vx-combat-group vx-combat-defense">'+
         combatItem('CA',caFinal,[['Base',10],['Armadura',caSigned(armorBonus)],['Escudo',caSigned(shieldBonus)],['Destreza aplicada',caSigned(dexterityApplied)],['Tamanho',caSigned(sizeModifier)],['Efeitos',caSigned(effectModifier)],['Proteção manual',caSigned(manualArmorBonus)],['Ajuste manual de DES',caSigned(manualDexDelta)],['Resultado',caFinal]])+
         combatItem('CA de toque',caTouch,[['Base',10],['Destreza aplicada',caSigned(manualDexApplied)],['Tamanho',caSigned(caSizeModifier)],['Efeitos aplicáveis',caSigned(effectModifier)],['Resultado',caTouch]])+
