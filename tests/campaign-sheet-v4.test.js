@@ -403,12 +403,12 @@ test('cabeçalho de identificação não exibe faixa Vínculo D&D 3.5 nem Dado d
 });
 
 
-test('Combate mantém apenas a barra de XP e organiza indicadores por categorias sem cartões individuais', () => {
+test('Combate usa apenas barra de XP, separadores dourados e indicadores sem cartões ou títulos de categoria', () => {
   assert.match(ficha, /combatXP='<div class="vx-combat-resource vx-combat-xp">[\s\S]*?<div class="vx-combat-bar"><i style="width:'\+xpProgress/);
   assert.doesNotMatch(ficha, /combatItem\('XP',xpTotal/);
-  for (const category of ['Defesa','Indicadores','Resistências','Ataques']) {
-    assert.ok(ficha.includes('vx-combat-category">' + category + '</h3>'), 'categoria ' + category + ' presente');
-  }
-  assert.match(ficha, /VINCULO_COMBAT_CATEGORIZED_FLAT/);
-  assert.match(ficha, /\.vx-combat-detail\{border:0;border-bottom:1px solid rgba\(185,155,96,\.28\);/);
+  assert.doesNotMatch(ficha, /vx-combat-category/);
+  assert.match(ficha, /VINCULO_COMBAT_TEXT_ONLY/);
+  assert.match(ficha, /\.vx-combat-detail>summary\{display:flex;flex-direction:column/);
+  assert.match(ficha, /\.vx-combat-detail\{display:block;min-width:0;margin:0;padding:0;border:0!important/);
+  assert.match(ficha, /border-top:1px solid rgba\(185,155,96,\.58\)/);
 });
