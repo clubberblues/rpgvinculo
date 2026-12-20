@@ -2840,6 +2840,17 @@ body:has(#root.dnd35-mode.dnd35-view-mode){display:block!important;min-height:10
   font-family:'Quicksand',sans-serif!important;
 }
 </style>
+
+<style id="VINCULO_COMBAT_CATEGORIZED_FLAT">
+#root.dnd35-mode.dnd35-view-mode .vx-combat-group{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(185,155,96,.58)}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-category{grid-column:1/-1;margin:0 0 4px;padding:0 0 5px;color:#d8bd82;font:700 9px Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail{border:0;border-bottom:1px solid rgba(185,155,96,.28);border-radius:0;background:transparent;box-shadow:none}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary{min-height:43px;padding:7px 2px}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-detail>summary:after{right:2px;top:7px}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-resource>.vx-combat-detail{border:0;background:transparent}
+#root.dnd35-mode.dnd35-view-mode .vx-combat-xp{padding-bottom:4px;margin-bottom:8px;border-bottom:1px solid rgba(185,155,96,.58)}
+@media(max-width:650px){#root.dnd35-mode.dnd35-view-mode .vx-combat-group,#root.dnd35-mode.dnd35-view-mode .vx-combat-defense,#root.dnd35-mode.dnd35-view-mode .vx-combat-saves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -6338,24 +6349,24 @@ function dnd35LanguageNormalize(value){
       sizeModifier=caData?Number(caData.size_modifier)||0:sizeBonus,
       effectModifier=caData?Number(caData.effect_modifier)||0:0,
       combatPV='<div class="vx-combat-resource vx-combat-pv"><div><small>PONTOS DE VIDA</small><strong>'+hpAtual+' <i>/ '+hpMax+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+Math.max(0,Math.min(100,hpMax?hpAtual/hpMax*100:0))+'%"></i></div>'+combatItem('PV',hpAtual+' / '+hpMax,[['PV-base da progressão',storedHpMax],['Ajuste de familiar',caSigned(hpAdjustment)],['PV máximo',hpMax],['PV atual',hpAtual]],true)+'</div>',
-      combatXP='<div class="vx-combat-resource vx-combat-xp"><div><small>EXPERIÊNCIA</small><strong>'+xpTotal.toLocaleString('pt-BR')+' <i>/ '+xpTargetLabel+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+xpProgress+'%"></i></div>'+combatItem('XP',xpTotal.toLocaleString('pt-BR')+' XP', [['XP acumulado',xpTotal.toLocaleString('pt-BR')+' XP'],['Início do nível '+level,xpStart.toLocaleString('pt-BR')+' XP'],['Próximo nível',level>=20?'Nível máximo':xpNext.toLocaleString('pt-BR')+' XP'],['Progresso',Math.round(xpProgress)+'%']],true)+'</div>',
-      combatDefense='<div class="vx-combat-group vx-combat-defense">'+
+      combatXP='<div class="vx-combat-resource vx-combat-xp"><div><small>EXPERIÊNCIA</small><strong>'+xpTotal.toLocaleString('pt-BR')+' <i>/ '+xpTargetLabel+'</i></strong></div><div class="vx-combat-bar"><i style="width:'+xpProgress+'%"></i></div></div>',
+      combatDefense='<div class="vx-combat-group vx-combat-defense"><h3 class="vx-combat-category">Defesa</h3>'+
         combatItem('CA',caFinal,[['Base',10],['Armadura',caSigned(armorBonus)],['Escudo',caSigned(shieldBonus)],['Destreza aplicada',caSigned(dexterityApplied)],['Tamanho',caSigned(sizeModifier)],['Efeitos',caSigned(effectModifier)],['Proteção manual',caSigned(manualArmorBonus)],['Ajuste manual de DES',caSigned(manualDexDelta)],['Resultado',caFinal]])+
         combatItem('CA de toque',caTouch,[['Base',10],['Destreza aplicada',caSigned(manualDexApplied)],['Tamanho',caSigned(caSizeModifier)],['Efeitos aplicáveis',caSigned(effectModifier)],['Resultado',caTouch]])+
         combatItem('CA desprevenido',caFlatfooted,[['Base',10],['Armadura',caSigned(armorBonus)],['Escudo',caSigned(shieldBonus)],['Proteção manual',caSigned(manualArmorBonus)],['Tamanho',caSigned(caSizeModifier)],['Efeitos',caSigned(effectModifier)],['Destreza mantida por Esquiva Sobrenatural',caData&&caData.uncanny_dodge&&!caData.dexterity_lost?caSigned(manualDexApplied):'Não'],['Resultado',caFlatfooted]])+
       '</div>',
-      combatMetrics='<div class="vx-combat-group">'+
+      combatMetrics='<div class="vx-combat-group vx-combat-indicators"><h3 class="vx-combat-category">Indicadores</h3>'+
         combatItem('Iniciativa',caSigned(initiativeValue),[['Destreza',caSigned(dexMod)],['Talentos',caSigned(initiativeFeatBonus)],['Resultado',caSigned(initiativeValue)]])+
         combatItem('Deslocamento',effectiveSpeed+' m',[['Deslocamento racial',baseSpeed+' m'],['Deslocamento efetivo',effectiveSpeed+' m'],['Raça/tamanho',state.raca.nome+' · '+(state.raca.tamanho||'—')],['Regra aplicada',speedFormula]])+
         combatItem('BBA',caSigned(babValue),[['Classe',state.classe.nome],['Nível',level],['Progressão base de ataque',caSigned(babValue)]])+
         combatItem('Agarrar',caSigned(grappleValue),[['BBA',caSigned(babValue)],['Força',caSigned(dnd35Modificador(attrs.FOR))],['Modificador de tamanho',caSigned(grappleSizeModifier)],['Talentos',caSigned(dnd35PassiveFeatStatBonus(state,'grapple'))],['Resultado',caSigned(grappleValue)]])+
       '</div>',
-      combatSaves='<div class="vx-combat-group vx-combat-saves">'+
+      combatSaves='<div class="vx-combat-group vx-combat-saves"><h3 class="vx-combat-category">Resistências</h3>'+
         combatItem('Fortitude',caSigned(gameFort),[['Progressão base',caSigned(fortBase)],['Constituição',caSigned(fortMod)],['Bônus racial',caSigned(racialUniversalSave)],['Familiar',caSigned(familiarFortBonus)],['Talentos',caSigned(fortitudeFeatBonus)],['Resultado',caSigned(gameFort)]])+
         combatItem('Reflexos',caSigned(gameRef),[['Progressão base',caSigned(reflexBase)],['Destreza',caSigned(reflexMod)],['Bônus racial',caSigned(racialUniversalReflex)],['Familiar',caSigned(familiarReflexBonus)],['Talentos',caSigned(reflexFeatBonus)],['Resultado',caSigned(gameRef)]])+
         combatItem('Vontade',caSigned(gameWill),[['Progressão base',caSigned(willBase)],['Sabedoria',caSigned(willMod)],['Bônus racial',caSigned(racialUniversalWill)],['Talentos',caSigned(willFeatBonus)],['Resultado',caSigned(gameWill)]])+
       '</div>',
-      combatAttacks='<div class="vx-combat-group vx-combat-attacks">'+
+      combatAttacks='<div class="vx-combat-group vx-combat-attacks"><h3 class="vx-combat-category">Ataques</h3>'+
         combatItem('Corpo a corpo',caSigned(meleeBase),[['BBA',caSigned(babValue)],['Força',caSigned(dnd35Modificador(attrs.FOR))],['Tamanho',caSigned(sizeBonus)],['Ataque-base',caSigned(meleeBase)]])+
         combatItem('À distância',caSigned(rangedBase),[['BBA',caSigned(babValue)],['Destreza',caSigned(dexMod)],['Tamanho',caSigned(sizeBonus)],['Ataque-base',caSigned(rangedBase)]])+
       '</div>',
